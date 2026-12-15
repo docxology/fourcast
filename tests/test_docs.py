@@ -6,6 +6,7 @@ import re
 from tempfile import TemporaryDirectory
 import xml.etree.ElementTree as ET
 import unittest
+import tomllib
 
 from scripts.plot_abstracts import boundaries, interfaces, paper_blocks, recovery, workflow
 from scripts.render_docs import ROOT, standalone, worked_examples
@@ -39,6 +40,29 @@ class GuideTests(unittest.TestCase):
         blocks = [block for show in paper_blocks().values() for block in show]
         self.assertEqual(sum(map(len, blocks)), 126)
         self.assertEqual(sum(len(block) - 1 for block in blocks), 108)
+
+    def test_software_and_paper_citations_are_distinct_and_consistent(self):
+        manual = ROOT / "docs/manuscript"
+        metadata = json.loads((manual / "zenodo.json").read_text())
+        package = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+        software = json.loads((ROOT / ".zenodo.json").read_text())
+        config = (manual / "config.yaml").read_text()
+        cff = (ROOT / "CITATION.cff").read_text()
+        doi = package["urls"]["Paper"].removeprefix("https://doi.org/")
+        self.assertEqual(software["related_identifiers"][0]["identifier"], doi)
+        self.assertEqual(software["related_identifiers"][0]["relation"], "isDescribedBy")
+        self.assertEqual(metadata["related_identifiers"][0]["identifier"], package["urls"]["Repository"])
+        self.assertEqual((software["license"], metadata["license"]), ("mit", "cc-by-4.0"))
+        self.assertEqual(metadata["version"], software["version"])
+        self.assertEqual(metadata["version"], package["version"])
+        self.assertIn(metadata["title"], cff)
+        self.assertIn(f'version: "{metadata["version"]}"', config)
+        self.assertIn(f'doi: "{doi}"', cff.split("preferred-citation:")[1])
+        self.assertIn(f'version_doi: "{doi}"', config)
+        self.assertIn(doi, (ROOT / "README.md").read_text())
+        preamble = (manual / "preamble.md").read_text()
+        self.assertFalse(any("Friedman" in line for line in preamble.splitlines()
+                             if "fancyfoot" in line))
 
     def test_source_links_and_citations(self):
         docs = ROOT / "docs"
@@ -111,11 +135,11 @@ class GuideTests(unittest.TestCase):
             )
             author = dict(affiliation="A & B", email="a@example.org", orcid="example")
             source.write_text(body)
-            publication = dict(doi="10.5281/zenodo.25259003", doi_status="Reserved on Zenodo")
+            publication = dict(doi="10.5281/zenodo.25259003", doi_status="Zenodo · CC BY 4.0")
             standalone(source, target, author, publication)
             html = target.read_text()
             self.assertIn('href="https://doi.org/10.5281/zenodo.25259003"', html)
-            self.assertIn("Reserved on Zenodo", html)
+            self.assertIn("Zenodo · CC BY 4.0", html)
             self.assertNotIn("../figures", html)
             self.assertIn('alt="Diagram"', html)
             self.assertIn("A &amp; B", html)

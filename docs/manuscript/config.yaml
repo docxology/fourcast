@@ -1,7 +1,7 @@
 paper:
   title: "FourCast"
-  version: "0.5.0"
-  subtitle: "Rehearsal and command verification in OBS Studio"
+  version: "0.6.0"
+  subtitle: "Recovering from an uncertain cut in OBS Studio"
   frontmatter:
     - "00_b_workflow.md"
     - "00_c_interfaces.md"
@@ -18,15 +18,16 @@ authors:
     corresponding: true
 
 publication:
-  release_status: "unreleased"
+  release_status: "released"
   doi: "10.5281/zenodo.25259003"
-  doi_status: "Reserved on Zenodo"
+  doi_status: "Zenodo · CC BY 4.0"
   version_doi: "10.5281/zenodo.25259003"
-  version_record: "25259003"
+  version_record: "https://zenodo.org/records/25259003"
+  github_repository: "docxology/fourcast"
 
 metadata:
   language: "en"
-  license: "MIT"
+  license: "CC-BY-4.0"
 
 keywords:
   - "OBS Studio"

@@ -2,6 +2,8 @@
 
 A local streaming workspace for **OBS Studio**. Plan a show, rehearse it in a browser, cue the next scene and keep a chapter log as you go.
 
+[Paper on Zenodo · 10.5281/zenodo.25259003](https://doi.org/10.5281/zenodo.25259003) · [Cite FourCast](CITATION.cff) · [Reproduce the experiments](docs/manuscript/README.md)
+
 ![FourCast in rehearsal with the ReviewStream rundown and simulated audio meters](docs/fourcast.png)
 
 The name plays on *forecast*. The tetrahedron mark nods to William Blake's fourfold vision. Its four faces stand for planning, rehearsal, operation and review.
@@ -33,6 +35,14 @@ A local bridge opens a tab in your default browser. Keep the terminal open. The 
 2. Select a row in **Rundown** and press **Cue**. Check Preview, then try **Cut** or **Fade**.
 3. Start the local clock, mark a chapter and add a note. Export the log or chapter text.
 4. Press Control-C in the launcher terminal to close the bridge. Closing a browser tab alone leaves the bridge running.
+
+## Rehearse a difficult handoff
+
+Run `fourcast --example daf-01 --export-brief rehearsal.html` and open the new file in a browser. Print it or check off the cues offline. At minute eight the title changes while the Slides role stays the same. Read the title inside the picture before taking another scene. Every exported show ZIP includes its own `rehearsal.html`.
+
+When you supply a local map alongside a bundle, the sheet compares actual assignments instead of roles. It leaves out the scene identifiers, profile and collection. Treat agenda titles and notes as private until reviewed. The export refuses to overwrite an existing file.
+
+In the dashboard, use the arrow keys in **Rundown** to browse pending cues. Enter selects a row. If a command is unconfirmed, FourCast pauses writes in this tab. Check both pictures before acknowledging. [Keyboard and recovery guide](docs/desk-ergonomics.md)
 
 ## Fork a show
 
@@ -112,4 +122,8 @@ Open **Preflight** to check the session and cue list. Each row in **Rundown** sh
 
 FourCast is an independent project. The first version provides a single-operator workspace. YouTube chat, multi-user control, automatic publication imports and hosted archives are future work.
 
-[MIT license](LICENSE)
+## Citation and licensing
+
+Daniel Ari Friedman (2026). *FourCast — Recovering from an uncertain cut in OBS Studio*. Zenodo. [10.5281/zenodo.25259003](https://doi.org/10.5281/zenodo.25259003).
+
+The [software](LICENSE) is licensed under MIT. The [paper](https://zenodo.org/records/25259003) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The DOI identifies the paper. For a reproducible software citation include the exact Git commit. The example catalog identifies external works and confers no rights to their full text.

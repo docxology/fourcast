@@ -28,7 +28,14 @@ function symbol(name, label, fn) {
 }
 all("[data-icon]").forEach(node => node.prepend(icon(node.dataset.icon)));
 
-const key = location.hash.slice(1) || storage.getItem("desk");
+const reviewKey="unconfirmedCommand";
+const previousKey = storage.getItem("desk");
+const key = location.hash.slice(1) || previousKey;
+// Reusing a port can restore the tab store from a different launcher.
+// Retain a pending review on reload, but never compare two separate shows.
+if (key !== previousKey) {
+  for (const item of [reviewKey, "launchPending", "launchConsumed"]) storage.removeItem(item);
+}
 history.replaceState(null, "", "/");
 if (key) storage.setItem("desk", key);
 const prefs = {scenePanel: true, sourcePanel: true, mixerPanel: true, health: true, frames: true, keys: false};
@@ -41,7 +48,10 @@ const monitors = ["preview", "program"];
 const outputNames = {stream:"Stream", record:"Recording", camera:"Virtual camera", replay:"Replay buffer"};
 const names = () => new Map(state.scenes.map(scene => [scene.id, scene.name]));
 const fresh = () => performance.now()-seen <= 4500 && !document.hidden;
-const writable = () => !!state && state.mode !== "monitor" && !state.lock && !busy && fresh();
+// Retain only a human-readable observation. Never persist a replayable
+// request, ticket or guard. An interrupted reload can outlive the fetch.
+let review=saved(reviewKey);
+const writable = () => !!state && state.mode !== "monitor" && !state.lock && !review && !busy && fresh();
 const fixed = (n, d = 1) => Number.isFinite(n) ? n.toFixed(d) : "—";
 const clock = n => [Math.floor(n/3600000), Math.floor(n/60000)%60, Math.floor(n/1000)%60]
   .map(value => String(value).padStart(2,"0")).join(":");
@@ -81,8 +91,36 @@ const deskTools=tools({$,el,button,dialog,close,toast,plan:showPlan,prefs,layout
 const capturedAt={preview:0,program:0};
 const isRecent=(time,age)=>performance.now()-time<age;
 const hasPicture=()=>state && frameGuard===state.guard && isRecent(capturedAt.preview,5500);
+function scenePair() {
+  const scenes=names();
+  return "Program · "+(scenes.get(state.program)||"unknown")+"     /     Preview · "+
+    (state.studio?scenes.get(state.preview)||"unknown":"Studio off");
+}
+function showReview() {
+  $("review").hidden=!review;
+  if (!review) return;
+  const ready=state && !busy && fresh();
+  const rehearsal=state?.mode==="rehearsal";
+  const update=(id,value)=>{ if ($(id).textContent!==value) $(id).textContent=value; };
+  update("reviewHeading","Unconfirmed "+(typeof review.title==="string"?review.title:"command")+" · Controls paused");
+  update("reviewBefore",typeof review.before==="string"?"Before  /  "+review.before:"");
+  update("reviewNow",ready?"Now  /  "+scenePair():"Waiting for a fresh observation…");
+  update("reviewAdvice",review.take?
+    "Check both pictures in "+(rehearsal?"the simulator":"OBS")+". A second take could undo the first.":
+    "Verify the affected controls in "+(rehearsal?"the simulator.":"OBS. Use OBS directly for urgent changes."));
+  update("reviewChecked",rehearsal?"I checked the simulator":"I checked OBS");
+  $("reviewChecked").disabled=!ready;
+}
+$("reviewChecked").onclick=()=>{
+  if (!review || !state || !fresh() || busy) return;
+  review=null;
+  storage.removeItem(reviewKey);
+  controls();
+  toast("Review complete. No command repeated.");
+};
 function controls() {
   const enabled = writable();
+  showReview();
   showPlan.update(state,enabled);
   $("checkShow").disabled = !state;
   $("framesInfo").disabled = !state;
@@ -91,7 +129,7 @@ function controls() {
   $("studio").title = $("studio").disabled ? "Change Studio Mode in OBS when any output is active or unknown" : "Toggle Studio Mode";
   $("cut").disabled = $("fade").disabled = !enabled || !state.studio || state.preview === state.program ||
     (prefs.frames && !hasPicture()) || performance.now() - lastTake < 850;
-  const reason=!state?"Waiting for OBS":state.lock || (state.mode==="monitor"?"Monitor only":!state.studio?
+  const reason=review?"Check the unconfirmed command":!state?"Waiting for OBS":state.lock || (state.mode==="monitor"?"Monitor only":!state.studio?
     "Enable Studio Mode":state.preview===state.program?"Cue a different scene":
     !fresh()?"Waiting for current state":prefs.frames&&!hasPicture()?"Waiting for Preview":"");
   for(const k of ["cut","fade"]) $(k).title=reason || "Take "+(names().get(state.preview)||"Preview")+" to Program";
@@ -144,6 +182,8 @@ async function act(action, args, guard = state?.guard) {
   }
   const title=action==="output"?args.operation+" "+args.output:action==="take"?args.style:action;
   const requested=performance.now();
+  const observation={title,before:scenePair(),take:action==="take"};
+  storage.setItem(reviewKey,JSON.stringify(observation));
   busy = true;
   const version=++revision;
   $("notice").hidden=false;
@@ -153,11 +193,13 @@ async function act(action, args, guard = state?.guard) {
     const next = await request("action", {action, guard, ticket:state.ticket, ...args});
     busy = false;
     if (version!==revision || document.hidden || !isRecent(requested,4500)) {
+      review=observation;
       deskTools.record(title,"Recheck state");
       offline("Command reply received. Refreshing state. Check OBS before another action.");
       poll(); return;
     }
     receive(next,requested);
+    storage.removeItem(reviewKey);
     deskTools.record(title,next.advisory?"Check transition":"Accepted");
     if(next.advisory) {
       dialog("Check OBS").append(el("p",next.advisory),button("Dismiss",close));
@@ -168,8 +210,15 @@ async function act(action, args, guard = state?.guard) {
   } catch (error) {
     busy = false;
     deskTools.record(title,error.status===429?"Busy":error.status===409?"Check state":"Unconfirmed");
-    offline(error.status ? error.message : "Action unconfirmed. Inspect OBS before retrying.");
-    dialog("Check OBS").append(el("p",$("notice").textContent), button("Dismiss",close));
+    const refused=error.status===409 || error.status===429;
+    if (refused) storage.removeItem(reviewKey);
+    else review=observation;
+    offline(error.status ? error.message : "Action unconfirmed. Check before retrying.");
+    if (refused) dialog("Check OBS").append(el("p",$("notice").textContent), button("Dismiss",close));
+    else {
+      $("reviewHeading").focus();
+      poll();
+    }
   }
 }
 
@@ -512,7 +561,7 @@ function showOutputs() {
   if (!state) return;
   const s = state;
   const body = dialog("Output controls");
-  body.append(el("p",s.mode === "rehearsal" ? "Rehearsal simulates all outputs." :
+  body.append(el("p",review ? "Check the unconfirmed command before changing outputs." : s.mode === "rehearsal" ? "Rehearsal simulates all outputs." :
     s.outputs ? "These controls operate OBS on this computer." : "Outputs locked. Launch Control with --outputs to enable them."));
   for (const [key,title] of Object.entries(outputNames)) {
     const row = el("div","","line");
@@ -550,7 +599,7 @@ function showOutputs() {
         line.firstChild.focus();
       });
       control.setAttribute("aria-label", label + " " + title.toLowerCase());
-      control.disabled = !s.outputs || !!s.lock || (key==="stream" && s.reconnecting && !active) || active === null || !s.available.includes(label+suffix);
+      control.disabled = !!review || !s.outputs || !!s.lock || (key==="stream" && s.reconnecting && !active) || active === null || !s.available.includes(label+suffix);
       row.append(control);
     }
     body.append(row);

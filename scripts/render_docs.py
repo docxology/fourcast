@@ -83,7 +83,7 @@ def standalone(source, target, author, publication=None):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>FourCast · Rehearsal and command verification in OBS Studio</title><style>"""
+<title>FourCast · Recovering from an uncertain cut in OBS Studio</title><style>"""
     target.write_text(
         header + css + "</style></head><body>" + body + "</body></html>",
         encoding="utf-8",
@@ -125,6 +125,8 @@ def worked_examples():
         kept_height=bottom - y,
     )
     return dict(
+        trial_counts={key: len(json.loads((ROOT / "docs/manuscript" / (key + ".json")).read_text()))
+                      for key in ("experiment", "recovery", "intervention")},
         review_series=review_metrics(),
         solar_replay=wind_metrics(),
         admission=admission_metrics(),
@@ -231,8 +233,10 @@ def render(template, destination, python):
             *sorted((source / "figures").glob("*.svg")),
             source / "figures" / "figure_registry.json",
             source / "figures" / "cover.png",
+            source / "figures" / "review.png",
             source / "experiment.json",
             source / "recovery.json",
+            source / "intervention.json",
             ROOT / "scripts" / "probe_protocol.py",
             ROOT / "scripts" / "render_docs.py",
             source / "config.yaml",
@@ -260,9 +264,16 @@ def render(template, destination, python):
             ROOT / "scripts/plot_shows.py",
             ROOT / "scripts/plot_abstracts.py",
             ROOT / "scripts/probe_recovery.py",
+            ROOT / "scripts/probe_intervention.py",
+            ROOT / "tests/test_intervention.py",
             ROOT / "scripts/check_browser.py",
             ROOT / "tests/test_recovery.py",
             ROOT / "tests/test_docs.py",
+            ROOT / "tests/test_briefing.py",
+            ROOT / "CITATION.cff",
+            ROOT / ".zenodo.json",
+            source / "zenodo.json",
+            *sorted(path for path in (ROOT / "src/fourcast/static").glob("*") if path.is_file()),
             ROOT / "tests" / "test_library.py",
             ROOT / "tests" / "test_probe.py",
         ]:
@@ -285,7 +296,7 @@ def render(template, destination, python):
         )
         data = project / "data"
         data.mkdir()
-        for trace in ("experiment.json", "recovery.json"):
+        for trace in ("experiment.json", "recovery.json", "intervention.json"):
             shutil.copyfile(manual / trace, data / trace)
         facts = worked_examples()
         (data / "worked_examples.json").write_text(json.dumps(facts, indent=2))
@@ -358,7 +369,7 @@ def render(template, destination, python):
         index.write_text(add_author_details(index.read_text(), author, metadata["publication"]))
         evidence = destination / "reports"
         evidence.mkdir()
-        for trace in ("experiment.json", "recovery.json"):
+        for trace in ("experiment.json", "recovery.json", "intervention.json"):
             shutil.copyfile(data / trace, evidence / trace)
         shutil.copyfile(
             data / "worked_examples.json", evidence / "worked_examples.json"

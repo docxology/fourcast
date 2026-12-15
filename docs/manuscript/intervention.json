@@ -1,0 +1,125 @@
+[
+  {
+    "case": "dispatch_failure",
+    "timing": "before_read",
+    "policy": "program_only",
+    "http": [
+      503,
+      200
+    ],
+    "observed_program": "Opening",
+    "observed_preview": "Slides",
+    "retry_reply_program": "Slides",
+    "triggers": 1,
+    "program": "Slides",
+    "preview": "Opening",
+    "outcome": "wrong_scene"
+  },
+  {
+    "case": "dispatch_failure",
+    "timing": "before_read",
+    "policy": "both",
+    "http": [
+      503
+    ],
+    "observed_program": "Opening",
+    "observed_preview": "Slides",
+    "retry_reply_program": null,
+    "triggers": 0,
+    "program": "Opening",
+    "preview": "Slides",
+    "outcome": "unresolved"
+  },
+  {
+    "case": "dispatch_failure",
+    "timing": "after_read",
+    "policy": "program_only",
+    "http": [
+      503,
+      409
+    ],
+    "observed_program": "Opening",
+    "observed_preview": "Holding",
+    "retry_reply_program": null,
+    "triggers": 0,
+    "program": "Opening",
+    "preview": "Slides",
+    "outcome": "unresolved"
+  },
+  {
+    "case": "dispatch_failure",
+    "timing": "after_read",
+    "policy": "both",
+    "http": [
+      503,
+      409
+    ],
+    "observed_program": "Opening",
+    "observed_preview": "Holding",
+    "retry_reply_program": null,
+    "triggers": 0,
+    "program": "Opening",
+    "preview": "Slides",
+    "outcome": "unresolved"
+  },
+  {
+    "case": "refresh_failure",
+    "timing": "before_read",
+    "policy": "program_only",
+    "http": [
+      503
+    ],
+    "observed_program": "Holding",
+    "observed_preview": "Slides",
+    "retry_reply_program": null,
+    "triggers": 1,
+    "program": "Holding",
+    "preview": "Slides",
+    "outcome": "reached"
+  },
+  {
+    "case": "refresh_failure",
+    "timing": "before_read",
+    "policy": "both",
+    "http": [
+      503
+    ],
+    "observed_program": "Holding",
+    "observed_preview": "Slides",
+    "retry_reply_program": null,
+    "triggers": 1,
+    "program": "Holding",
+    "preview": "Slides",
+    "outcome": "reached"
+  },
+  {
+    "case": "refresh_failure",
+    "timing": "after_read",
+    "policy": "program_only",
+    "http": [
+      503
+    ],
+    "observed_program": "Holding",
+    "observed_preview": "Opening",
+    "retry_reply_program": null,
+    "triggers": 1,
+    "program": "Holding",
+    "preview": "Slides",
+    "outcome": "reached"
+  },
+  {
+    "case": "refresh_failure",
+    "timing": "after_read",
+    "policy": "both",
+    "http": [
+      503
+    ],
+    "observed_program": "Holding",
+    "observed_preview": "Opening",
+    "retry_reply_program": null,
+    "triggers": 1,
+    "program": "Holding",
+    "preview": "Slides",
+    "outcome": "reached"
+  }
+]

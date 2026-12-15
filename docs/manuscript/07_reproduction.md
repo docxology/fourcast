@@ -1,16 +1,17 @@
-# Reproducing the evidence
+# Reproducing the experiments and figures
 
-## Run both experiments
+## Software, fixtures and commands
 
-Use a prepared FourCast 0.5.0 source tree with its runtime dependencies. The initial public revision [@fourcast] predates these experiments. The following commands start temporary loopback servers attached to the simulator. They require no OBS credentials.
+Use a prepared FourCast 0.6.0 source tree with its runtime dependencies. The initial public revision [@fourcast] predates these experiments. The following commands start temporary loopback servers attached to the simulator. They require no OBS credentials.
 
 ~~~sh
 PYTHONPATH=src python -B scripts/probe_protocol.py
 PYTHONPATH=src:. python -B -m scripts.probe_recovery
+PYTHONPATH=src:. python -B -m scripts.probe_intervention
 python -B scripts/plot_abstracts.py --check
 ~~~
 
-Compare the first output with `experiment.json` and the second with `recovery.json` in the manuscript directory. The first experiment contains eight episodes. The second contains six independent rehearsals, one per combination of fault and policy. The last command checks the opening diagrams and the chart of paper boundaries against their sources. It reads the recovery matrix from the trials and counts adjacent Slides entries in each episode.
+Compare the outputs to `experiment.json`, `recovery.json` and `intervention.json` in the manuscript directory, in that order. Their eight, six and eight records correspond to the three experiments. The final command checks the diagrams against the recovery trials and the public episode plans.
 
 ## Follow one result through the code
 
@@ -22,13 +23,15 @@ Compare the first output with `experiment.json` and the second with `recovery.js
 | Which faults are injected? | `scripts/probe_protocol.py` and `scripts/probe_recovery.py` |
 | Which results must agree? | `tests/test_probe.py` and `tests/test_recovery.py` |
 
-Table: The first three modules are in the FourCast package. The tests compare fresh observations to the stored traces. The protocol test also checks the eight rows printed in this paper.
+Table: The first three modules are in the FourCast package. For the competing cue, use the intervention probe and its corresponding test. The tests compare fresh observations with the saved traces.
 
 ## Reconstruct the two shows
 
 Run `python scripts/plot_shows.py` in a source copy. The schedule plot uses the same JSON examples as the desk. The solar wind plot uses the active measurements packaged with the SynthOBS example. Preserve its observation times and replay label. To check the title change in the opening example, run `fourcast --check --example daf-01` and compare the Slides entries beginning at minutes five and eight.
 
-## Author and figure provenance
+## Open materials and attribution
+
+The [FourCast repository](https://github.com/docxology/fourcast) contains the MIT-licensed software, the data for each comparison and the rendering instructions. The [Zenodo edition](https://doi.org/10.5281/zenodo.25259003) of this paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Daniel Ari Friedman, Active Inference Institute, is the corresponding author. His [ORCID record](https://orcid.org/0000-0001-6232-9096) identifies the author. Send correspondence to daniel@activeinference.institute.
 

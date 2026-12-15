@@ -43,5 +43,10 @@
     "filename": "boundaries.svg",
     "alt_text": "The fourteen titles in episode one require two entries into Slides and twelve consecutive uses of the same role.",
     "long_description": "The first seven catalog numbers are 233, 196, 7, 3, 4, 115 and 179. After the break they are 234, 109, 126, 183, 191, 258 and 125. Each row begins with a role change. The six following titles in each row retain the Slides role. Every episode in the nine-part example has this same structure."
+  },
+  "fig:review": {
+    "filename": "review.png",
+    "alt_text": "An unconfirmed cut pauses the desk while the operator compares the previous and current scenes.",
+    "long_description": "In this separate rehearsal, Slides remains on Program and Opening remains in Preview after a simulated failure. A banner shows both readings and asks for a local acknowledgement. A second reminder flags that the selected review uses the same scene as the previous item. Neither reminder can verify the document in the scene."
   }
 }

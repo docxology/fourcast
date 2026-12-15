@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
+from .briefing import brief_page, handoffs
 from .launch import load_plan
 
 ROOT = Path(__file__).parent
@@ -76,7 +77,7 @@ def run_sheet(name):
         hour, minute = divmod(row["startMinute"], 60)
         lines.append(f'{hour:02}:{minute:02}   {row["minutes"]:3} min  {row["role"]} / {row["label"]}')
     lines += ["", "Load the JSON in Bundles. Cue selects Preview. Check the picture before taking.",
-              "Repeated roles share a scene. Advance slides independently and check the new frame."]
+              "Repeated roles may share a scene. Inspect the mapping and read each title."]
     if name in SERIES:
         lines += ["Match each catalog number to sources.json. Confirm versions and dates before presenting."]
     return "\n".join(lines) + "\n"
@@ -96,6 +97,7 @@ def library_zip(name=None):
         for key in (EXAMPLES if name is None else (name,)):
             add(f"{key}/{key}.json", example_path(key).read_bytes())
             add(f"{key}/run-sheet.txt", run_sheet(key))
+            add(f"{key}/rehearsal.html", brief_page(handoffs(show_plan(key))))
             if key in SERIES:
                 add(f"{key}/sources.json", json.dumps(review_sources(key), ensure_ascii=False, indent=2))
             if key == "synthobs":

@@ -1,4 +1,4 @@
-# Should the producer try again?
+# Experiment 2. The cost of a second cut
 
 The paired faults distinguish two switcher states. To find out whether that distinction changes the decision, we held the goal fixed at Holding and varied what the client did after the error. Figure 3 presents the six resulting trials.
 
@@ -20,13 +20,13 @@ After the refresh fault, Holding was already current. Replay again returned 409.
 
 Across the six trials the client made eighteen state requests and eleven action requests. The unconditional retries both returned HTTP 200. Their response bodies reported different Program scenes. The same status accompanied a necessary change in one case and an unwanted reversal in the other.
 
-## When the comparison no longer suffices
+## Why either monitor sufficed in these trials
 
 In these two complementary scene pairs, either monitor alone would support the same choice. The trials cannot isolate the benefit of checking both. The simulation gives the operator a stable scene pair, working follow-up reads, an immediate swap and exclusive control. A real producer cannot assume any of these conditions. If both monitors lack the intended picture, the rule withholds a cut and leaves the problem unresolved. If a shared source changes while its identity stays fixed, the rule cannot detect it.
 
 Use the observation to decide what is needed now. Wait for the transition to settle in OBS. Inspect the content on both monitors. If another person has intervened, establish who is switching before proceeding. A later observation of the right picture cannot tell a producer how long a wrong one might have been visible.
 
-## The evidence a production log should preserve
+## Recording gaps in an incident log
 
 In the two unconditional retries, the sequence of status codes was identical. An incident log containing only those codes would make a successful recovery indistinguishable from a reversal. Record the intended title before the first attempt. For each action, retain the observation time, scene pair before the command, status code and scene pair observed afterward. Keep tickets and session credentials out of the log.
 

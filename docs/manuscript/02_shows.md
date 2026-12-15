@@ -1,12 +1,12 @@
-# When the scene stays the same
+# What a transition log misses
 
-## Fourteen works in one slide source
+## One slide source for fourteen works
 
 A running order encodes decisions at the scale of a topic. A video switcher encodes decisions at the scale of a composition. The distinction becomes measurable in the DAF ReviewStream 2026 series. The first three entries after the opening card are *Blakean Entomology*, *Fourfold Vision* and *The Doors of Perception are the Threshold of Prediction*. The operator must change the displayed work twice. A log of scene transitions could miss both changes.
 
 ![Each box represents one scheduled work, regardless of duration. The first paper after the opening card and the first after intermission require a change of role. The remaining twelve begin while the preceding paper’s role is still selected.](figures/boundaries.svg){#fig:boundaries}
 
-## How often can a scene name distinguish the next work?
+## Counting title changes within a role
 
 Count each entry into a paper as one boundary, including the first after a break. In each of the nine episode files, two runs of seven papers supply fourteen boundaries. Each run begins with a change to Slides. The six remaining boundaries in that run keep the same role. Across the series, 108 of 126 paper starts therefore follow another Slides entry. Only eighteen follow a different role.
 

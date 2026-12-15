@@ -7,6 +7,10 @@ description: Design, validate, fork or audit portable FourCast show bundles and 
 
 Use `fourcast --list-examples` or the MCP tool `list_examples`. Select a nearby format. `lightning`, `demo` and `workshop` occupy 5, 10 and 20 minutes. `daf-01` through `daf-09` each contain eighteen separate cues. `review` groups the same time budget into eight rows. `synthobs` includes offline replay media.
 
+## Check adjacent cues
+
+Run `fourcast --example daf-01 --export-brief rehearsal.html` to print cue times and a check for each handoff. Use the read-only MCP tool `example_brief` for public plans. A repeated role is a prompt to check the actual mapping. Compare local assignments offline with `--bundle SHOW --bindings MAP --export-brief local.html`. The sheet can still reveal agenda titles. Keep it private.
+
 ## Make an editable fork
 
 1. Export to a new destination with `fourcast --example demo --export-library demo.zip`. Keep its license. Edit the agenda JSON in the named folder. A run sheet and sources file are supporting documents.

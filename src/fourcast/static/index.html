@@ -24,6 +24,15 @@
 <main>
   <div id="storageNotice" role="status" hidden>Tab storage unavailable. Save your work before reloading.</div>
   <div id="notice" role="status" hidden></div>
+  <section id="review" aria-labelledby="reviewHeading" hidden>
+    <div>
+      <strong id="reviewHeading" role="alert" tabindex="-1"></strong>
+      <p id="reviewBefore"></p>
+      <p id="reviewNow" role="status"></p>
+      <p id="reviewAdvice"></p>
+    </div>
+    <button id="reviewChecked" disabled>I checked OBS</button>
+  </section>
   <section class="workspace" aria-label="Show workspace">
     <button id="bundles" data-icon="layers" disabled>Bundles</button>
     <strong id="showTitle">Untitled show</strong>
@@ -65,7 +74,8 @@
       <button id="questionsTab" aria-pressed="false" aria-controls="questions" data-icon="chat">Q&amp;A <span id="pendingCount"></span></button>
       <button id="plan" class="icon" data-icon="edit" aria-label="Edit rundown" title="Edit rundown"></button>
       <span id="total"></span></h2>
-    <div id="agenda" aria-label="Select a segment"></div>
+    <div id="agenda" role="group" aria-label="Select a segment" aria-describedby="agendaKeys"></div>
+    <span id="agendaKeys">↑ ↓ Browse pending · Home / End Jump · Enter Select</span>
     <section id="questions" aria-label="Audience questions" hidden>
       <div class="questionHead">
         <label for="questionText">Audience questions</label>
@@ -84,8 +94,15 @@
       <div id="queue"></div>
     </section>
     <div class="transport">
-    <div id="segmentState"></div>
-    <div class="progress"><span id="summary"></span><button id="report">Progress</button></div>
+    <div id="selection" role="status" aria-atomic="true">
+      <div id="segmentState"></div>
+      <p id="handoff" hidden></p>
+    </div>
+    <div class="progress">
+      <span id="summary"></span>
+      <button id="pendingSegment" title="Select the next pending segment and reset the segment timer">Next pending</button>
+      <button id="report">Progress</button>
+    </div>
     <div id="progressTrack" aria-hidden="true"><i></i><i></i></div>
     <div class="clockFace">
     <select id="segment" hidden aria-label="Current segment"></select>

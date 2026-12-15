@@ -7,6 +7,10 @@ description: Rehearse a FourCast agenda, inspect the real OBS connection or oper
 
 Determine whether the user wants a simulated show, observations of real OBS, an idle test or a specific production change. Keep the browser and terminal outside capture.
 
+## Recover after an interruption
+
+Use the arrow keys inside Rundown to browse pending rows. Enter selects a row locally. A shared-scene reminder means the current picture might need a page advance. Compare the title with the host's intention. An unconfirmed command pauses further writes in this tab. Compare Before and Now with native OBS. Acknowledge only after checking the affected controls. Acknowledgment never retries. Other clients remain independent.
+
 ## Establish the session
 
 - Run `fourcast --example lightning` for an isolated rehearsal or substitute a known example ID. Rehearsal has simulated audio and output controls.

@@ -1,4 +1,4 @@
-# Rehearsal and recovery at the desk
+# Rehearsing a handoff without broadcasting
 
 The procedure has two passes. The first teaches the sequence with generated material. The second checks a real installation while its outputs are idle. For each step record the intended result, the observation and the action taken if they disagree. Leave a check open when its evidence is unavailable.
 
@@ -15,7 +15,7 @@ Table: FourCast permissions apply to one bridge. OBS and other controllers retai
 
 Start with `fourcast` for Rehearsal. Use `fourcast --mode monitor` to inspect an installation before considering writes. For the second pass, `fourcast --mode test` can change real scenes, sources and audio. Leave Control and its optional output controls out of this exercise.
 
-## First pass with the simulated review
+## A simulated review with reversible decisions
 
 1. Load the annual review. Read Opening on Program and Holding in Preview. Select the first review block. Check that the two scene identities remain unchanged.
 2. Cue Slides. Inspect the new picture. Start the run clock and mark the segment. Press Cut once, read Program and identify the scene now in Preview.
@@ -23,7 +23,7 @@ Start with `fourcast` for Rehearsal. Use `fourcast --mode monitor` to inspect an
 4. Add a private note with an invented phrase. Export the run log and chapter text. Check that the phrase appears only in the log. Review chapter labels for sensitive details before sharing them.
 5. In the simulator only, cancel a pending recording start. Then confirm a simulated start and stop. Observe each state change. The adapter creates no media file.
 
-## Second pass with isolated cards in OBS
+## An offline check with isolated OBS scenes
 
 Use a dedicated collection with unmistakably different cards. Record the profile, collection, Studio Mode setting, both scene identities, transition and duration, input gains and mutes. Check streaming, recording, replay buffer, virtual camera and any additional outputs in OBS. If an output is active or its state is unclear, stay in Monitor.
 
@@ -36,3 +36,13 @@ To practice recovery from an interruption, select a topic and cue its card. Chan
 Pause additional commands and look at native Program. If the intended card is already current, leave it there. Check the newly queued picture and the transition settings. If the old picture remains, wait for any transition in progress to finish. Read the title in Preview, check the collection and confirm who controls the switcher. A fresh take is appropriate only if the change is still needed and the intended picture is queued.
 
 If Program shows an unexpected third picture, identify who currently controls the show. Check the profile, collection, output activity and source contents with that person before resuming. Preserve the observed discrepancy in the run log. At closeout restore the baseline, inspect each output and export the deferred list before closing the tab.
+
+## A paper copy for the person advancing the slides
+
+The printable rehearsal sheet gives each cue a start time, an end time and a check. A portable plan compares adjacent roles. With a matching local map, the sheet can instead compare assigned scene identities without printing them. Mark a cue only after inspecting its contents. Marks on the sheet do not change the desk.
+
+~~~sh
+fourcast --example daf-01 --export-brief episode.html
+~~~
+
+Use the sheet to rehearse the change at minute eight. Let the person at the desk choose *Fourfold Vision* while the presenter waits on *Blakean Entomology*. Have each person state the title they can see. If those titles differ, agree who will change the document and whether that change can be shown. Repeat the exercise with a holding card in place. The sheet records which check to make. The operator still has to look at the picture.

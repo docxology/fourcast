@@ -27,9 +27,9 @@
 \AddToHook{env/titlepage/end}{%
   \par\centering\sffamily\small
   \textbf{SynthOBS in rehearsal}\enspace Solar wind on Program, Gateway in Preview\par
-  \vspace{0.6em}\textcolor{Signal}{Working paper\enspace\textbullet\enspace DOI reserved on Zenodo}\par}
+  \vspace{0.6em}\textcolor{Signal}{Working paper\enspace\textbullet\enspace \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\enspace\textbullet\enspace \href{https://github.com/docxology/fourcast}{github.com/docxology/fourcast}}\par}
 \usepackage{needspace}
-\AddToHook{cmd/subsection/before}{\Needspace{13\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{10\baselineskip}}
 \usepackage{caption}
 \captionsetup{font={small,sf},labelfont={bf,color=Signal},labelsep=period,justification=raggedright,singlelinecheck=false}
 \AtBeginDocument{\hypersetup{linkcolor=Signal,citecolor=Signal,urlcolor=Signal}}
@@ -37,8 +37,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\textcolor{Signal}{FourCast}}
-\fancyhead[R]{\small\sffamily Rehearsal and command verification}
-\fancyfoot[L]{\footnotesize\sffamily Daniel Ari Friedman}
+\fancyhead[R]{\small\sffamily Recovering from an uncertain cut}
 \fancyfoot[R]{\small\sffamily\thepage}
 \setlength{\headheight}{15pt}
 \setlength{\emergencystretch}{2em}
