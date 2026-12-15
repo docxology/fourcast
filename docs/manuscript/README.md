@@ -6,6 +6,12 @@ Read the [Zenodo paper](https://doi.org/10.5281/zenodo.25259003) under [CC BY 4.
 
 A producer presses Cut and receives an error. Should the producer press it again? Eight scripted rehearsals demonstrate why the reply can leave the outcome uncertain. Six more compare ways to recover. Eight further trials introduce a competing operator. A second example counts the 108 of 126 paper starts in the DAF ReviewStream plans where the preceding topic also uses Slides.
 
+## Published edition
+
+[Read the archived PDF](https://zenodo.org/records/25259003/files/FourCast.pdf) or [browse all editions](https://doi.org/10.5281/zenodo.25259002). The version DOI printed in this edition identifies the file deposited on December 15, 2026. The all-editions DOI follows future releases. [The publication record](publication.json) holds the exact software revision and the archived file’s SHA-256 digest.
+
+For the matching checkout use [47e7f8ce](https://github.com/docxology/fourcast/tree/47e7f8ced9d94841f0abc1981cd793807c80de7f). The published build set `SOURCE_DATE_EPOCH` to that commit’s Unix timestamp. Use the version DOI when reporting results from this edition. To check a copy of the original PDF, compare `shasum -a 256 FourCast.pdf` with `sha256` in the publication record. A rebuild with other tools or fonts may render differently.
+
 ## Reading paths
 
 | Start here | Follow through |
