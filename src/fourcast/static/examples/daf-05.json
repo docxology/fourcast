@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "title": "DAF ReviewStream 2026 · 05 · Agent tools, skills and software ecologies",
+  "segments": [
+    {
+      "role": "Opening",
+      "label": "Welcome · Agent tools, skills and software ecologies",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "127 · Self-Improvement Agent Harness: A Deterministic SIA Exemplar",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "151 · A Deterministic Testbed for Self-Organizing Agent-Team…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "152 · Recovering LLM-Persona Accuracies from Unlabeled Votes",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "169 · COGANT: Deterministic Codebase-to-GNN Translation",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "170 · AGEINT: Agentic Intelligence",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "178 · AlphaCOGANT: Recursive Corporate Self-Improvement as Active…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive · 206 · Codomyrmex: An Artificial Ecology for Agentic Software…",
+      "minutes": 12
+    },
+    {
+      "role": "Holding",
+      "label": "Intermission",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "207 · THALIA: Typed Harness with Analytical Lexical-Integrated…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "208 · PROJECT BOND — The Special-Agent Operations Compendium",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "211 · Active Skillference",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "216 · Skillarum: Conditionally Reproducible Website-to-Agent-Skill…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "217 · FractiSkills: One Portable Agent Skill per Page",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "185 · Autopoietic Project Generation",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive · 219 · daf-jev: Modular Decision Models, Orchestration, and…",
+      "minutes": 12
+    },
+    {
+      "role": "Discussion",
+      "label": "Questions and corrections",
+      "minutes": 8
+    },
+    {
+      "role": "Closing",
+      "label": "What comes next",
+      "minutes": 2
+    }
+  ]
+}

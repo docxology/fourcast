@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
+import {readFileSync,readdirSync} from "node:fs";
 import {bind, chapters, portable, timestamp, validate} from "../src/fourcast/static/bundles.mjs";
 
 const load = name => JSON.parse(readFileSync(
@@ -8,7 +8,8 @@ const load = name => JSON.parse(readFileSync(
 const example = load("interview");
 const catalog = new Map(["Opening","Discussion","Slides","Holding","Closing","Solar title","Solar wind","Gateway","Solar standby"].map(s=>[s,s]));
 
-for (const name of ["interview","roundtable","review","synthobs"]) {
+for (const file of readdirSync(new URL("../src/fourcast/static/examples/",import.meta.url)).filter(f=>f.endsWith(".json"))) {
+  const name=file.slice(0,-5);
   test("bundled "+name+" imports, binds and round trips",()=>{
     const data=validate(load(name));
     const plan=bind(data,catalog,catalog);

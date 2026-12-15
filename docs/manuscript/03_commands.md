@@ -2,9 +2,17 @@
 
 A cue names a target. A take acts on whatever is queued when OBS processes the transition. That difference matters if another operator, a hotkey or a second client can change Preview. It also explains why repeating the last request can produce an entirely different picture.
 
+## An observer with a smaller view
+
+The optional Model Context Protocol service offers a separate way to inspect a running order. A client discovers named tools and submits typed arguments [@mcptools]. FourCast exposes the public examples, derived timing, bibliographic records and inline agenda checks through standard input and output. By default the service has no connection to OBS.
+
+With an operator-selected option, an additional tool compares two observations of the local switcher. It reports the scene count, output flags and whether Preview matches Program. It omits names, source imagery and local identifiers. Agreement across these observations is evidence of consistency at the sampling times. It cannot rule out an intervening change or identify a paper visible within a scene. The service exposes no transition command.
+
 ## Two interfaces and one controlling tab
 
 The browser sends JSON to a Python server on the loopback interface. The bridge checks the host, origin and session key. The OBS credential stays with the bridge. Keep the launch link, local bindings and operator tab private. A screenshot can expose a meeting even in a read-only session.
+
+Scene identity comes from one list containing both buses and the available scenes. If the current identity is absent, duplicated or missing from the list, FourCast refuses to rely on it. An image request checks context again after capture. A refusal after a write attempt produces an unconfirmed result because the switcher may already have acted.
 
 A client reads the launch plan through `/launch` and the current desk through `/state`. A monitor image comes from `/snapshot`. The state, image and action routes compete for a shared lock. If the bridge cannot acquire it within the wait interval it reports that the desk is busy. This limits the risk that an operator action will sit behind a slow image request until the show has moved on.
 

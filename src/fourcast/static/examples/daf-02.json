@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "title": "DAF ReviewStream 2026 · 02 · Active inference, learning and attention",
+  "segments": [
+    {
+      "role": "Opening",
+      "label": "Welcome · Active inference, learning and attention",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "225 · Active Inference -- A Synthetic Overview",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "227 · Active Inference as a Meta-Pragmatic Framework",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "110 · A Living Meta-Analysis Architecture for Active Inference",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "112 · Cognitive Diagrams",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "168 · Generalized_Notation_Notation (GNN)",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "124 · Active Inference Multi-Track Exemplar",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive · 113 · Towards Lean 4 Formalization of the Free Energy Principle",
+      "minutes": 12
+    },
+    {
+      "role": "Holding",
+      "label": "Intermission",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "111 · Dynamic Attentional Agents in Focused Attention Meditation",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "175 · Realizing Emptiness",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "229 · Thanks for Nothing",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "260 · Recognizing Mind Wandering",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "199 · Active Inference Power Suite",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "242 · Recovering Classical Evolutionary Ecology from Generative…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive · 243 · Step-by-Step Active Inference",
+      "minutes": 12
+    },
+    {
+      "role": "Discussion",
+      "label": "Questions and corrections",
+      "minutes": 8
+    },
+    {
+      "role": "Closing",
+      "label": "What comes next",
+      "minutes": 2
+    }
+  ]
+}

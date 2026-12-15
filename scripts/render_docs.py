@@ -173,6 +173,11 @@ def render(template, destination, python):
         # manifest without copying executable modules into the renderer.
         for path in [
             *sorted((ROOT / "src" / "fourcast").glob("*.py")),
+            *sorted((ROOT / "src/fourcast/static/examples").glob("*.json")),
+            ROOT / "src/fourcast/reviewstream.json",
+            ROOT / "src/fourcast/solar/measurements.json",
+            ROOT / "scripts/plot_shows.py",
+            ROOT / "tests" / "test_library.py",
             ROOT / "tests" / "test_probe.py",
         ]:
             if path.is_symlink() or not path.resolve().is_relative_to(ROOT):

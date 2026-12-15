@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 from .console import Refused
-from .kits import EXAMPLES, MEDIA, solar_kit
+from .kits import EXAMPLES, MEDIA, solar_kit, catalog, library_zip
 
 
 ASSETS = {
@@ -75,6 +75,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get("Host") != self.server.host:
             return self.reply(404, {})
+        if self.path == "/catalog.json":
+            return self.reply(200, catalog())
+        if self.path == "/kits/library.zip":
+            return self.reply(200, library_zip(), "application/zip")
+        for key in EXAMPLES:
+            if self.path == f"/fork/{key}.zip":
+                return self.reply(200, library_zip(key), "application/zip")
         if self.path == "/kits/synthobs.zip":
             return self.reply(200, solar_kit(), "application/zip")
         if self.path == "/kits/synthobs.jpg":
@@ -109,6 +116,7 @@ class Handler(BaseHTTPRequestHandler):
         # screenshot is pending. Clients must refresh after any conflict.
         if not self.server.lock.acquire(timeout=.55):
             return self.reply(429, {"error": "OBS is busy. Recheck the monitors."})
+        writes_before = console.write_count
         try:
             if self.path == "/snapshot":
                 result = console.snapshot(data)
@@ -142,13 +150,18 @@ class Handler(BaseHTTPRequestHandler):
                 tickets[result["ticket"]] = (result["guard"], now)
                 result = encoded
         except Refused as exc:
+            if self.path in ("/state", "/snapshot") or console.write_count != writes_before:
+                self.server.tickets.clear()
+            if console.write_count != writes_before:
+                return self.reply(503, {"error": "Command unconfirmed. Check OBS before retrying."})
             return self.reply(409, {"error": str(exc)})
         except (TypeError, KeyError, AttributeError, IndexError, ValueError):
+            self.server.tickets.clear()
             if self.path == "/action":
-                self.server.tickets.clear()
                 return self.reply(503, {"error": "Command unconfirmed. Check OBS before retrying."})
             return self.reply(400, {"error": "Check request values and OBS configuration."})
         except Exception:
+            self.server.tickets.clear()
             console.link.reset()
             message = ("Command unconfirmed. Check OBS before retrying." if self.path == "/action"
                        else "OBS unavailable. Check OBS and its WebSocket server.")

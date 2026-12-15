@@ -2,6 +2,12 @@
 
 This audit exercises the local state machine, user interface, parsers and package using synthetic data. It does not use OBS credentials, enumerate real shows, contact a streaming destination or test audience delivery. A passing run establishes the expectations in these tests. It cannot prove that every possible race, input or renderer is covered.
 
+## Library and connection regression checks
+
+The Python suite checks every episode, 126 distinct citation keys, ordered source numbers and all 16 example files. It round-trips deterministic ZIPs and checks existing destinations. Browser checks exercise search, a single-episode download, the minute-eight cue, a narrow dialog and retention of Program on load. The fault tests change the connection or Preview during capture, revoke a ticket across an observation gap, and exercise a refusal after a simulated cut.
+
+The separate [MCP smoke test](mcp.md) requires the installed wheel and optional SDK. It opens two stdio sessions and never reads a real OBS configuration.
+
 ## Reproduce the checks
 
 Use the [contributor environment](../CONTRIBUTING.md) with Node and the project Python dependencies available. Run the following from the checkout.

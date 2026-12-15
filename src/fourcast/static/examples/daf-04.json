@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "title": "DAF ReviewStream 2026 · 04 · From a template to a reproducible review",
+  "segments": [
+    {
+      "role": "Opening",
+      "label": "Welcome · From a template to a reproducible review",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "1 · A template/ approach to Reproducible Generative Research",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "123 · A template/ approach to Reproducible Generative Research",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "120 · Bounded AutoResearch for a Tiny Reproducible Machine-…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "121 · Convergence Analysis of Gradient Descent Optimization",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "181 · Exploratory Data Analysis: A Reproducible Notebook Template",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "182 · A Domain Language for Specifying Controlled Methods",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive · 154 · The Template Textbook",
+      "minutes": 12
+    },
+    {
+      "role": "Holding",
+      "label": "Intermission",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "187 · Reproducible Literature Synthesis with infrastructure/search…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "188 · Registered Report Template",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "192 · Data Descriptor Template",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "176 · A Living Meta-Analysis of the Modafinil Literature",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "177 · Refinement of Gold",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "247 · FOLIO for Exact Citation and Traceable Review",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive · 261 · A Reproducible Multi-Phase Literature-Review Pipeline for…",
+      "minutes": 12
+    },
+    {
+      "role": "Discussion",
+      "label": "Questions and corrections",
+      "minutes": 8
+    },
+    {
+      "role": "Closing",
+      "label": "What comes next",
+      "minutes": 2
+    }
+  ]
+}

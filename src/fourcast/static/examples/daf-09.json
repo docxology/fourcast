@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "title": "DAF ReviewStream 2026 · 09 · Across fields, from geometry to biology",
+  "segments": [
+    {
+      "role": "Opening",
+      "label": "Welcome · Across fields, from geometry to biology",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "197 · DuckRabbit: Typed Multimodal Illusion Generator",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "240 · py-CIPro: Exact geometry of complete-intersection Calabi–Yau…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "246 · Rendering H3 Cells on Mercator and Dymaxion Maps",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "236 · Rikishi: Reproducible operation and analysis of the…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "251 · SEMWEFT: Semantic Embedding Maps With Explicit Fiber Terms",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "117 · Introduction to Biology: A Generative Approach",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive · 241 · Cascadian Synergetics",
+      "minutes": 12
+    },
+    {
+      "role": "Holding",
+      "label": "Intermission",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "122 · Editorial Quality at Scale: A Reproducible Prose-Review Pipeline",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "172 · Template Madlib",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "248 · Portable Record References with CallSigner",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "262 · Lean Scripture: A Five-Layer, Axiom-Audited Lean 4…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "244 · Frontier Studio",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "245 · The Frontier Handbook",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive · 252 · FieldShifter: Directed research transfer across 31 fields",
+      "minutes": 12
+    },
+    {
+      "role": "Discussion",
+      "label": "Questions and corrections",
+      "minutes": 8
+    },
+    {
+      "role": "Closing",
+      "label": "What comes next",
+      "minutes": 2
+    }
+  ]
+}

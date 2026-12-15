@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "title": "DAF ReviewStream 2026 · 08 · Broadcasts, books and visual storytelling",
+  "segments": [
+    {
+      "role": "Opening",
+      "label": "Welcome · Broadcasts, books and visual storytelling",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "2 · Active Inference Journal",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "6 · Personal YouTube — 200+ livestreams",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "150 · The Music Never Stopped",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "153 · The Triplicate: A Data-Driven Large-Format Newspaper Layout…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "165 · iTrace: verification-first webcam eye-movement analysis…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "166 · DemoCreate: Declarative Audio-Visual Demo Generation for…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive · 198 · SynthOBS & FractiSynth",
+      "minutes": 12
+    },
+    {
+      "role": "Holding",
+      "label": "Intermission",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "167 · ENTO: an ENcrypted, Typed, Omnitrack container format for…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "184 · The Shape Between: A Full-Page Illustrated Storybook Template",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "186 · template_pitch_deck",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "237 · 2026 Active Inference Symposium — Presenter Program",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "239 · CrossTalk on the Page",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "254 · A Local-First Visual Archive of Pen-and-Ink Science Art",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive · 212 · docxplus — the Intelligent Document Container",
+      "minutes": 12
+    },
+    {
+      "role": "Discussion",
+      "label": "Questions and corrections",
+      "minutes": 8
+    },
+    {
+      "role": "Closing",
+      "label": "What comes next",
+      "minutes": 2
+    }
+  ]
+}

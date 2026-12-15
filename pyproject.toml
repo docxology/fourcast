@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "fourcast"
-version = "0.4.0"
+version = "0.5.0"
 description = "A local-first workspace for rehearsing and operating OBS shows"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -13,7 +13,11 @@ license-files = ["LICENSE"]
 authors = [{name = "FourCast contributors"}]
 dependencies = ["Pillow>=11", "simple-websocket>=1.1"]
 
+[project.optional-dependencies]
+mcp = ["mcp>=1.26,<2"]
+
 [project.scripts]
+fourcast-mcp = "fourcast.mcp_server:main"
 fourcast = "fourcast.__main__:main"
 
 [project.urls]

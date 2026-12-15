@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "title": "Lightning talk",
+  "segments": [
+    {
+      "role": "Opening",
+      "label": "Name the question",
+      "minutes": 1
+    },
+    {
+      "role": "Slides",
+      "label": "Show one result",
+      "minutes": 3
+    },
+    {
+      "role": "Closing",
+      "label": "One takeaway and a link",
+      "minutes": 1
+    }
+  ]
+}

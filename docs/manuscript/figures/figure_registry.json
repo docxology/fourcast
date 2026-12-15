@@ -28,5 +28,15 @@
     "filename": "fourcast.png",
     "alt_text": "FourCast rehearsal with Slides queued and Opening still on Program.",
     "long_description": "The selected short review appears in the rundown to the right of two monitor images. The left monitor shows a presentation card in Preview. Opening remains on the right monitor in Program.\n\nScene selection, source controls, synthetic mixer readings and the running clock are visible below the monitors. The rehearsal label and output indicators appear across the top."
+  },
+  "fig:wind": {
+    "filename": "wind.svg",
+    "alt_text": "One hour of recorded solar wind speed.",
+    "long_description": "The trace joins 61 one-minute observations. It rises from 412.9 to a peak of 444.7 km/s at 18:52 UTC. The dashed line marks the median at 428.1. The last sample is 416.7 km/s."
+  },
+  "fig:shows": {
+    "filename": "shows.svg",
+    "alt_text": "Running time and cue count in eight FourCast agendas.",
+    "long_description": "The plans last five, ten, eighteen, twenty, thirty-seven, thirty-nine, eighty and eighty minutes. The last two both last eighty minutes. The grouped review has eight cues and the DAF episode has eighteen."
   }
 }

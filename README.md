@@ -6,7 +6,7 @@ A local streaming workspace for **OBS Studio**. Plan a show, rehearse it in a br
 
 The name plays on *forecast*. The tetrahedron mark nods to William Blake's fourfold vision. Its four faces stand for planning, rehearsal, operation and review.
 
-[Operator library](docs/README.md) · [Run sheet](docs/run-sheet.md) · [Field guide and rendering](docs/manuscript/README.md)
+[Operator library](docs/README.md) · [ReviewStream 2026](docs/reviewstream.md) · [MCP](docs/mcp.md) · [Run sheet](docs/run-sheet.md) · [Field guide and rendering](docs/manuscript/README.md)
 
 ## Start a rehearsal
 
@@ -29,10 +29,26 @@ Standard Python installations can also run `python -m pip install .` in a virtua
 
 A local bridge opens a tab in your default browser. Keep the terminal open. The default show uses generated artwork, simulated sound levels and in-memory outputs. It works without an OBS installation, a channel account or a streaming destination.
 
-1. Choose **Bundles** and load Guest interview, Roundtable, ReviewStream or SynthOBS.
+1. Choose **Bundles** to search 16 shows by title, episode or scene role. Select a title to load it or **Fork ZIP** to edit a copy.
 2. Select a row in **Rundown** and press **Cue**. Check Preview, then try **Cut** or **Fade**.
 3. Start the local clock, mark a chapter and add a note. Export the log or chapter text.
 4. Press Control-C in the launcher terminal to close the bridge. Closing a browser tab alone leaves the bridge running.
+
+## Fork a show
+
+| Try this | What you get |
+| --- | --- |
+| `fourcast --example lightning` | A five-minute talk with three cues |
+| `fourcast --example demo` | A ten-minute walkthrough with a question break |
+| `fourcast --example workshop` | A twenty-minute lesson with a timed exercise |
+| `fourcast --example daf-01` | The first of [nine DAF ReviewStream 2026 episodes](docs/reviewstream.md) |
+| `fourcast --example synthobs` | A solar-wind replay with an interruption drill |
+
+Use `fourcast --list-examples` to see all formats. Run `fourcast --export-library Shows.zip` for agendas, run sheets, source records, licenses and the Solar Wind kit. Add `--example demo` to export one folder. Check a fork with `fourcast --check --bundle my-show.json`. These commands run without OBS.
+
+## Work with an assistant
+
+The optional [stdio MCP server](docs/mcp.md) supports public example discovery, timing, source lookup and inline validation. Run `uv run --extra mcp fourcast-mcp` from a checkout. A host can opt in to a redacted OBS check. Two portable skills cover [show preparation](skills/fourcast-bundles/SKILL.md) and [OBS operation](skills/fourcast-operator/SKILL.md).
 
 ## Host a solar-wind show with SynthOBS
 
@@ -66,6 +82,7 @@ Enable the authenticated OBS WebSocket server and keep the dashboard off capture
 | Command | Scope |
 | --- | --- |
 | `fourcast` | Rehearse with synthetic scenes and a simulated mixer. |
+| `fourcast --doctor` | Compare two read-only OBS observations and exit without opening a browser. |
 | `fourcast --mode monitor` | Read OBS and work on a local agenda. OBS mutations are refused. |
 | `fourcast --mode test` | Operate an idle OBS session. Output commands stay locked. Detected output activity inhibits further writes. |
 | `fourcast --mode control` | Control real scenes, Preview items and shared audio. Output commands are locked. |

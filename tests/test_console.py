@@ -170,16 +170,18 @@ class DeskChecks(unittest.TestCase):
 
                 def during_crop(request, **kwargs):
                     nonlocal checks
-                    if request == "GetCurrentProgramScene":
+                    if request == "GetSceneList":
                         checks += 1
+                        if checks == 1:
+                            return original(request, **kwargs)
+                        if change == "scene":
+                            return dict(original(request, **kwargs), currentPreviewSceneUuid="new")
                         if change == "source":
                             target["sourceUuid"] = "replacement"
-                        if change == "lock" or (change == "late_lock" and checks == 2):
+                        if change == "lock" or (change == "late_lock" and checks == 3):
                             target["sceneItemLocked"] = True
                         if change == "geometry":
                             target["sceneItemTransform"]["cropLeft"] = 1
-                    if request == "GetCurrentPreviewScene" and change == "scene":
-                        return dict(currentPreviewSceneName=show.preview, currentPreviewSceneUuid="new")
                     if request == "SetSceneItemTransform":
                         writes.append(kwargs)
                     return original(request, **kwargs)
@@ -420,6 +422,41 @@ class LocalHTTPChecks(unittest.TestCase):
         self.desk.link.preview = "Slides"
         self.request("/action", 409, body=json.dumps(command))
         self.assertEqual(self.desk.link.program, "Opening")
+
+    def test_picture_gap_invalidates_existing_ticket_even_after_restoring_preview(self):
+        cmd = self.command("take", style="cut")
+        show = self.desk.link
+        old, call = show.preview, show.call
+        def during(method, **args):
+            result = call(method, **args)
+            if method == "GetSourceScreenshot":
+                show.preview = "Slides"
+            return result
+        with patch.object(show, "call", during):
+            self.request("/snapshot", 409, body=json.dumps(dict(which="preview",guard=cmd["guard"])))
+        show.preview = old
+        self.request("/action", 409, body=json.dumps(cmd))
+        self.assertEqual(show.program, "Opening")
+
+    def test_gap_revokes_ticket_and_gap_after_write_is_unconfirmed(self):
+        cmd = self.command("take", style="cut")
+        with patch.object(self.desk, "state", side_effect=Refused("gap")):
+            self.request("/state", 409)
+        self.request("/action", 409, body=json.dumps(cmd))
+        self.assertEqual(self.desk.link.program, "Opening")
+        cmd = self.command("take", style="cut")
+        with patch.object(self.desk, "state", side_effect=Refused("gap")):
+            result = self.request("/action", 503, body=json.dumps(cmd))
+            self.assertIn(b"unconfirmed",result)
+        self.request("/action", 409, body=json.dumps(cmd))
+        self.assertEqual(self.desk.link.program,"Holding")
+
+    def test_catalog_and_archive_endpoints_are_exact(self):
+        from fourcast.kits import catalog, library_zip
+        self.assertEqual(json.loads(self.request("/catalog.json",200,method="GET")), catalog())
+        self.assertEqual(self.request("/fork/demo.zip",200,method="GET"),library_zip("demo"))
+        for path in ("/fork/unknown.zip","/fork/../demo.zip","/catalog.json?path=config"):
+            self.request(path,404,method="GET")
 
     def test_malformed_readback_after_action_is_unconfirmed(self):
         command = self.command("take", style="cut")

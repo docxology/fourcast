@@ -2,11 +2,7 @@
 import time
 
 from .crop import ChangedTarget, crop_for_rect, preview_crop, source_pixels
-from .identity import fingerprint, item_stamp
-
-
-class Refused(Exception):
-    """Operator-facing validation message."""
+from .identity import Refused, fingerprint, item_stamp, scene_pair
 
 
 def require(condition, message="OBS changed. Check the new state and try again."):
@@ -74,7 +70,7 @@ class Console:
         self.binding = binding
         self.test_context = None
         self.link = link
-        self.call = link.call
+        self.write_count = 0
         self.mode = mode
         self.outputs = mode == "rehearsal" or (mode == "control" and outputs)
         self.health = Health()
@@ -82,6 +78,12 @@ class Console:
         self.requests = set()
         self.output_generation = 0
         self.last_outputs = {}
+
+    def call(self, request, **data):
+        # Increment before transport. An exception cannot tell us whether OBS acted.
+        if not request.startswith("Get"):
+            self.write_count += 1
+        return self.link.call(request, **data)
 
     def other_outputs_active(self):
         return "GetOutputList" in self.requests and any(
@@ -96,9 +98,7 @@ class Console:
             self.version = version["obsVersion"]
             self.version_epoch = self.link.epoch
         studio = self.call("GetStudioModeEnabled")["studioModeEnabled"]
-        program = scenes["currentProgramSceneUuid"]
-        preview = scenes.get("currentPreviewSceneUuid") if studio else None
-        require(program and (not studio or preview), "Waiting for scene identities from OBS.")
+        program, preview, _ = scene_pair(scenes, studio)
         state = {
             "studio": studio, "program": program, "preview": preview,
             "collection": self.call("GetSceneCollectionList")["currentSceneCollectionName"],
@@ -123,6 +123,8 @@ class Console:
             state[key] = result["outputActive"] if result else None
         state["paused"] = raw["record"].get("outputPaused", False)
         state["reconnecting"] = raw["stream"].get("outputReconnecting", False)
+        require(type(state["paused"]) is bool and type(state["reconnecting"]) is bool,
+                "Check unavailable output status in OBS.")
         # Compare elapsed times as well as active flags to detect output restarts.
         for key, output in raw.items():
             current = (state[key], output.get("outputDuration") or 0)
@@ -259,6 +261,7 @@ class Console:
                          imageWidth=width, imageCompressionQuality=76)["imageData"]
         require(data.startswith("data:image/jpeg;base64,") or data.startswith("data:image/jpg;base64,"),
                 "Expected a JPEG scene snapshot.")
+        self.checked(payload, reading=True)
         return {"data": data, "guard": state["guard"]}
 
     def wait_for(self, check, duration=2):
@@ -317,7 +320,7 @@ class Console:
             self.check_override(state["preview"])
             self.check_transition(target, selected_duration)
             self.call("TriggerStudioModeTransition")
-            self.wait_for(lambda: self.call("GetCurrentProgramScene")["currentProgramSceneUuid"] == state["preview"],
+            self.wait_for(lambda: scene_pair(self.call("GetSceneList"), True)[0] == state["preview"],
                           2 + duration / 1000)
             # Program can switch before OBS finishes swapping the Studio Mode
             # scene copies. Do not change the transition in that same frame.
@@ -367,7 +370,7 @@ class Console:
             require(isinstance(rect, list) and len(rect) == 4, "Select a rectangle.")
             name = next(s["name"] for s in state["scenes"] if s["id"] == state["preview"])
             try:
-                preview_crop(self.link, name, item["id"], rect, scene_uuid=state["preview"],
+                preview_crop(self, name, item["id"], rect, scene_uuid=state["preview"],
                              expected_stamp=item["stamp"], apply=True,
                              before_write=lambda: self.preview_target(self.checked(payload), payload))
             except ChangedTarget as exc:
@@ -434,7 +437,7 @@ class Console:
             target = payload.get("scene")
             require(target in [s["id"] for s in state["scenes"]], "Unknown scene.")
             self.call("SetCurrentPreviewScene", sceneUuid=target)
-            self.wait_for(lambda: self.call("GetCurrentPreviewScene")["currentPreviewSceneUuid"] == target)
+            self.wait_for(lambda: scene_pair(self.call("GetSceneList"), True)[1] == target)
         elif action == "studio":
             value = payload.get("enabled")
             require(type(value) is bool and value != state["studio"])

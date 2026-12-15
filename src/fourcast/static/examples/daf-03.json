@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "title": "DAF ReviewStream 2026 · 03 · Games, observers and generative models",
+  "segments": [
+    {
+      "role": "Opening",
+      "label": "Welcome · Games, observers and generative models",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "119 · Policy Entanglement in Active Inference",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "171 · On-Policy Distillation as Active Inference in Finite…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "210 · Robust Belief Sharing in Federated Active Inference",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "231 · Active Inference Language Model",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "232 · GNN-based active inference for Battleship",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "250 · Active Inference at the Card Table",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive · 249 · Chess as Generative Models",
+      "minutes": 12
+    },
+    {
+      "role": "Holding",
+      "label": "Intermission",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "230 · Observers Who Read Their Universe into Existence",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "235 · Observers are all you need",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "238 · Observers, Blankets, and Screens",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "228 · Active Assembly Theory and Practice",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "253 · Persistence-linkage model: code and results",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "226 · antropy: native multidimensional entropy and configurable…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive · 257 · Active Computeference",
+      "minutes": 12
+    },
+    {
+      "role": "Discussion",
+      "label": "Questions and corrections",
+      "minutes": 8
+    },
+    {
+      "role": "Closing",
+      "label": "What comes next",
+      "minutes": 2
+    }
+  ]
+}

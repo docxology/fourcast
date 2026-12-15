@@ -4,6 +4,10 @@ If you are sitting at OBS, start with [the short run sheet](run-sheet.md). Keep 
 
 | What you need | Guide |
 | --- | --- |
+| Fork one of nine DAF publication shows | [ReviewStream 2026](reviewstream.md) |
+| Connect a read-only assistant | [MCP setup and verification](mcp.md) |
+| Follow an operator or authoring skill | [Operator](../skills/fourcast-operator/SKILL.md) and [bundle author](../skills/fourcast-bundles/SKILL.md) |
+| Compare cue counts and wind samples | [Quantitative examples](manuscript/02_shows.md) |
 | Run a solar-wind show with recorded or current observations | [SynthOBS host guide](../src/fourcast/solar/README.md) |
 | Arrange the workspace, run Q&A and edit timestamps | [Desk guide](desk.md) |
 | Reproduce property tests and browser interruptions | [Offline audit](testing.md) |

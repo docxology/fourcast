@@ -1,11 +1,13 @@
 """Start FourCast with a local, per-launch browser session."""
 import argparse
+import json
 from pathlib import Path
 import webbrowser
 
 from .console import Console
 from .link import Link
-from .kits import EXAMPLES, example_path, solar_kit
+from .diagnostics import doctor
+from .kits import EXAMPLES, catalog, example_path, library_zip, solar_kit, timeline
 from .launch import load_plan
 from .rehearsal import Rehearsal
 from .server import Server
@@ -23,13 +25,30 @@ def main():
                         help="Write the offline SynthOBS media kit and exit")
     source.add_argument("--bundle", type=Path, help="Load a local v1 agenda into the new tab")
     parser.add_argument("--bindings", type=Path, help="Use a local scene map paired to this bundle")
+    operation = parser.add_mutually_exclusive_group()
+    operation.add_argument("--list-examples", action="store_true", help="Print the packaged catalog as JSON")
+    operation.add_argument("--check", action="store_true", help="Validate and time an agenda without OBS")
+    operation.add_argument("--doctor", action="store_true", help="Read redacted OBS diagnostics and exit")
+    operation.add_argument("--export-library", type=Path, metavar="NEW_ZIP",
+                           help="Write forkable kits for all examples or the selected --example")
     args = parser.parse_args()
-    if args.export_synthobs:
-        if args.bindings or args.outputs or args.config or args.mode != "rehearsal":
+    offline = args.list_examples or args.check or args.export_library or args.export_synthobs
+    if (offline or args.doctor) and (args.mode != "rehearsal" or args.outputs or args.port or
+                                     (offline and args.config)):
+        parser.error("Run inspection and export commands separately from an operator session.")
+    if args.export_synthobs and (args.list_examples or args.export_library or args.check or args.doctor):
+        parser.error("Choose a single operation.")
+    if args.list_examples:
+        if args.bindings or args.example or args.bundle:
+            parser.error("List the catalog without selecting an agenda.")
+        print(json.dumps(catalog(), ensure_ascii=False, indent=2))
+        return
+    if args.export_synthobs or args.export_library:
+        if args.bindings or args.bundle:
             parser.error("Export the media kit separately from an operator session.")
-        data = solar_kit()
+        data = solar_kit() if args.export_synthobs else library_zip(args.example)
         try:
-            with args.export_synthobs.open("xb") as out:
+            with (args.export_synthobs or args.export_library).open("xb") as out:
                 out.write(data)
         except OSError:
             parser.error("Choose a new, writable ZIP file.")
@@ -40,6 +59,19 @@ def main():
         launch = load_plan(args.bundle, args.bindings)
     except (ValueError, OSError, RecursionError):
         parser.error("Cannot load the agenda. Check files, sizes, schema and binding digest.")
+    if args.check:
+        if launch is None:
+            parser.error("Choose --example or --bundle for --check.")
+        print(json.dumps(timeline(launch["bundle"]), ensure_ascii=False, indent=2))
+        return
+    if args.doctor:
+        if launch and not launch["binding"]:
+            parser.error("Provide --bindings with an agenda or run --doctor alone.")
+        result = doctor(args.config, launch and launch["binding"])
+        print(json.dumps(result, indent=2))
+        if result["status"] != "observed":
+            raise SystemExit(1)
+        return
     if args.outputs and args.mode != "control":
         parser.error("--outputs requires --mode control")
     if not 0 <= args.port <= 65535:

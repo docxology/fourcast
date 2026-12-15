@@ -513,3 +513,23 @@ h2 { height:40px; background:linear-gradient(#1c1d20,#141516); }
 .solarKit p {font-size:.84rem;margin:7px 0}
 .solarKit a {font-size:.9rem}
 @media(max-width:520px){.solarKit{grid-template-columns:1fr}.solarKit img{max-height:140px;object-fit:contain;background:#000}}
+
+/* The library keeps public exports separate from the active local rundown. */
+.solarKit[hidden] {display:none}
+.showLibrary {display:grid;gap:10px;margin:8px 0;min-width:0}
+.showLibrary input {width:100%;min-width:0}
+.libraryHead {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}
+.libraryCards {max-height:min(42vh,400px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.libraryCards h3 {color:#f7b09c;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:8px 0}
+.libraryRow {display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center;padding:7px 6px;border-bottom:1px solid #343638}
+.libraryRow:hover,.libraryRow:focus-within {background:#232528}
+.libraryRow button {font-size:14px;display:block;white-space:normal;text-align:left;border:none;padding:3px 1px;line-height:1.3;height:auto;background:transparent;color:#f6f6f7}
+.libraryRow small {grid-column:1;color:#b6b8c0;font-size:12px}
+.libraryRow a {grid-column:2;grid-row:1/3;font-size:12px;padding:10px 2px}
+.showLibrary a {color:#ffbcab;text-underline-offset:3px}
+.durationStrip {display:flex;gap:1px;height:12px;border-radius:3px;background:#141414;overflow:hidden}
+.durationStrip span {background:#dc9482;flex-basis:0}
+.durationStrip span:nth-child(even) {background:#87b7b6}
+.agendaPlan p {display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px;line-height:1.4}
+.agendaPlan time {font-variant-numeric:tabular-nums;color:#e9ae9e}
+.agendaPlan small {grid-column:2;color:#bcbfc6}

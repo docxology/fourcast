@@ -251,9 +251,22 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
       body.append(label);
       selects.set(role,select);
     }
-    const preview=el("details");
+    const strip=el("div","","durationStrip");
+    strip.setAttribute("aria-hidden","true");
+    const preview=el("details","","agendaPlan");
     preview.append(el("summary","Inspect agenda"));
-    for (const s of bundle.segments) preview.append(el("p",s.label+" · "+s.minutes+" min · "+s.role));
+    let at=0;
+    for (const s of bundle.segments) {
+      const block=el("span");
+      block.style.flexGrow=String(s.minutes);
+      block.title=timestamp(at)+" · "+s.label+" · "+s.minutes+" min";
+      strip.append(block);
+      const item=el("p");
+      item.append(el("time",timestamp(at)),el("span",s.label),el("small",s.role+" · "+s.minutes+" min"));
+      preview.append(item);
+      at+=s.minutes*60;
+    }
+    body.append(strip);
     const error=el("p","","warning");
     body.append(preview,error,button("Load rundown",()=>{
       if (before!==show || !getPlan().connected) {error.textContent="Reconnect to this show before loading.";return;}
@@ -332,9 +345,55 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
     detail.append(selectExample("synthobs","SynthOBS · Solar wind"),el("p","18 min · 7 segments · NOAA replay"),kit);
     feature.append(image,detail);
     body.append(feature);
-    for (const [id,label] of [["interview","Guest interview"],["roundtable","Roundtable"],["review","ReviewStream · Year in review"]]) {
-      body.append(selectExample(id,label));
-    }
+    const library=el("section","","showLibrary");
+    const search=el("input");
+    search.type="search";
+    search.placeholder="Find a show, episode or scene role";
+    search.setAttribute("aria-label","Search examples");
+    const header=el("div","","libraryHead");
+    const count=el("span","Loading examples…");
+    count.setAttribute("role","status");
+    const all=el("a","Download library");
+    all.href="/kits/library.zip";
+    all.download="FourCast.zip";
+    header.append(count,all);
+    const cards=el("div","","libraryCards");
+    library.append(header,search,cards);
+    body.append(library);
+    fetch("/catalog.json",{redirect:"error"}).then(r=>{
+      if (!r.ok) throw Error();
+      return r.json();
+    }).then(entries=>{
+      if (!active()) return;
+      function draw() {
+        const q=search.value.trim().toLowerCase();
+        const rows=entries.filter(row=>[row.id,row.title,...row.roles].join(" ").toLowerCase().includes(q));
+        feature.hidden=!!q;
+        cards.replaceChildren();
+        count.textContent=rows.length+" of "+entries.length+" shows";
+        let group="";
+        for (const row of rows) {
+          if (!q && row.id==="synthobs") continue;
+          if (row.group!==group) {
+            group=row.group;
+            cards.append(el("h3",group==="Shows" ? "Standalone shows" : group));
+          }
+          const card=el("div","","libraryRow");
+          const title=row.title.replace(/^DAF ReviewStream 2026 · /,"");
+          const choose=selectExample(row.id,title);
+          const fork=el("a","Fork ZIP");
+          fork.href="/fork/"+row.id+".zip";
+          fork.download=row.id+".zip";
+          fork.setAttribute("aria-label","Fork "+row.title);
+          const info=el("small",row.minutes+" min  ·  "+row.count+" segments  ·  "+row.roles.length+" roles");
+          card.append(choose,info,fork);
+          cards.append(card);
+        }
+        if (!rows.length) cards.append(el("p","Try a title, a scene role or an episode number."));
+      }
+      search.oninput=draw;
+      draw();
+    }).catch(()=>{count.textContent="Library unavailable. Import a local agenda below.";});
     const input=el("input");
     input.type="file";
     input.accept=".json,application/json";

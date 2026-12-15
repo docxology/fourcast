@@ -4,6 +4,12 @@
 
 The default `fourcast` command starts a new simulation, with Holding in Preview and Opening on Program. A simulated output creates no media or network stream. The rehearsal tests the interface and command flow. Its meters and transitions do not predict a real encoder's behavior.
 
+### Observe before launching
+
+Run `fourcast --doctor` for a redacted connection report. With a stored map use `fourcast --doctor --bundle show.json --bindings local.json`. An observed result checks the reported state at two instants. A null output field remains unknown. Read the [status definitions](mcp.md) and confirm data in OBS before operating.
+
+If a new collection has no Program identity, stop scene operations and wait for a complete list. In an idle session, save and reopen the intended collection if Program stays empty. Verify both buses and all outputs again. FourCast reads the two identities together from GetSceneList and rejects incomplete observations. A missing image during a switch calls for a fresh inspection. Treat a failed readback after a write as unconfirmed.
+
 Open OBS, enable the [password-protected WebSocket server](https://obsproject.com/kb/remote-control-guide) and launch `fourcast --mode monitor` for inspection. This app uses OBS WebSocket v5 requests with scene, input and source UUIDs. Use a current OBS build that supports those identifiers.
 
 | Host | Default OBS WebSocket configuration |

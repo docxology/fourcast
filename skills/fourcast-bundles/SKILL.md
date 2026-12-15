@@ -1,0 +1,18 @@
+---
+name: fourcast-bundles
+description: Design, validate, fork or audit portable FourCast show bundles and timed agendas, including DAF ReviewStream episodes, SynthOBS solar wind, interviews and workshops. Use for public example packaging and for preventing accidental disclosure of local show state.
+---
+
+# FourCast bundles
+
+Use `fourcast --list-examples` or the MCP tool `list_examples`. Select a nearby format. `lightning`, `demo` and `workshop` occupy 5, 10 and 20 minutes. `daf-01` through `daf-09` each contain eighteen separate cues. `review` groups the same time budget into eight rows. `synthobs` includes offline replay media.
+
+## Make an editable fork
+
+1. Export to a new destination with `fourcast --example demo --export-library demo.zip`. Keep its license. Edit the agenda JSON in the named folder. A run sheet and sources file are supporting documents.
+2. Keep exactly version 1, a title and a list of 1–256 segments. Each segment has only role, label and minutes. Use 1–1440 whole minutes. Keep labels and the title within 80 UTF-16 units, roles within 40, all on one line. Repeat a role to return to the same composition.
+3. Run `fourcast --check --bundle SHOW`, or send public JSON to `check_agenda`. Check start times, total duration, topic order and break length. Inspect the title and labels for local names and secrets before sharing.
+4. Open `fourcast --bundle SHOW` in simulation. Map any custom roles to synthetic scenes. Verify first, last and adjacent break cues. For repeated roles, describe which slide the presenter must advance. Keep device setup separate.
+5. Export a new local map after any byte change. Never distribute bindings, collection exports, launch keys, raw logs, credentials or recordings with a public example.
+
+For DAF shows, compare each Slides row with the episode's `sources.json` or `review_bibliography` results. A unique citation key identifies a catalog record. Review editorial eligibility separately. Preserve the cutoff date. For SynthOBS keep archived measurements, calculated model values and current telemetry distinct.

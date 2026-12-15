@@ -56,19 +56,7 @@ def load_plan(bundle=None, bindings=None):
             raise ValueError("Supply --bundle with --bindings.")
         return None
     raw, data = _read(bundle)
-    if not isinstance(data, dict) or set(data) != {"version", "title", "segments"}:
-        raise ValueError("Expected a FourCast v1 bundle.")
-    rows = data["segments"]
-    if not isinstance(rows, list) or not 1 <= len(rows) <= 256:
-        raise ValueError("Expected 1–256 segments in a v1 bundle.")
-    data["title"] = _label(data["title"], 80)
-    data["version"] = _whole(data["version"], 1)
-    for row in rows:
-        if not isinstance(row, dict) or set(row) != {"role", "label", "minutes"}:
-            raise ValueError("Invalid segment fields.")
-        row["role"] = _label(row["role"], 40)
-        row["label"] = _label(row["label"], 80)
-        row["minutes"] = _whole(row["minutes"], 1440)
+    data = validate_bundle(data)
     local = None
     if bindings:
         _, local = _read(bindings)
@@ -78,9 +66,30 @@ def load_plan(bundle=None, bindings=None):
             or local["sha256"] != sha256(raw).hexdigest()
         ):
             raise ValueError("The binding must match the exact bundle file.")
-        if not isinstance(local["scenes"], list) or len(local["scenes"]) != len(rows):
+        if not isinstance(local["scenes"], list) or len(local["scenes"]) != len(data["segments"]):
             raise ValueError("Expected one scene UUID per segment.")
-        # Validate, but preserve exact OBS identities including any padding.
+        # Preserve exact OBS identities including any padding.
         for name in (local["profile"], local["collection"], *local["scenes"]):
             _label(name)
     return {"bundle": data, "binding": local}
+
+
+def validate_bundle(data):
+    """Normalize an in-memory portable agenda without changing the caller's object."""
+    if not isinstance(data, dict) or set(data) != {"version", "title", "segments"}:
+        raise ValueError("Expected a FourCast v1 bundle.")
+    rows = data["segments"]
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 256:
+        raise ValueError("Expected 1–256 segments in a v1 bundle.")
+    data = dict(data, segments=[])
+    data["title"] = _label(data["title"], 80)
+    data["version"] = _whole(data["version"], 1)
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != {"role", "label", "minutes"}:
+            raise ValueError("Invalid segment fields.")
+        row = dict(row)
+        data["segments"].append(row)
+        row["role"] = _label(row["role"], 40)
+        row["label"] = _label(row["label"], 80)
+        row["minutes"] = _whole(row["minutes"], 1440)
+    return data

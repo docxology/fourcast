@@ -10,6 +10,7 @@ The manuscript asks how an operator can tell whether a cut happened after the co
 | --- | --- |
 | New to the desk | [Scene changes](00_b_workflow.md), [local API](00_c_interfaces.md), [recovery](00_d_recovery.md) |
 | Producing a show | [Which picture comes next?](01_operator.md), [running order](02_plan.md), [picture and audio](04_preflight.md), [two-pass rehearsal](05_exercise.md) |
+| Comparing actual show data | [DAF ReviewStream and Solar Wind](02_shows.md), [generated charts](../../scripts/plot_shows.py) |
 | Investigating a command | [The API contract](03_commands.md), [controlled test](03_experiment.md), [raw observations](experiment.json) |
 | Evaluating the design | [Abstract](00_abstract.md), [study plan and conclusions](06_evaluation.md), [reproduction](07_reproduction.md), [references](99_references.md), [BibTeX](references.bib) |
 
@@ -23,6 +24,10 @@ PYTHONPATH=src:. python -B -m unittest discover -s tests -p 'test_probe.py'
 ```
 
 The test compares the observed data to the stored array and the manuscript table. Review the handler, state guard and simulated scene swap together when interpreting differences. A successful rerun establishes behavior on scripted cases only.
+
+## Reproduce the schedule and telemetry figures
+
+Run `python scripts/plot_shows.py` from the repository root. Compare the two generated SVGs to their registered descriptions and the eight example files. The wind series spans 61 one-minute observations. The [operator guide](../reviewstream.md) explains the dated catalog and the distinction between topic cues and scene changes.
 
 ## Build the paper
 

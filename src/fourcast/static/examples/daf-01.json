@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "title": "DAF ReviewStream 2026 · 01 · Blake, vision and the lives of insects",
+  "segments": [
+    {
+      "role": "Opening",
+      "label": "Welcome · Blake, vision and the lives of insects",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "233 · Blakean Entomology",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "196 · Fourfold Vision",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "7 · The Doors of Perception are the Threshold of Prediction",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "3 · Before Pragmatism Had a Name",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "4 · The Golden Compass and the Lunar Flux",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "115 · The Architecture of False Gods",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive · 179 · Mapping William Blake's Works",
+      "minutes": 12
+    },
+    {
+      "role": "Holding",
+      "label": "Intermission",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "234 · States Change: Blakean Federalism and composition without…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "109 · Ento-Linguistics",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "126 · When do bugs see (infra)red?",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "183 · Entomological Law",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "191 · Illegal States, Mostly Unrepresentable",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "258 · Entomology Technology (EntoTech)",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive · 125 · BeeStack: An Evidence-Typed Scaffold for Whole-Colony…",
+      "minutes": 12
+    },
+    {
+      "role": "Discussion",
+      "label": "Questions and corrections",
+      "minutes": 8
+    },
+    {
+      "role": "Closing",
+      "label": "What comes next",
+      "minutes": 2
+    }
+  ]
+}
