@@ -69,7 +69,10 @@ class OBS:
         try:
             hello = self.receive(8)
             challenge = hello["d"].get("authentication") if hello and hello["op"] == 0 else None
-            if not challenge:
+            if not isinstance(challenge, dict) or any(
+                not isinstance(challenge.get(key), str) or not challenge[key]
+                for key in ("salt", "challenge")
+            ):
                 raise RuntimeError("Expected an authenticated OBS WebSocket greeting")
             secret = encoded_hash(password + challenge["salt"])
             self.send(1, {
@@ -89,7 +92,16 @@ class OBS:
 
     def receive(self, timeout):
         message = self.client.receive(timeout=timeout)
-        return None if message is None else json.loads(message)
+        if message is None:
+            return None
+        try:
+            packet = json.loads(message)
+        except (TypeError, ValueError, RecursionError):
+            raise RuntimeError("Malformed OBS WebSocket message") from None
+        if (not isinstance(packet, dict) or type(packet.get("op")) is not int
+                or not isinstance(packet.get("d"), dict)):
+            raise RuntimeError("Malformed OBS WebSocket envelope")
+        return packet
 
     def call(self, request, **data):
         request_id = uuid4().hex
@@ -102,7 +114,11 @@ class OBS:
             response = message["d"]
             if message["op"] != 7 or response.get("requestId") != request_id:
                 continue
-            status = response["requestStatus"]
+            status = response.get("requestStatus")
+            if (not isinstance(status, dict) or type(status.get("result")) is not bool
+                    or type(status.get("code")) is not int
+                    or not isinstance(response.get("responseData", {}), dict)):
+                raise RuntimeError("Malformed OBS WebSocket response")
             if not status["result"]:
                 # Server comments may include source URLs or other operator settings.
                 raise RuntimeError(f"{request} failed (OBS code {status['code']})")

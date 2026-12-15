@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540" role="img">
+<title>One hour of recorded solar wind speed.</title>
+<desc>The trace joins 61 one-minute observations. It rises from 412.9 to a peak of 444.7 km/s at 18:52 UTC. The dashed line marks the median at 428.1. The last sample is 416.7 km/s.</desc>
+<rect width="100%" height="100%" fill="#faf9f6"/>
+<text x="34" y="45" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#126c70" font-weight="700" text-anchor="start">01    /    ARCHIVED OBSERVATIONS</text>
+<text x="1045" y="45" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#485862" font-weight="400" text-anchor="end">15 DEC 2026    ·    UTC</text>
+<text x="34" y="91" font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#17252c" font-weight="700" text-anchor="start">Solar wind proton speed</text>
+<text x="1045" y="91" font-family="Helvetica,Arial,sans-serif" font-size="25" fill="#485862" font-weight="400" text-anchor="end">km/s</text>
+<text x="85" y="417" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#485862" font-weight="400" text-anchor="end">410</text>
+<path d="M105 410 L1005 410" stroke="#ced4d4" stroke-width="1"/>
+<text x="85" y="347" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#485862" font-weight="400" text-anchor="end">420</text>
+<path d="M105 340 L1005 340" stroke="#ced4d4" stroke-width="1"/>
+<text x="85" y="277" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#485862" font-weight="400" text-anchor="end">430</text>
+<path d="M105 270 L1005 270" stroke="#ced4d4" stroke-width="1"/>
+<text x="85" y="207" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#485862" font-weight="400" text-anchor="end">440</text>
+<path d="M105 200 L1005 200" stroke="#ced4d4" stroke-width="1"/>
+<text x="85" y="137" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#485862" font-weight="400" text-anchor="end">450</text>
+<path d="M105 130 L1005 130" stroke="#ced4d4" stroke-width="1"/>
+<text x="105" y="445" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#485862" font-weight="400" text-anchor="middle">18:43</text>
+<text x="255" y="445" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#485862" font-weight="400" text-anchor="middle">18:53</text>
+<text x="405" y="445" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#485862" font-weight="400" text-anchor="middle">19:03</text>
+<text x="555" y="445" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#485862" font-weight="400" text-anchor="middle">19:13</text>
+<text x="705" y="445" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#485862" font-weight="400" text-anchor="middle">19:23</text>
+<text x="855" y="445" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#485862" font-weight="400" text-anchor="middle">19:33</text>
+<text x="1005" y="445" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#485862" font-weight="400" text-anchor="middle">19:43</text>
+<path d="M105 283.3 H1005" stroke="#b23825" stroke-dasharray="8 6" stroke-width="2"/>
+<polyline points="105,389.7 120,289.6 135,293.1 150,218.9 165,200.7 180,185.3 195,194.4 210,197.2 225,215.4 240,167.1 255,186.0 270,187.4 285,216.1 300,237.1 315,230.1 330,172.0 345,286.1 360,242.0 375,379.9 390,355.4 405,376.4 420,378.5 435,336.5 450,339.3 465,316.9 480,281.9 495,335.8 510,304.3 525,311.3 540,193.7 555,309.9 570,278.4 585,282.6 600,307.1 615,283.3 630,237.8 645,304.3 660,269.3 675,283.3 690,215.4 705,319.7 720,279.8 735,225.9 750,246.9 765,328.1 780,285.4 795,289.6 810,263.0 825,337.2 840,337.9 855,174.1 870,316.9 885,304.3 900,288.2 915,284.0 930,266.5 945,276.3 960,295.2 975,329.5 990,260.9 1005,363.1" stroke="#126c70" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<circle cx="105" cy="389.7" r="7" fill="#17252c" stroke="white" stroke-width="2"/>
+<circle cx="240" cy="167.1" r="7" fill="#17252c" stroke="white" stroke-width="2"/>
+<circle cx="1005" cy="363.1" r="7" fill="#17252c" stroke="white" stroke-width="2"/>
+<path d="M34 469 L1046 469" stroke="#ced4d4" stroke-width="1"/>
+<text x="34" y="509" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#17252c" font-weight="700" text-anchor="start">Peak   444.7   /   18:52</text>
+<text x="448" y="509" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#b23825" font-weight="700" text-anchor="start">Median   428.1</text>
+<text x="1045" y="509" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#17252c" font-weight="700" text-anchor="end">Last   416.7   /   19:43</text>
+</svg>

@@ -14,6 +14,8 @@
 \newtheorem{example}{Example}
 \usepackage{microtype}
 \setcounter{tocdepth}{2}
+\AddToHook{cmd/tableofcontents/before}{\begingroup\linespread{0.94}\small\setlength{\parskip}{0pt}}
+\AddToHook{cmd/tableofcontents/after}{\endgroup}
 \renewcommand{\floatpagefraction}{.79}
 \renewcommand{\topfraction}{.84}
 \renewcommand{\textfraction}{.12}

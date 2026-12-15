@@ -18,6 +18,10 @@ With outputs idle, create a dedicated collection in Studio Mode. Add the four st
 
 The stills show a replay. Keep that label visible. The transparent lower third fits a 1920 × 1080 canvas. The Discussion and Closing scenes are generic in rehearsal. For a second screen, show the audience graphic alone and keep the operator desk outside capture.
 
+## Verify the reader separately
+
+Current SynthOBS source includes a script-free `closing.html` alongside its exported pages and a loopback `/health.json` for its running reader. Older installations may provide only the five original views. Use a local credit slide if the closing page is unavailable. A fresh reader check covers the Browser Source alone. The native FractiSynth HUD checks additional feeds. Compare observation times before presenting a current figure.
+
 ## Optional current readings
 
 Use the stream tools from [SynthOBS](https://github.com/docxology/SynthOBS) version 1.619.0 or the corresponding source checkout. Run `synthobs-stream --live` on the OBS host. Add separate 1920 × 1080 Browser Sources at `http://127.0.0.1:8766/opening`, `/wind`, `/phase` and `/lower`. Keep the offline standby still. Wait for CURRENT, inspect UTC and check the picture in native Preview. HOLD preserves the last reading. WAITING means no reading has been accepted. Select standby if a timestamp stops moving. FourCast never starts the service or connects to NOAA.

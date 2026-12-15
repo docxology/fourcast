@@ -456,12 +456,49 @@ def solar_show(browser, url, screenshot=None):
     print("PASS offline SynthOBS kit, seven cues and takes, standby, return and reload")
 
 
+def library_show(browser, url, screenshot):
+    from fourcast.kits import library_zip
+    page = browser.new_page(viewport={"width": 1360, "height": 960},accept_downloads=True)
+    page.set_default_timeout(8500)
+    page.goto(url)
+    page.locator("#bundles").click()
+    original_program = page.locator("#program .sceneName").inner_text()
+    search = page.get_by_label("Search examples")
+    search.fill("daf-")
+    expect(page.locator(".libraryRow")).to_have_count(9)
+    if screenshot:
+        page.screenshot(path=screenshot)
+    with page.expect_download() as pending:
+        page.locator(".libraryRow a").first.click()
+    assert Path(pending.value.path()).read_bytes() == library_zip("daf-01")
+    search.fill("lightning")
+    expect(page.locator(".libraryRow")).to_have_count(1)
+    search.fill("daf-01")
+    page.locator(".libraryRow button").click()
+    expect(page.locator(".durationStrip span")).to_have_count(18)
+    page.get_by_text("Inspect agenda",exact=True).click()
+    expect(page.locator(".agendaPlan time").nth(2)).to_have_text("00:08:00")
+    page.set_viewport_size({"width":375,"height":760})
+    assert page.evaluate("document.querySelector('#dialog').scrollWidth<=document.querySelector('#dialog').clientWidth")
+    page.set_viewport_size({"width":1360,"height":960})
+    page.get_by_role("button", name="Load rundown").click()
+    expect(page.locator("#showTitle")).to_contain_text("DAF ReviewStream 2026")
+    expect(page.locator("#agenda .cueRow")).to_have_count(18)
+    expect(page.locator("#program .sceneName")).to_have_text(original_program)
+    page.locator(".cueRow").nth(2).click()
+    page.locator("#cueSegment").click()
+    expect(page.locator("#preview .sceneName")).to_have_text("Slides")
+    page.close()
+    print("PASS library search, ZIP, timing, narrow layout and DAF ReviewStream cue")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--screenshot", type=Path, help="Save a simulated dashboard screenshot"
     )
     parser.add_argument("--solar-screenshot", type=Path, help="Save the SynthOBS rehearsal monitors")
+    parser.add_argument("--library-screenshot", type=Path, help="Save the searchable episode catalog")
     args = parser.parse_args()
     with (
         Server(Console(Rehearsal(), mode="rehearsal")) as server,
@@ -480,6 +517,7 @@ def main():
                     worker.start()
                     try:
                         solar_show(browser, show.launch_url(), args.solar_screenshot)
+                        library_show(browser, show.launch_url(), args.library_screenshot)
                     finally:
                         show.shutdown()
                         worker.join(2)

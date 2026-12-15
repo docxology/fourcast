@@ -21,6 +21,12 @@ Python sources live in [src/fourcast](../src/fourcast). The browser uses native 
 4. The server serializes changes and checks the ticket. The console checks mode, expected context and the operation's preconditions. A crop also checks scene and source identity, lock, visibility and geometry before writing.
 5. The response refreshes the workspace. If a command loses its reply, check OBS manually. There is no automatic replay. OBS can change between independent requests, so a successful check cannot guarantee that an external operator left the scene untouched.
 
+## Public data and the local switcher
+
+The catalog in `kits.py` is the source of allowed examples for browser downloads, CLI choices, deterministic ZIP exports and the [MCP service](mcp.md). A kit is built from packaged files. Its contents never depend on local scene state. The browser uses `GET /catalog.json`, `GET /fork/ID.zip` and `GET /kits/library.zip` with an exact ID allowlist. Imported files cannot extend it.
+
+The optional stdio service is a separate process. Its only OBS integration is an explicit read-only status projection. The one-shot reader and dashboard share scene validation. Commands use a single scene-list response for both identities. A snapshot compares guards across capture. The desk counts attempted writes before transport so a later refusal can be classified as unconfirmed. A failed state observation revokes outstanding action tickets. These checks cannot detect every intervening change inside a shared source.
+
 ## Extending the app
 
 A panel should have a clear owner, an accessible name, a disconnected state and a rehearsal example. Register its assets in the server allowlist. Keep show data and operator preferences separate. Add a new command only through a small, typed set of arguments checked on the server. Cover both permission denials and state changes while the operator is deciding. See [Contributing](../CONTRIBUTING.md).
@@ -42,4 +48,4 @@ The tab store in `session.js` falls back to memory on storage failure. `panels.m
 | Post-show handoff | Extend manual timestamp corrections and constant offsets to multiple edit intervals. | The operator can correct offsets and exclude private notes before sharing. |
 | Collaboration | Design a limited, read-only companion view with separate authorization. | A viewer receives only approved fields and can never send operator commands. |
 
-These are design targets. Version 0.3 runs locally for one operator. It includes the bundled rehearsal, OBS controls, editable agenda, timer and exports described in the [operator guide](operations.md).
+These are design targets. Version 0.5 runs locally for one operator. It includes the bundled rehearsal, OBS controls, editable agenda, timer and exports described in the [operator guide](operations.md).

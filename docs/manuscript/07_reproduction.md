@@ -2,21 +2,21 @@
 
 ## Software and data
 
-The first public distribution provides a baseline for FourCast [@fourcast]. The accompanying FourCast development version `0.3.0` includes the tested implementation. The experiment and manuscript travel together in the accompanying source tree. Use that tree to reproduce the observations. The initial public revision predates parts of this procedure.
-
-From the repository root, prepare the project’s Python environment and run the following command. It starts a temporary loopback server for each case, uses the rehearsal adapter and prints a JSON array.
+FourCast 0.5.0 includes the experiment and study materials. The first public distribution [@fourcast] predates these tests. From a prepared checkout, start the simulated cases with the following command.
 
 ```sh
 PYTHONPATH=src python -B scripts/probe_protocol.py
 ```
 
-Compare the output with `docs/manuscript/experiment.json`. Each entry records the intervention, ordered HTTP responses, completed trigger count and final scene identities. The test suite regenerates the array and compares all fields. To investigate a discrepancy, retain the observed file separately and identify the first case where either the count or the readback changed.
+Compare the eight traces against `docs/manuscript/experiment.json`. Check ordered replies, trigger counts and the final scene pair independently. The simulator labels its scenes with readable identifiers. In OBS compare UUIDs within the original collection and inspect the corresponding pictures.
 
-The schedule comes from the bundled review plan. Its revised bar is a worked alternative. The crop is a geometric construction in native source coordinates. The manuscript builder records these calculations alongside the experiment, the template revision and the hashes of its source inputs. The figures folder contains editable diagrams and extended text descriptions.
+## Reconstruct the two show comparisons
+
+Run `python scripts/plot_shows.py` in a source copy and compare the generated diagrams with the registered SVGs. The schedule plot reads the same JSON examples as the desk. The wind plot uses the active observations in `solar/measurements.json` inside the FourCast package. The script checks the sampling interval before joining points. Retain the original dates and replay label if the graphic is reused.
+
+Run `fourcast --check --example daf-01` to inspect planned offsets. Compare the two adjacent Slides entries starting at minutes five and eight. The public citation keys can be checked independently of a production machine. The local bindings refer to one installation and stay outside this experiment.
 
 ## Trace the result to its source
-
-Three checks can be repeated independently. First, compare the status for each action in the probe with the row in the results table. Second, follow the transition count through the simulator. Third, compare the final pair of scene identities with the expected order after the intervention. A matching status alone leaves the question of completion unresolved.
 
 | Evidence | Source in the accompanying tree |
 | --- | --- |
@@ -27,8 +27,6 @@ Three checks can be repeated independently. First, compare the status for each a
 | Comparison with the published table | `tests/test_probe.py` |
 
 Table: Traceability of the command experiment. The first three modules live under `src/fourcast`. The final two paths are relative to the repository root.
-
-In the simulator the scene identifiers match their labels. OBS supplies opaque identifiers. Compare them within the original collection and keep a separate record of the intended title.
 
 **Authorship and illustration**
 

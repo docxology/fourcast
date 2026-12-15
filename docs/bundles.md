@@ -8,6 +8,10 @@ Choose **Bundles** to load a built-in plan or inspect a local JSON file.
 
 | Example | Format |
 | --- | --- |
+| [Lightning talk](../src/fourcast/static/examples/lightning.json) | Five minutes. Opening, result and one takeaway. |
+| [Product demo](../src/fourcast/static/examples/demo.json) | Ten minutes. Demonstration, objection and next step. |
+| [Hands-on workshop](../src/fourcast/static/examples/workshop.json) | Twenty minutes including a five-minute independent exercise. |
+| [DAF ReviewStream 2026](reviewstream.md) | Nine 80-minute agendas with individual citation keys and topic marks. |
 | [Guest interview](../src/fourcast/static/examples/interview.json) | Opening, two speakers, a presentation and questions. |
 | [Roundtable](../src/fourcast/static/examples/roundtable.json) | Repeated visits to a discussion with a holding break. |
 | [SynthOBS](../src/fourcast/static/examples/synthobs.json) | A seven-part, 18-minute solar-wind show with [audience graphics and host cues](../src/fourcast/solar/README.md). |
@@ -75,6 +79,8 @@ Progress export contains the segment number, title, duration and decision. Treat
 
 ## Built-in media kits
 
-The packaged names `interview`, `roundtable`, `review` and `synthobs` work with `fourcast --example NAME`. Choose either an example or a bundle file. A saved binding still has to match the exact agenda bytes. A downloaded archive includes the original agenda. An exported portable copy from the running desk may use different role names and needs its own binding.
+Use `fourcast --list-examples` to find IDs and `fourcast --example NAME` to rehearse. **Fork ZIP** downloads an original agenda and plain-text run sheet. **Download library** provides the same assets for every show. The Solar Wind card also has a standalone media archive. To export one kit at the command line, run `fourcast --example workshop --export-library workshop.zip`. Choose a new destination. To verify timings after editing run `fourcast --check --bundle edited.json`.
+
+Choose either an example or a bundle file. A saved binding still has to match the exact agenda bytes. A downloaded archive includes the original agenda. An exported portable copy from the running desk may use different role names and needs its own binding.
 
 The SynthOBS kit contains four replay stills and one transparent overlay. FourCast adds four matching Image Sources in Rehearsal. Each supports visibility, crop and snapshot readback. In OBS, map roles to your own scenes and keep the operator window outside capture. Loading the JSON never loads a plugin, runs code, follows an external link or imports scene settings.

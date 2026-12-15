@@ -1,11 +1,15 @@
 """Read-only, packaged stream examples. Imported agendas cannot extend this catalog."""
 from functools import lru_cache
 from io import BytesIO
+import json
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
+from .launch import load_plan
+
 ROOT = Path(__file__).parent
-EXAMPLES = ("interview", "roundtable", "review", "synthobs")
+SERIES = tuple(f"daf-{n:02}" for n in range(1, 10))
+EXAMPLES = ("interview", "roundtable", "review", "synthobs", "lightning", "demo", "workshop", *SERIES)
 SOLAR = {
     "Solar title": "opening.jpg",
     "Solar wind": "wind.jpg",
@@ -30,3 +34,74 @@ def solar_kit():
         for path in [example_path("synthobs"), *(MEDIA / name for name in names)]:
             archive.writestr(ZipInfo("SynthOBS/" + path.name), path.read_bytes())
     return output.getvalue()
+
+
+def timeline(bundle):
+    """Derive one clock for CLI, browser catalog, run sheets and MCP."""
+    rows = []
+    minutes = 0
+    for row in bundle["segments"]:
+        rows.append(dict(row, startMinute=minutes))
+        minutes += row["minutes"]
+    return dict(title=bundle["title"], minutes=minutes, count=len(rows),
+                roles=list(dict.fromkeys(r["role"] for r in rows)), segments=rows)
+
+
+def show_plan(name):
+    return timeline(load_plan(example_path(name))["bundle"])
+
+
+def catalog():
+    entries = []
+    for name in EXAMPLES:
+        plan = show_plan(name)
+        del plan["segments"]
+        entries.append(dict(id=name, group="DAF ReviewStream 2026" if name in SERIES else "Shows", **plan))
+    return entries
+
+
+def review_sources(name):
+    if name not in SERIES:
+        raise ValueError("Choose a ReviewStream episode")
+    data = json.loads((ROOT / "reviewstream.json").read_bytes())
+    data["entries"] = [row for row in data["entries"] if row["episode"] == name]
+    return data
+
+
+def run_sheet(name):
+    plan = show_plan(name)
+    lines = [plan["title"], f'{plan["minutes"]} minutes · {plan["count"]} cues', "",
+             "Start   Length   Role / host cue"]
+    for row in plan["segments"]:
+        hour, minute = divmod(row["startMinute"], 60)
+        lines.append(f'{hour:02}:{minute:02}   {row["minutes"]:3} min  {row["role"]} / {row["label"]}')
+    lines += ["", "Load the JSON in Bundles. Cue selects Preview. Check the picture before taking.",
+              "Repeated roles share a scene. Advance slides independently and check the new frame."]
+    if name in SERIES:
+        lines += ["Match each catalog number to sources.json. Confirm versions and dates before presenting."]
+    return "\n".join(lines) + "\n"
+
+
+@lru_cache(maxsize=2)
+def library_zip(name=None):
+    """Deterministic, public, inert files only. Never inspect the active show."""
+    if name is not None and name not in EXAMPLES:
+        raise ValueError("Unknown example")
+    buf = BytesIO()
+    with ZipFile(buf, "w") as archive:
+        def add(path, data):
+            archive.writestr(ZipInfo("FourCast/" + path), data)
+        add("README.md", (ROOT / "fork.md").read_bytes())
+        add("LICENSE", (ROOT / "LICENSE").read_bytes())
+        for key in (EXAMPLES if name is None else (name,)):
+            add(f"{key}/{key}.json", example_path(key).read_bytes())
+            add(f"{key}/run-sheet.txt", run_sheet(key))
+            if key in SERIES:
+                add(f"{key}/sources.json", json.dumps(review_sources(key), ensure_ascii=False, indent=2))
+            if key == "synthobs":
+                with ZipFile(BytesIO(solar_kit())) as solar:
+                    for item in solar.namelist():
+                        if item.endswith("/synthobs.json"):
+                            continue
+                        add("synthobs/" + item.split("/")[-1], solar.read(item))
+    return buf.getvalue()

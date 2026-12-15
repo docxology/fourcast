@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "title": "DAF ReviewStream 2026 · 07 · Commitments, stewardship and recovery",
+  "segments": [
+    {
+      "role": "Opening",
+      "label": "Welcome · Commitments, stewardship and recovery",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "200 · The Witness Register: Co-Registration Without Aggregation",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "201 · The Line Set: Holding Instruments Apart",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "202 · White Line: A Typed Ledger for the Edge of the Claim",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "203 · Personal Red Lines for Development",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "204 · Golden Line: Toward What Matters",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "205 · Black Line: Strong Work in Public",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive · 220 · Green Line: a capacity-under-development instrument",
+      "minutes": 12
+    },
+    {
+      "role": "Holding",
+      "label": "Intermission",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "221 · The Blue Line: A Stewardship Instrument for Maintained…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "222 · The Violet Line: A Consent Ledger of Affected Parties",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "223 · The Silver Line: A Memory-and-Succession Instrument",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "255 · Reading Declared Resource Use and Commitments with Copper Line",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "256 · The Iron Line: Comparing Recorded Recovery Exercises with…",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "259 · An Agentic Energy and Information Ledger",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive · 190 · Pools, Rules, and Tools",
+      "minutes": 12
+    },
+    {
+      "role": "Discussion",
+      "label": "Questions and corrections",
+      "minutes": 8
+    },
+    {
+      "role": "Closing",
+      "label": "What comes next",
+      "minutes": 2
+    }
+  ]
+}

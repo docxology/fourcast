@@ -292,8 +292,12 @@ class CommandProperties(unittest.TestCase):
         state = desk.state()
         item = state["items"][0]
 
+        reads = 0
         def start_during_planning(method, result):
-            if method == "GetCurrentPreviewScene":
+            nonlocal reads
+            if method == "GetSceneList":
+                reads += 1
+            if reads == 2:
                 show.starts["record"] = 1
 
         show.hook = start_during_planning

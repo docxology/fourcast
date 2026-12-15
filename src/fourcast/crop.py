@@ -3,7 +3,7 @@ import math
 from collections.abc import Mapping, Sequence
 from typing import TypedDict
 
-from .identity import item_stamp
+from .identity import item_stamp, scene_pair
 
 
 class ChangedTarget(RuntimeError):
@@ -68,15 +68,13 @@ def source_pixels(transform: Mapping[str, object]) -> tuple[int, int]:
 def snapshot(obs, scene, item_id, scene_uuid) -> PreviewState:
     if not obs.call("GetStudioModeEnabled")["studioModeEnabled"]:
         raise RuntimeError("Enable Studio Mode before staging a crop")
-    current_program = obs.call("GetCurrentProgramScene")
-    current_preview = obs.call("GetCurrentPreviewScene")
-    program = current_program["currentProgramSceneName"]
-    preview = current_preview["currentPreviewSceneName"]
+    program_id, preview_id, names = scene_pair(obs.call("GetSceneList"), True)
+    program, preview = names[program_id], names[preview_id]
     if scene == program:
         raise RuntimeError("Target scene is active on Program")
     if scene != preview:
         raise RuntimeError("Select the target scene in Preview first")
-    if not scene_uuid or current_preview.get("currentPreviewSceneUuid") != scene_uuid:
+    if not scene_uuid or preview_id != scene_uuid:
         raise ChangedTarget("Preview was replaced")
     address = {"sceneUuid": scene_uuid}
     source = {"sourceUuid": scene_uuid}
@@ -91,7 +89,7 @@ def snapshot(obs, scene, item_id, scene_uuid) -> PreviewState:
     transform = item["sceneItemTransform"]
     pixels = source_pixels(transform)
     return {"program": program, "preview": preview, "address": address, "stamp": item_stamp(item),
-            "program_uuid": current_program.get("currentProgramSceneUuid"), "source": item["sourceName"],
+            "program_uuid": program_id, "source": item["sourceName"],
             "source_uuid": item.get("sourceUuid"), "source_pixels": pixels,
             "transform": transform}
 

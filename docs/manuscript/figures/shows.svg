@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="708" viewBox="0 0 1080 708" role="img">
+<title>Running time and cue count in eight FourCast agendas.</title>
+<desc>The plans last five, ten, eighteen, twenty, thirty-seven, thirty-nine, eighty and eighty minutes. The last two both last eighty minutes. The grouped review has eight cues and the DAF episode has eighteen.</desc>
+<rect width="100%" height="100%" fill="#faf9f6"/>
+<text x="32" y="46" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#126c70" font-weight="700" text-anchor="start">02    /    RUNNING ORDERS</text>
+<text x="1045" y="46" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#485862" font-weight="400" text-anchor="end">ELAPSED MINUTES</text>
+<text x="32" y="95" font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#17252c" font-weight="700" text-anchor="start">Same time budget, different cue counts</text>
+<text x="240" y="142" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#485862" font-weight="400" text-anchor="middle">0</text>
+<path d="M240 156 L240 628" stroke="#ced4d4" stroke-width="1"/>
+<text x="400" y="142" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#485862" font-weight="400" text-anchor="middle">20</text>
+<path d="M400 156 L400 628" stroke="#ced4d4" stroke-width="1"/>
+<text x="560" y="142" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#485862" font-weight="400" text-anchor="middle">40</text>
+<path d="M560 156 L560 628" stroke="#ced4d4" stroke-width="1"/>
+<text x="720" y="142" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#485862" font-weight="400" text-anchor="middle">60</text>
+<path d="M720 156 L720 628" stroke="#ced4d4" stroke-width="1"/>
+<text x="880" y="142" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#485862" font-weight="400" text-anchor="middle">80</text>
+<path d="M880 156 L880 628" stroke="#ced4d4" stroke-width="1"/>
+<text x="32" y="197" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#17252c" font-weight="600" text-anchor="start">Lightning talk</text>
+<rect x="240" y="174" width="7" height="30" fill="#126c70"/>
+<rect x="248" y="174" width="23" height="30" fill="#17252c"/>
+<rect x="272" y="174" width="7" height="30" fill="#126c70"/>
+<text x="1046" y="197" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#485862" font-weight="500" text-anchor="end">5 m / 3 cues</text>
+<text x="32" y="254" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#17252c" font-weight="600" text-anchor="start">Product demo</text>
+<rect x="240" y="231" width="7" height="30" fill="#126c70"/>
+<rect x="248" y="231" width="39" height="30" fill="#17252c"/>
+<rect x="288" y="231" width="23" height="30" fill="#126c70"/>
+<rect x="312" y="231" width="7" height="30" fill="#17252c"/>
+<text x="1046" y="254" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#485862" font-weight="500" text-anchor="end">10 m / 4 cues</text>
+<text x="32" y="311" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#17252c" font-weight="600" text-anchor="start">Solar wind</text>
+<rect x="240" y="288" width="7" height="30" fill="#126c70"/>
+<rect x="248" y="288" width="31" height="30" fill="#17252c"/>
+<rect x="280" y="288" width="23" height="30" fill="#126c70"/>
+<rect x="304" y="288" width="31" height="30" fill="#17252c"/>
+<rect x="336" y="288" width="7" height="30" fill="#126c70"/>
+<rect x="344" y="288" width="23" height="30" fill="#17252c"/>
+<rect x="368" y="288" width="15" height="30" fill="#126c70"/>
+<text x="1046" y="311" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#485862" font-weight="500" text-anchor="end">18 m / 7 cues</text>
+<text x="32" y="368" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#17252c" font-weight="600" text-anchor="start">Workshop</text>
+<rect x="240" y="345" width="15" height="30" fill="#126c70"/>
+<rect x="256" y="345" width="47" height="30" fill="#17252c"/>
+<rect x="304" y="345" width="39" height="30" fill="#126c70"/>
+<rect x="344" y="345" width="39" height="30" fill="#17252c"/>
+<rect x="384" y="345" width="15" height="30" fill="#126c70"/>
+<text x="1046" y="368" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#485862" font-weight="500" text-anchor="end">20 m / 5 cues</text>
+<text x="32" y="425" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#17252c" font-weight="600" text-anchor="start">Roundtable</text>
+<rect x="240" y="402" width="31" height="30" fill="#126c70"/>
+<rect x="272" y="402" width="79" height="30" fill="#17252c"/>
+<rect x="352" y="402" width="39" height="30" fill="#126c70"/>
+<rect x="392" y="402" width="119" height="30" fill="#17252c"/>
+<rect x="512" y="402" width="23" height="30" fill="#126c70"/>
+<text x="1046" y="425" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#485862" font-weight="500" text-anchor="end">37 m / 5 cues</text>
+<text x="32" y="482" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#17252c" font-weight="600" text-anchor="start">Interview</text>
+<rect x="240" y="459" width="15" height="30" fill="#126c70"/>
+<rect x="256" y="459" width="39" height="30" fill="#17252c"/>
+<rect x="296" y="459" width="159" height="30" fill="#126c70"/>
+<rect x="456" y="459" width="79" height="30" fill="#17252c"/>
+<rect x="536" y="459" width="15" height="30" fill="#126c70"/>
+<text x="1046" y="482" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#485862" font-weight="500" text-anchor="end">39 m / 5 cues</text>
+<text x="32" y="539" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#17252c" font-weight="600" text-anchor="start">Grouped review</text>
+<rect x="240" y="516" width="39" height="30" fill="#b23825"/>
+<rect x="280" y="516" width="143" height="30" fill="#17252c"/>
+<rect x="424" y="516" width="95" height="30" fill="#b23825"/>
+<rect x="520" y="516" width="39" height="30" fill="#17252c"/>
+<rect x="560" y="516" width="143" height="30" fill="#b23825"/>
+<rect x="704" y="516" width="95" height="30" fill="#17252c"/>
+<rect x="800" y="516" width="63" height="30" fill="#b23825"/>
+<rect x="864" y="516" width="15" height="30" fill="#17252c"/>
+<text x="1046" y="539" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#485862" font-weight="500" text-anchor="end">80 m / 8 cues</text>
+<text x="32" y="596" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#17252c" font-weight="600" text-anchor="start">DAF episode 01</text>
+<rect x="240" y="573" width="39" height="30" fill="#b23825"/>
+<rect x="280" y="573" width="23" height="30" fill="#17252c"/>
+<rect x="304" y="573" width="23" height="30" fill="#b23825"/>
+<rect x="328" y="573" width="23" height="30" fill="#17252c"/>
+<rect x="352" y="573" width="23" height="30" fill="#b23825"/>
+<rect x="376" y="573" width="23" height="30" fill="#17252c"/>
+<rect x="400" y="573" width="23" height="30" fill="#b23825"/>
+<rect x="424" y="573" width="95" height="30" fill="#17252c"/>
+<rect x="520" y="573" width="39" height="30" fill="#b23825"/>
+<rect x="560" y="573" width="23" height="30" fill="#17252c"/>
+<rect x="584" y="573" width="23" height="30" fill="#b23825"/>
+<rect x="608" y="573" width="23" height="30" fill="#17252c"/>
+<rect x="632" y="573" width="23" height="30" fill="#b23825"/>
+<rect x="656" y="573" width="23" height="30" fill="#17252c"/>
+<rect x="680" y="573" width="23" height="30" fill="#b23825"/>
+<rect x="704" y="573" width="95" height="30" fill="#17252c"/>
+<rect x="800" y="573" width="63" height="30" fill="#b23825"/>
+<rect x="864" y="573" width="15" height="30" fill="#17252c"/>
+<text x="1046" y="596" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#485862" font-weight="500" text-anchor="end">80 m / 18 cues</text>
+<path d="M32 640 L1046 640" stroke="#ced4d4" stroke-width="1"/>
+<text x="32" y="678" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#485862" font-weight="400" text-anchor="start">Each boundary marks a planned cue. Repeated scene roles keep their own time slots.</text>
+</svg>

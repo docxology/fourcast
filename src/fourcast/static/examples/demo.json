@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "title": "Product demo",
+  "segments": [
+    {
+      "role": "Opening",
+      "label": "Show the finished result",
+      "minutes": 1
+    },
+    {
+      "role": "Slides",
+      "label": "Walk through a single task",
+      "minutes": 5
+    },
+    {
+      "role": "Discussion",
+      "label": "Answer the hardest question",
+      "minutes": 3
+    },
+    {
+      "role": "Closing",
+      "label": "Where to try it",
+      "minutes": 1
+    }
+  ]
+}

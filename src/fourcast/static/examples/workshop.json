@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "title": "Hands-on workshop",
+  "segments": [
+    {
+      "role": "Opening",
+      "label": "State the learning goal",
+      "minutes": 2
+    },
+    {
+      "role": "Slides",
+      "label": "Work through an example",
+      "minutes": 6
+    },
+    {
+      "role": "Holding",
+      "label": "Give everyone time to try",
+      "minutes": 5
+    },
+    {
+      "role": "Discussion",
+      "label": "Compare solutions",
+      "minutes": 5
+    },
+    {
+      "role": "Closing",
+      "label": "Share the exercise and next step",
+      "minutes": 2
+    }
+  ]
+}

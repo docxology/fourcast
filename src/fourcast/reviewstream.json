@@ -1,0 +1,1014 @@
+{
+  "source": "https://github.com/docxology/docxology/blob/0634510316beade2889ca0b0e0ed4f587b8fd070/data/works.json",
+  "snapshot": "2026-12-15T13:43:15Z",
+  "entries": [
+    {
+      "episode": "daf-01",
+      "number": 233,
+      "minutes": 3,
+      "citation_key": "Friedman2026BlakeanEntomologySmallLives233",
+      "title": "Blakean Entomology: Small Lives, Uncertain Bodies, and the Work of Attention",
+      "doi": "10.5281/zenodo.23900582"
+    },
+    {
+      "episode": "daf-01",
+      "number": 196,
+      "minutes": 3,
+      "citation_key": "Friedman2026FourfoldVisionWilliamBlake196",
+      "title": "Fourfold Vision: William Blake, Buckminster Fuller, and the Geometry of Omnirational Seeing",
+      "doi": "10.5281/zenodo.21388456"
+    },
+    {
+      "episode": "daf-01",
+      "number": 7,
+      "minutes": 3,
+      "citation_key": "Friedman2026DoorsPerceptionAreThreshold007",
+      "title": "The Doors of Perception are the Threshold of Prediction: Active Inference and William Blake's Theory of Seeing",
+      "doi": "10.5281/zenodo.18600040"
+    },
+    {
+      "episode": "daf-01",
+      "number": 3,
+      "minutes": 3,
+      "citation_key": "Friedman2026BeforePragmatismHadName003",
+      "title": "Before Pragmatism Had a Name: Blake's \"America A Prophecy\" Anticipates American Anticipatory Epistemology",
+      "doi": "10.5281/zenodo.18807970"
+    },
+    {
+      "episode": "daf-01",
+      "number": 4,
+      "minutes": 3,
+      "citation_key": "Friedman2026GoldenCompassLunarFlux004",
+      "title": "The Golden Compass and the Lunar Flux: William Blake, Bimetallic Meta-stability, and the Architecture of Value",
+      "doi": "10.5281/zenodo.19335195"
+    },
+    {
+      "episode": "daf-01",
+      "number": 115,
+      "minutes": 3,
+      "citation_key": "Friedman2026ArchitectureFalseGodsWilliam115",
+      "title": "The Architecture of False Gods: William Blake, Professor Jiang, and the Active Inference Corrective to Single Vision",
+      "doi": "10.5281/zenodo.20144983"
+    },
+    {
+      "episode": "daf-01",
+      "number": 179,
+      "minutes": 12,
+      "citation_key": "Friedman2026MappingWilliamBlakeS179",
+      "title": "Mapping William Blake's Works: Evidence ledgers, source provenance, text-image diagnostics, and rights-bounded release controls",
+      "doi": "10.5281/zenodo.21047573"
+    },
+    {
+      "episode": "daf-01",
+      "number": 234,
+      "minutes": 3,
+      "citation_key": "Friedman2026StatesChangeBlakeanFederalism234",
+      "title": "States Change: Blakean Federalism and composition without capture",
+      "doi": "10.5281/zenodo.23900616"
+    },
+    {
+      "episode": "daf-01",
+      "number": 109,
+      "minutes": 3,
+      "citation_key": "Friedman2026EntoLinguisticsLanguageAmbiguity109",
+      "title": "Ento-Linguistics: Language, Ambiguity, and Scientific Communication in Entomology",
+      "doi": "10.5281/zenodo.19574117"
+    },
+    {
+      "episode": "daf-01",
+      "number": 126,
+      "minutes": 3,
+      "citation_key": "Friedman2026WhenDoBugsSee126",
+      "title": "When do bugs see (infra)red?",
+      "doi": "10.5281/zenodo.20450880"
+    },
+    {
+      "episode": "daf-01",
+      "number": 183,
+      "minutes": 3,
+      "citation_key": "Friedman2026EntomologicalLawFieldMap183",
+      "title": "Entomological Law: A Field Map of Insects as Evidence, Threat, Property, Product, Patient, and Weapon",
+      "doi": "10.5281/zenodo.21137276"
+    },
+    {
+      "episode": "daf-01",
+      "number": 191,
+      "minutes": 3,
+      "citation_key": "Friedman2026IllegalStatesMostlyUnrepresentable191",
+      "title": "Illegal States, Mostly Unrepresentable",
+      "doi": "10.5281/zenodo.21298885"
+    },
+    {
+      "episode": "daf-01",
+      "number": 258,
+      "minutes": 3,
+      "citation_key": "Friedman2026EntomologyTechnologyEntoTechQuantitative258",
+      "title": "Entomology Technology (EntoTech): A Quantitative Cross-Sector Analysis and Business-Diligence Framework",
+      "doi": "10.5281/zenodo.25130682"
+    },
+    {
+      "episode": "daf-01",
+      "number": 125,
+      "minutes": 12,
+      "citation_key": "Friedman2026BeeStackEvidenceTypedScaffold125",
+      "title": "BeeStack: An Evidence-Typed Scaffold for Whole-Colony Honeybee Simulation",
+      "doi": "10.5281/zenodo.20420556"
+    },
+    {
+      "episode": "daf-02",
+      "number": 225,
+      "minutes": 3,
+      "citation_key": "Friedman2026ActiveInferenceSyntheticOverview225",
+      "title": "Active Inference -- A Synthetic Overview",
+      "doi": "10.5281/zenodo.23321280"
+    },
+    {
+      "episode": "daf-02",
+      "number": 227,
+      "minutes": 3,
+      "citation_key": "Friedman2026ActiveInferenceAsMeta227",
+      "title": "Active Inference as a Meta-Pragmatic Framework: Executable Models, Evidence, and the Discipline of Revision",
+      "doi": "10.5281/zenodo.23397452"
+    },
+    {
+      "episode": "daf-02",
+      "number": 110,
+      "minutes": 3,
+      "citation_key": "Friedman2026LivingMetaAnalysisArchitecture110",
+      "title": "A Living Meta-Analysis Architecture for Active Inference: Assertion Extraction, Nanopublications, and Hypothesis Scoring",
+      "doi": "10.5281/zenodo.19461933"
+    },
+    {
+      "episode": "daf-02",
+      "number": 112,
+      "minutes": 3,
+      "citation_key": "Friedman2026CognitiveDiagramsReviewingCategorical112",
+      "title": "Cognitive Diagrams: Reviewing Categorical Accounts of Linguistic Case",
+      "doi": "10.5281/zenodo.19695259"
+    },
+    {
+      "episode": "daf-02",
+      "number": 168,
+      "minutes": 3,
+      "citation_key": "Friedman2026GeneralizedNotationNotationGNN168",
+      "title": "Generalized_Notation_Notation (GNN)",
+      "doi": "10.5281/zenodo.7803313"
+    },
+    {
+      "episode": "daf-02",
+      "number": 124,
+      "minutes": 3,
+      "citation_key": "Friedman2026ActiveInferenceMultiTrack124",
+      "title": "Active Inference Multi-Track Exemplar",
+      "doi": "10.5281/zenodo.20417021"
+    },
+    {
+      "episode": "daf-02",
+      "number": 113,
+      "minutes": 12,
+      "citation_key": "Friedman2026TowardsLean4Formalization113",
+      "title": "Towards Lean 4 Formalization of the Free Energy Principle: AI-Driven Theorem Sketching and Verification for Active Inference and Bayesian Mechanics",
+      "doi": "10.5281/zenodo.19699233"
+    },
+    {
+      "episode": "daf-02",
+      "number": 111,
+      "minutes": 3,
+      "citation_key": "Friedman2026DynamicAttentionalAgentsFocused111",
+      "title": "Dynamic Attentional Agents in Focused Attention Meditation: Hierarchical Computational Modeling of Expert-Novice Differences",
+      "doi": "10.1007/978-3-032-16955-6_11"
+    },
+    {
+      "episode": "daf-02",
+      "number": 175,
+      "minutes": 3,
+      "citation_key": "Friedman2026RealizingEmptinessOperationalSurrogates175",
+      "title": "Realizing Emptiness: Operational Surrogates for No-Self-Evidence, QRF Opacification, and Bayesian Model Reduction",
+      "doi": "10.5281/zenodo.20834846"
+    },
+    {
+      "episode": "daf-02",
+      "number": 229,
+      "minutes": 3,
+      "citation_key": "Friedman2026ThanksNothingGratitudeModel229",
+      "title": "Thanks for Nothing: Gratitude, Model Revisability, and the Practice of Realizing Emptiness",
+      "doi": "10.5281/zenodo.23402516"
+    },
+    {
+      "episode": "daf-02",
+      "number": 260,
+      "minutes": 3,
+      "citation_key": "Friedman2026RecognizingMindWanderingComputational260",
+      "title": "Recognizing Mind Wandering: A Computational Phenomenology of Focused-Attention Meditation",
+      "doi": "10.48550/arXiv.2607.14833"
+    },
+    {
+      "episode": "daf-02",
+      "number": 199,
+      "minutes": 3,
+      "citation_key": "Friedman2026ActiveInferencePowerSuite199",
+      "title": "Active Inference Power Suite: Conditional Statistical Power under Controlled Generative Settings",
+      "doi": "10.5281/zenodo.21695160"
+    },
+    {
+      "episode": "daf-02",
+      "number": 242,
+      "minutes": 3,
+      "citation_key": "Friedman2026RecoveringClassicalEvolutionaryEcology242",
+      "title": "Recovering Classical Evolutionary Ecology from Generative Models: Selection, Drift, and Coarse-Graining under Active Inference",
+      "doi": "10.5281/zenodo.24522521"
+    },
+    {
+      "episode": "daf-02",
+      "number": 243,
+      "minutes": 12,
+      "citation_key": "Friedman2026StepByStepActiveInference243",
+      "title": "Step-by-Step Active Inference: A modular course in Generalized Notation Notation",
+      "doi": "10.5281/zenodo.24664984"
+    },
+    {
+      "episode": "daf-03",
+      "number": 119,
+      "minutes": 3,
+      "citation_key": "Friedman2026PolicyEntanglementActiveInference119",
+      "title": "Policy Entanglement in Active Inference: A Coupling-Parameter Deformation Framework for Multi-Stream Policy Posterior Distributions, Machine-Checked and Simulated with a Typed Float Boundary",
+      "doi": "10.5281/zenodo.20418904"
+    },
+    {
+      "episode": "daf-03",
+      "number": 171,
+      "minutes": 3,
+      "citation_key": "Friedman2026PolicyDistillationAsActive171",
+      "title": "On-Policy Distillation as Active Inference in Finite Variational Models",
+      "doi": "10.5281/zenodo.20747834"
+    },
+    {
+      "episode": "daf-03",
+      "number": 210,
+      "minutes": 3,
+      "citation_key": "Friedman2026RobustBeliefSharingFederated210",
+      "title": "Robust Belief Sharing in Federated Active Inference: A Recovery-Tested Generalized-Variational Framework for Categorical Contamination-Aware Consensus",
+      "doi": "10.5281/zenodo.21864003"
+    },
+    {
+      "episode": "daf-03",
+      "number": 231,
+      "minutes": 3,
+      "citation_key": "Friedman2026ActiveInferenceLanguageModel231",
+      "title": "Active Inference Language Model: A Fully Explicit Discrete Language System and a Gate-Audit Method",
+      "doi": "10.5281/zenodo.22409418"
+    },
+    {
+      "episode": "daf-03",
+      "number": 232,
+      "minutes": 3,
+      "citation_key": "Friedman2026GNNBasedActiveInference232",
+      "title": "GNN-based active inference for Battleship",
+      "doi": "10.5281/zenodo.23670187"
+    },
+    {
+      "episode": "daf-03",
+      "number": 250,
+      "minutes": 3,
+      "citation_key": "Friedman2026ActiveInferenceAtCard250",
+      "title": "Active Inference at the Card Table",
+      "doi": "10.5281/zenodo.24837981"
+    },
+    {
+      "episode": "daf-03",
+      "number": 249,
+      "minutes": 12,
+      "citation_key": "Friedman2026ChessAsGenerativeModels249",
+      "title": "Chess as Generative Models",
+      "doi": "10.5281/zenodo.24837995"
+    },
+    {
+      "episode": "daf-03",
+      "number": 230,
+      "minutes": 3,
+      "citation_key": "Friedman2026ObserversWhoReadTheir230",
+      "title": "Observers Who Read Their Universe into Existence: Finite Consensus and the Reconstruction of Standard Physics",
+      "doi": ""
+    },
+    {
+      "episode": "daf-03",
+      "number": 235,
+      "minutes": 3,
+      "citation_key": "Friedman2026ObserversAreAllYou235",
+      "title": "Observers are all you need",
+      "doi": "10.5281/zenodo.18288113"
+    },
+    {
+      "episode": "daf-03",
+      "number": 238,
+      "minutes": 3,
+      "citation_key": "Friedman2026OPHFEPSynergeticsExecutable238",
+      "title": "Observers, Blankets, and Screens: Executable Correspondences, Obstructions, and Complementarities across Observer Patch Holography, the Free Energy Principle, and Fuller's Synergetics",
+      "doi": "10.5281/zenodo.25072948"
+    },
+    {
+      "episode": "daf-03",
+      "number": 228,
+      "minutes": 3,
+      "citation_key": "Friedman2026ActiveAssemblyTheoryPractice228",
+      "title": "Active Assembly Theory and Practice",
+      "doi": "10.5281/zenodo.23484107"
+    },
+    {
+      "episode": "daf-03",
+      "number": 253,
+      "minutes": 3,
+      "citation_key": "Friedman2026PersistenceLinkageModel253",
+      "title": "Persistence-linkage model: code and results",
+      "doi": "10.5281/zenodo.24688362"
+    },
+    {
+      "episode": "daf-03",
+      "number": 226,
+      "minutes": 3,
+      "citation_key": "Friedman2026AntropyNativeMultidimensionalEntropy226",
+      "title": "antropy: native multidimensional entropy and configurable complexity analysis",
+      "doi": "10.5281/zenodo.23306200"
+    },
+    {
+      "episode": "daf-03",
+      "number": 257,
+      "minutes": 12,
+      "citation_key": "Friedman2026ActiveComputeference257",
+      "title": "Active Computeference: Bayesian Generative Models of the Computer Stack",
+      "doi": "10.5281/zenodo.25071358"
+    },
+    {
+      "episode": "daf-04",
+      "number": 1,
+      "minutes": 3,
+      "citation_key": "Friedman2026TemplateApproachReproducibleGenerative001",
+      "title": "A template/ approach to Reproducible Generative Research: Architecture and Ergonomics from Configuration through Publication",
+      "doi": "10.5281/zenodo.16903351"
+    },
+    {
+      "episode": "daf-04",
+      "number": 123,
+      "minutes": 3,
+      "citation_key": "Friedman2026TemplateApproachReproducibleGenerative123",
+      "title": "A template/ approach to Reproducible Generative Research",
+      "doi": "10.5281/zenodo.20419007"
+    },
+    {
+      "episode": "daf-04",
+      "number": 120,
+      "minutes": 3,
+      "citation_key": "Friedman2026BoundedAutoResearchTinyReproducible120",
+      "title": "Bounded AutoResearch for a Tiny Reproducible Machine-Learning Task",
+      "doi": "10.5281/zenodo.20417016"
+    },
+    {
+      "episode": "daf-04",
+      "number": 121,
+      "minutes": 3,
+      "citation_key": "Friedman2026ConvergenceAnalysisGradientDescent121",
+      "title": "Convergence Analysis of Gradient Descent Optimization",
+      "doi": "10.5281/zenodo.20417136"
+    },
+    {
+      "episode": "daf-04",
+      "number": 181,
+      "minutes": 3,
+      "citation_key": "Friedman2026ExploratoryDataAnalysisReproducible181",
+      "title": "Exploratory Data Analysis: A Reproducible Notebook Template",
+      "doi": "10.5281/zenodo.21086292"
+    },
+    {
+      "episode": "daf-04",
+      "number": 182,
+      "minutes": 3,
+      "citation_key": "Friedman2026DomainLanguageSpecifyingControlled182",
+      "title": "A Domain Language for Specifying Controlled Methods",
+      "doi": "10.5281/zenodo.21086548"
+    },
+    {
+      "episode": "daf-04",
+      "number": 154,
+      "minutes": 12,
+      "citation_key": "Friedman2026TemplateTextbook154",
+      "title": "The Template Textbook",
+      "doi": "10.5281/zenodo.20533125"
+    },
+    {
+      "episode": "daf-04",
+      "number": 187,
+      "minutes": 3,
+      "citation_key": "Friedman2026ReproducibleLiteratureSynthesisInfrastructure187",
+      "title": "Reproducible Literature Synthesis with infrastructure/search and infrastructure/reference",
+      "doi": "10.5281/zenodo.21298894"
+    },
+    {
+      "episode": "daf-04",
+      "number": 188,
+      "minutes": 3,
+      "citation_key": "Friedman2026RegisteredReportTemplatePreregistration188",
+      "title": "Registered Report Template: Preregistration, Deviations, and Claim Boundaries",
+      "doi": "10.5281/zenodo.21298892"
+    },
+    {
+      "episode": "daf-04",
+      "number": 192,
+      "minutes": 3,
+      "citation_key": "Friedman2026DataDescriptorTemplateSchema192",
+      "title": "Data Descriptor Template: Schema, Provenance, and Release Readiness",
+      "doi": "10.5281/zenodo.21298883"
+    },
+    {
+      "episode": "daf-04",
+      "number": 176,
+      "minutes": 3,
+      "citation_key": "Friedman2026LivingMetaAnalysisModafinil176",
+      "title": "A Living Meta-Analysis of the Modafinil Literature",
+      "doi": "10.5281/zenodo.20931964"
+    },
+    {
+      "episode": "daf-04",
+      "number": 177,
+      "minutes": 3,
+      "citation_key": "Friedman2026RefinementGoldMetallurgicalAnalogy177",
+      "title": "Refinement of Gold: A Metallurgical Analogy for Scientific Manuscript Composition",
+      "doi": "10.5281/zenodo.20931955"
+    },
+    {
+      "episode": "daf-04",
+      "number": 247,
+      "minutes": 3,
+      "citation_key": "Friedman2026FOLIOExactCitationTraceable247",
+      "title": "FOLIO for Exact Citation and Traceable Review",
+      "doi": "10.5281/zenodo.24803914"
+    },
+    {
+      "episode": "daf-04",
+      "number": 261,
+      "minutes": 12,
+      "citation_key": "Friedman2026ReproducibleMultiPhaseLiterature261",
+      "title": "A Reproducible Multi-Phase Literature-Review Pipeline for Exoplanet Atmospheres",
+      "doi": ""
+    },
+    {
+      "episode": "daf-05",
+      "number": 127,
+      "minutes": 3,
+      "citation_key": "Friedman2026SelfImprovementAgentHarness127",
+      "title": "Self-Improvement Agent Harness: A Deterministic SIA Exemplar",
+      "doi": "10.5281/zenodo.20453879"
+    },
+    {
+      "episode": "daf-05",
+      "number": 151,
+      "minutes": 3,
+      "citation_key": "Friedman2026DeterministicTestbedSelfOrganizing151",
+      "title": "A Deterministic Testbed for Self-Organizing Agent-Team Coordination",
+      "doi": "10.5281/zenodo.20533669"
+    },
+    {
+      "episode": "daf-05",
+      "number": 152,
+      "minutes": 3,
+      "citation_key": "Friedman2026RecoveringLLMPersonaAccuracies152",
+      "title": "Recovering LLM-Persona Accuracies from Unlabeled Votes",
+      "doi": "10.5281/zenodo.20498699"
+    },
+    {
+      "episode": "daf-05",
+      "number": 169,
+      "minutes": 3,
+      "citation_key": "Friedman2026COGANTDeterministicCodebaseGNN169",
+      "title": "COGANT: Deterministic Codebase-to-GNN Translation",
+      "doi": "10.5281/zenodo.20705350"
+    },
+    {
+      "episode": "daf-05",
+      "number": 170,
+      "minutes": 3,
+      "citation_key": "Friedman2026AGEINTAgenticIntelligence170",
+      "title": "AGEINT: Agentic Intelligence",
+      "doi": "10.5281/zenodo.20732274"
+    },
+    {
+      "episode": "daf-05",
+      "number": 178,
+      "minutes": 3,
+      "citation_key": "Friedman2026AlphaCOGANTRecursiveCorporateSelf178",
+      "title": "AlphaCOGANT: Recursive Corporate Self-Improvement as Active Inference",
+      "doi": "10.5281/zenodo.20976824"
+    },
+    {
+      "episode": "daf-05",
+      "number": 206,
+      "minutes": 12,
+      "citation_key": "Friedman2026CodomyrmexArtificialEcologyAgentic206",
+      "title": "Codomyrmex: An Artificial Ecology for Agentic Software Development",
+      "doi": "10.5281/zenodo.21750800"
+    },
+    {
+      "episode": "daf-05",
+      "number": 207,
+      "minutes": 3,
+      "citation_key": "Friedman2026THALIATypedHarnessAnalytical207",
+      "title": "THALIA: Typed Harness with Analytical Lexical-Integrated Architecture",
+      "doi": "10.5281/zenodo.21763244"
+    },
+    {
+      "episode": "daf-05",
+      "number": 208,
+      "minutes": 3,
+      "citation_key": "Friedman2026PROJECTBONDSpecialAgent208",
+      "title": "PROJECT BOND — The Special-Agent Operations Compendium",
+      "doi": "10.5281/zenodo.21843592"
+    },
+    {
+      "episode": "daf-05",
+      "number": 211,
+      "minutes": 3,
+      "citation_key": "Friedman2026ActiveSkillferenceValidatedPrerequisite211",
+      "title": "Active Skillference: A Validated Prerequisite Graph, Computational Claim Registry, and SkillTree Delivery Contract",
+      "doi": "10.5281/zenodo.21865643"
+    },
+    {
+      "episode": "daf-05",
+      "number": 216,
+      "minutes": 3,
+      "citation_key": "Friedman2026SkillarumConditionallyReproducibleWebsite216",
+      "title": "Skillarum: Conditionally Reproducible Website-to-Agent-Skill Compilation",
+      "doi": "10.5281/zenodo.22663906"
+    },
+    {
+      "episode": "daf-05",
+      "number": 217,
+      "minutes": 3,
+      "citation_key": "Friedman2026FractiSkillsOnePortableAgent217",
+      "title": "FractiSkills: One Portable Agent Skill per Page",
+      "doi": "10.5281/zenodo.22712650"
+    },
+    {
+      "episode": "daf-05",
+      "number": 185,
+      "minutes": 3,
+      "citation_key": "Friedman2026AutopoieticProjectGeneration185",
+      "title": "Autopoietic Project Generation",
+      "doi": "10.5281/zenodo.21227869"
+    },
+    {
+      "episode": "daf-05",
+      "number": 219,
+      "minutes": 12,
+      "citation_key": "Friedman2026JevPracticeComposablePython219",
+      "title": "daf-jev: Modular Decision Models, Orchestration, and Reproducible Evaluation",
+      "doi": "10.5281/zenodo.22816187"
+    },
+    {
+      "episode": "daf-06",
+      "number": 5,
+      "minutes": 3,
+      "citation_key": "Friedman2026CognitiveIntegrityFrameworkFormal005",
+      "title": "Cognitive Integrity Framework: Formal Foundations (Part 1 of 3: Theoretical Foundations)",
+      "doi": "10.5281/zenodo.18364118"
+    },
+    {
+      "episode": "daf-06",
+      "number": 213,
+      "minutes": 3,
+      "citation_key": "Friedman2026CognitiveIntegrityFrameworkComputational213",
+      "title": "Cognitive Integrity Framework: Computational Validation and Empirical Analysis (Part 2 of 3: Implementation, Empirical Analysis, and Adversarial Evaluation)",
+      "doi": "10.5281/zenodo.22134545"
+    },
+    {
+      "episode": "daf-06",
+      "number": 214,
+      "minutes": 3,
+      "citation_key": "Friedman2026CognitiveIntegrityFrameworkPractical214",
+      "title": "Cognitive Integrity Framework: Practical Applications and Deployment Guide (Part 3: Practitioner Guidance and Cross-Domain CIF-AD-OODA Applications)",
+      "doi": "10.5281/zenodo.22134547"
+    },
+    {
+      "episode": "daf-06",
+      "number": 195,
+      "minutes": 3,
+      "citation_key": "Friedman2026ActiveFractalRabbitSyntheticBenchmark195",
+      "title": "Active FractalRabbit: A Synthetic Benchmark for Belief Filtering Under Sparse Waypoint Observations",
+      "doi": "10.5281/zenodo.21330636"
+    },
+    {
+      "episode": "daf-06",
+      "number": 173,
+      "minutes": 3,
+      "citation_key": "Friedman2026CaliforniaPublicRecordsTechnical173",
+      "title": "California Public Records: A Technical and Legal Reference for the Post-AB 473 Era",
+      "doi": "10.5281/zenodo.20789899"
+    },
+    {
+      "episode": "daf-06",
+      "number": 174,
+      "minutes": 3,
+      "citation_key": "Friedman2026CogSecSkillsMultiharnessAgenticSkills174",
+      "title": "CogSecSkills: Multiharness Agentic Skills for Cognitive Security",
+      "doi": "10.5281/zenodo.21513316"
+    },
+    {
+      "episode": "daf-06",
+      "number": 218,
+      "minutes": 12,
+      "citation_key": "Friedman2026AgenticSecurityOperatingSystems218",
+      "title": "Agentic Security and Operating Systems: A Deep Review and Prospectus of OpSec, Cognitive Security, and Agentic Cyber Security",
+      "doi": "10.5281/zenodo.22754351"
+    },
+    {
+      "episode": "daf-06",
+      "number": 116,
+      "minutes": 3,
+      "citation_key": "Friedman2026CrescentCityLivingWaves116",
+      "title": "Crescent City in Living Waves: Space, Time, People, and Minds on the Southern Cascadian Coast",
+      "doi": "10.5281/zenodo.20286170"
+    },
+    {
+      "episode": "daf-06",
+      "number": 180,
+      "minutes": 3,
+      "citation_key": "Friedman2026SortitionUpstreamNTQR180",
+      "title": "Sortition Upstream of NTQR: How Panel Formation and Size Shape Ground-Truth-Free Evaluation",
+      "doi": "10.5281/zenodo.21083779"
+    },
+    {
+      "episode": "daf-06",
+      "number": 189,
+      "minutes": 3,
+      "citation_key": "Friedman2026RedactedReportTemplateDisclosure189",
+      "title": "Redacted Report Template: Disclosure Control and Release Audit",
+      "doi": "10.5281/zenodo.21298890"
+    },
+    {
+      "episode": "daf-06",
+      "number": 209,
+      "minutes": 3,
+      "citation_key": "Friedman2026DigiPPPiPDigitalPartnerPen209",
+      "title": "DigiPPPiP: Digital Partner Pen Play in Parallel",
+      "doi": "10.5281/zenodo.21815704"
+    },
+    {
+      "episode": "daf-06",
+      "number": 215,
+      "minutes": 3,
+      "citation_key": "Friedman2026ForensicAuditMillenniumLeanClay215",
+      "title": "Forensic Audit of the MillenniumLean Clay-Proof Package (AIX Global)",
+      "doi": "10.5281/zenodo.22243472"
+    },
+    {
+      "episode": "daf-06",
+      "number": 194,
+      "minutes": 3,
+      "citation_key": "Friedman2026PriorCognitiveArt194",
+      "title": "Prior Cognitive Art",
+      "doi": "10.5281/zenodo.21316510"
+    },
+    {
+      "episode": "daf-06",
+      "number": 224,
+      "minutes": 12,
+      "citation_key": "Friedman2026CoordinatingFieldCaseEcosystem224",
+      "title": "Coordinating the Field: The Case for Ecosystem-Level Technology Roadmapping and Community Working Groups in Active Inference",
+      "doi": "10.5281/zenodo.23066903"
+    },
+    {
+      "episode": "daf-07",
+      "number": 200,
+      "minutes": 3,
+      "citation_key": "Friedman2026WitnessRegisterCoRegistration200",
+      "title": "The Witness Register: Co-Registration Without Aggregation",
+      "doi": "10.5281/zenodo.24069487"
+    },
+    {
+      "episode": "daf-07",
+      "number": 201,
+      "minutes": 3,
+      "citation_key": "Friedman2026LineSetHoldingInstruments201",
+      "title": "The Line Set: Holding Instruments Apart",
+      "doi": "10.5281/zenodo.24069474"
+    },
+    {
+      "episode": "daf-07",
+      "number": 202,
+      "minutes": 3,
+      "citation_key": "Friedman2026WhiteLineTypedLedger202",
+      "title": "White Line: A Typed Ledger for the Edge of the Claim",
+      "doi": "10.5281/zenodo.24069433"
+    },
+    {
+      "episode": "daf-07",
+      "number": 203,
+      "minutes": 3,
+      "citation_key": "Friedman2026PersonalRedLinesDevelopment203",
+      "title": "Personal Red Lines for Development",
+      "doi": "10.5281/zenodo.24069255"
+    },
+    {
+      "episode": "daf-07",
+      "number": 204,
+      "minutes": 3,
+      "citation_key": "Friedman2026GoldenLineTowardWhat204",
+      "title": "Golden Line: Toward What Matters",
+      "doi": "10.5281/zenodo.24069423"
+    },
+    {
+      "episode": "daf-07",
+      "number": 205,
+      "minutes": 3,
+      "citation_key": "Friedman2026BlackLineStrongWork205",
+      "title": "Black Line: Strong Work in Public",
+      "doi": "10.5281/zenodo.24069414"
+    },
+    {
+      "episode": "daf-07",
+      "number": 220,
+      "minutes": 12,
+      "citation_key": "Friedman2026GreenLineCapacityUnder220",
+      "title": "Green Line: a capacity-under-development instrument",
+      "doi": "10.5281/zenodo.24069456"
+    },
+    {
+      "episode": "daf-07",
+      "number": 221,
+      "minutes": 3,
+      "citation_key": "Friedman2026BlueLineStewardshipInstrument221",
+      "title": "The Blue Line: A Stewardship Instrument for Maintained Commitments",
+      "doi": "10.5281/zenodo.24069450"
+    },
+    {
+      "episode": "daf-07",
+      "number": 222,
+      "minutes": 3,
+      "citation_key": "Friedman2026VioletLineConsentLedger222",
+      "title": "The Violet Line: A Consent Ledger of Affected Parties",
+      "doi": "10.5281/zenodo.22833487"
+    },
+    {
+      "episode": "daf-07",
+      "number": 223,
+      "minutes": 3,
+      "citation_key": "Friedman2026SilverLineMemorySuccession223",
+      "title": "The Silver Line: A Memory-and-Succession Instrument",
+      "doi": "10.5281/zenodo.24069438"
+    },
+    {
+      "episode": "daf-07",
+      "number": 255,
+      "minutes": 3,
+      "citation_key": "Friedman2026ReadingDeclaredResourceUse255",
+      "title": "Reading Declared Resource Use and Commitments with Copper Line",
+      "doi": "10.5281/zenodo.25069690"
+    },
+    {
+      "episode": "daf-07",
+      "number": 256,
+      "minutes": 3,
+      "citation_key": "Friedman2026IronLineComparingRecorded256",
+      "title": "The Iron Line: Comparing Recorded Recovery Exercises with Declared Targets",
+      "doi": "10.5281/zenodo.25069692"
+    },
+    {
+      "episode": "daf-07",
+      "number": 259,
+      "minutes": 3,
+      "citation_key": "Friedman2026AgenticEnergyInformationLedger259",
+      "title": "An Agentic Energy and Information Ledger",
+      "doi": "10.5281/zenodo.25024885"
+    },
+    {
+      "episode": "daf-07",
+      "number": 190,
+      "minutes": 12,
+      "citation_key": "Friedman2026PoolsRulesToolsTemplate190",
+      "title": "Pools, Rules, and Tools: A Template-Integrated Resource Architecture",
+      "doi": "10.5281/zenodo.21298888"
+    },
+    {
+      "episode": "daf-08",
+      "number": 2,
+      "minutes": 3,
+      "citation_key": "Friedman2026ActiveInferenceJournal500002",
+      "title": "Active Inference Journal — 500+ videos on Active Inference with transcripts",
+      "doi": ""
+    },
+    {
+      "episode": "daf-08",
+      "number": 6,
+      "minutes": 3,
+      "citation_key": "Friedman2026PersonalYouTube200Livestreams006",
+      "title": "Personal YouTube — 200+ livestreams: drawings, Synergetics, paper discussions",
+      "doi": ""
+    },
+    {
+      "episode": "daf-08",
+      "number": 150,
+      "minutes": 3,
+      "citation_key": "Friedman2026MusicNeverStoppedGrateful150",
+      "title": "The Music Never Stopped: A Grateful Data Compendium with a Category-Theoretic Interpretation",
+      "doi": "10.5281/zenodo.20482025"
+    },
+    {
+      "episode": "daf-08",
+      "number": 153,
+      "minutes": 3,
+      "citation_key": "Friedman2026TriplicateDataDrivenLarge153",
+      "title": "The Triplicate: A Data-Driven Large-Format Newspaper Layout Engine",
+      "doi": "10.5281/zenodo.20533675"
+    },
+    {
+      "episode": "daf-08",
+      "number": 165,
+      "minutes": 3,
+      "citation_key": "Friedman2026ITraceVerificationFirstWebcam165",
+      "title": "iTrace: verification-first webcam eye-movement analysis (corrected manuscript)",
+      "doi": "10.5281/zenodo.20614908"
+    },
+    {
+      "episode": "daf-08",
+      "number": 166,
+      "minutes": 3,
+      "citation_key": "Friedman2026DemoCreateDeclarativeAudioVisual166",
+      "title": "DemoCreate: Declarative Audio-Visual Demo Generation for Software",
+      "doi": "10.5281/zenodo.20693216"
+    },
+    {
+      "episode": "daf-08",
+      "number": 198,
+      "minutes": 12,
+      "citation_key": "Friedman2026SynthOBSFractiSynthGoldenRatio198",
+      "title": "SynthOBS & FractiSynth: A Golden-Ratio OBS Broadcast Console and Native Transducer",
+      "doi": "10.5281/zenodo.21418782"
+    },
+    {
+      "episode": "daf-08",
+      "number": 167,
+      "minutes": 3,
+      "citation_key": "Friedman2026ENTOENcryptedTypedOmnitrack167",
+      "title": "ENTO: an ENcrypted, Typed, Omnitrack container format for multimodal research data",
+      "doi": "10.5281/zenodo.20396328"
+    },
+    {
+      "episode": "daf-08",
+      "number": 184,
+      "minutes": 3,
+      "citation_key": "Friedman2026ShapeBetweenFullPage184",
+      "title": "The Shape Between: A Full-Page Illustrated Storybook Template",
+      "doi": "10.5281/zenodo.21176000"
+    },
+    {
+      "episode": "daf-08",
+      "number": 186,
+      "minutes": 3,
+      "citation_key": "Friedman2026TemplatePitchDeckReproducible186",
+      "title": "template_pitch_deck: Reproducible, Validated Pitch-Deck Generation",
+      "doi": "10.5281/zenodo.21281509"
+    },
+    {
+      "episode": "daf-08",
+      "number": 237,
+      "minutes": 3,
+      "citation_key": "Friedman20262026ActiveInferenceSymposium237",
+      "title": "2026 Active Inference Symposium — Presenter Program",
+      "doi": "10.5281/zenodo.23986504"
+    },
+    {
+      "episode": "daf-08",
+      "number": 239,
+      "minutes": 3,
+      "citation_key": "Friedman2026CrossTalkPage239",
+      "title": "CrossTalk on the Page",
+      "doi": "10.5281/zenodo.24297223"
+    },
+    {
+      "episode": "daf-08",
+      "number": 254,
+      "minutes": 3,
+      "citation_key": "Friedman2026LocalFirstVisualArchive254",
+      "title": "A Local-First Visual Archive of Pen-and-Ink Science Art: Metadata, High-Resolution Renditions, and On-Device Embedding Analysis",
+      "doi": "10.5281/zenodo.25024929"
+    },
+    {
+      "episode": "daf-08",
+      "number": 212,
+      "minutes": 12,
+      "citation_key": "Friedman2026DocxplusIntelligentDocumentContainer212",
+      "title": "docxplus — the Intelligent Document Container",
+      "doi": "10.5281/zenodo.21983948"
+    },
+    {
+      "episode": "daf-09",
+      "number": 197,
+      "minutes": 3,
+      "citation_key": "Friedman2026DuckRabbitTypedMultimodalIllusion197",
+      "title": "DuckRabbit: Typed Multimodal Illusion Generator",
+      "doi": "10.5281/zenodo.21419693"
+    },
+    {
+      "episode": "daf-09",
+      "number": 240,
+      "minutes": 3,
+      "citation_key": "Friedman2026PyCIProExactGeometry240",
+      "title": "py-CIPro: Exact geometry of complete-intersection Calabi–Yau threefolds",
+      "doi": "10.5281/zenodo.24352379"
+    },
+    {
+      "episode": "daf-09",
+      "number": 246,
+      "minutes": 3,
+      "citation_key": "Friedman2026RenderingH3CellsMercator246",
+      "title": "Rendering H3 Cells on Mercator and Dymaxion Maps",
+      "doi": "10.5281/zenodo.24796566"
+    },
+    {
+      "episode": "daf-09",
+      "number": 236,
+      "minutes": 3,
+      "citation_key": "Friedman2026RikishiReproducibleOperationAnalysis236",
+      "title": "Rikishi: Reproducible operation and analysis of the Suggested Upper Merged Ontology",
+      "doi": "10.5281/zenodo.23987670"
+    },
+    {
+      "episode": "daf-09",
+      "number": 251,
+      "minutes": 3,
+      "citation_key": "Friedman2026SEMWEFTSemanticEmbeddingMaps251",
+      "title": "SEMWEFT: Semantic Embedding Maps With Explicit Fiber Terms",
+      "doi": "10.5281/zenodo.24910333"
+    },
+    {
+      "episode": "daf-09",
+      "number": 117,
+      "minutes": 3,
+      "citation_key": "Friedman2026IntroductionBiologyGenerativeApproach117",
+      "title": "Introduction to Biology: A Generative Approach",
+      "doi": "10.5281/zenodo.20286477"
+    },
+    {
+      "episode": "daf-09",
+      "number": 241,
+      "minutes": 12,
+      "citation_key": "Friedman2026CascadianSynergeticsSynergeticGeometry241",
+      "title": "Cascadian Synergetics: Synergetic Geometry, Shown and Checked, in Two Browser Games",
+      "doi": "10.5281/zenodo.24508082"
+    },
+    {
+      "episode": "daf-09",
+      "number": 122,
+      "minutes": 3,
+      "citation_key": "Friedman2026EditorialQualityAtScale122",
+      "title": "Editorial Quality at Scale: A Reproducible Prose-Review Pipeline",
+      "doi": "10.5281/zenodo.20417104"
+    },
+    {
+      "episode": "daf-09",
+      "number": 172,
+      "minutes": 3,
+      "citation_key": "Friedman2026TemplateMadlibDeterministicToken172",
+      "title": "Template Madlib: Deterministic Token Injection for Conditional IMRAD Manuscripts",
+      "doi": "10.5281/zenodo.20786638"
+    },
+    {
+      "episode": "daf-09",
+      "number": 248,
+      "minutes": 3,
+      "citation_key": "Friedman2026PortableRecordReferencesCallSigner248",
+      "title": "Portable Record References with CallSigner",
+      "doi": "10.5281/zenodo.24908939"
+    },
+    {
+      "episode": "daf-09",
+      "number": 262,
+      "minutes": 3,
+      "citation_key": "Friedman2026LeanScriptureFiveLayer262",
+      "title": "Lean Scripture: A Five-Layer, Axiom-Audited Lean 4 Formalization of Scriptural and Philosophical-Logical Traditions",
+      "doi": "10.5281/zenodo.25168404"
+    },
+    {
+      "episode": "daf-09",
+      "number": 244,
+      "minutes": 3,
+      "citation_key": "Friedman2026FrontierStudio244",
+      "title": "Frontier Studio",
+      "doi": "10.5281/zenodo.24690125"
+    },
+    {
+      "episode": "daf-09",
+      "number": 245,
+      "minutes": 3,
+      "citation_key": "Friedman2026FrontierHandbook245",
+      "title": "The Frontier Handbook",
+      "doi": "10.5281/zenodo.24690127"
+    },
+    {
+      "episode": "daf-09",
+      "number": 252,
+      "minutes": 12,
+      "citation_key": "Friedman2026FieldShifterDirectedResearchTransfer252",
+      "title": "FieldShifter: Directed research transfer across 31 fields",
+      "doi": "10.5281/zenodo.24878254"
+    }
+  ]
+}
