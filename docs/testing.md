@@ -1,0 +1,40 @@
+# Offline audit and reproducible tests
+
+This audit exercises the local state machine, user interface, parsers and package using synthetic data. It does not use OBS credentials, enumerate real shows, contact a streaming destination or test audience delivery. A passing run establishes the expectations in these tests. It cannot prove that every possible race, input or renderer is covered.
+
+## Reproduce the checks
+
+Use the [contributor environment](../CONTRIBUTING.md) with Node and the project Python dependencies available. Run the following from the checkout.
+
+```sh
+bash scripts/gate.sh
+PYTHONPATH=src python -B scripts/probe_protocol.py
+uv build
+```
+
+The gate runs the Python and Node suites, a CLI help check and JavaScript syntax checks. The probe prints the eight command traces used in the manuscript. The browser test is separate. Run [the wheel check](../CONTRIBUTING.md#browser-verification) with Chromium and Playwright. It launches a temporary simulated desk on loopback. Tests do not need a real OBS profile.
+
+## Generated cases
+
+| Family | Reproducible sample | Invariant |
+| --- | --- | --- |
+| [Commands and source geometry](../tests/test_command_properties.py) | Seeds starting at `0x4ca57`. 2,048 rectangles, 1,280 output commands, 256 fades and 512 meter samples | Invalid edits stop before writing. Allowed actions respect the current show and mode. One malformed channel leaves other readings usable. |
+| [Bundle parity](../tests/test_bundle_properties.py) | 1,039 byte cases, 221,184 Unicode comparisons and 128 binding pairs with 256 mutations | Python and the browser module agree on the tested labels and file inputs. A changed digest or row count invalidates a binding. |
+| [Portable schedules](../tests/bundle-properties.mjs) | 512 schedules and 1,024 log entries | Rebinding retains the schedule. A portable plan omits machine identifiers. Notes stay out of chapters. |
+| [Logbook](../tests/logbook.mjs) | 4,096 timestamp round trips, 4,096 clock steps and 1,024 mixed logs | Corrections preserve original marks. Pauses exclude elapsed time. Invalid or duplicate chapters are refused. |
+| [Desk state](../tests/panels.mjs) | All 84 panel permutations with visibility and health settings, 2,048 malformed layouts and 2,048 restored schedules | Only presentation choices travel in a layout. The next pending item follows the agenda and wraps correctly. |
+| [Installed browser](../scripts/check_browser.py) | Seed `0x4ca57`, 256 randomized rundown operations plus scripted interactions | The selected row and completion counts match the model after each event. Local tools issue no OBS action. |
+
+These counts refer to different kinds of observations. A character comparison is much smaller than a complete browser interaction. Preserve the original seed and add a focused regression when a counterexample is found.
+
+## Failure cases worth repeating
+
+- **Unreadable results.** Supply a nonfinite meter reading or return an unencodable state after a successful take. The bridge reports an unavailable reading or an unconfirmed command. A rejected readback issues no new ticket. Check Program before deciding what to do next.
+- **Slow scene and state reads.** Age a pending Preview across a newer state read. Cut stays disabled until a fresh image arrives. Both main images have freshness checks. A scene guard cannot detect a changed slide in the same window.
+- **Interrupted launch.** Start a local timer before the launch plan arrives. The delayed response leaves the timer alone. Dismiss the binding dialog, reload and resume from Bundles.
+- **Transition changes.** Change duration during selection or switch collections during cleanup. The bridge rechecks the selected transition and show before restoring settings. OBS can still change after a check.
+- **Incomplete sources.** A missing dimension disables crop while the rest of the desk remains usable. A late output start in Test blocks the pending edit.
+- **Storage failure.** Corrupt a saved plan or deny storage in a disposable browser context. The desk must still open, show the warning when storage is unavailable and permit in-memory marks.
+- **Interrupted commands.** The [failure experiment](manuscript/03_experiment.md) demonstrates why identical error codes can accompany different Program states. The browser never automatically repeats an uncertain command.
+
+For a hardware check, use a dedicated collection and [the offline Test procedure](operations.md). Record the OBS version, source type, browser, mode and observed result separately. Exclude actual meeting screenshots, private logs, launch keys and device bindings from reports.

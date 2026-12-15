@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "fourcast"
-version = "0.2.0"
+version = "0.3.0"
 description = "A local-first workspace for rehearsing and operating OBS shows"
 readme = "README.md"
 requires-python = ">=3.11"

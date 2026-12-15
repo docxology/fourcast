@@ -27,15 +27,19 @@ A panel should have a clear owner, an accessible name, a disconnected state and 
 
 A production can keep its own launcher, real agendas, device choices, artwork, collection exports and integrations in a separate deployment. Install a reviewed revision of FourCast as a dependency. Import a local plan and bind it to the current collection at show time. The public example plans work independently of any deployment.
 
+## Workspace state
+
+The tab store in `session.js` falls back to memory on storage failure. `panels.mjs` validates layouts, queue data and restored selections. `tools.js` manages operator checks, questions and local navigation. `logbook.mjs` handles clock arithmetic and export validation. These local features never issue an OBS action. The optional YouTube links open externally on request.
+
 ## Roadmap
 
 | Next capability | First useful increment | Acceptance check |
 | --- | --- | --- |
-| Custom layouts | Save a choice and order of panels per show. | Import a layout on a second machine without device identifiers. The operator can always see Program and output state. |
-| Show preparation | Extend the preflight report with a reusable checklist and source-specific checks. | An incomplete checklist remains actionable with no OBS writes. |
-| Audience questions | Offer an optional, read-only YouTube live chat adapter and a local question queue. | Disconnecting chat leaves controls responsive. No message can execute a command or appear on Program automatically. |
+| Custom layouts | Add named variations to the existing presets and portable layouts. | Import a layout on a second machine without device identifiers. The operator can always see Program and output state. |
+| Show preparation | Extend the operator checklist with source-specific observations. | An incomplete checklist remains actionable with no OBS writes. |
+| Audience questions | Explore an optional read-only chat adapter for the existing manual queue. | Disconnecting chat leaves controls responsive. No message can execute a command or appear on Program automatically. |
 | Annual reviews | Import a bibliography and group works into short reviews and deep dives. | Check duplicates, unresolved identifiers and total time before replacing a plan. Keep citations with the export. |
-| Post-show handoff | Align chapters to recording time, including pauses, and export an edit list. | The operator can correct offsets and exclude private notes before sharing. |
+| Post-show handoff | Extend manual timestamp corrections and constant offsets to multiple edit intervals. | The operator can correct offsets and exclude private notes before sharing. |
 | Collaboration | Design a limited, read-only companion view with separate authorization. | A viewer receives only approved fields and can never send operator commands. |
 
-These are design targets. Version 0.2 runs locally for one operator. It includes the bundled rehearsal, OBS controls, editable agenda, timer and exports described in the [operator guide](operations.md).
+These are design targets. Version 0.3 runs locally for one operator. It includes the bundled rehearsal, OBS controls, editable agenda, timer and exports described in the [operator guide](operations.md).

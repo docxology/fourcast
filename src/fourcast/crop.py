@@ -36,12 +36,15 @@ class CropPlan(TypedDict):
 
 def validate_rect(rect: Sequence[int]) -> None:
     """Reject non-integer rectangle coordinates before they can reach OBS."""
-    if any(not isinstance(value, int) or isinstance(value, bool) for value in rect):
+    if (not isinstance(rect, Sequence) or isinstance(rect, (str, bytes, bytearray))
+            or len(rect) != 4 or any(type(value) is not int for value in rect)):
         raise ValueError("Crop rectangle must use integer source pixels")
 
 
 def crop_for_rect(width: int, height: int, rect: Sequence[int]) -> dict[str, int]:
     """Convert a half-open source-pixel rectangle to OBS crop values."""
+    if type(width) is not int or type(height) is not int or width <= 0 or height <= 0:
+        raise ValueError("Source dimensions must be positive integers")
     validate_rect(rect)
     x0, y0, x1, y1 = rect
     if not (0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height):
@@ -104,7 +107,7 @@ def build_crop_plan(state: PreviewState, item_id: int, rect: Sequence[int]) -> C
     }
 
 
-def preview_crop(obs, scene, item_id, rect, *, scene_uuid, expected_stamp, apply=False):
+def preview_crop(obs, scene, item_id, rect, *, scene_uuid, expected_stamp, apply=False, before_write=None):
     validate_rect(rect)
     original = snapshot(obs, scene, item_id, scene_uuid)
     if original["stamp"] != expected_stamp:
@@ -115,6 +118,9 @@ def preview_crop(obs, scene, item_id, rect, *, scene_uuid, expected_stamp, apply
     if snapshot(obs, scene, item_id, scene_uuid) != original:
         raise RuntimeError("Program, Preview or item state changed while planning the crop")
     crop = result["crop"]
+    # A profile or output can change while the geometry snapshots are being read.
+    if before_write is not None:
+        before_write()
     obs.call("SetSceneItemTransform", **original["address"], sceneItemId=item_id, sceneItemTransform=crop)
     current = snapshot(obs, scene, item_id, scene_uuid)
     identity_fields = ("address", "source", "source_uuid", "source_pixels")

@@ -32,14 +32,24 @@ export async function editCrop(item, {state, $, el, dialog, close, button, reque
   });
   const values = () => inputs.map(n => n.valueAsNumber);
   const line = el("div","","line");
+  const size=el("output","","cropStats");
   const apply = button("Apply to Preview",() => {
     close();
     act("crop",{...ref,rect:values()},guard);
   },"primary");
-  line.append(button("Original",() => update(item.rect)),button("Full frame",() => update([0,0,w,h])),apply);
+  const fit=ratio=>{
+    const width=Math.min(w,Math.max(1,Math.round(h*ratio)));
+    const height=Math.min(h,Math.max(1,Math.round(w/ratio)));
+    const x=Math.floor((w-width)/2), y=Math.floor((h-height)/2);
+    update([x,y,x+width,y+height]);
+  };
+  line.append(button("Center 16∶9",()=>fit(16/9)),button("Square",()=>fit(1)),
+    button("Original",() => update(item.rect)),button("Full frame",() => update([0,0,w,h])),apply);
   function draw() {
     const [x,y,r,b] = values();
     box.hidden = apply.disabled = !(values().every(Number.isInteger) && 0 <= x && x < r && r <= w && 0 <= y && y < b && b <= h);
+    size.textContent=apply.disabled?"Enter a nonempty rectangle inside the source.":
+      (r-x)+" × "+(b-y)+" px kept · "+Math.round((r-x)*(b-y)/(w*h)*100)+"% of source";
     Object.assign(box.style,{left:x/w*100+"%", top:y/h*100+"%", width:(r-x)/w*100+"%",height:(b-y)/h*100+"%"});
   }
   function update(rect) {
@@ -64,6 +74,6 @@ export async function editCrop(item, {state, $, el, dialog, close, button, reque
   };
   area.onlostpointercapture = () => start = null;
   body.replaceChildren(el("p","Drag to keep a region, or enter edge coordinates in " + w + " × " + h +
-    " source pixels. Position and bounds stay unchanged."),area,coords,line);
+    " source pixels. Position and bounds stay unchanged."),area,coords,size,line);
   draw();
 }

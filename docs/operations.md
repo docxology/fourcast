@@ -22,11 +22,13 @@ Choose a separate OBS scene collection with known test images, an idle destinati
 
 Open **Preflight** for a read-only snapshot. Check the session, unresolved scene IDs, active outputs, queue and mixer tracks. Compare the selected agenda row with the actual picture in Preview. A repeated scene can represent multiple topics. Press **Cue** only when ready to change Preview. See the [one-page run sheet](run-sheet.md) for the full drill.
 
-Test denies FourCast output commands. Writes are also inhibited if stream or recording status is active, a reconnect is observed, the camera or replay buffer reports active, an additional listed output is active, or the show changes. Replay status can be unavailable. The Studio Mode switch requires four explicit idle readings. Check unknown states and enable Studio Mode in OBS itself if appropriate.
+Test denies FourCast output commands. Writes are also inhibited if stream or recording status is active, a reconnect is observed, the camera or replay buffer reports active, an additional listed output is active, or the show changes. Replay status can be unavailable. The Studio Mode switch requires four explicit idle readings, no reconnection and no additional active output reported by OBS. Check unknown states and enable Studio Mode in OBS itself if appropriate.
 
 An external controller can start an output between checks. If this happens, inspect Program, the output and the current transition. Test may leave a temporary transition in place to avoid further writes. The bridge never stops an output automatically.
 
 ## Prepare and take
+
+Use the [desk guide](desk.md) for panel layouts, shortcuts, preflight checks and the Q&A queue. Automatic monitor images expire after 5.5 seconds measured from request start. With automatic images enabled, the desk waits for a fresh Preview before taking. State older than 4.5 seconds inhibits writes. Delays, disconnected state or another controller can invalidate a decision earlier.
 
 1. Enable Studio Mode in OBS. The dashboard can change it only when all four output states are known and inactive. Some hosts report replay status as unavailable.
 2. Select a scene to cue it. Green indicates Preview. Red indicates Program, even if streaming is offline. Press **/** to search. Enable optional keys 1-9 under the gear to cue by current order. No number key triggers a take.
@@ -38,7 +40,7 @@ An external controller can start an output between checks. If this happens, insp
 
 Use a Preview scene separate from Program. A scene nested on Program is also protected. The eye controls item visibility, which can affect sound if the same item carries audio. Inspect the raw source before changing a crop. Use a visible, unlocked item with positive source dimensions.
 
-Drag to keep an area or enter the left, top, right and bottom **edge coordinates** in native source pixels. The right and bottom are exclusive. On a 1920 × 1080 source, the rectangle 100, 50, 1820, 1030 removes 100 pixels per side and 50 at top and bottom. Save previous values if you may want to restore them. **Original** restores the editor's opening values while it is open. **Full frame** clears the crop on application.
+Drag to keep an area or enter the left, top, right and bottom **edge coordinates** in native source pixels. The right and bottom are exclusive. On a 1920 × 1080 source, the rectangle 100, 50, 1820, 1030 removes 100 pixels per side and 50 at top and bottom. Save previous values if you may want to restore them. **Original** restores the editor's opening values while it is open. **Full frame** clears the crop on application. **Square** and **Center 16∶9** propose centered crops in native pixels. Review the retained size and area before applying.
 
 Applying writes just the four crop fields and verifies readback. Set position and aspect-preserving fit in OBS. Reinspect all edges after a screen share or layout change. A different picture can have exactly the same dimensions. Reselect an empty or stale meeting window through the native source picker.
 

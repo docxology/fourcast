@@ -1,4 +1,7 @@
 const paths = {
+  chat: "M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4v-4a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2zM7 8h10M7 12h6",
+  command: "M9 9V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z",
+  pulse: "M2 12h4l3-8 5 16 3-8h5",
   lock: "M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3",
   edit: "m4 16 13-13 4 4L8 20l-5 1zM14 6l4 4",
   later: "M3 6h18v15H3zM7 3v6M17 3v6M3 11h18",

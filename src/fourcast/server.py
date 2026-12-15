@@ -14,7 +14,8 @@ ASSETS = {
     "/desk.css": ("desk.css", "text/css"),
     "/mark.svg": ("mark.svg", "image/svg+xml"),
     **{"/" + name: (name, "text/javascript") for name in
-       ("desk.js", "icons.js", "rundown.js", "crop.js", "mixer.js", "workspace.js", "bundles.mjs")},
+       ("desk.js", "icons.js", "rundown.js", "crop.js", "mixer.js", "workspace.js", "bundles.mjs",
+        "session.js", "panels.mjs", "logbook.mjs", "tools.js")},
     **{f"/examples/{name}.json": (f"examples/{name}.json", "application/json")
        for name in ("interview", "roundtable", "review")},
 }
@@ -48,7 +49,11 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def reply(self, status, body, mime="application/json"):
-        data = body if isinstance(body, bytes) else json.dumps(body, allow_nan=False).encode()
+        try:
+            data = body if isinstance(body, bytes) else json.dumps(body, allow_nan=False).encode()
+        except (ValueError, TypeError, RecursionError, OverflowError):
+            # A malformed reading must not close the connection without a response.
+            status, data = 503, b'{"error":"Reading unavailable. Check OBS."}'
         self.send_response(status)
         self.send_header("Content-Type", mime)
         self.send_header("Content-Length", str(len(data)))
@@ -101,13 +106,16 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/snapshot":
                 result = console.snapshot(data)
             else:
+                advisory = None
                 if self.path == "/action":
                     issued = self.server.tickets.pop(data.get("ticket"), None)
                     if not issued or issued[0] != data.get("guard") or time.monotonic() - issued[1] > 5:
                         raise Refused("Command expired. Check the desk and try again.")
                     self.server.tickets.clear()
-                    console.dispatch(data)
+                    advisory = console.dispatch(data)
                 result = console.state()
+                if advisory:
+                    result["advisory"] = advisory
                 result["hasLaunch"] = bool(self.server.launch)
                 now = time.monotonic()
                 tickets = self.server.tickets
@@ -115,7 +123,17 @@ class Handler(BaseHTTPRequestHandler):
                     if now - at > 5 or guard != result["guard"] or len(tickets) >= 24:
                         del tickets[key]
                 result["ticket"] = secrets.token_urlsafe(20)
+                # Serialize before admitting the next ticket. A failed readback
+                # cannot establish that an action failed or is safe to repeat.
+                try:
+                    encoded = json.dumps(result, allow_nan=False).encode()
+                except (TypeError, ValueError, RecursionError, OverflowError):
+                    tickets.clear()
+                    message = ("Command unconfirmed. Check OBS before retrying."
+                               if self.path == "/action" else "Reading unavailable. Check OBS.")
+                    return self.reply(503, {"error": message})
                 tickets[result["ticket"]] = (result["guard"], now)
+                result = encoded
         except Refused as exc:
             return self.reply(409, {"error": str(exc)})
         except (TypeError, KeyError, AttributeError, IndexError, ValueError):

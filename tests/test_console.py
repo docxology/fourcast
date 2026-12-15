@@ -403,7 +403,7 @@ class LocalHTTPChecks(unittest.TestCase):
 
     def test_each_ticket_authorizes_at_most_one_dispatch(self):
         command = self.command("take", style="cut")
-        with patch.object(self.desk, "dispatch") as dispatch:
+        with patch.object(self.desk, "dispatch", wraps=self.desk.dispatch) as dispatch:
             self.request("/action", 200, body=json.dumps(command))
             self.request("/action", 409, body=json.dumps(command))
             dispatch.assert_called_once()
@@ -428,6 +428,28 @@ class LocalHTTPChecks(unittest.TestCase):
         self.assertIn(b"unconfirmed", data)
         self.assertNotIn(b"private-source-detail", data)
         self.assertEqual(self.desk.link.program, "Holding")
+
+    def test_unencodable_readback_cannot_issue_a_ticket_or_repeat_a_take(self):
+        command = self.command("take", style="cut")
+        original = self.desk.state
+
+        def invalid_readback():
+            return {**original(), "fault": float("nan")}
+
+        with patch.object(self.desk, "state", side_effect=invalid_readback):
+            data = self.request("/action", 503, body=json.dumps(command))
+            self.assertIn(b"unconfirmed", data)
+            self.assertNotIn(b"fault", data)
+            self.assertFalse(self.server.tickets)
+            self.request("/state", 503)
+        self.request("/action", 409, body=json.dumps(command))
+        self.assertEqual(self.desk.link.program, "Holding")
+        self.assertIn("ticket", json.loads(self.request("/state", 200)))
+
+    def test_unencodable_meter_reading_recovers(self):
+        with patch.object(self.desk.link, "meters", return_value={"mic": float("inf")}):
+            self.request("/meters", 503)
+        self.request("/meters", 200)
 
     def test_busy_command_is_discarded_and_never_replayed(self):
         state = self.desk.state()

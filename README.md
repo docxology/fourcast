@@ -34,6 +34,18 @@ A local bridge opens a tab in your default browser. Keep the terminal open. The 
 3. Start the local clock, mark a chapter and add a note. Export the log or chapter text.
 4. Press Control-C in the launcher terminal to close the bridge. Closing a browser tab alone leaves the bridge running.
 
+## Customize the desk
+
+Press **⌘ K** or **Ctrl K** to search the local tools. Use **Desk settings** for Studio, Interview or Presentation layouts. Reorder or hide modules, then export a layout to reuse on another computer.
+
+- **Preflight** combines observed show state with your own resettable checks.
+- **Rundown** shows whether the selected scene is queued, current or still waiting. Timers and progress survive a same-tab reload when storage is available.
+- **Q&A** holds a private question queue with pin, answer, reopen and export controls. You can open YouTube separately and copy a question into the queue.
+- **Log** supports pause and resume, search, edits, removal undo and a recording offset preview. Only chapter entries go into chapter text.
+- **Action history** distinguishes accepted requests from busy, refused or unconfirmed changes. Read native Program before repeating a transition.
+
+See the [desk guide](docs/desk.md) for a walkthrough and the [offline audit](docs/testing.md) for reproducible checks.
+
 ## Connect to OBS
 
 Enable the authenticated OBS WebSocket server and keep the dashboard off captured displays. Begin with Monitor. These commands assume the installed `fourcast` executable. Prefix them with `uv run --locked` in a source checkout.

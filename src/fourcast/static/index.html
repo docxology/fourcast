@@ -17,15 +17,18 @@
     <button class="status" id="stream" data-icon="radio">Stream offline</button>
     <button class="status" id="record" data-icon="record">Record idle</button>
     <button id="studio" role="switch" aria-checked="false">Studio mode<span></span></button>
+    <button id="commands" class="icon" data-icon="command" aria-label="Quick actions" title="Quick actions (Ctrl or ⌘ K)"></button>
     <button id="settings" class="icon" data-icon="settings" aria-label="Desk settings" title="Desk settings"></button>
   </div>
 </header>
 <main>
+  <div id="storageNotice" role="status" hidden>Tab storage unavailable. Save your work before reloading.</div>
   <div id="notice" role="status" hidden></div>
   <section class="workspace" aria-label="Show workspace">
     <button id="bundles" data-icon="layers" disabled>Bundles</button>
     <strong id="showTitle">Untitled show</strong>
-    <button id="checkShow" data-icon="check" disabled>Preflight</button>
+    <button id="activity" data-icon="pulse" aria-label="Action history" title="Recent OBS requests and outcomes"></button>
+    <button id="checkShow" aria-label="Preflight" data-icon="check" disabled>Preflight</button>
     <button id="startClock" disabled title="Start a local show timer without changing OBS">Start clock</button>
     <output id="runTime" hidden aria-label="Run clock" aria-live="off"></output>
     <button id="mark" disabled data-icon="bookmark" title="Mark current segment as a draft chapter">Mark</button>
@@ -57,16 +60,37 @@
     <button class="icon" id="outputs" data-icon="controls" aria-label="Output controls" title="Output controls"></button>
   </div>
   <section id="rundown" class="panel" aria-label="Show rundown">
-    <h2>Rundown
-    <button id="plan" class="icon" data-icon="edit" aria-label="Edit rundown" title="Edit rundown"></button>
+    <h2 class="railHead">
+      <button id="agendaTab" aria-pressed="true" aria-controls="agenda">Rundown</button>
+      <button id="questionsTab" aria-pressed="false" aria-controls="questions" data-icon="chat">Q&amp;A <span id="pendingCount"></span></button>
+      <button id="plan" class="icon" data-icon="edit" aria-label="Edit rundown" title="Edit rundown"></button>
       <span id="total"></span></h2>
     <div id="agenda" aria-label="Select a segment"></div>
+    <section id="questions" aria-label="Audience questions" hidden>
+      <div class="questionHead">
+        <label for="questionText">Audience questions</label>
+        <button id="chatLink">YouTube chat</button>
+      </div>
+      <div class="questionInput">
+        <input type="text" id="questionText" placeholder="Paste or type a question" maxlength="400" aria-label="New question">
+        <button id="addQuestion" class="primary">Add</button>
+      </div>
+      <div class="line filters">
+        <button id="openQuestions" aria-pressed="true">Pending</button>
+        <button id="answeredQuestions" aria-pressed="false">Answered</button>
+        <button id="exportQuestions">Export</button>
+      </div>
+      <button id="previousQueue" hidden>Export previous queue</button>
+      <div id="queue"></div>
+    </section>
     <div class="transport">
+    <div id="segmentState"></div>
     <div class="progress"><span id="summary"></span><button id="report">Progress</button></div>
+    <div id="progressTrack" aria-hidden="true"><i></i><i></i></div>
     <div class="clockFace">
     <select id="segment" hidden aria-label="Current segment"></select>
 
-    <output id="timer">00:00</output>
+    <output id="timer" aria-live="off">00:00</output>
 
     <button id="resetTimer" class="icon" aria-label="Reset timer" title="Reset timer" data-icon="reset"></button>
     </div>
@@ -107,7 +131,7 @@
   </section>
   <footer><span id="identity"></span><span id="extra"></span></footer>
 </main>
-<dialog id="dialog">
+<dialog id="dialog" aria-labelledby="dialogTitle">
   <div class="headline"><h2 id="dialogTitle"></h2><button class="icon" id="close" aria-label="Close" data-icon="close"></button></div>
   <div id="body"></div>
 </dialog>

@@ -20,7 +20,7 @@ Save the original edges and transform before experimenting. Restore them afterwa
 
 ## Follow the voice from input to track
 
-Ask the local speaker to say a short phrase while the remote speaker is quiet. Reverse the roles with a different phrase. Hover over the meter to compare the input peak and post-fader readings. The two bars show left and right post-fader levels. Observe which other channels respond. A moving microphone meter while the guest speaks may indicate acoustic pickup. A second application channel moving in step suggests overlapping capture paths.
+Ask the local speaker to say a short phrase while the remote speaker is quiet. Reverse the roles with a different phrase. Hover over the meter to compare the input peak and post-fader readings. The two bars show left and right post-fader levels. The short gray and red traces follow the input and strongest post-fader peaks respectively. Observe which other channels respond. A moving microphone meter while the guest speaks may indicate acoustic pickup. A second application channel moving in step suggests overlapping capture paths.
 
 If input activity is present but the post-fader peak is low, inspect mute and gain. If both respond, check the track assignments and monitoring route. Shared inputs can affect Program even during a Preview edit. A missing meter sample calls for a fresh observation. Silence during a pause is inconclusive.
 

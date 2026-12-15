@@ -4,6 +4,8 @@ If you are sitting at OBS, start with [the short run sheet](run-sheet.md). Keep 
 
 | What you need | Guide |
 | --- | --- |
+| Arrange the workspace, run Q&A and edit timestamps | [Desk guide](desk.md) |
+| Reproduce property tests and browser interruptions | [Offline audit](testing.md) |
 | Test the dashboard with a real, idle OBS session | [Setup and recovery](operations.md) |
 | Run a timed show or pick up deferred items | [Run sheet](run-sheet.md) |
 | Prepare an agenda with a different card for each work | [Bundles and machine-local bindings](bundles.md) |
