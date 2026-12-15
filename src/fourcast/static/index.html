@@ -23,13 +23,15 @@
 <main>
   <div id="notice" role="status" hidden></div>
   <section class="workspace" aria-label="Show workspace">
-    <button id="bundles" data-icon="bundle" disabled>Bundles</button>
+    <button id="bundles" data-icon="layers" disabled>Bundles</button>
     <strong id="showTitle">Untitled show</strong>
+    <button id="checkShow" data-icon="check" disabled>Preflight</button>
     <button id="startClock" disabled title="Start a local show timer without changing OBS">Start clock</button>
     <output id="runTime" hidden aria-label="Run clock" aria-live="off"></output>
     <button id="mark" disabled data-icon="bookmark" title="Mark current segment as a draft chapter">Mark</button>
     <button id="notes" disabled>Log (0)</button>
   </section>
+  <div class="production">
   <div class="monitors">
     <section class="panel monitor" id="preview">
       <h2><span class="tally"></span>Preview<span class="sceneName">—</span>
@@ -43,7 +45,7 @@
     </section>
   </div>
   <div class="switcher">
-    <span id="framesInfo"></span>
+    <button id="framesInfo" title="Refresh both scene snapshots" aria-label="Refresh snapshots"></button>
     <button id="cut" class="primary">Cut</button>
     <button id="fade">Fade</button>
     <select id="duration" aria-label="Fade duration">
@@ -54,14 +56,30 @@
     <button id="rundownButton" data-icon="list" aria-expanded="false">Rundown</button>
     <button class="icon" id="outputs" data-icon="controls" aria-label="Output controls" title="Output controls"></button>
   </div>
-  <section id="rundown" class="panel" aria-label="Show rundown" hidden>
-    <button id="plan" class="icon" data-icon="list" aria-label="Edit rundown" title="Edit rundown"></button>
-    <select id="segment" aria-label="Current segment"></select>
-    <button id="cueSegment">Cue</button>
+  <section id="rundown" class="panel" aria-label="Show rundown">
+    <h2>Rundown
+    <button id="plan" class="icon" data-icon="edit" aria-label="Edit rundown" title="Edit rundown"></button>
+      <span id="total"></span></h2>
+    <div id="agenda" aria-label="Select a segment"></div>
+    <div class="transport">
+    <div class="progress"><span id="summary"></span><button id="report">Progress</button></div>
+    <div class="clockFace">
+    <select id="segment" hidden aria-label="Current segment"></select>
+
     <output id="timer">00:00</output>
-    <button id="goTimer">Start</button>
+
     <button id="resetTimer" class="icon" aria-label="Reset timer" title="Reset timer" data-icon="reset"></button>
-    <button id="nextSegment">Next</button>
+    </div>
+    <div class="timerButtons">
+      <button id="goTimer">Start</button>
+      <button id="cueSegment">Cue</button>
+      <button id="nextSegment">Next</button>
+    </div>
+    <div class="decisions">
+      <button id="done" data-icon="check">Mark done</button>
+      <button id="defer" data-icon="later">Defer</button>
+    </div>
+    </div>
   </section>
   <div class="modules">
     <section class="panel" id="scenePanel">
@@ -77,6 +95,7 @@
       <h2 data-icon="controls">Audio mixer<button id="routing" class="icon" data-icon="info" aria-label="Audio routing" title="Audio routing"></button></h2>
       <div class="rows" id="mixer"></div>
     </section>
+  </div>
   </div>
   <section class="panel health" id="health" role="button" tabindex="0" aria-label="View output health details">
     <div data-icon="monitor">FPS<strong id="fps">—</strong></div>

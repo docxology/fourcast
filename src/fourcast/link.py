@@ -51,12 +51,17 @@ class Link:
             try:
                 with OBS(self.config) as client:
                     client.send(3, {"eventSubscriptions": METER_EVENTS})
+                    last_event = time.monotonic()
                     while not self.stop.is_set():
                         message = client.receive(0.4)
+                        if time.monotonic() - last_event > 4:
+                            # Recover a stalled subscription without resetting commands.
+                            raise RuntimeError("Meter feed expired")
                         if message and message.get("op") == 5:
                             data = message["d"]
                             if data["eventType"] == "InputVolumeMeters":
-                                self.latest = (time.monotonic(), channel_peaks(data["eventData"]))
+                                last_event = time.monotonic()
+                                self.latest = (last_event, channel_peaks(data["eventData"]))
             except (OSError, RuntimeError, ValueError, ConnectionClosed, KeyError):
                 self.latest = (0, {})
                 self.stop.wait(3)

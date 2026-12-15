@@ -25,3 +25,5 @@ local/
 private/
 recordings/
 captures/
+
+*.fourcast-bindings.json

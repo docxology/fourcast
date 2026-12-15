@@ -33,3 +33,7 @@ The browser check uses a fresh local rehearsal. It loads and rebinds a bundle, t
 - Include keyboard labels and test narrow screens for new controls.
 - Describe what you tested and which real hardware or platform checks remain open.
 - Follow the [security guide](SECURITY.md) for sensitive reports.
+
+## Documentation changes
+
+See the [operator library](docs/README.md) and [manuscript build](docs/manuscript/README.md). When a change affects the guide, build a new native PDF and HTML site. Verify the validation summary and inspect the separate offline reading copy. Keep build receipts and deployment files outside the source distribution.

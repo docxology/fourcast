@@ -1,0 +1,26 @@
+:root{font:17px/1.65 system-ui,sans-serif;color:#212329;background:#fafafa;--line:#dadcdf;--link:#ab2034}
+body{max-width:1160px;margin:0 auto;padding:40px clamp(18px,4vw,56px);display:grid;grid-template-columns:255px minmax(0,1fr);gap:0 54px}
+.skip-link{position:absolute;top:-80px}.skip-link:focus{top:0}
+header,main{grid-column:2;min-width:0}
+header{border-top:5px solid var(--link);padding-top:24px}
+header h1{font-size:clamp(48px,8vw,88px);margin:0;letter-spacing:-.065em}
+header img{width:100%;display:block;margin:34px 0;border-radius:8px}
+.subtitle{font-size:1.36rem;margin:0;line-height:1.35}
+.author{font-size:.9rem}
+nav{position:sticky;top:35px;max-height:88vh;overflow:auto;align-self:start;grid-column:1;grid-row:1/3;font-size:.87rem;border-top:1px solid var(--line);padding-top:17px}
+nav:before{content:"Contents";font-weight:750}
+ul{padding-left:0;list-style:none}nav ul ul{padding-left:16px;font-size:.82rem;margin:8px 0 14px}
+nav li{margin:6px 0}nav>ul>li>a{font-weight:640}
+a{color:var(--link);text-underline-offset:.16em;overflow-wrap:anywhere}
+nav a{text-decoration:none;color:inherit}nav a:hover{text-decoration:underline}
+h1,h2{line-height:1.2;letter-spacing:-.035em;scroll-margin:1em}
+main h1{padding-top:1em;border-top:1px solid var(--line);margin:1.6em 0 .7em;font-size:1.85rem}
+main h2{font-size:1.32rem;margin:1.6em 0 .6em}
+.header-section-number,.toc-section-number{color:var(--link);margin-right:.18em}
+table{width:100%;border-collapse:collapse;font-size:.91rem}
+th,td{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;vertical-align:top}
+code{overflow-wrap:anywhere;font-size:.91em}main li{margin-bottom:.7rem}
+.csl-entry{padding-block:.55rem}main:focus{outline:none}
+@media(prefers-color-scheme:dark){:root{color:#ececee;background:#111214;--line:#434448;--link:#ff7682}}
+@media(max-width:850px){body{display:block;padding-top:20px}nav{position:static;max-height:none}main h1{font-size:1.53rem}table{font-size:.8rem}}
+@media print{body{display:block;padding:0}nav{position:static;max-height:none}header,nav{break-after:page}h1,h2{break-after:avoid}tr{break-inside:avoid}}

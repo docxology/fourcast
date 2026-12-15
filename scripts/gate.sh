@@ -5,7 +5,7 @@ python_bin="${PYTHON:-python3}"
 if [[ -z "${PYTHON:-}" && -x .venv/bin/python ]]; then
   python_bin=.venv/bin/python
 fi
-export PYTHONPATH="$PWD/src"
+export PYTHONPATH="$PWD/src:$PWD"
 "$python_bin" -B -m unittest discover -s tests -v
 "$python_bin" -B -m fourcast --help >/dev/null
 if command -v node >/dev/null; then

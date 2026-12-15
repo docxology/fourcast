@@ -6,6 +6,8 @@ A local streaming workspace for **OBS Studio**. Plan a show, rehearse it in a br
 
 The name plays on *forecast*. The tetrahedron mark nods to William Blake's fourfold vision. Its four faces stand for planning, rehearsal, operation and review.
 
+[Operator library](docs/README.md) · [Run sheet](docs/run-sheet.md) · [Field guide and rendering](docs/manuscript/README.md)
+
 ## Start a rehearsal
 
 Use Python 3.11 or newer. With [uv](https://docs.astral.sh/uv/), run this directly from the repository.
@@ -28,7 +30,7 @@ Standard Python installations can also run `python -m pip install .` in a virtua
 A local bridge opens a tab in your default browser. Keep the terminal open. The default show uses generated artwork, simulated sound levels and in-memory outputs. It works without an OBS installation, a channel account or a streaming destination.
 
 1. Choose **Bundles** and load Guest interview, Roundtable or ReviewStream.
-2. Select a segment and press **Cue**. Check Preview, then try **Cut** or **Fade**.
+2. Select a row in **Rundown** and press **Cue**. Check Preview, then try **Cut** or **Fade**.
 3. Start the local clock, mark a chapter and add a note. Export the log or chapter text.
 4. Press Control-C in the launcher terminal to close the bridge. Closing a browser tab alone leaves the bridge running.
 
@@ -40,10 +42,23 @@ Enable the authenticated OBS WebSocket server and keep the dashboard off capture
 | --- | --- |
 | `fourcast` | Rehearse with synthetic scenes and a simulated mixer. |
 | `fourcast --mode monitor` | Read OBS and work on a local agenda. OBS mutations are refused. |
+| `fourcast --mode test` | Operate an idle OBS session. Output commands stay locked. Detected output activity inhibits further writes. |
 | `fourcast --mode control` | Control real scenes, Preview items and shared audio. Output commands are locked. |
 | `fourcast --mode control --outputs` | Also allow individual confirmed output operations including streaming. |
 
 **Control changes real OBS.** A take changes Program. Mute and gain affect every use of that input. The images are periodic scene snapshots. Check the native Program pane and actual delivery independently. Stopping FourCast leaves OBS outputs alone.
+
+## Run a prepared show
+
+Open a dedicated collection with idle outputs. Launch with an agenda and choose its scene bindings in the browser.
+
+```sh
+fourcast --mode test --bundle show.fourcast.json
+```
+
+Open **Preflight** to check the session and cue list. Each row in **Rundown** shows its planned start and duration. **Next** advances the agenda. Only **Cue** sends that segment to Preview. Confirm the picture, then take. Mark items done or deferred and export a progress file. For future sessions, [save a local binding](docs/bundles.md#prepare-a-pair) with the exported plan.
+
+**Test mode changes real scenes and shared inputs.** FourCast cannot disable native OBS controls, hotkeys or other clients.
 
 ## Explore
 

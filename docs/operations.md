@@ -16,13 +16,23 @@ Supply `--config PATH` for a custom installation. The file must be a UTF-8 JSON 
 
 Compare the footer's profile and collection against native OBS. Verify the canvas, destinations, track assignments, devices and captured displays before controlling a show. Use one operator and one controlling bridge. Relaunch to change mode.
 
+## Test a real show offline
+
+Choose a separate OBS scene collection with known test images, an idle destination and no captured operator windows. Confirm all output states in OBS before starting. Use `fourcast --mode test` or pass [a prepared bundle and local bindings](bundles.md#launch-directly-into-a-show). The mode label should read **Offline test**.
+
+Open **Preflight** for a read-only snapshot. Check the session, unresolved scene IDs, active outputs, queue and mixer tracks. Compare the selected agenda row with the actual picture in Preview. A repeated scene can represent multiple topics. Press **Cue** only when ready to change Preview. See the [one-page run sheet](run-sheet.md) for the full drill.
+
+Test denies FourCast output commands. Writes are also inhibited if stream or recording status is active, a reconnect is observed, the camera or replay buffer reports active, an additional listed output is active, or the show changes. Replay status can be unavailable. The Studio Mode switch requires four explicit idle readings. Check unknown states and enable Studio Mode in OBS itself if appropriate.
+
+An external controller can start an output between checks. If this happens, inspect Program, the output and the current transition. Test may leave a temporary transition in place to avoid further writes. The bridge never stops an output automatically.
+
 ## Prepare and take
 
 1. Enable Studio Mode in OBS. The dashboard can change it only when all four output states are known and inactive. Some hosts report replay status as unavailable.
 2. Select a scene to cue it. Green indicates Preview. Red indicates Program, even if streaming is offline. Press **/** to search. Enable optional keys 1-9 under the gear to cue by current order. No number key triggers a take.
-3. Check the native Preview. The browser requests scene snapshots roughly every two seconds. A saved scene and the copy held by Studio Mode can look different. Expand a still to inspect it. Disable automatic snapshots under the gear for a manual Preview check.
+3. Check the native Preview. The browser requests scene snapshots roughly every two seconds. A saved scene and the copy held by Studio Mode can look different. Expand a still to inspect it. Select the snapshot control to refresh both stills. With automatic snapshots off, the last manual image may be old. Check the native Preview before confirming a take.
 4. **Cut** or **Fade** takes the queued scene immediately. Verify Program pixels, the mixer and next Preview. The bridge checks the expected scene UUID and attempts to restore a temporary transition when context still matches. Handle scene overrides and same-scene changes in OBS.
-5. Use the gear to hide or restore modules. Press **Rundown** to show the segment timer. See [bundles and clocks](bundles.md) for planning and exports.
+5. Use the gear to hide or restore modules. Press **Rundown** to collapse or reopen the agenda and segment timer. See [bundles and clocks](bundles.md) for planning and exports.
 
 ## Preview sources
 
@@ -34,7 +44,7 @@ Applying writes just the four crop fields and verifies readback. Set position an
 
 ## Sound and health
 
-The mixer shows up to 32 active inputs with readable controls. Hover the bars to compare input peak with sampled post-fader peaks. Gain ranges from -60 to +6 dB with half-decibel steps. Use mute for silence. The information panel lists monitoring and track assignments. Assign tracks in OBS. Check each speaker alone and together against the intended output track. Avoid capturing the same call twice.
+The mixer shows up to 32 active inputs with readable controls. An active audio device may stay visible while its meter feed recovers. Hover the dimmed meter to check whether data is pending. Hover the bars to compare input peak with sampled post-fader peaks. Gain ranges from -60 to +6 dB with half-decibel steps. Use mute for silence. The information panel lists monitoring and track assignments. Assign tracks in OBS. Check each speaker alone and together against the intended output track. Avoid capturing the same call twice.
 
 The health strip reports FPS, measured stream throughput and cumulative network drops, render lag and encoder skips. Select it to inspect recent changes. Bitrate needs two valid samples and resets across interruptions. A dash means unavailable. Background tabs pause polling. Check sustained counter increases in native OBS and verify platform ingest separately.
 

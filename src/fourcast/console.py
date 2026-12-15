@@ -62,7 +62,9 @@ OUTPUTS = {
 
 
 class Console:
-    def __init__(self, link, *, mode="monitor", outputs=False):
+    def __init__(self, link, *, mode="monitor", outputs=False, binding=None):
+        self.binding = binding
+        self.test_context = None
         self.link = link
         self.call = link.call
         self.mode = mode
@@ -113,9 +115,30 @@ class Console:
                 self.output_generation += 1
             self.last_outputs[key] = current
         state["items"] = self.items(preview)
-        state["guard"] = fingerprint([self.link.epoch, self.output_generation, state])
         state["scenes"] = [{"name": scene["sceneName"], "id": scene["sceneUuid"]}
                            for scene in sorted(scenes["scenes"], key=lambda x: x["sceneIndex"])]
+        if self.binding:
+            order = {id_: i for i, id_ in reversed(list(enumerate(self.binding["scenes"])))}
+            state["scenes"].sort(key=lambda s: order.get(s["id"], len(self.binding["scenes"])))
+        # Include displayed names and scene ordering in the action guard.
+        context = (state["profile"], state["collection"])
+        state["lock"] = ""
+        if self.binding:
+            expected = (self.binding["profile"], self.binding["collection"])
+            if context != expected or not set(self.binding["scenes"]) <= {s["id"] for s in state["scenes"]}:
+                state["lock"] = "The launch binding no longer matches this show. Check profile, collection and scenes."
+        if self.mode == "test":
+            if self.test_context is None:
+                self.test_context = expected if self.binding else context
+            if context != self.test_context:
+                state["lock"] = "The show changed. Return to the initial profile and collection or relaunch."
+            elif (state["reconnecting"] or any(state[k] is not False for k in ("stream", "record"))
+                  or state["camera"] or state["replay"]):
+                state["lock"] = "Output active or reconnecting. Test controls are locked."
+            elif "GetOutputList" in self.requests:
+                if any(o.get("outputActive") is not False for o in self.call("GetOutputList")["outputs"]):
+                    state["lock"] = "An additional OBS output is active. Test controls are locked."
+        state["guard"] = fingerprint([self.link.epoch, self.output_generation, state])
         state["timers"] = {key: value.get("outputDuration") for key, value in raw.items()}
         state["available"] = [request for request in sorted(self.requests)
                               if request in {m for methods in OUTPUTS.values() for m in methods}
@@ -140,13 +163,27 @@ class Console:
             "monitor": self.call("GetInputAudioMonitorType", inputUuid=identity)["monitorType"].removeprefix("OBS_MONITORING_TYPE_").lower(),
         }
 
+    def active_audio(self):
+        # A missing meter sample is not evidence that a muted device disappeared.
+        signals = self.link.meters()
+        inputs = self.call("GetInputList")["inputs"]
+        active = {}
+        for row in inputs:
+            name, identity = row["inputName"], row["inputUuid"]
+            kind = row.get("inputKind", "")
+            if name in signals:
+                active[name] = identity
+            elif any(k in kind for k in ("audio", "wasapi", "pulse_", "alsa_", "jack_")):
+                if self.call("GetSourceActive", sourceUuid=identity).get("videoActive"):
+                    active[name] = identity
+            if len(active) == 32:
+                break
+        return active
+
     def mixer(self):
-        # Meter events enumerate active inputs, including silent and muted sources.
         channels = []
-        ids = self.input_ids()
-        for name in list(self.link.meters())[:32]:
-            if name not in ids:
-                continue
+        ids = self.active_audio()
+        for name in ids:
             try:
                 channels.append(self.audio(name, ids[name]))
             except RuntimeError as exc:
@@ -156,14 +193,17 @@ class Console:
 
     def state(self):
         state, stream = self.context()
+        state["thumbnails"] = (self.binding["scenes"] if self.binding and self.mode == "test" and not state["lock"] else [])
         state["edit"] = bool(state["preview"] and state["preview"] != state["program"]
                              and not self.call("GetSourceActive", sourceUuid=state["preview"])["videoActive"])
         state["mixer"] = self.mixer()
         state["health"] = self.health.sample(self.call("GetStats"), stream, self.link.epoch)
         return state
 
-    def checked(self, payload):
+    def checked(self, payload, *, reading=False):
         state, _ = self.context()
+        if not reading:
+            require(not state["lock"], state["lock"])
         require(state["guard"] == payload.get("guard"))
         return state
 
@@ -178,19 +218,25 @@ class Console:
         return item
 
     def snapshot(self, payload):
-        state = self.checked(payload)
+        state = self.checked(payload, reading=True)
         which = payload.get("which")
         if which == "thumbnail" and self.mode == "rehearsal":
             scene = payload.get("scene")
             require(scene in [s["id"] for s in state["scenes"]])
             return {"data": self.link.picture(scene, 144)["imageData"]}
-        require(which in ("preview", "program", "source"), "Unknown monitor.")
-        if which == "source":
+        require(which in ("preview", "program", "source", "thumbnail"), "Unknown monitor.")
+        if which == "thumbnail":
+            source = payload.get("scene")
+            require(self.mode == "test" and self.binding and not state["lock"]
+                    and source in self.binding["scenes"], "Thumbnail unavailable.")
+        elif which == "source":
             source = self.preview_target(state, payload)["source"]
         else:
             source = state[which]
         require(source, "No scene selected.")
         width = 1024 if which == "source" else 672
+        if which == "thumbnail":
+            width = 144
         data = self.call("GetSourceScreenshot", sourceUuid=source, imageFormat="jpg",
                          imageWidth=width, imageCompressionQuality=76)["imageData"]
         require(data.startswith("data:image/jpeg;base64,") or data.startswith("data:image/jpg;base64,"),
@@ -228,6 +274,7 @@ class Console:
             require(selected["transitionName"] == target)
             old_duration = selected.get("transitionDuration")
             if style == "fade" and old_duration != duration:
+                self.checked(payload)
                 self.call("SetCurrentSceneTransitionDuration", transitionDuration=duration)
                 changed_duration = True
             active = self.call("GetCurrentSceneTransition")
@@ -238,8 +285,9 @@ class Console:
             self.call("TriggerStudioModeTransition")
             self.wait_for(lambda: self.call("GetCurrentProgramScene")["currentProgramSceneUuid"] == state["preview"],
                           2 + duration / 1000)
-            if style == "fade":
-                time.sleep(duration / 1000)
+            # Program can switch before OBS finishes swapping the Studio Mode
+            # scene copies. Do not change the transition in that same frame.
+            time.sleep((duration / 1000 if style == "fade" else 0) + .18)
         finally:
             current = self.call("GetCurrentSceneTransition")
             same_show = (self.link.epoch == epoch and
@@ -247,10 +295,20 @@ class Console:
                          self.call("GetProfileList")["currentProfileName"] == state["profile"])
             if (same_show and current["transitionName"] == target and
                     (not changed_duration or current.get("transitionDuration") == duration)):
+                def check_restore():
+                    if self.mode == "test":
+                        fresh, _ = self.context()
+                        require(not fresh["lock"] and self.link.epoch == epoch,
+                                "Output or context changed. Check Program and restore the transition in OBS.")
                 if changed_duration and old_duration is not None:
+                    check_restore()
                     self.call("SetCurrentSceneTransitionDuration", transitionDuration=old_duration)
                 if previous != target:
+                    check_restore()
                     self.call("SetCurrentSceneTransition", transitionName=previous)
+                    self.wait_for(lambda: self.call("GetCurrentSceneTransition")["transitionName"] == previous)
+                    if self.mode != "rehearsal":
+                        time.sleep(.08)
 
     def source_action(self, state, payload):
         item = self.preview_target(state, payload)
@@ -278,7 +336,7 @@ class Console:
 
     def audio_action(self, payload):
         name = payload.get("name")
-        require(isinstance(name, str) and name in self.link.meters(), "Channel is no longer active.")
+        require(isinstance(name, str) and name in self.active_audio(), "Channel is no longer active.")
         identity = payload.get("input")
         require(identity and self.input_ids().get(name) == identity, "Input changed. Check the mixer.")
         self.checked(payload)
@@ -326,7 +384,7 @@ class Console:
 
     def dispatch(self, payload):
         action = payload.get("action")
-        require(self.mode in ("control", "rehearsal"), "This session is monitor only.")
+        require(self.mode in ("test", "control", "rehearsal"), "This session is monitor only.")
         state = self.checked(payload)
         if action == "cue":
             require(state["studio"], "Enable Studio Mode in OBS to cue scenes.")

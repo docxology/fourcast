@@ -1,0 +1,44 @@
+paper:
+  title: "FourCast"
+  subtitle: "A field guide to rehearsing and operating OBS Studio"
+  cover:
+    image: "docs/fourcast.png"
+    alt: "The FourCast operator workspace with Preview, Program, an episode rundown and audio meters."
+
+authors:
+  - name: "FourCast contributors"
+    orcid_status: "not applicable to a collective author"
+
+publication:
+  release_status: "unreleased"
+
+metadata:
+  language: "en"
+  license: "MIT"
+
+keywords:
+  - "OBS Studio"
+  - "live production"
+  - "rehearsal"
+  - "operator interface"
+  - "scene transitions"
+
+manuscript_dir: "docs/manuscript"
+
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false
+
+rendering:
+  section_breaks: false
+  cover_height_fraction: 0.54
+  include_date: false
+
+bibliography:
+  references_path: "docs/manuscript/references.bib"
+  fail_on_missing: true
+  fail_on_unused: true

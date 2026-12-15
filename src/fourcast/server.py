@@ -21,7 +21,11 @@ ASSETS = {
 
 
 class Server(ThreadingHTTPServer):
-    def __init__(self, console, port=0):
+    # A cold browser can request the entire module graph at the same time.
+    request_queue_size = 64
+
+    def __init__(self, console, port=0, *, launch=None):
+        self.launch = launch
         self.console = console
         self.lock = threading.Lock()
         self.tickets = {}
@@ -73,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
                 or self.headers.get("Origin") != self.server.origin
                 or not secrets.compare_digest(self.headers.get("X-Desk-Key", "").encode(), self.server.token.encode())):
             return self.reply(403, {"error": "Open the window from the local launcher."})
-        if self.path not in ("/state", "/meters", "/snapshot", "/action"):
+        if self.path not in ("/state", "/meters", "/snapshot", "/action", "/launch"):
             return self.reply(404, {})
         try:
             length = int(self.headers.get("Content-Length", ""))
@@ -84,6 +88,8 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
         except (ValueError, RecursionError):
             return self.reply(400, {"error": "Invalid request."})
+        if self.path == "/launch":
+            return self.reply(200, self.server.launch)
         console = self.server.console
         if self.path == "/meters":
             return self.reply(200, console.link.meters())
@@ -102,6 +108,7 @@ class Handler(BaseHTTPRequestHandler):
                     self.server.tickets.clear()
                     console.dispatch(data)
                 result = console.state()
+                result["hasLaunch"] = bool(self.server.launch)
                 now = time.monotonic()
                 tickets = self.server.tickets
                 for key, (guard, at) in list(tickets.items()):
