@@ -5,21 +5,49 @@ import json
 import re
 
 
+MAX_BYTES = 128 * 1024
+# Keep in sync with validLabel in static/bundles.mjs. Python's str.strip()
+# omits U+FEFF, which JavaScript trims. Count non-BMP characters as two units.
+_FORBIDDEN = re.compile(r"[\x00-\x1f\x7f-\x9f\ud800-\udfff\u2028-\u202e\u2066-\u2069]")
+_PADDING = " \u00a0\u1680\u202f\u205f\u3000\ufeff" + "".join(
+    map(chr, range(0x2000, 0x200B))
+)
+
+
+def _invalid_number(_):
+    raise ValueError("Expected a JSON number.")
+
+
 def _read(path):
     with path.open("rb") as stream:
-        raw = stream.read(131073)
-    if len(raw) > 131072:
+        raw = stream.read(MAX_BYTES + 1)
+    if len(raw) > MAX_BYTES:
         raise ValueError("File exceeds 128 KiB.")
-    return raw, json.loads(raw.decode("utf-8"), parse_constant=lambda _: None)
+    # The digest covers the original bytes, including an optional UTF-8 BOM.
+    return raw, json.loads(raw.decode("utf-8-sig"), parse_constant=_invalid_number)
 
 
-def _label(value, limit):
-    return (
-        isinstance(value, str)
-        and bool(value.strip())
-        and not re.search(r"[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]", value)
-        and len(value.encode("utf-16-le")) <= limit * 2
-    )
+def _label(value, limit=None):
+    if not isinstance(value, str) or _FORBIDDEN.search(value):
+        raise ValueError("Use single-line names and labels.")
+    if limit is not None and len(value.encode("utf-16-le")) > limit * 2:
+        raise ValueError("Name or label too long.")
+    trimmed = value.strip(_PADDING)
+    if not trimmed:
+        raise ValueError("Use nonempty names and labels.")
+    return trimmed
+
+
+def _whole(value, maximum):
+    # JSON has one number type. A whole value such as 2.0 is valid in both
+    # readers, whereas Python bool is an int subclass and must be excluded.
+    if (
+        type(value) not in (int, float)
+        or not 1 <= value <= maximum
+        or int(value) != value
+    ):
+        raise ValueError("Expected a whole number in range.")
+    return int(value)
 
 
 def load_plan(bundle=None, bindings=None):
@@ -31,24 +59,16 @@ def load_plan(bundle=None, bindings=None):
     if not isinstance(data, dict) or set(data) != {"version", "title", "segments"}:
         raise ValueError("Expected a FourCast v1 bundle.")
     rows = data["segments"]
-    if (
-        not _label(data["title"], 80)
-        or type(data["version"]) is not int
-        or data["version"] != 1
-        or not isinstance(rows, list)
-        or not 1 <= len(rows) <= 256
-    ):
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 256:
         raise ValueError("Expected 1–256 segments in a v1 bundle.")
-    if not all(
-        isinstance(r, dict)
-        and set(r) == {"role", "label", "minutes"}
-        and _label(r["role"], 40)
-        and _label(r["label"], 80)
-        and type(r["minutes"]) is int
-        and 1 <= r["minutes"] <= 1440
-        for r in rows
-    ):
-        raise ValueError("Invalid segment fields.")
+    data["title"] = _label(data["title"], 80)
+    data["version"] = _whole(data["version"], 1)
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != {"role", "label", "minutes"}:
+            raise ValueError("Invalid segment fields.")
+        row["role"] = _label(row["role"], 40)
+        row["label"] = _label(row["label"], 80)
+        row["minutes"] = _whole(row["minutes"], 1440)
     local = None
     if bindings:
         _, local = _read(bindings)
@@ -58,15 +78,9 @@ def load_plan(bundle=None, bindings=None):
             or local["sha256"] != sha256(raw).hexdigest()
         ):
             raise ValueError("The binding must match the exact bundle file.")
-        if (
-            not isinstance(local["scenes"], list)
-            or len(local["scenes"]) != len(rows)
-            or not all(
-                isinstance(x, str) and x.strip()
-                for x in (local["profile"], local["collection"], *local["scenes"])
-            )
-        ):
-            raise ValueError(
-                "Expected profile, collection and one scene UUID per segment."
-            )
+        if not isinstance(local["scenes"], list) or len(local["scenes"]) != len(rows):
+            raise ValueError("Expected one scene UUID per segment.")
+        # Validate, but preserve exact OBS identities including any padding.
+        for name in (local["profile"], local["collection"], *local["scenes"]):
+            _label(name)
     return {"bundle": data, "binding": local}

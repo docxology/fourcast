@@ -1,7 +1,7 @@
 """Narrow operator actions. Never accept arbitrary WebSocket methods from HTTP."""
 import time
 
-from .crop import ChangedTarget, preview_crop
+from .crop import ChangedTarget, crop_for_rect, preview_crop, source_pixels
 from .identity import fingerprint, item_stamp
 
 
@@ -16,13 +16,21 @@ def require(condition, message="OBS changed. Check the new state and try again."
 
 def describe_item(item):
     t = item["sceneItemTransform"]
-    dimensions = [int(t[k]) for k in ("sourceWidth", "sourceHeight")]
-    left, top, right, bottom = (t["crop" + k] for k in ("Left", "Top", "Right", "Bottom"))
+    try:
+        dimensions = list(source_pixels(t))
+        left, top, right, bottom = (t["crop" + k] for k in ("Left", "Top", "Right", "Bottom"))
+        if any(type(v) is not int for v in (left, top, right, bottom)):
+            raise ValueError("Unknown crop margins")
+        rect = [left, top, dimensions[0] - right, dimensions[1] - bottom]
+        crop_for_rect(*dimensions, rect)
+    except (KeyError, ValueError, RuntimeError):
+        # An uninitialized source must not make the rest of the desk unusable.
+        dimensions, rect = [0, 0], [0, 0, 0, 0]
     return {
         "id": item["sceneItemId"], "source": item["sourceUuid"], "name": item["sourceName"],
         "kind": item.get("inputKind") or "scene", "visible": item["sceneItemEnabled"],
         "locked": item["sceneItemLocked"],
-        "size": dimensions, "rect": [left, top, dimensions[0] - right, dimensions[1] - bottom],
+        "size": dimensions, "rect": rect,
         "stamp": item_stamp(item),
     }
 
@@ -75,6 +83,11 @@ class Console:
         self.output_generation = 0
         self.last_outputs = {}
 
+    def other_outputs_active(self):
+        return "GetOutputList" in self.requests and any(
+            row.get("outputActive") is not False for row in self.call("GetOutputList")["outputs"]
+        )
+
     def context(self):
         scenes = self.call("GetSceneList")
         if self.version_epoch != self.link.epoch:
@@ -104,6 +117,9 @@ class Console:
             if key in ("stream", "record"):
                 require(result is not None, "This OBS connection lacks output status requests.")
             raw[key] = result or {}
+            if result is not None:
+                require(isinstance(result, dict) and type(result.get("outputActive")) is bool,
+                        "Check unavailable output status in OBS.")
             state[key] = result["outputActive"] if result else None
         state["paused"] = raw["record"].get("outputPaused", False)
         state["reconnecting"] = raw["stream"].get("outputReconnecting", False)
@@ -135,9 +151,8 @@ class Console:
             elif (state["reconnecting"] or any(state[k] is not False for k in ("stream", "record"))
                   or state["camera"] or state["replay"]):
                 state["lock"] = "Output active or reconnecting. Test controls are locked."
-            elif "GetOutputList" in self.requests:
-                if any(o.get("outputActive") is not False for o in self.call("GetOutputList")["outputs"]):
-                    state["lock"] = "An additional OBS output is active. Test controls are locked."
+            elif self.other_outputs_active():
+                state["lock"] = "An additional OBS output is active. Test controls are locked."
         state["guard"] = fingerprint([self.link.epoch, self.output_generation, state])
         state["timers"] = {key: value.get("outputDuration") for key, value in raw.items()}
         state["available"] = [request for request in sorted(self.requests)
@@ -154,10 +169,13 @@ class Console:
     def input_ids(self):
         return {i["inputName"]: i["inputUuid"] for i in self.call("GetInputList")["inputs"]}
 
-    def audio(self, name, identity):
+    def gain(self, identity):
         volume = self.call("GetInputVolume", inputUuid=identity)["inputVolumeDb"]
+        return round(max(-100, volume), 2)
+
+    def audio(self, name, identity):
         return {
-            "name": name, "id": identity, "db": round(max(-100, volume), 2),
+            "name": name, "id": identity, "db": self.gain(identity),
             "mute": self.call("GetInputMute", inputUuid=identity)["inputMuted"],
             "tracks": [n for n, enabled in self.call("GetInputAudioTracks", inputUuid=identity)["inputAudioTracks"].items() if enabled],
             "monitor": self.call("GetInputAudioMonitorType", inputUuid=identity)["monitorType"].removeprefix("OBS_MONITORING_TYPE_").lower(),
@@ -250,6 +268,16 @@ class Console:
                 raise Refused("OBS has not confirmed the change. Inspect OBS before retrying.")
             time.sleep(.06)
 
+    def check_override(self, scene):
+        if "GetSceneSceneTransitionOverride" in self.requests:
+            override = self.call("GetSceneSceneTransitionOverride", sceneUuid=scene)
+            require(not override.get("transitionName"), "Preview has a transition override. Take it in OBS.")
+
+    def check_transition(self, name, duration):
+        choice = self.call("GetCurrentSceneTransition")
+        require(choice["transitionName"] == name and choice.get("transitionDuration") == duration,
+                "Transition changed. Check the current choice and duration in OBS.")
+
     def take(self, state, payload):
         require(state["studio"] and state["preview"] != state["program"], "Cue another scene first.")
         style = payload.get("style")
@@ -259,29 +287,35 @@ class Console:
         transitions = self.call("GetSceneTransitionList")["transitions"]
         target = next((t["transitionName"] for t in transitions if t["transitionKind"] == style + "_transition"), None)
         require(target, "This transition is unavailable.")
-        if "GetSceneSceneTransitionOverride" in self.requests:
-            override = self.call("GetSceneSceneTransitionOverride", sceneUuid=state["preview"])
-            require(not override.get("transitionName"), "Preview has a transition override. Take it in OBS.")
+        self.check_override(state["preview"])
         original = self.call("GetCurrentSceneTransition")
         previous = original["transitionName"]
+        advisory = None
         changed_duration = False
         epoch = self.link.epoch
         self.checked(payload)
+        self.check_transition(previous, original.get("transitionDuration"))
+        selected_duration = original.get("transitionDuration")
         try:
             if previous != target:
                 self.call("SetCurrentSceneTransition", transitionName=target)
             selected = self.call("GetCurrentSceneTransition")
             require(selected["transitionName"] == target)
+            if target == previous:
+                require(selected.get("transitionDuration") == selected_duration,
+                        "Transition duration changed. Review the current setting.")
             old_duration = selected.get("transitionDuration")
+            selected_duration = old_duration
             if style == "fade" and old_duration != duration:
+                require(type(old_duration) is int, "Check the original fade duration in OBS.")
                 self.checked(payload)
+                self.check_transition(target, old_duration)
                 self.call("SetCurrentSceneTransitionDuration", transitionDuration=duration)
                 changed_duration = True
-            active = self.call("GetCurrentSceneTransition")
-            require(active["transitionName"] == target)
-            if style == "fade":
-                require(active["transitionDuration"] == duration)
+                selected_duration = duration
             self.checked(payload)
+            self.check_override(state["preview"])
+            self.check_transition(target, selected_duration)
             self.call("TriggerStudioModeTransition")
             self.wait_for(lambda: self.call("GetCurrentProgramScene")["currentProgramSceneUuid"] == state["preview"],
                           2 + duration / 1000)
@@ -294,21 +328,27 @@ class Console:
                          self.call("GetSceneCollectionList")["currentSceneCollectionName"] == state["collection"] and
                          self.call("GetProfileList")["currentProfileName"] == state["profile"])
             if (same_show and current["transitionName"] == target and
-                    (not changed_duration or current.get("transitionDuration") == duration)):
+                    current.get("transitionDuration") == selected_duration):
                 def check_restore():
-                    if self.mode == "test":
-                        fresh, _ = self.context()
-                        require(not fresh["lock"] and self.link.epoch == epoch,
-                                "Output or context changed. Check Program and restore the transition in OBS.")
+                    fresh, _ = self.context()
+                    require(not fresh["lock"] and self.link.epoch == epoch and
+                            fresh["profile"] == state["profile"] and fresh["collection"] == state["collection"],
+                            "Output or context changed. Check Program and restore the transition in OBS.")
+                    self.check_transition(target, selected_duration)
                 if changed_duration and old_duration is not None:
                     check_restore()
                     self.call("SetCurrentSceneTransitionDuration", transitionDuration=old_duration)
+                    selected_duration = old_duration
+                    self.check_transition(target, old_duration)
                 if previous != target:
                     check_restore()
                     self.call("SetCurrentSceneTransition", transitionName=previous)
                     self.wait_for(lambda: self.call("GetCurrentSceneTransition")["transitionName"] == previous)
                     if self.mode != "rehearsal":
                         time.sleep(.08)
+            elif previous != target or changed_duration:
+                advisory = "The show or transition changed. Inspect Program and the transition settings in OBS."
+        return advisory
 
     def source_action(self, state, payload):
         item = self.preview_target(state, payload)
@@ -320,15 +360,16 @@ class Console:
             self.call("SetSceneItemEnabled", **ref, sceneItemEnabled=value)
             require(self.call("GetSceneItemEnabled", **ref)["sceneItemEnabled"] == value)
         else:
+            require(all(item["size"]), "Source size unavailable. Check Preview in OBS.")
             require(not item["locked"], "Unlock this item in OBS before cropping.")
             require(item["visible"], "Enable the source in Preview before cropping.")
             rect = payload.get("rect")
             require(isinstance(rect, list) and len(rect) == 4, "Select a rectangle.")
             name = next(s["name"] for s in state["scenes"] if s["id"] == state["preview"])
-            self.preview_target(self.checked(payload), payload)
             try:
                 preview_crop(self.link, name, item["id"], rect, scene_uuid=state["preview"],
-                             expected_stamp=item["stamp"], apply=True)
+                             expected_stamp=item["stamp"], apply=True,
+                             before_write=lambda: self.preview_target(self.checked(payload), payload))
             except ChangedTarget as exc:
                 raise Refused("Preview target changed. Inspect the item in OBS before retrying.") from exc
             except ValueError as exc:
@@ -340,29 +381,31 @@ class Console:
         identity = payload.get("input")
         require(identity and self.input_ids().get(name) == identity, "Input changed. Check the mixer.")
         self.checked(payload)
-        before = self.audio(name, identity)
         if payload["action"] == "mute":
             value = payload.get("mute")
-            require(type(value) is bool and before["mute"] is not value)
+            require(type(value) is bool and self.call("GetInputMute", inputUuid=identity)["inputMuted"] is not value)
             self.call("SetInputMute", inputUuid=identity, inputMuted=value)
-            require(self.audio(name, identity)["mute"] == value)
+            require(self.call("GetInputMute", inputUuid=identity)["inputMuted"] is value)
         else:
             db = payload.get("db")
             require(type(db) in (int, float) and -60 <= db <= 6, "Use a level between −60 and +6 dB.")
-            require(before["db"] == payload.get("previous"))
+            require(type(payload.get("previous")) in (int, float) and self.gain(identity) == payload["previous"])
             self.call("SetInputVolume", inputUuid=identity, inputVolumeDb=db)
-            require(abs(self.audio(name, identity)["db"] - db) < .1)
+            require(abs(self.gain(identity) - db) < .1)
 
     def output_action(self, state, payload):
         require(self.outputs, "Output controls are disabled at launch.")
         key = payload.get("output")
-        require(key in OUTPUTS and state[key] is not None, "This output is unavailable.")
+        require(isinstance(key, str) and key in OUTPUTS and state[key] is not None,
+                "This output is unavailable.")
         operation = payload.get("operation")
         require(payload.get("confirm") == f"{operation} {key}", "Confirm this output change.")
         getter, start, stop = OUTPUTS[key]
         if operation in ("start", "stop"):
             expected = operation == "start"
             require(state[key] != expected)
+            require(not (expected and key == "stream" and state["reconnecting"]),
+                    "Stream reconnecting. Check the destination in OBS.")
             method = start if expected else stop
             field = "outputActive"
         elif key == "record" and operation in ("pause", "resume"):
@@ -395,11 +438,12 @@ class Console:
         elif action == "studio":
             value = payload.get("enabled")
             require(type(value) is bool and value != state["studio"])
-            require(all(state[k] is False for k in OUTPUTS), "Use OBS if an output is active or unknown.")
+            require(not state["reconnecting"] and all(state[k] is False for k in OUTPUTS)
+                    and not self.other_outputs_active(), "Use OBS if an output is active or unknown.")
             self.call("SetStudioModeEnabled", studioModeEnabled=value)
             self.wait_for(lambda: self.call("GetStudioModeEnabled")["studioModeEnabled"] == value)
         elif action == "take":
-            self.take(state, payload)
+            return self.take(state, payload)
         elif action in ("visibility", "crop"):
             self.source_action(state, payload)
         elif action in ("mute", "volume"):

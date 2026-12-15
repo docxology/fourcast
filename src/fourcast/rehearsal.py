@@ -51,9 +51,11 @@ def artwork(scene, layer):
             draw.line(path, fill="#ed3946" if index == -4 else (shade, shade, shade), width=3 if index == -4 else 1)
     if layer == 3:
         if scene == "Opening":
-            draw.rectangle((92, 235, 98, 399), fill="#f34651")
-            draw.text((125, 227), "O P E N I N G", font=font(33), fill="white")
-            draw.text((121, 276), TITLES[scene], font=font(107), fill="white", stroke_width=1)
+            # The three faces echo the mark in the desk header.
+            draw.polygon([(348, 210), (242, 391), (336, 348)], fill="#ffffff")
+            draw.polygon([(357, 211), (365, 348), (455, 391)], fill="#ef3445")
+            draw.polygon([(249, 406), (348, 360), (449, 406), (350, 428)], fill="#acafb6")
+            draw.text((482, 338), TITLES[scene], anchor="lm", font=font(130), fill="white", stroke_width=1)
         else:
             draw.text((640, 276), TITLES[scene], anchor="mm", font=font(103), fill="white", stroke_width=1)
     return image
@@ -122,13 +124,15 @@ class Rehearsal:
         if request == get:
             at = self.starts[key]
             now = self.pause_time if key == "record" and self.paused else time.monotonic()
-            elapsed = now - at if at else 0
-            return dict(outputActive=bool(at), outputDuration=int(elapsed * 1000), outputPaused=self.paused,
-                        outputBytes=int(elapsed * 725000 + 12000 * math.sin(elapsed * 2)) if at else 0,
+            elapsed = now - at if at is not None else 0
+            return dict(outputActive=at is not None, outputDuration=int(elapsed * 1000),
+                        outputPaused=key == "record" and self.paused,
+                        outputBytes=int(elapsed * 725000 + 12000 * math.sin(elapsed * 2)),
                         outputReconnecting=False, outputCongestion=0, outputSkippedFrames=0)
         self.starts[key] = time.monotonic() if request == start else None
         if key == "record":
             self.paused = False
+            self.pause_time = None
         return {}
 
     def call(self, request, **args):
@@ -206,6 +210,7 @@ class Rehearsal:
             case "ResumeRecord":
                 self.starts["record"] += time.monotonic() - self.pause_time
                 self.paused = False
+                self.pause_time = None
             case _:
                 raise RuntimeError("Unknown simulation request")
         return {}

@@ -2,7 +2,7 @@
 
 ## Software and data
 
-The first public distribution provides a baseline for FourCast [@fourcast]. The implementation examined here is the development snapshot identified by the short Git revision `5b51e3a`. The experiment and manuscript travel together in the accompanying source tree. Use that tree to reproduce the observations. The initial public revision predates parts of this procedure.
+The first public distribution provides a baseline for FourCast [@fourcast]. The accompanying FourCast development version `0.3.0` includes the tested implementation. The experiment and manuscript travel together in the accompanying source tree. Use that tree to reproduce the observations. The initial public revision predates parts of this procedure.
 
 From the repository root, prepare the project’s Python environment and run the following command. It starts a temporary loopback server for each case, uses the rehearsal adapter and prints a JSON array.
 

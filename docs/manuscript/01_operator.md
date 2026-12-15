@@ -10,7 +10,7 @@ The **rundown** is the ordered list of topics, durations and intended scene role
 
 The first three are visible from the desk. The fourth requires another observation point. For an offline rehearsal the correct disposition of the destination check is *unobserved*. A running encoder, an advancing timer and a moving local meter each answer a different question.
 
-![ReviewStream in the simulator. The highlighted review on the right shares its Slides role with several later items. Preview shows Presentation while Program still shows Opening. Read the two monitor titles, then inspect the picture itself. The colored meters below are synthetic.](../fourcast.png){#fig:desk}
+![ReviewStream in the simulator. The highlighted review on the right shares its Slides role with several later items. Preview shows Presentation while Program still shows Opening. The rundown compares its selection with the two scene identities. Inspect the title inside the picture as well. The meters below use simulated samples.](../fourcast.png){#fig:desk}
 
 ## Why separate selection, cue and take?
 

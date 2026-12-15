@@ -1,22 +1,25 @@
 import {workspace,download} from "./workspace.js";
-import {timestamp} from "./bundles.mjs";
+import {storage,saved} from "./session.js";
+import {restorePlan,nextPending} from "./panels.mjs";
+import {timestamp,validLabel} from "./bundles.mjs";
 import {icon} from "./icons.js";
 
-export function rundown({$,el,button,dialog,close,cue,toast,request}) {
+export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudience}) {
   let show, list=[], current=0, elapsed=0, started=null, catalog=new Map();
-  let state, canCue=false;
+  let state, canCue=false, previousDecision, interaction=0;
   const selected=()=>list[current];
   function persist() {
-    sessionStorage.setItem(show,JSON.stringify({list,current,expanded:!$("rundown").hidden}));
+    if (show) storage.setItem(show,JSON.stringify({list,current,expanded:!$("rundown").hidden,
+      elapsed:now(),runningSince:started==null?null:Date.now()}));
   }
   function expand(open) {
     $("rundown").hidden=!open;
     $("rundownButton").setAttribute("aria-expanded",String(open));
   }
   const updateWorkspace=workspace({$,el,button,dialog,close,toast,request,
-    getPlan:()=>({list,catalog,rehearsal:state?.mode==="rehearsal",connected:!!state,
+    getPlan:()=>({list,catalog,interaction,rehearsal:state?.mode==="rehearsal",connected:!!state,
       profile:state?.profile,collection:state?.collection,segment:selected()?.label}),
-    setPlan:rows=>{list=rows;expand(true);choose(0);}
+    setPlan:rows=>{replaceAudience();previousDecision=null;list=rows;expand(true);choose(0,true);$("agendaTab").click();}
   });
   const now=()=>elapsed+(started==null?0:performance.now()-started);
   function clock() {
@@ -28,8 +31,26 @@ export function rundown({$,el,button,dialog,close,cue,toast,request}) {
     $("goTimer").textContent=started!=null?"Pause":elapsed?"Resume":"Start";
   }
   function reset(){started=null;elapsed=0;clock();}
+  function alignment() {
+    const row=selected(), status=$("segmentState");
+    const scene=catalog.get(row?.id);
+    let text="No selection", flag="";
+    if (row) {
+      if (!state) text="Offline";
+      else if (!scene) {text="Missing scene";flag="warn";}
+      else if (row.id===state.program) {text="On Program";flag="program";}
+      else if (!state.studio) text="Studio off";
+      else if (row.id===state.preview) {text="In Preview";flag="ready";}
+      else text="Not cued";
+    }
+    const title=row?.label||"Select a segment";
+    if (status.dataset.flag===flag && status.title===title && status.lastChild?.textContent===text) return;
+    status.dataset.flag=flag;status.title=title;
+    status.replaceChildren(el("strong",title),el("span",text));
+  }
   function availability() {
     const row=selected();
+    alignment();
     $("cueSegment").disabled=!canCue || !catalog.has(row?.id);
     $("cueSegment").title=row?.id===state?.program?"Already on Program. Cue stages this same scene.":"Stage selected scene in Preview";
     $("nextSegment").disabled=current+1>=list.length;
@@ -50,9 +71,9 @@ export function rundown({$,el,button,dialog,close,cue,toast,request}) {
       select.append(new Option((i+1)+" · "+label+" / "+name,i));
       const row=button("",()=>choose(i),"cueRow");
       const info=el("span","","cueLabel");
-      const position=id===state?.program?"Program":id===state?.preview?"Preview":"";
-      const secondary=status==="deferred"?"Deferred":status==="done"?"Done":position ||
-        (name.endsWith(label)?"Scene "+String(i+1).padStart(2,"0"):name);
+      const position=i!==current?"":id===state?.program?"Program":id===state?.preview?"Preview":"";
+      const tag=status==="deferred"?"Deferred":status==="done"?"Done":position;
+      const secondary=tag?tag+" · "+name:name;
       info.append(el("strong",label),el("small",secondary));
       const number=status==="done"?"✓":String(i+1).padStart(2,"0");
       row.append(el("span",number),info,el("time",timestamp(offset)),el("small",Math.floor(seconds/60)+"m"));
@@ -73,17 +94,21 @@ export function rundown({$,el,button,dialog,close,cue,toast,request}) {
     }
     const counts=inspect();
     $("summary").textContent=counts.done+"/"+counts.total+" done · "+counts.deferred+" deferred";
+    const total=Math.max(1,counts.total);
+    $("progressTrack").firstElementChild.style.width=100*counts.done/total+"%";
+    $("progressTrack").lastElementChild.style.width=100*counts.deferred/total+"%";
     $("total").textContent=(offset/60)+" min";
     $("done").lastChild.textContent=selected()?.status==="done"?"Undo done":"Mark done";
     $("defer").lastChild.textContent=selected()?.status==="deferred"?"Restore":"Defer";
     availability();clock();
   }
-  function choose(index) {
-    if (!list[index]) return;
-    current=index;reset();draw(true);persist();
+  function choose(index,force=false) {
+    if (!list[index] || (!force && index===current)) return;
+    interaction++; current=index;reset();draw(true);persist();
   }
   function decide(status) {
     if (!selected()) return;
+    interaction++;previousDecision={row:selected(),status:selected().status||"pending"};
     selected().status=selected().status===status?"pending":status;
     draw();persist();
   }
@@ -96,10 +121,16 @@ export function rundown({$,el,button,dialog,close,cue,toast,request}) {
     const actions=el("div","","line");
     actions.append(button("Next pending",()=>{
       if (before!==show) return close();
-      const index=rows.findIndex((x,i)=>i>current && x.status==="pending");
-      const next=index<0?rows.findIndex(x=>x.status==="pending"):index;
+      const next=nextPending(rows,current);
       close();if (next>=0) choose(next);else toast("No pending segments.");
     }),button("Export progress",()=>download("progress.fourcast-log.json",{segments:rows}),"primary"));
+    if(previousDecision) actions.prepend(button("Undo status",()=>{
+      if (before!==show || !previousDecision || !list.includes(previousDecision.row)) return close();
+      previousDecision.row.status=previousDecision.status;
+      previousDecision=null; draw();persist();close();
+    }));
+    const remaining=rows.reduce((t,r)=>t+(r.status==="pending"?r.seconds:0),0);
+    body.append(el("strong",remaining/60+" planned minutes pending"));
     body.append(el("p","Local decisions only. Export labels, durations and statuses before replacing this plan."),actions);
     for(const row of rows) {
       const jump=button(row.number+" · "+row.label+" · "+row.status,()=>{
@@ -110,12 +141,13 @@ export function rundown({$,el,button,dialog,close,cue,toast,request}) {
   };
   $("segment").onchange=()=>choose(Number($("segment").value));
   $("nextSegment").onclick=()=>choose(current+1);
-  $("cueSegment").onclick=()=>cue(selected().id);
-  $("resetTimer").onclick=reset;
+  $("cueSegment").onclick=()=>{ interaction++;cue(selected().id); };
+  $("resetTimer").onclick=()=>{ interaction++;reset();persist(); };
   $("goTimer").onclick=()=>{
+    interaction++;
     if (started!=null) {elapsed=now();started=null;}
     else started=performance.now();
-    clock();
+    clock();persist();
   };
   setInterval(clock,250);
   $("rundownButton").onclick=()=>{expand($("rundown").hidden);persist();draw(true);};
@@ -163,8 +195,10 @@ export function rundown({$,el,button,dialog,close,cue,toast,request}) {
           error.textContent = "Select a scene and enter 1–1440 whole minutes for each segment.";
           return;
         }
-        list = next;
-        choose(0);
+        try { for(const row of next) row.label=validLabel(row.label); }
+        catch(e) { error.textContent=e.message;return; }
+        list = next; previousDecision=null;
+        choose(0,true);
         close();
       },"primary"));
     body.append(el("p","Set the title, scene and minutes for each segment. Next resets the clock. Cue sends the selected scene to Preview. The timer never changes OBS."),rows,error,line);
@@ -175,22 +209,32 @@ export function rundown({$,el,button,dialog,close,cue,toast,request}) {
     $("rundownButton").disabled=$("plan").disabled=!state;
     canCue=enabled && state.studio;
     availability();
-    if (!state) {updateWorkspace(null);return;}
+    if (!state) { if (moved) draw(); updateWorkspace(null);return; }
     const id=JSON.stringify(["rundown",state.mode,state.collection,state.profile]);
     const scenes=new Map(state.scenes.map(s=>[s.id,s.name]));
     const changed=show!==id;
     if (changed) {
-      show=id;
-      const saved=JSON.parse(sessionStorage.getItem(show)||"null");
-      list=saved?.list || state.scenes.map((s,i)=>({id:s.id,label:"Segment "+(i+1),seconds:300}));
-      current=saved?.current||0;
-      expand(saved?.expanded??true);
-      reset();
+      persist();
+      previousDecision=null;show=id;
+      const stored=restorePlan(saved(show));
+      list=stored?.list || state.scenes.slice(0,256).map((s,i)=>({id:s.id,label:"Segment "+(i+1),seconds:300}));
+      current=stored?.current||0;
+      expand(stored?.expanded??true);
+      elapsed=stored?.elapsed||0;
+      started=null;
+      if (stored?.runningSince) {
+        elapsed+=Math.max(0,Date.now()-stored.runningSince);
+        started=performance.now();
+      }
+      clock();
     }
     if (changed || moved || JSON.stringify([...scenes])!==JSON.stringify([...catalog])) {
       catalog=scenes;draw(true);
     }
     updateWorkspace("workspace:"+id);
   }
-  return {update,inspect};
+  return {update,inspect, scope:()=>show,
+    pending:()=>{const next=nextPending(list,current); if (next<0) toast("No pending segments."); else choose(next);},
+    reveal:()=>{expand(true);persist();draw(true);}
+  };
 }

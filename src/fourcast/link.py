@@ -1,4 +1,5 @@
 """OBS connections. One serialized command channel and an independent meter feed."""
+import math
 import threading
 import time
 import uuid
@@ -8,15 +9,35 @@ from simple_websocket import ConnectionClosed
 from .obs import METER_EVENTS, OBS, dbfs
 
 
+def _meter_channel(channel):
+    if not isinstance(channel, list) or len(channel) < 3:
+        return False
+    for value in channel[1:3]:
+        if type(value) not in (float, int) or value < 0:
+            return False
+        if type(value) is float and not math.isfinite(value):
+            return False
+    return True
+
+
 def channel_peaks(event):
+    """Skip malformed inputs without losing other channels or the subscription."""
+    inputs = event.get("inputs") if isinstance(event, dict) else None
+    if not isinstance(inputs, list):
+        return {}
     result = {}
-    for entry in event.get("inputs", []):
+    for entry in inputs:
+        if not isinstance(entry, dict) or not isinstance(entry.get("inputName"), str):
+            continue
         channels = entry.get("inputLevelsMul", [])
-        if channels:
-            result[entry["inputName"]] = {
-                "levels": [dbfs(channel[1]) for channel in channels[:2]],
-                "input": dbfs(max(channel[2] for channel in channels)),
-            }
+        if not isinstance(channels, list) or not channels:
+            continue
+        if not all(_meter_channel(channel) for channel in channels):
+            continue
+        result[entry["inputName"]] = {
+            "levels": [dbfs(channel[1]) for channel in channels[:2]],
+            "input": dbfs(max(channel[2] for channel in channels)),
+        }
     return result
 
 
@@ -57,11 +78,11 @@ class Link:
                         if time.monotonic() - last_event > 4:
                             # Recover a stalled subscription without resetting commands.
                             raise RuntimeError("Meter feed expired")
-                        if message and message.get("op") == 5:
-                            data = message["d"]
-                            if data["eventType"] == "InputVolumeMeters":
+                        if isinstance(message, dict) and message.get("op") == 5:
+                            data = message.get("d")
+                            if isinstance(data, dict) and data.get("eventType") == "InputVolumeMeters":
                                 last_event = time.monotonic()
-                                self.latest = (last_event, channel_peaks(data["eventData"]))
+                                self.latest = (last_event, channel_peaks(data.get("eventData")))
             except (OSError, RuntimeError, ValueError, ConnectionClosed, KeyError):
                 self.latest = (0, {})
                 self.stop.wait(3)

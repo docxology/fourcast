@@ -28,9 +28,9 @@ Inspect the agenda and assign each role to a scene. Rehearsal recognizes matchin
 }
 ```
 
-Save UTF-8 JSON up to 128 KiB. Use 1 to 256 segments. Durations are whole minutes from 1 to 1440. Roles are case-sensitive, single-line text up to 40 UTF-16 code units. Titles and labels allow up to 80. Additional fields are rejected. The parser treats text as data.
+Save UTF-8 JSON up to 128 KiB. Use 1 to 256 segments. Durations are whole minutes from 1 to 1440. Roles are case-sensitive, single-line text up to 40 UTF-16 code units. Titles and labels allow up to 80. Additional fields are rejected. Both readers trim outer whitespace and reject control characters, line separators and unpaired surrogates. They accept an optional UTF-8 byte order mark. The binding digest includes the original bytes, even the mark and whitespace.
 
-In **Rundown**, the list icon opens the editor. Rename, reorder, add or remove segments and select scenes. Saving resets the timer and selects the first item. **Next** selects a segment. **Cue** sends it to Preview. The countdown shows overtime with a plus sign. The timer never takes a scene or stops an output.
+In **Rundown**, the pencil icon opens the editor. Rename, reorder, add or remove segments and select scenes. Saving resets the timer and selects the first item. **Next** selects a segment. **Cue** sends it to Preview. The countdown shows overtime with a plus sign. The timer never takes a scene or stops an output.
 
 **Export bundle** generates reusable Shot 1, Shot 2 and similar aliases for distinct scene IDs. Repeated uses retain the same alias. Only the title, segment labels, aliases and durations leave the tab. Review free text for personal details before sharing.
 
@@ -38,7 +38,7 @@ In **Rundown**, the list icon opens the editor. Rename, reorder, add or remove s
 
 **Start clock** starts a local wall clock. **Mark** records the currently selected segment as a draft chapter, independently of the scene on Program. Open **Log** for custom chapters and private notes. Export text for chapters alone or JSON for all entries. Verify the offsets against the final recording, especially after pauses, edits or a clock change.
 
-The plan, bindings and log are scoped to the current tab, mode, collection and profile. Reloading retains the saved plan and log in the same tab. The segment timer resets. Save exports before closing the tab, restarting the service or switching to a new show. Log files may include private notes and cannot be imported as bundles.
+The plan, bindings and log are scoped to the current tab, mode, collection and profile. Reloading retains the saved plan and log in the same tab. The segment countdown resumes its saved running or paused state. A clock change during a reload can affect elapsed time. Save exports before closing the tab, restarting the service or switching to a new show. Log files may include private notes and cannot be imported as bundles.
 
 ## Launch directly into a show
 
@@ -48,7 +48,7 @@ fourcast --mode test --bundle show.fourcast.json
 fourcast --mode test --bundle show.fourcast.json --bindings local.fourcast-bindings.json
 ```
 
-The first example assumes a source checkout. In simulation, matching role names can resolve immediately. With real OBS and an agenda alone, review each mapping in the binding dialog. Use the editor to assign individual scenes to repeated roles, then save a new portable file and its local binding together.
+The first example assumes a source checkout. In simulation, matching role names can resolve immediately. With real OBS and an agenda alone, review each mapping in the binding dialog. If you dismiss the dialog or start working before the plan arrives, **Bundles → Resume launch bundle** reopens it. Use the editor to assign individual scenes to repeated roles, then save a new portable file and its local binding together.
 
 ### Prepare a pair
 
@@ -70,4 +70,4 @@ A mismatch in file bytes stops launch. This digest detects accidental pairing er
 
 Each row shows planned start time from the beginning of the plan and its duration. These values stay fixed when a discussion runs over. Use **Mark done** or **Defer**, click again to undo, and open **Progress** to revisit an item. **Next pending** wraps to the first unmarked row after the last one.
 
-Progress export contains the segment number, title, duration and decision. Treat titles as potentially sensitive. Portable bundles omit decisions. A new bundle replaces the current plan and its decisions, but keeps the separate run clock and log. Export before replacing an agenda. A reload in the same tab preserves the selected row, decisions, layout and run clock, and resets the segment countdown.
+Progress export contains the segment number, title, duration and decision. Treat titles as potentially sensitive. Portable bundles omit decisions. A new bundle replaces the current plan and its decisions, but keeps the separate run clock and log. Export before replacing an agenda. A reload in the same tab preserves the selected row, decisions, layout and run clock, and the segment countdown when tab storage is available. A replacement plan clears the current question queue, chat link and manual check marks. Use **Export previous queue** in Q&A to retrieve the last nonempty queue.
