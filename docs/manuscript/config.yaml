@@ -21,6 +21,7 @@ publication:
   release_status: "released"
   doi: "10.5281/zenodo.25259003"
   doi_status: "Zenodo · CC BY 4.0"
+  concept_doi: "10.5281/zenodo.25259002"
   version_doi: "10.5281/zenodo.25259003"
   version_record: "https://zenodo.org/records/25259003"
   github_repository: "docxology/fourcast"

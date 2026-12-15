@@ -4,6 +4,7 @@ type: software
 title: FourCast
 version: "0.6.0"
 date-released: 2026-12-15
+commit: "47e7f8ced9d94841f0abc1981cd793807c80de7f"
 license: MIT
 repository-code: "https://github.com/docxology/fourcast"
 authors:
