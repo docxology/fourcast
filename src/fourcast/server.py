@@ -1,0 +1,126 @@
+"""Loopback HTTP transport. Never expose OBS credentials or a generic RPC endpoint."""
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import secrets
+import threading
+import time
+from pathlib import Path
+
+from .console import Refused
+
+
+ASSETS = {
+    "/": ("index.html", "text/html; charset=utf-8"),
+    "/desk.css": ("desk.css", "text/css"),
+    "/mark.svg": ("mark.svg", "image/svg+xml"),
+    **{"/" + name: (name, "text/javascript") for name in
+       ("desk.js", "icons.js", "rundown.js", "crop.js", "mixer.js", "workspace.js", "bundles.mjs")},
+    **{f"/examples/{name}.json": (f"examples/{name}.json", "application/json")
+       for name in ("interview", "roundtable", "review")},
+}
+
+
+class Server(ThreadingHTTPServer):
+    def __init__(self, console, port=0):
+        self.console = console
+        self.lock = threading.Lock()
+        self.tickets = {}
+        self.token = secrets.token_urlsafe(32)
+        super().__init__(("127.0.0.1", port), Handler)
+        self.host = f"127.0.0.1:{self.server_port}"
+        self.origin = "http://" + self.host
+
+    def launch_url(self):
+        return self.origin + "/#" + self.token
+
+
+class Handler(BaseHTTPRequestHandler):
+    def setup(self):
+        super().setup()
+        self.connection.settimeout(10)
+
+    def log_message(self, *args):
+        # Skip paths, browser tokens, user-provided source names and payloads.
+        pass
+
+    def reply(self, status, body, mime="application/json"):
+        data = body if isinstance(body, bytes) else json.dumps(body, allow_nan=False).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", mime)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Content-Security-Policy",
+                         "default-src 'none'; script-src 'self'; connect-src 'self'; "
+                         "img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
+                         "frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+        self.end_headers()
+        try:
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+    def do_GET(self):
+        if self.headers.get("Host") != self.server.host or self.path not in ASSETS:
+            return self.reply(404, {})
+        name, mime = ASSETS[self.path]
+        self.reply(200, (Path(__file__).parent / "static" / name).read_bytes(), mime)
+
+    def do_POST(self):
+        if (self.headers.get("Host") != self.server.host
+                or self.headers.get("Origin") != self.server.origin
+                or not secrets.compare_digest(self.headers.get("X-Desk-Key", "").encode(), self.server.token.encode())):
+            return self.reply(403, {"error": "Open the window from the local launcher."})
+        if self.path not in ("/state", "/meters", "/snapshot", "/action"):
+            return self.reply(404, {})
+        try:
+            length = int(self.headers.get("Content-Length", ""))
+            if not 0 < length <= 8192 or self.headers.get_content_type() != "application/json":
+                raise ValueError
+            data = json.loads(self.rfile.read(length))
+            if not isinstance(data, dict):
+                raise ValueError
+        except (ValueError, RecursionError):
+            return self.reply(400, {"error": "Invalid request."})
+        console = self.server.console
+        if self.path == "/meters":
+            return self.reply(200, console.link.meters())
+        # Never queue a delayed operator action while a transition or a slow
+        # screenshot is pending. Clients must refresh after any conflict.
+        if not self.server.lock.acquire(timeout=.55):
+            return self.reply(429, {"error": "OBS is busy. Recheck the monitors."})
+        try:
+            if self.path == "/snapshot":
+                result = console.snapshot(data)
+            else:
+                if self.path == "/action":
+                    issued = self.server.tickets.pop(data.get("ticket"), None)
+                    if not issued or issued[0] != data.get("guard") or time.monotonic() - issued[1] > 5:
+                        raise Refused("Command expired. Check the desk and try again.")
+                    self.server.tickets.clear()
+                    console.dispatch(data)
+                result = console.state()
+                now = time.monotonic()
+                tickets = self.server.tickets
+                for key, (guard, at) in list(tickets.items()):
+                    if now - at > 5 or guard != result["guard"] or len(tickets) >= 24:
+                        del tickets[key]
+                result["ticket"] = secrets.token_urlsafe(20)
+                tickets[result["ticket"]] = (result["guard"], now)
+        except Refused as exc:
+            return self.reply(409, {"error": str(exc)})
+        except (TypeError, KeyError, AttributeError, IndexError, ValueError):
+            if self.path == "/action":
+                self.server.tickets.clear()
+                return self.reply(503, {"error": "Command unconfirmed. Check OBS before retrying."})
+            return self.reply(400, {"error": "Check request values and OBS configuration."})
+        except Exception:
+            console.link.reset()
+            message = ("Command unconfirmed. Check OBS before retrying." if self.path == "/action"
+                       else "OBS unavailable. Check OBS and its WebSocket server.")
+            return self.reply(503, {"error": message})
+        finally:
+            self.server.lock.release()
+        self.reply(200, result)

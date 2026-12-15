@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>FourCast · OBS</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/desk.css">
+  <script type="module" src="/desk.js"></script>
+</head>
+<body>
+<header class="bar">
+  <h1><img src="/mark.svg" alt="" width="38" height="38">FourCast</h1>
+  <span id="mode">Connecting…</span>
+  <div class="barActions">
+    <button class="status" id="stream" data-icon="radio">Stream offline</button>
+    <button class="status" id="record" data-icon="record">Record idle</button>
+    <button id="studio" role="switch" aria-checked="false">Studio mode<span></span></button>
+    <button id="settings" class="icon" data-icon="settings" aria-label="Desk settings" title="Desk settings"></button>
+  </div>
+</header>
+<main>
+  <div id="notice" role="status" hidden></div>
+  <section class="workspace" aria-label="Show workspace">
+    <button id="bundles" data-icon="bundle" disabled>Bundles</button>
+    <strong id="showTitle">Untitled show</strong>
+    <button id="startClock" disabled title="Start a local show timer without changing OBS">Start clock</button>
+    <output id="runTime" hidden aria-label="Run clock" aria-live="off"></output>
+    <button id="mark" disabled data-icon="bookmark" title="Mark current segment as a draft chapter">Mark</button>
+    <button id="notes" disabled>Log (0)</button>
+  </section>
+  <div class="monitors">
+    <section class="panel monitor" id="preview">
+      <h2><span class="tally"></span>Preview<span class="sceneName">—</span>
+        <button class="icon" data-expand="preview" data-icon="expand" aria-label="Expand Preview"></button></h2>
+      <div class="frame"><img alt="Preview scene snapshot" hidden><span>Waiting for OBS</span></div>
+    </section>
+    <section class="panel monitor" id="program">
+      <h2><span class="tally"></span>Program<span class="sceneName">—</span>
+        <button class="icon" data-expand="program" data-icon="expand" aria-label="Expand Program"></button></h2>
+      <div class="frame"><img alt="Program scene snapshot" hidden><span>Waiting for OBS</span></div>
+    </section>
+  </div>
+  <div class="switcher">
+    <span id="framesInfo"></span>
+    <button id="cut" class="primary">Cut</button>
+    <button id="fade">Fade</button>
+    <select id="duration" aria-label="Fade duration">
+      <option value="150">150 ms</option><option value="300" selected>300 ms</option>
+      <option value="500">500 ms</option><option value="800">800 ms</option>
+      <option value="1000">1 sec</option><option value="2000">2 sec</option>
+    </select>
+    <button id="rundownButton" data-icon="list" aria-expanded="false">Rundown</button>
+    <button class="icon" id="outputs" data-icon="controls" aria-label="Output controls" title="Output controls"></button>
+  </div>
+  <section id="rundown" class="panel" aria-label="Show rundown" hidden>
+    <button id="plan" class="icon" data-icon="list" aria-label="Edit rundown" title="Edit rundown"></button>
+    <select id="segment" aria-label="Current segment"></select>
+    <button id="cueSegment">Cue</button>
+    <output id="timer">00:00</output>
+    <button id="goTimer">Start</button>
+    <button id="resetTimer" class="icon" aria-label="Reset timer" title="Reset timer" data-icon="reset"></button>
+    <button id="nextSegment">Next</button>
+  </section>
+  <div class="modules">
+    <section class="panel" id="scenePanel">
+      <h2 data-icon="layers">Scenes<button class="icon" data-icon="search" id="find" aria-label="Find scene"></button></h2>
+      <input id="search" type="search" placeholder="Find a scene" aria-label="Filter scenes" hidden>
+      <div class="rows" id="scenes"></div>
+    </section>
+    <section class="panel" id="sourcePanel">
+      <h2 data-icon="stack">Preview sources</h2>
+      <div class="rows" id="items"></div>
+    </section>
+    <section class="panel" id="mixerPanel">
+      <h2 data-icon="controls">Audio mixer<button id="routing" class="icon" data-icon="info" aria-label="Audio routing" title="Audio routing"></button></h2>
+      <div class="rows" id="mixer"></div>
+    </section>
+  </div>
+  <section class="panel health" id="health" role="button" tabindex="0" aria-label="View output health details">
+    <div data-icon="monitor">FPS<strong id="fps">—</strong></div>
+    <div data-icon="antenna">Bitrate<strong id="kbps">—</strong></div>
+    <div data-icon="network">Network drops<strong id="network">—</strong></div>
+    <div data-icon="chip">Render lag<strong id="render">—</strong></div>
+    <div data-icon="stack">Encoder skips<strong id="encode">—</strong></div>
+    <div class="history">Bitrate · 60 s<canvas id="chart" width="500" height="70"></canvas></div>
+  </section>
+  <footer><span id="identity"></span><span id="extra"></span></footer>
+</main>
+<dialog id="dialog">
+  <div class="headline"><h2 id="dialogTitle"></h2><button class="icon" id="close" aria-label="Close" data-icon="close"></button></div>
+  <div id="body"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

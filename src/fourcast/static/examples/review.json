@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "title": "ReviewStream · Year in review",
+  "segments": [
+    {
+      "role": "Opening",
+      "label": "Year in perspective",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "Short reviews 1–6",
+      "minutes": 18
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive A",
+      "minutes": 12
+    },
+    {
+      "role": "Holding",
+      "label": "Break",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "Short reviews 7–12",
+      "minutes": 18
+    },
+    {
+      "role": "Slides",
+      "label": "Deep dive B",
+      "minutes": 12
+    },
+    {
+      "role": "Discussion",
+      "label": "Audience questions",
+      "minutes": 8
+    },
+    {
+      "role": "Closing",
+      "label": "What comes next",
+      "minutes": 2
+    }
+  ]
+}
