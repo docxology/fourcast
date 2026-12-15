@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "title": "SynthOBS · Solar wind",
+  "segments": [
+    {"role": "Solar title", "label": "Introduce the solar wind", "minutes": 1},
+    {"role": "Solar wind", "label": "One hour of proton speeds", "minutes": 4},
+    {"role": "Gateway", "label": "From speed to phase and lock", "minutes": 3},
+    {"role": "Discussion", "label": "Questions for the host", "minutes": 4},
+    {"role": "Solar standby", "label": "Telemetry interruption", "minutes": 1},
+    {"role": "Solar wind", "label": "Check time and return", "minutes": 3},
+    {"role": "Closing", "label": "Recap and credit the data", "minutes": 2}
+  ]
+}

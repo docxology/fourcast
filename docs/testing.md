@@ -38,3 +38,9 @@ These counts refer to different kinds of observations. A character comparison is
 - **Interrupted commands.** The [failure experiment](manuscript/03_experiment.md) demonstrates why identical error codes can accompany different Program states. The browser never automatically repeats an uncertain command.
 
 For a hardware check, use a dedicated collection and [the offline Test procedure](operations.md). Record the OBS version, source type, browser, mode and observed result separately. Exclude actual meeting screenshots, private logs, launch keys and device bindings from reports.
+
+## SynthOBS acceptance
+
+Run the installed browser check with `--solar-screenshot rehearsal.png` for a capture of the wind and phase monitors. It verifies the downloaded kit byte for byte, six bindings, seven cues and takes, the interruption drill, persistent completion counts and loopback-only requests. The package tests also check transparency, media sizes, the measurement count and refusal to overwrite a ZIP. Use the [source guide](../src/fourcast/solar/README.md) to match the current-data service separately.
+
+To reproduce the five graphics, install the FourCast and SynthOBS wheels together in a test environment with Playwright and Chromium. Run `python scripts/render_synthobs.py new-folder` from the FourCast checkout. The script checks the exact packaged measurements, renders the five local SynthOBS pages offline at 1920 × 1080 and checks replay labels, plot size and final speed. Browser and font versions can affect pixels. Inspect generated graphics before updating the packaged files.

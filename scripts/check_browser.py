@@ -405,11 +405,63 @@ def interruptions(browser, url):
     )
 
 
+def solar_show(browser, url, screenshot=None):
+    """The same assets feed the offline ZIP and simulated scene monitor."""
+    from fourcast.kits import solar_kit
+
+    page = browser.new_page(viewport={"width": 1480, "height": 1060}, accept_downloads=True)
+    page.set_default_timeout(12000)
+    errors, external = [], []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    page.on("request", lambda r: external.append(r.method)
+            if not r.url.startswith(("http://127.0.0.1:", "blob:", "data:")) else None)
+    page.goto(url)
+    locate = page.locator
+    expect(locate("#program img")).to_be_visible()
+    locate("#bundles").click()
+    with page.expect_download() as pending:
+        page.get_by_role("link", name="Download media kit").click()
+    assert Path(pending.value.path()).read_bytes() == solar_kit()
+    page.get_by_role("button", name="SynthOBS · Solar wind").click()
+    expect(locate(".binding select")).to_have_count(6)
+    page.get_by_role("button", name="Load rundown").click()
+    expect(locate(".cueRow")).to_have_count(7)
+    expect(locate("#program .sceneName")).to_have_text("Opening")
+    roles = ["Solar title", "Solar wind", "Gateway", "Discussion", "Solar standby", "Solar wind", "Closing"]
+    for i, role in enumerate(roles):
+        locate(".cueRow").nth(i).click()
+        locate("#cueSegment").click()
+        expect(locate("#preview .sceneName")).to_have_text(role)
+        expect(locate("#cut")).to_be_enabled()
+        assert locate("#scenes").evaluate("""list=>{
+          const area=list.getBoundingClientRect(),row=list.querySelector(".pvw").getBoundingClientRect();
+          return row.top>=area.top-1 && row.bottom<=area.bottom+1;
+        }""")
+        if screenshot and i == 2:
+            page.mouse.move(0, 0)
+            expect(locate("#toast")).to_be_hidden()
+            expect(locate("#preview img")).to_be_visible()
+            expect(locate("#program img")).to_be_visible()
+            page.screenshot(path=screenshot)
+        locate("#cut").click()
+        expect(locate("#program .sceneName")).to_have_text(role)
+        locate("#done").click()
+    expect(locate("#summary")).to_have_text("7/7 done · 0 deferred")
+    page.reload()
+    expect(locate("#showTitle")).to_have_text("SynthOBS · Solar wind")
+    expect(locate("#summary")).to_have_text("7/7 done · 0 deferred")
+    expect(locate("#stream")).to_contain_text("offline")
+    assert not errors and not external, (errors, external)
+    page.close()
+    print("PASS offline SynthOBS kit, seven cues and takes, standby, return and reload")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--screenshot", type=Path, help="Save a simulated dashboard screenshot"
     )
+    parser.add_argument("--solar-screenshot", type=Path, help="Save the SynthOBS rehearsal monitors")
     args = parser.parse_args()
     with (
         Server(Console(Rehearsal(), mode="rehearsal")) as server,
@@ -422,6 +474,15 @@ def main():
             try:
                 interruptions(browser, server.launch_url())
                 exercise(browser, server.launch_url(), args.screenshot)
+                # Use a clean simulated collection, independent of the mixer and crop exercise.
+                with Server(Console(Rehearsal(), mode="rehearsal")) as show:
+                    worker = threading.Thread(target=show.serve_forever, daemon=True)
+                    worker.start()
+                    try:
+                        solar_show(browser, show.launch_url(), args.solar_screenshot)
+                    finally:
+                        show.shutdown()
+                        worker.join(2)
             finally:
                 browser.close()
         finally:

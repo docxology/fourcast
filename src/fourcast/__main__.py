@@ -5,6 +5,7 @@ import webbrowser
 
 from .console import Console
 from .link import Link
+from .kits import EXAMPLES, example_path, solar_kit
 from .launch import load_plan
 from .rehearsal import Rehearsal
 from .server import Server
@@ -16,9 +17,25 @@ def main():
     parser.add_argument("--config", type=Path, help="Local authenticated OBS WebSocket JSON")
     parser.add_argument("--outputs", action="store_true", help="Enable confirmed output operations in control mode")
     parser.add_argument("--port", type=int, default=0, help="Loopback port (default: assigned automatically)")
-    parser.add_argument("--bundle", type=Path, help="Load a local v1 agenda into the new tab")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--example", choices=EXAMPLES, help="Load a packaged agenda")
+    source.add_argument("--export-synthobs", metavar="NEW_ZIP", type=Path,
+                        help="Write the offline SynthOBS media kit and exit")
+    source.add_argument("--bundle", type=Path, help="Load a local v1 agenda into the new tab")
     parser.add_argument("--bindings", type=Path, help="Use a local scene map paired to this bundle")
     args = parser.parse_args()
+    if args.export_synthobs:
+        if args.bindings or args.outputs or args.config or args.mode != "rehearsal":
+            parser.error("Export the media kit separately from an operator session.")
+        data = solar_kit()
+        try:
+            with args.export_synthobs.open("xb") as out:
+                out.write(data)
+        except OSError:
+            parser.error("Choose a new, writable ZIP file.")
+        return
+    if args.example:
+        args.bundle = example_path(args.example)
     try:
         launch = load_plan(args.bundle, args.bindings)
     except (ValueError, OSError, RecursionError):

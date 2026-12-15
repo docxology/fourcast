@@ -29,10 +29,23 @@ Standard Python installations can also run `python -m pip install .` in a virtua
 
 A local bridge opens a tab in your default browser. Keep the terminal open. The default show uses generated artwork, simulated sound levels and in-memory outputs. It works without an OBS installation, a channel account or a streaming destination.
 
-1. Choose **Bundles** and load Guest interview, Roundtable or ReviewStream.
+1. Choose **Bundles** and load Guest interview, Roundtable, ReviewStream or SynthOBS.
 2. Select a row in **Rundown** and press **Cue**. Check Preview, then try **Cut** or **Fade**.
 3. Start the local clock, mark a chapter and add a note. Export the log or chapter text.
 4. Press Control-C in the launcher terminal to close the bridge. Closing a browser tab alone leaves the bridge running.
+
+## Host a solar-wind show with SynthOBS
+
+```sh
+fourcast --example synthobs
+fourcast --export-synthobs Solar.zip
+```
+
+The first command opens an 18-minute rehearsal. The second command writes the public offline kit without connecting to OBS. Or choose **Bundles → SynthOBS · Solar wind** and download the media kit directly in the desk.
+
+![SynthOBS replay showing measured speed, model values and the previous hour of wind readings](src/fourcast/solar/wind.jpg)
+
+[Follow the host cues](src/fourcast/solar/README.md) · [View the agenda](src/fourcast/static/examples/synthobs.json) · [Use SynthOBS for current readings](https://github.com/docxology/SynthOBS)
 
 ## Customize the desk
 

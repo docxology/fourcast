@@ -6,15 +6,16 @@ import {bind, chapters, portable, timestamp, validate} from "../src/fourcast/sta
 const load = name => JSON.parse(readFileSync(
   new URL("../src/fourcast/static/examples/"+name+".json", import.meta.url), "utf8"));
 const example = load("interview");
-const catalog = new Map(["Opening","Discussion","Slides","Holding","Closing"].map(s=>[s,s]));
+const catalog = new Map(["Opening","Discussion","Slides","Holding","Closing","Solar title","Solar wind","Gateway","Solar standby"].map(s=>[s,s]));
 
-for (const name of ["interview","roundtable","review"]) {
+for (const name of ["interview","roundtable","review","synthobs"]) {
   test("bundled "+name+" imports, binds and round trips",()=>{
     const data=validate(load(name));
     const plan=bind(data,catalog,catalog);
     const copy=portable(data.title,plan);
     const roles=new Map(copy.segments.map((s,i)=>[s.role,plan[i].id]));
     assert.deepEqual(bind(copy,roles,catalog),plan);
+    if (name==="synthobs") assert.equal(plan.reduce((n,row)=>n+row.seconds,0),1080);
     if (name==="review") assert.equal(plan.reduce((n,row)=>n+row.seconds,0),4800);
   });
 }

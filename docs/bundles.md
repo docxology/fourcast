@@ -10,6 +10,7 @@ Choose **Bundles** to load a built-in plan or inspect a local JSON file.
 | --- | --- |
 | [Guest interview](../src/fourcast/static/examples/interview.json) | Opening, two speakers, a presentation and questions. |
 | [Roundtable](../src/fourcast/static/examples/roundtable.json) | Repeated visits to a discussion with a holding break. |
+| [SynthOBS](../src/fourcast/static/examples/synthobs.json) | A seven-part, 18-minute solar-wind show with [audience graphics and host cues](../src/fourcast/solar/README.md). |
 | [ReviewStream](../src/fourcast/static/examples/review.json) | An 80-minute annual review with twelve short reviews and two deep dives. |
 
 Inspect the agenda and assign each role to a scene. Rehearsal recognizes matching sample roles. Real shows require manual selection. Loading replaces the local rundown and resets the segment clock. It preserves any current run log and leaves OBS unchanged. A missing scene must be rebound before use.
@@ -71,3 +72,9 @@ A mismatch in file bytes stops launch. This digest detects accidental pairing er
 Each row shows planned start time from the beginning of the plan and its duration. These values stay fixed when a discussion runs over. Use **Mark done** or **Defer**, click again to undo, and open **Progress** to revisit an item. **Next pending** wraps to the first unmarked row after the last one.
 
 Progress export contains the segment number, title, duration and decision. Treat titles as potentially sensitive. Portable bundles omit decisions. A new bundle replaces the current plan and its decisions, but keeps the separate run clock and log. Export before replacing an agenda. A reload in the same tab preserves the selected row, decisions, layout and run clock, and the segment countdown when tab storage is available. A replacement plan clears the current question queue, chat link and manual check marks. Use **Export previous queue** in Q&A to retrieve the last nonempty queue.
+
+## Built-in media kits
+
+The packaged names `interview`, `roundtable`, `review` and `synthobs` work with `fourcast --example NAME`. Choose either an example or a bundle file. A saved binding still has to match the exact agenda bytes. A downloaded archive includes the original agenda. An exported portable copy from the running desk may use different role names and needs its own binding.
+
+The SynthOBS kit contains four replay stills and one transparent overlay. FourCast adds four matching Image Sources in Rehearsal. Each supports visibility, crop and snapshot readback. In OBS, map roles to your own scenes and keep the operator window outside capture. Loading the JSON never loads a plugin, runs code, follows an external link or imports scene settings.
