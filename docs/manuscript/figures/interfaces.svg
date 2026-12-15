@@ -1,62 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="910" viewBox="0 0 1000 910" role="img" aria-labelledby="title desc">
-<title id="title">Five HTTP routes connect the operator to a bridge with two OBS WebSocket connections.</title>
-<desc id="desc">A browser sends JSON to the FourCast loopback server. The host, origin and desk key are checked first. Launch returns the local show plan. Meters reads a sample cache. State, snapshot and action use a shared lock.
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1060" viewBox="0 0 1080 1060" role="img" aria-labelledby="title desc">
+<title id="title">Sequence of a state request, a cue and a take across the browser, Python bridge and OBS Studio.</title>
+<desc id="desc">Read down the three lifelines. Solid arrows show requests. Dashed arrows summarize the observed results of one or more calls. A state read returns a guard and a ticket. Cue supplies a scene identifier to SetCurrentPreviewScene. The operator checks Preview before using a new ticket. TriggerStudioModeTransition has no target argument. The bridge reads the scene list to check Program.
 
-Only the bridge holds the OBS password. The request connection handles scene queries, snapshots and commands. InputVolumeMeters events arrive over a separate connection. A meter reading carries no evidence about delivery to a viewer.</desc>
-<rect x="0" y="0" width="1000" height="910" rx="0" fill="#ffffff"/>
-<rect x="0" y="0" width="1000" height="73" rx="0" fill="#181a1d"/>
-<rect x="0" y="0" width="9" height="73" rx="0" fill="#b92c1e"/>
-<text x="30" y="46" font-family="DejaVu Sans Mono, monospace" font-size="22" letter-spacing="0" font-weight="700" text-anchor="start" fill="#ff8979">02 / 03</text>
-<text x="164" y="46" font-family="DejaVu Sans, sans-serif" font-size="20" letter-spacing="2" font-weight="700" text-anchor="start" fill="#ffffff">INTERFACES</text>
-<text x="970" y="46" font-family="DejaVu Sans Mono, monospace" font-size="20" letter-spacing="0" font-weight="400" text-anchor="end" fill="#d5d6d6">Browser → Python → OBS</text>
-<text x="0" y="131" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#b92c1e">OPERATOR TAB</text>
-<text x="0" y="178" font-family="DejaVu Sans, sans-serif" font-size="32" letter-spacing="0" font-weight="700" text-anchor="start" fill="#181a1d">Local HTTP</text>
-<text x="0" y="215" font-family="DejaVu Sans Mono, monospace" font-size="21" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">POST · JSON</text>
-<path d="M260 166L315 166" fill="none" stroke="#b92c1e" stroke-width="4" />
-<path d="M321 166l-12.0 6.6l0.0 -13.2Z" fill="#b92c1e" stroke="#b92c1e" stroke-width="1" />
-<rect x="343" y="99" width="657" height="136" rx="0" fill="#f5f5f2"/>
-<text x="367" y="144" font-family="DejaVu Sans, sans-serif" font-size="28" letter-spacing="0" font-weight="700" text-anchor="start" fill="#181a1d">Bridge admission</text>
-<text x="367" y="185" font-family="DejaVu Sans Mono, monospace" font-size="24" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">Host   +   Origin   +   X-Desk-Key</text>
-<text x="367" y="217" font-family="DejaVu Sans, sans-serif" font-size="20" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Each request stays on the local machine.</text>
-<text x="0" y="292" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#181a1d">ROUTE</text>
-<text x="243" y="292" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#181a1d">RESULT</text>
-<text x="731" y="292" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#181a1d">ACCESS</text>
-<path d="M0 309L1000 309" fill="none" stroke="#d5d6d6" stroke-width="2" />
-<text x="0" y="346" font-family="DejaVu Sans Mono, monospace" font-size="25" letter-spacing="0" font-weight="700" text-anchor="start" fill="#181a1d">/launch</text>
-<text x="243" y="346" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">Bundle and bindings</text>
-<text x="731" y="346" font-family="DejaVu Sans, sans-serif" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Launch data</text>
-<path d="M0 370L1000 370" fill="none" stroke="#d5d6d6" stroke-width="2" />
-<text x="0" y="407" font-family="DejaVu Sans Mono, monospace" font-size="25" letter-spacing="0" font-weight="700" text-anchor="start" fill="#181a1d">/meters</text>
-<text x="243" y="407" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">Latest audio samples</text>
-<text x="731" y="407" font-family="DejaVu Sans, sans-serif" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Meter cache</text>
-<path d="M0 431L1000 431" fill="none" stroke="#d5d6d6" stroke-width="2" />
-<text x="0" y="468" font-family="DejaVu Sans Mono, monospace" font-size="25" letter-spacing="0" font-weight="700" text-anchor="start" fill="#181a1d">/state</text>
-<text x="243" y="468" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">Desk state, guard and ticket</text>
-<text x="731" y="468" font-family="DejaVu Sans, sans-serif" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Shared lock</text>
-<path d="M0 492L1000 492" fill="none" stroke="#d5d6d6" stroke-width="2" />
-<text x="0" y="529" font-family="DejaVu Sans Mono, monospace" font-size="25" letter-spacing="0" font-weight="700" text-anchor="start" fill="#181a1d">/snapshot</text>
-<text x="243" y="529" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">Image and guard</text>
-<text x="731" y="529" font-family="DejaVu Sans, sans-serif" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Shared lock</text>
-<path d="M0 553L1000 553" fill="none" stroke="#d5d6d6" stroke-width="2" />
-<text x="0" y="590" font-family="DejaVu Sans Mono, monospace" font-size="25" letter-spacing="0" font-weight="700" text-anchor="start" fill="#b92c1e">/action</text>
-<text x="243" y="590" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">Dispatch, then refresh state</text>
-<text x="731" y="590" font-family="DejaVu Sans, sans-serif" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Shared lock</text>
-<path d="M948 442h20v165h-20" fill="none" stroke="#b92c1e" stroke-width="3" />
-<path d="M0 611L1000 611" fill="none" stroke="#181a1d" stroke-width="3" />
-<text x="0" y="655" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#181a1d">OBS WEBSOCKET</text>
-<text x="1000" y="655" font-family="DejaVu Sans, sans-serif" font-size="21" letter-spacing="0" font-weight="400" text-anchor="end" fill="#575c61">The bridge holds the OBS credential.</text>
-<rect x="0" y="686" width="615" height="224" rx="0" fill="#181a1d"/>
-<rect x="624" y="686" width="376" height="224" rx="0" fill="#f5f5f2"/>
-<text x="25" y="730" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#ffffff">REQUESTS</text>
-<path d="M238 722L574 722" fill="none" stroke="#ff8678" stroke-width="3" />
-<path d="M580 722l-12.0 6.6l0.0 -13.2Z" fill="#ff8678" stroke="#ff8678" stroke-width="1" />
-<text x="25" y="778" font-family="DejaVu Sans, sans-serif" font-size="25" letter-spacing="0" font-weight="700" text-anchor="start" fill="#ffffff">Cue and take</text>
-<text x="25" y="827" font-family="DejaVu Sans Mono, monospace" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#ffffff">SetCurrentPreviewScene</text>
-<text x="25" y="870" font-family="DejaVu Sans Mono, monospace" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#ffffff">TriggerStudioModeTransition</text>
-<text x="650" y="730" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#181a1d">EVENTS</text>
-<path d="M970 722L816 722" fill="none" stroke="#b92c1e" stroke-width="3" />
-<path d="M810 722l12.0 -6.6l0.0 13.2Z" fill="#b92c1e" stroke="#b92c1e" stroke-width="1" />
-<text x="650" y="778" font-family="DejaVu Sans, sans-serif" font-size="25" letter-spacing="0" font-weight="700" text-anchor="start" fill="#181a1d">Audio samples</text>
-<text x="650" y="827" font-family="DejaVu Sans Mono, monospace" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">InputVolumeMeters</text>
-<text x="650" y="870" font-family="DejaVu Sans, sans-serif" font-size="21" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Separate connection</text>
+A separate OBS connection supplies InputVolumeMeters events to the meter cache. A browser can read that cache while the command path is busy.</desc>
+<rect x="0" y="0" width="1080" height="1060" fill="#ffffff"/>
+<rect x="0" y="0" width="1080" height="80" fill="#15181e"/>
+<rect x="0" y="0" width="86" height="80" fill="#ac2d21"/>
+<text x="43" y="52" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="32" text-anchor="middle" fill="#ffffff">02</text>
+<text x="116" y="51" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="start" fill="#ffffff">A successful cut</text>
+<text x="1054" y="50" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="24" text-anchor="end" fill="#e9e9ed">Selected calls   /   time runs down</text>
+<text x="104" y="141" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="34" text-anchor="middle" fill="#15181e">Browser</text>
+<text x="104" y="178" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="23" text-anchor="middle" fill="#424b55">Operator</text>
+<line x1="104" y1="202" x2="104" y2="842" stroke="#c6cdd0" stroke-width="3" stroke-dasharray="none"/>
+<text x="515" y="141" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="34" text-anchor="middle" fill="#15181e">Bridge</text>
+<text x="515" y="178" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="23" text-anchor="middle" fill="#424b55">Python</text>
+<line x1="515" y1="202" x2="515" y2="842" stroke="#c6cdd0" stroke-width="3" stroke-dasharray="none"/>
+<text x="974" y="141" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="34" text-anchor="middle" fill="#15181e">OBS</text>
+<text x="974" y="178" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="23" text-anchor="middle" fill="#424b55">Studio Mode</text>
+<line x1="974" y1="202" x2="974" y2="842" stroke="#c6cdd0" stroke-width="3" stroke-dasharray="none"/>
+<rect x="507" y="242" width="16" height="158" fill="#15181e"/>
+<rect x="966" y="281" width="16" height="77" fill="#15181e"/>
+<text x="303" y="235" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="middle" fill="#15181e">POST /state</text>
+<line x1="104" y1="248" x2="491" y2="248" stroke="#15181e" stroke-width="3" stroke-dasharray="none"/>
+<path d="M507,248 L491,239 L491,257Z" fill="#15181e"/>
+<text x="743" y="275" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#15181e">GetSceneList</text>
+<line x1="523" y1="288" x2="950" y2="288" stroke="#15181e" stroke-width="3" stroke-dasharray="none"/>
+<path d="M966,288 L950,279 L950,297Z" fill="#15181e"/>
+<text x="743" y="338" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="middle" fill="#424b55">Opening  /  Holding</text>
+<line x1="966" y1="351" x2="539" y2="351" stroke="#15181e" stroke-width="3" stroke-dasharray="9 6"/>
+<path d="M523,351 L539,342 L539,360Z" fill="#15181e"/>
+<text x="303" y="381" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="middle" fill="#424b55">Guard + ticket</text>
+<line x1="507" y1="394" x2="121" y2="394" stroke="#15181e" stroke-width="3" stroke-dasharray="9 6"/>
+<path d="M105,394 L121,385 L121,403Z" fill="#15181e"/>
+<rect x="507" y="457" width="16" height="158" fill="#006855"/>
+<rect x="966" y="496" width="16" height="77" fill="#006855"/>
+<text x="303" y="450" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="middle" fill="#006855">POST /action   ·   cue</text>
+<line x1="104" y1="463" x2="491" y2="463" stroke="#006855" stroke-width="3" stroke-dasharray="none"/>
+<path d="M507,463 L491,454 L491,472Z" fill="#006855"/>
+<text x="743" y="490" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#006855">SetCurrentPreviewScene</text>
+<line x1="523" y1="503" x2="950" y2="503" stroke="#006855" stroke-width="3" stroke-dasharray="none"/>
+<path d="M966,503 L950,494 L950,512Z" fill="#006855"/>
+<text x="743" y="553" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="middle" fill="#424b55">Preview reads Slides</text>
+<line x1="966" y1="566" x2="539" y2="566" stroke="#006855" stroke-width="3" stroke-dasharray="9 6"/>
+<path d="M523,566 L539,557 L539,575Z" fill="#006855"/>
+<text x="303" y="596" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="middle" fill="#424b55">Updated guard + ticket</text>
+<line x1="507" y1="609" x2="121" y2="609" stroke="#006855" stroke-width="3" stroke-dasharray="9 6"/>
+<path d="M105,609 L121,600 L121,618Z" fill="#006855"/>
+<rect x="507" y="672" width="16" height="158" fill="#ac2d21"/>
+<rect x="966" y="711" width="16" height="77" fill="#ac2d21"/>
+<text x="303" y="665" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="middle" fill="#ac2d21">POST /action   ·   take</text>
+<line x1="104" y1="678" x2="491" y2="678" stroke="#ac2d21" stroke-width="3" stroke-dasharray="none"/>
+<path d="M507,678 L491,669 L491,687Z" fill="#ac2d21"/>
+<text x="743" y="705" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#ac2d21">TriggerStudioModeTransition</text>
+<line x1="523" y1="718" x2="950" y2="718" stroke="#ac2d21" stroke-width="3" stroke-dasharray="none"/>
+<path d="M966,718 L950,709 L950,727Z" fill="#ac2d21"/>
+<text x="743" y="768" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="middle" fill="#424b55">Program reads Slides</text>
+<line x1="966" y1="781" x2="539" y2="781" stroke="#ac2d21" stroke-width="3" stroke-dasharray="9 6"/>
+<path d="M523,781 L539,772 L539,790Z" fill="#ac2d21"/>
+<text x="303" y="811" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="middle" fill="#424b55">Refreshed scene pair</text>
+<line x1="507" y1="824" x2="121" y2="824" stroke="#ac2d21" stroke-width="3" stroke-dasharray="9 6"/>
+<path d="M105,824 L121,815 L121,833Z" fill="#ac2d21"/>
+<rect x="0" y="869" width="1080" height="191" fill="#f1f3f3"/>
+<text x="26" y="917" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="32" text-anchor="start" fill="#15181e">Audio samples follow another path</text>
+<text x="26" y="970" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="start" fill="#15181e">Browser</text>
+<text x="515" y="970" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="middle" fill="#15181e">Meter cache</text>
+<text x="1052" y="970" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="end" fill="#15181e">OBS</text>
+<line x1="410" y1="960" x2="183" y2="960" stroke="#006855" stroke-width="3" stroke-dasharray="none"/>
+<path d="M167,960 L183,951 L183,969Z" fill="#006855"/>
+<line x1="959" y1="960" x2="636" y2="960" stroke="#006855" stroke-width="3" stroke-dasharray="none"/>
+<path d="M620,960 L636,951 L636,969Z" fill="#006855"/>
+<text x="289" y="1016" font-family="DejaVu Sans Mono,monospace" font-weight="400" font-size="24" text-anchor="middle" fill="#006855">/meters</text>
+<text x="788" y="1016" font-family="DejaVu Sans Mono,monospace" font-weight="400" font-size="24" text-anchor="middle" fill="#006855">InputVolumeMeters</text>
 </svg>

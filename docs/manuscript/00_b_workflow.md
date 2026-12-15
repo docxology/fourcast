@@ -1,3 +1,3 @@
-# From selection to Program
+# Three decisions before the first paper
 
-![A review begins while the opening card is still visible. Read each row from left to right. Cue places Slides in Preview. Take puts it on Program. Inspect the actual slide before the cut and check the next Preview afterward.](figures/workflow.svg){#fig:workflow}
+![Read across each row, then down. The miniature cards illustrate a review with scene swapping enabled. Selecting a topic changes the plan. Cue changes Preview. Cut changes Program. The next paper uses the same scene, so the operator must change the document itself.](figures/workflow.svg){#fig:workflow}

@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 import xml.etree.ElementTree as ET
 import unittest
 
+from scripts.plot_abstracts import boundaries, interfaces, paper_blocks, recovery, workflow
 from scripts.render_docs import ROOT, standalone, worked_examples
 
 
@@ -14,11 +15,30 @@ class GuideTests(unittest.TestCase):
     def test_review_schedule_and_crop_resolve_to_the_documented_examples(self):
         facts = worked_examples()
         self.assertEqual([x["end"] for x in facts["agenda"]], [5, 35, 40, 70, 78, 80])
+        series = facts["review_series"]
+        self.assertEqual((series["papers"], series["consecutive"], series["minutes"]),
+                         (126, 108, 720))
+        self.assertEqual(series["episodes"]["daf-01"]["paper_numbers"][:2], [233, 196])
+        self.assertEqual(facts["admission"]["lock_wait_ms"], 550)
+        self.assertEqual(facts["solar_replay"], dict(
+            samples=61, last=416.7, peak=444.7, peak_hour=18, peak_minute=52,
+            median=428.1, change=3.8, span=31.8,
+        ))
         crop = facts["crop"]
         self.assertEqual((crop["kept_width"], crop["kept_height"]), (1600, 900))
         self.assertEqual(
             crop["kept_width"] * crop["height"], crop["kept_height"] * crop["width"]
         )
+
+    def test_plots_and_title_boundaries_match_the_actual_schedules(self):
+        figures = ROOT / "docs/manuscript/figures"
+        registry = json.loads((figures / "figure_registry.json").read_text())
+        for draw in (workflow, interfaces, recovery, boundaries):
+            entry = registry["fig:" + draw.__name__]
+            self.assertEqual(draw(entry), (figures / entry["filename"]).read_text())
+        blocks = [block for show in paper_blocks().values() for block in show]
+        self.assertEqual(sum(map(len, blocks)), 126)
+        self.assertEqual(sum(len(block) - 1 for block in blocks), 108)
 
     def test_source_links_and_citations(self):
         docs = ROOT / "docs"
@@ -91,8 +111,11 @@ class GuideTests(unittest.TestCase):
             )
             author = dict(affiliation="A & B", email="a@example.org", orcid="example")
             source.write_text(body)
-            standalone(source, target, author)
+            publication = dict(doi="10.5281/zenodo.25259003", doi_status="Reserved on Zenodo")
+            standalone(source, target, author, publication)
             html = target.read_text()
+            self.assertIn('href="https://doi.org/10.5281/zenodo.25259003"', html)
+            self.assertIn("Reserved on Zenodo", html)
             self.assertNotIn("../figures", html)
             self.assertIn('alt="Diagram"', html)
             self.assertIn("A &amp; B", html)

@@ -13,7 +13,10 @@
 \newtheorem{remark}{Remark}
 \newtheorem{example}{Example}
 \usepackage{microtype}
-\setcounter{tocdepth}{2}
+\setcounter{tocdepth}{1}
+\AddToHook{env/titlepage/after}{\setcounter{page}{2}}
+\AtBeginDocument{\pagestyle{empty}}
+\AddToHook{cmd/tableofcontents/before}{\pagestyle{fancy}}
 \AddToHook{cmd/tableofcontents/before}{\begingroup\linespread{0.94}\small\setlength{\parskip}{0pt}}
 \AddToHook{cmd/tableofcontents/after}{\endgroup}
 \renewcommand{\floatpagefraction}{.79}
@@ -21,6 +24,10 @@
 \renewcommand{\textfraction}{.12}
 \usepackage{xcolor}
 \definecolor{Signal}{HTML}{992A20}
+\AddToHook{env/titlepage/end}{%
+  \par\centering\sffamily\small
+  \textbf{SynthOBS in rehearsal}\enspace Solar wind on Program, Gateway in Preview\par
+  \vspace{0.6em}\textcolor{Signal}{Working paper\enspace\textbullet\enspace DOI reserved on Zenodo}\par}
 \usepackage{needspace}
 \AddToHook{cmd/subsection/before}{\Needspace{13\baselineskip}}
 \usepackage{caption}

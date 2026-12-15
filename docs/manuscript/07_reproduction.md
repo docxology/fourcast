@@ -1,35 +1,37 @@
 # Reproducing the evidence
 
-## Software and data
+## Run both experiments
 
-FourCast 0.5.0 includes the experiment and study materials. The first public distribution [@fourcast] predates these tests. From a prepared checkout, start the simulated cases with the following command.
+Use a prepared FourCast 0.5.0 source tree with its runtime dependencies. The initial public revision [@fourcast] predates these experiments. The following commands start temporary loopback servers attached to the simulator. They require no OBS credentials.
 
-```sh
+~~~sh
 PYTHONPATH=src python -B scripts/probe_protocol.py
-```
+PYTHONPATH=src:. python -B -m scripts.probe_recovery
+python -B scripts/plot_abstracts.py --check
+~~~
 
-Compare the eight traces against `docs/manuscript/experiment.json`. Check ordered replies, trigger counts and the final scene pair independently. The simulator labels its scenes with readable identifiers. In OBS compare UUIDs within the original collection and inspect the corresponding pictures.
+Compare the first output with `experiment.json` and the second with `recovery.json` in the manuscript directory. The first experiment contains eight episodes. The second contains six independent rehearsals, one per combination of fault and policy. The last command checks the opening diagrams and the chart of paper boundaries against their sources. It reads the recovery matrix from the trials and counts adjacent Slides entries in each episode.
 
-## Reconstruct the two show comparisons
+## Follow one result through the code
 
-Run `python scripts/plot_shows.py` in a source copy and compare the generated diagrams with the registered SVGs. The schedule plot reads the same JSON examples as the desk. The wind plot uses the active observations in `solar/measurements.json` inside the FourCast package. The script checks the sampling interval before joining points. Retain the original dates and replay label if the graphic is reused.
-
-Run `fourcast --check --example daf-01` to inspect planned offsets. Compare the two adjacent Slides entries starting at minutes five and eight. The public citation keys can be checked independently of a production machine. The local bindings refer to one installation and stay outside this experiment.
-
-## Trace the result to its source
-
-| Evidence | Source in the accompanying tree |
+| Question | Where to look |
 | --- | --- |
-| Request order and ticket removal | `server.py` in the FourCast package |
-| Context checks and transition sequence | `console.py` in the same package |
-| Scene swap in the simulated show | `rehearsal.py` in the same package |
-| Injected faults and independent counts | `scripts/probe_protocol.py` |
-| Comparison with the published table | `tests/test_probe.py` |
+| When is the ticket consumed? | HTTP handler in `server.py` |
+| When does the bridge check Program? | Take procedure in `console.py` |
+| What swaps the scenes? | Simulated transition in `rehearsal.py` |
+| Which faults are injected? | `scripts/probe_protocol.py` and `scripts/probe_recovery.py` |
+| Which results must agree? | `tests/test_probe.py` and `tests/test_recovery.py` |
 
-Table: Traceability of the command experiment. The first three modules live under `src/fourcast`. The final two paths are relative to the repository root.
+Table: The first three modules are in the FourCast package. The tests compare fresh observations to the stored traces. The protocol test also checks the eight rows printed in this paper.
 
-**Authorship and illustration**
+## Reconstruct the two shows
 
-Daniel Ari Friedman, Active Inference Institute, is the corresponding author. His [ORCID record](https://orcid.org/0000-0001-6232-9096) identifies the author. Send correspondence to daniel@activeinference.institute. An AI image generator produced the cover illustration of the tetrahedron and signal traces. The dashboard image uses simulated material. No guest images, session keys or live meter traces are needed to reproduce the experiment.
+Run `python scripts/plot_shows.py` in a source copy. The schedule plot uses the same JSON examples as the desk. The solar wind plot uses the active measurements packaged with the SynthOBS example. Preserve its observation times and replay label. To check the title change in the opening example, run `fourcast --check --example daf-01` and compare the Slides entries beginning at minutes five and eight.
+
+## Author and figure provenance
+
+Daniel Ari Friedman, Active Inference Institute, is the corresponding author. His [ORCID record](https://orcid.org/0000-0001-6232-9096) identifies the author. Send correspondence to daniel@activeinference.institute.
+
+The cover is a browser screenshot of FourCast rehearsing the SynthOBS Solar wind bundle. The operator has completed two items and cued Gateway. The body screenshot shows a separate ReviewStream rehearsal. Both use simulated controls and meters. Figure 1 illustrates paper 233 and explains the move to paper 196. No participant images or live audio are required.
 
 \clearpage

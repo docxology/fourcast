@@ -17,7 +17,7 @@ If you are sitting at OBS, start with [the short run sheet](run-sheet.md). Keep 
 | Practice transitions and check what changed | [Rehearsal experiment](manuscript/05_exercise.md) |
 | Calculate an exact crop and trace input vs output audio | [Picture and sound](manuscript/04_preflight.md) |
 | Inspect the local API and OBS channels | [Illustrated interface](manuscript/00_c_interfaces.md) |
-| Reproduce a command with uncertain completion | [Controlled experiment](manuscript/03_experiment.md) |
+| Reproduce a command with uncertain completion | [Controlled experiment](manuscript/03_experiment.md) and [recovery policies](manuscript/03_recovery.md) |
 | Investigate stale commands or an uncertain take | [Command lifecycle](manuscript/03_commands.md) |
 | Build the PDF, site and standalone manuscript | [Manuscript sources and render instructions](manuscript/README.md) |
 | Extend the dashboard | [Architecture and roadmap](architecture.md) |

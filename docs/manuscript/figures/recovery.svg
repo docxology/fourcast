@@ -1,53 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="890" viewBox="0 0 1000 890" role="img" aria-labelledby="title desc">
-<title id="title">The same HTTP 503 reply follows two different simulated outcomes.</title>
-<desc id="desc">Both episodes start with Opening on Program and Holding queued. In the left branch dispatch fails at entry. In the right branch the simulator completes the cut and the bridge fails during the state refresh. Both requests return HTTP 503.
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1060" viewBox="0 0 1080 1060" role="img" aria-labelledby="title desc">
+<title id="title">Six rehearsal trials compare three responses to the same HTTP 503 at two fault points.</title>
+<desc id="desc">The target is Holding. The first column fails before a cut and leaves Opening current. The second fails during refresh after the cut and leaves Holding current. Reusing the original ticket yields HTTP 409 in each case, with zero and one total cuts. Issuing a fresh Cut without checking the target returns 200 in each case, with one and two total cuts. The second cut restores Opening.
 
-A separate state request reveals Opening in the first episode and Holding in the second. In a real rehearsal, check OBS directly before issuing a new command.</desc>
-<rect x="0" y="0" width="1000" height="890" rx="0" fill="#ffffff"/>
-<rect x="0" y="0" width="1000" height="73" rx="0" fill="#181a1d"/>
-<rect x="0" y="0" width="9" height="73" rx="0" fill="#b92c1e"/>
-<text x="30" y="46" font-family="DejaVu Sans Mono, monospace" font-size="22" letter-spacing="0" font-weight="700" text-anchor="start" fill="#ff8979">03 / 03</text>
-<text x="164" y="46" font-family="DejaVu Sans, sans-serif" font-size="20" letter-spacing="2" font-weight="700" text-anchor="start" fill="#ffffff">FAILURE INJECTION</text>
-<text x="970" y="46" font-family="DejaVu Sans Mono, monospace" font-size="20" letter-spacing="0" font-weight="400" text-anchor="end" fill="#d5d6d6">Two independent rehearsals</text>
-<text x="0" y="131" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#181a1d">INITIAL STATE</text>
-<text x="1000" y="131" font-family="DejaVu Sans, sans-serif" font-size="24" letter-spacing="0" font-weight="700" text-anchor="end" fill="#181a1d">Program   Opening       /       Preview   Holding</text>
-<rect x="0" y="166" width="1000" height="80" rx="0" fill="#f5f5f2"/>
-<text x="500" y="216" font-family="DejaVu Sans Mono, monospace" font-size="27" letter-spacing="0" font-weight="700" text-anchor="middle" fill="#181a1d">POST  /action      take · cut</text>
-<path d="M500 247v38M245 286H755" fill="none" stroke="#181a1d" stroke-width="3" />
-<path d="M245 285L245 315" fill="none" stroke="#181a1d" stroke-width="3" />
-<path d="M245 321l-6.6 -12.0l13.2 -0.0Z" fill="#181a1d" stroke="#181a1d" stroke-width="1" />
-<path d="M755 285L755 315" fill="none" stroke="#181a1d" stroke-width="3" />
-<path d="M755 321l-6.6 -12.0l13.2 -0.0Z" fill="#181a1d" stroke="#181a1d" stroke-width="1" />
-<rect x="0" y="336" width="490" height="161" rx="0" fill="#181a1d"/>
-<text x="24" y="379" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#ff8979">A    BEFORE THE CUT</text>
-<text x="24" y="428" font-family="DejaVu Sans, sans-serif" font-size="30" letter-spacing="0" font-weight="700" text-anchor="start" fill="#ffffff">Dispatch fails</text>
-<text x="24" y="470" font-family="DejaVu Sans, sans-serif" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#ffffff">No completed transition</text>
-<path d="M245 497L245 534" fill="none" stroke="#b92c1e" stroke-width="3" />
-<path d="M245 540l-6.6 -12.0l13.2 -0.0Z" fill="#b92c1e" stroke="#b92c1e" stroke-width="1" />
-<rect x="0" y="551" width="490" height="70" rx="0" fill="#f9eeeb"/>
-<text x="245" y="597" font-family="DejaVu Sans Mono, monospace" font-size="31" letter-spacing="0" font-weight="700" text-anchor="middle" fill="#b92c1e">HTTP 503</text>
-<path d="M93 622L93 675" fill="none" stroke="#575c61" stroke-width="3" />
-<path d="M93 681l-6.6 -12.0l13.2 -0.0Z" fill="#575c61" stroke="#575c61" stroke-width="1" />
-<text x="121" y="661" font-family="DejaVu Sans Mono, monospace" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">POST  /state</text>
-<path d="M0 693L490 693" fill="none" stroke="#d5d6d6" stroke-width="2" />
-<text x="12" y="747" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Program</text>
-<text x="472" y="747" font-family="DejaVu Sans, sans-serif" font-size="35" letter-spacing="0" font-weight="700" text-anchor="end" fill="#181a1d">Opening</text>
-<rect x="510" y="336" width="490" height="161" rx="0" fill="#181a1d"/>
-<text x="534" y="379" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#ff8979">B    AFTER THE CUT</text>
-<text x="534" y="428" font-family="DejaVu Sans, sans-serif" font-size="30" letter-spacing="0" font-weight="700" text-anchor="start" fill="#ffffff">State refresh fails</text>
-<text x="534" y="470" font-family="DejaVu Sans, sans-serif" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#ffffff">One completed transition</text>
-<path d="M755 497L755 534" fill="none" stroke="#b92c1e" stroke-width="3" />
-<path d="M755 540l-6.6 -12.0l13.2 -0.0Z" fill="#b92c1e" stroke="#b92c1e" stroke-width="1" />
-<rect x="510" y="551" width="490" height="70" rx="0" fill="#f9eeeb"/>
-<text x="755" y="597" font-family="DejaVu Sans Mono, monospace" font-size="31" letter-spacing="0" font-weight="700" text-anchor="middle" fill="#b92c1e">HTTP 503</text>
-<path d="M603 622L603 675" fill="none" stroke="#575c61" stroke-width="3" />
-<path d="M603 681l-6.6 -12.0l13.2 -0.0Z" fill="#575c61" stroke="#575c61" stroke-width="1" />
-<text x="631" y="661" font-family="DejaVu Sans Mono, monospace" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">POST  /state</text>
-<path d="M510 693L1000 693" fill="none" stroke="#d5d6d6" stroke-width="2" />
-<text x="522" y="747" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Program</text>
-<text x="982" y="747" font-family="DejaVu Sans, sans-serif" font-size="35" letter-spacing="0" font-weight="700" text-anchor="end" fill="#181a1d">Holding</text>
-<rect x="0" y="785" width="1000" height="105" rx="0" fill="#f5f5f2"/>
-<rect x="0" y="785" width="6" height="105" rx="0" fill="#b92c1e"/>
-<text x="25" y="826" font-family="DejaVu Sans, sans-serif" font-size="25" letter-spacing="0" font-weight="700" text-anchor="start" fill="#181a1d">Inspect Program before deciding what to do next.</text>
-<text x="25" y="863" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">A second take could undo the first transition or take a different scene.</text>
+The last row uses the new scene pair to decide. It cuts only in the first column. Both trials end with Holding current and exactly one simulated transition.</desc>
+<rect x="0" y="0" width="1080" height="1060" fill="#ffffff"/>
+<rect x="0" y="0" width="1080" height="80" fill="#15181e"/>
+<rect x="0" y="0" width="86" height="80" fill="#ac2d21"/>
+<text x="43" y="52" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="32" text-anchor="middle" fill="#ffffff">03</text>
+<text x="116" y="51" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="start" fill="#ffffff">After HTTP 503</text>
+<text x="1054" y="50" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="24" text-anchor="end" fill="#e9e9ed">Six trials   /   target scene: Holding</text>
+<text x="0" y="143" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="32" text-anchor="start" fill="#15181e">Program starts on Opening. Holding waits in Preview.</text>
+<text x="0" y="189" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="27" text-anchor="start" fill="#424b55">Each column follows the same Cut request through a different fault.</text>
+<rect x="352" y="237" width="356" height="79" fill="#15181e"/>
+<text x="530" y="286" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="middle" fill="#ffffff">Dispatch fails</text>
+<text x="530" y="366" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="28" text-anchor="middle" fill="#15181e">No cut</text>
+<text x="530" y="413" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="28" text-anchor="middle" fill="#ac2d21">HTTP 503</text>
+<rect x="352" y="443" width="356" height="103" fill="#f1f3f3"/>
+<text x="530" y="484" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="28" text-anchor="middle" fill="#15181e">Opening</text>
+<text x="530" y="525" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="28" text-anchor="middle" fill="#15181e">Holding</text>
+<rect x="352" y="652" width="356" height="101" fill="#fce8e4"/>
+<text x="530" y="693" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="middle" fill="#ac2d21">Opening</text>
+<text x="530" y="732" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="24" text-anchor="middle" fill="#15181e">0 cuts   /   409</text>
+<rect x="352" y="763" width="356" height="101" fill="#ddf2ea"/>
+<text x="530" y="804" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="middle" fill="#006855">Holding</text>
+<text x="530" y="843" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="24" text-anchor="middle" fill="#15181e">1 cut   /   200</text>
+<rect x="352" y="874" width="356" height="101" fill="#ddf2ea"/>
+<text x="530" y="915" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="middle" fill="#006855">Holding</text>
+<text x="530" y="954" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="24" text-anchor="middle" fill="#15181e">1 cut   /   200</text>
+<rect x="724" y="237" width="356" height="79" fill="#15181e"/>
+<text x="902" y="286" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="middle" fill="#ffffff">Refresh fails</text>
+<text x="902" y="366" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="28" text-anchor="middle" fill="#15181e">One cut</text>
+<text x="902" y="413" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="28" text-anchor="middle" fill="#ac2d21">HTTP 503</text>
+<rect x="724" y="443" width="356" height="103" fill="#f1f3f3"/>
+<text x="902" y="484" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="28" text-anchor="middle" fill="#15181e">Holding</text>
+<text x="902" y="525" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="28" text-anchor="middle" fill="#15181e">Opening</text>
+<rect x="724" y="652" width="356" height="101" fill="#ddf2ea"/>
+<text x="902" y="693" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="middle" fill="#006855">Holding</text>
+<text x="902" y="732" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="24" text-anchor="middle" fill="#15181e">1 cut   /   409</text>
+<rect x="724" y="763" width="356" height="101" fill="#fce8e4"/>
+<text x="902" y="804" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="middle" fill="#ac2d21">Opening</text>
+<text x="902" y="843" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="24" text-anchor="middle" fill="#15181e">2 cuts   /   200</text>
+<rect x="724" y="874" width="356" height="101" fill="#ddf2ea"/>
+<text x="902" y="915" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="middle" fill="#006855">Holding</text>
+<text x="902" y="954" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="24" text-anchor="middle" fill="#15181e">1 cut   /   No retry</text>
+<text x="6" y="287" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="start" fill="#424b55">FAULT</text>
+<text x="6" y="366" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="26" text-anchor="start" fill="#424b55">First attempt</text>
+<text x="6" y="413" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="26" text-anchor="start" fill="#424b55">Reply</text>
+<text x="6" y="484" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="start" fill="#424b55">Program</text>
+<text x="6" y="525" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="26" text-anchor="start" fill="#424b55">Preview</text>
+<line x1="0" y1="585" x2="1080" y2="585" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<text x="6" y="627" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="24" text-anchor="start" fill="#15181e">NEXT DECISION</text>
+<text x="352" y="627" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="23" text-anchor="start" fill="#424b55">FINAL PROGRAM   /   TOTAL CUTS   /   SECOND REPLY</text>
+<text x="6" y="694" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="start" fill="#15181e">Replay</text>
+<text x="6" y="732" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="start" fill="#424b55">Reuse old ticket</text>
+<text x="6" y="805" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="start" fill="#15181e">Cut again</text>
+<text x="6" y="843" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="start" fill="#424b55">Use fresh ticket</text>
+<text x="6" y="916" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="start" fill="#15181e">Check first</text>
+<text x="6" y="954" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="start" fill="#424b55">Cut only if needed</text>
+<text x="6" y="1035" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="28" text-anchor="start" fill="#15181e">Only the last row ends on Holding with one cut in both cases.</text>
 </svg>

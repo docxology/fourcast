@@ -1,6 +1,8 @@
 """Build the FourCast manuscript using an isolated snapshot of docxology/template."""
 
 import argparse
+import ast
+from datetime import datetime
 import base64
 import hashlib
 import html
@@ -9,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+from statistics import median
 import subprocess
 import tarfile
 import tempfile
@@ -18,7 +21,29 @@ TEMPLATE = "12312ca8697d00a375b902d3e7a8867c4e3e3781"
 PROJECT = "working/fourcast"
 
 
-def standalone(source, target, author):
+def add_author_details(body, author, publication):
+    """Use one author block for the native site and offline book."""
+    if "</header>" not in body:
+        raise ValueError("Missing title header")
+    affiliation, email, orcid = (
+        html.escape(author[field]) for field in ("affiliation", "email", "orcid")
+    )
+    details = (
+        f'<p class="affiliation">{affiliation}</p>'
+        f'<p class="contact"><a href="mailto:{email}">{email}</a> · '
+        f'<a href="https://orcid.org/{orcid}">ORCID {orcid}</a></p>'
+    )
+    if publication and publication.get("doi"):
+        doi = html.escape(publication["doi"])
+        status = html.escape(publication.get("doi_status", ""))
+        details += (
+            f'<p class="contact">DOI <a href="https://doi.org/{doi}">{doi}</a>'
+            + (f" · {status}" if status else "") + "</p>"
+        )
+    return body.replace("</header>", details + "</header>", 1)
+
+
+def standalone(source, target, author, publication=None):
     """Embed the native figures and promote the contents to an independent rail."""
     body = source.read_text().split("<body>", 1)[1].split("</body>", 1)[0]
     if "<script" in body or "<math " in body or 'class="math ' in body:
@@ -47,15 +72,12 @@ def standalone(source, target, author):
     body = re.sub(r'\bsrc="([^"]+)"', embed, body)
     (toc,) = re.findall(r'<nav id="TOC".*?</nav>', body, flags=re.S)
     body = body.replace(toc, "").replace("<main ", toc + "\n<main ", 1)
-    affiliation, email, orcid = (
-        html.escape(author[field]) for field in ("affiliation", "email", "orcid")
-    )
-    details = (
-        f'<p class="affiliation">{affiliation}</p>'
-        f'<p class="contact"><a href="mailto:{email}">{email}</a> · '
-        f'<a href="https://orcid.org/{orcid}">ORCID {orcid}</a></p>'
-    )
-    body = body.replace("</header>", details + "</header>", 1)
+    body = add_author_details(body, author, publication)
+    # Keep the dashboard next to its attribution even when the contents
+    # switch from a sidebar to a single column on a phone.
+    cover = re.search(r'<div id="paper-cover"[^>]*>.*?</div>', body, flags=re.S)
+    if cover:
+        body = body.replace(cover[0], "", 1).replace("</header>", cover[0] + "</header>", 1)
     css = (ROOT / "docs" / "reader.css").read_text()
     header = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -103,10 +125,68 @@ def worked_examples():
         kept_height=bottom - y,
     )
     return dict(
+        review_series=review_metrics(),
+        solar_replay=wind_metrics(),
+        admission=admission_metrics(),
+        # Durations transcribed from the abstract, not FourCast measurements.
+        literature={"altmann2014": {
+            "doi": "10.1037/a0030986",
+            "source": "https://pubmed.ncbi.nlm.nih.gov/23294345/",
+            "mean_interruption_seconds": [2.8, 4.4],
+        }},
         agenda=intervals,
         crop=crop,
         source_digest=hashlib.sha256(bundle.read_bytes()).hexdigest(),
     )
+
+
+def review_metrics():
+    """Count named role boundaries within each episode, excluding the gaps."""
+    examples = ROOT / "src/fourcast/static/examples"
+    series = {}
+    for plan in sorted(examples.glob("daf-*.json")):
+        cues = json.loads(plan.read_text())["segments"]
+        papers = [cue for cue in cues if cue["role"] == "Slides"]
+        series[plan.stem] = dict(
+            minutes=sum(cue["minutes"] for cue in cues),
+            paper_numbers=[
+                int(cue["label"].removeprefix("Deep dive · ").split(" · ")[0])
+                for cue in papers
+            ],
+            consecutive=sum(a["role"] == b["role"] == "Slides"
+                            for a, b in zip(cues, cues[1:])),
+        )
+    return dict(
+        episodes=series,
+        minutes=sum(row["minutes"] for row in series.values()),
+        papers=sum(len(row["paper_numbers"]) for row in series.values()),
+        consecutive=sum(row["consecutive"] for row in series.values()),
+    )
+
+
+def wind_metrics():
+    source = ROOT / "src/fourcast/solar/measurements.json"
+    rows = [r for r in json.loads(source.read_text()) if r["active"]]
+    speeds = [r["proton_speed"] for r in rows]
+    peak = datetime.fromisoformat(rows[speeds.index(max(speeds))]["time_tag"])
+    return dict(
+        samples=len(speeds), last=speeds[-1], peak=max(speeds),
+        peak_hour=peak.hour, peak_minute=peak.minute, median=median(speeds),
+        change=round(speeds[-1] - speeds[0], 1), span=round(max(speeds) - min(speeds), 1),
+    )
+
+
+def admission_metrics():
+    """Extract the lock timeout without executing the HTTP server."""
+    source = ROOT / "src/fourcast/server.py"
+    (timeout,) = [
+        ast.literal_eval(keyword.value)
+        for node in ast.walk(ast.parse(source.read_text()))
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "acquire"
+        for keyword in node.keywords if keyword.arg == "timeout"
+    ]
+    return dict(lock_wait_ms=round(timeout * 1000))
 
 
 def render(template, destination, python):
@@ -152,6 +232,7 @@ def render(template, destination, python):
             source / "figures" / "figure_registry.json",
             source / "figures" / "cover.png",
             source / "experiment.json",
+            source / "recovery.json",
             ROOT / "scripts" / "probe_protocol.py",
             ROOT / "scripts" / "render_docs.py",
             source / "config.yaml",
@@ -177,6 +258,11 @@ def render(template, destination, python):
             ROOT / "src/fourcast/reviewstream.json",
             ROOT / "src/fourcast/solar/measurements.json",
             ROOT / "scripts/plot_shows.py",
+            ROOT / "scripts/plot_abstracts.py",
+            ROOT / "scripts/probe_recovery.py",
+            ROOT / "scripts/check_browser.py",
+            ROOT / "tests/test_recovery.py",
+            ROOT / "tests/test_docs.py",
             ROOT / "tests" / "test_library.py",
             ROOT / "tests" / "test_probe.py",
         ]:
@@ -199,7 +285,8 @@ def render(template, destination, python):
         )
         data = project / "data"
         data.mkdir()
-        shutil.copyfile(manual / "experiment.json", data / "experiment.json")
+        for trace in ("experiment.json", "recovery.json"):
+            shutil.copyfile(manual / trace, data / trace)
         facts = worked_examples()
         (data / "worked_examples.json").write_text(json.dumps(facts, indent=2))
         manifest["src/fourcast/static/examples/review.json"] = facts["source_digest"]
@@ -248,13 +335,13 @@ def render(template, destination, python):
         shutil.copyfile(pdf, destination / "FourCast.pdf")
         shutil.copytree(website, destination / "web")
         shutil.copytree(figures, destination / "figures")
-        (author,) = json.loads(
+        metadata = json.loads(
             subprocess.check_output(
                 [
                     str(python),
                     "-B",
                     "-c",
-                    "import yaml,json,sys; print(json.dumps(yaml.safe_load(sys.stdin)['authors']))",
+                    "import yaml,json,sys; print(json.dumps(yaml.safe_load(sys.stdin)))",
                 ],
                 input=(manual / "config.yaml").read_text(),
                 text=True,
@@ -262,10 +349,17 @@ def render(template, destination, python):
                 env=env,
             )
         )
-        standalone(website / "index.html", destination / "FourCast.html", author)
+        (author,) = metadata["authors"]
+        standalone(website / "index.html", destination / "FourCast.html", author,
+                   metadata["publication"])
+        # Add the same visible metadata to the distributed site only. The
+        # template's original output remains intact for its provenance report.
+        index = destination / "web" / "index.html"
+        index.write_text(add_author_details(index.read_text(), author, metadata["publication"]))
         evidence = destination / "reports"
         evidence.mkdir()
-        shutil.copyfile(data / "experiment.json", evidence / "experiment.json")
+        for trace in ("experiment.json", "recovery.json"):
+            shutil.copyfile(data / trace, evidence / trace)
         shutil.copyfile(
             data / "worked_examples.json", evidence / "worked_examples.json"
         )

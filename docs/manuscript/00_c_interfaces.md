@@ -1,3 +1,3 @@
-# The browser and the OBS API
+# How a Cut reaches OBS Studio
 
-![The local bridge translates a limited set of HTTP actions into OBS WebSocket requests. A slow screenshot can delay a command on the shared connection. Meter events arrive independently, so a moving meter cannot establish that a command succeeded.](figures/interfaces.svg){#fig:interfaces}
+![Read down from Opening on Program and Holding in Preview. In the sequence diagram, solid arrows show requests. Dashed arrows summarize results, including checks after a write. The inset follows audio samples back to the browser on a separate path.](figures/interfaces.svg){#fig:interfaces}
