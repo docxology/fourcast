@@ -16,7 +16,7 @@ export function mixer({$, el, button, act, request, current, prefs, dialog, fixe
         const row = el("div","","channel");
         const mic = el("div","","mic");
         mic.title = name;
-        mic.append(icon(/mic/i.test(name) ? "mic" : /play/i.test(name) ? "play" : "headphones"),el("span",name));
+        mic.append(icon(/mic|quadcast/i.test(name) ? "mic" : /play/i.test(name) ? "play" : "headphones"),el("span",name));
         const meters = el("div","","meters");
         const bars = [el("i"),el("i")];
         meters.append("L",bars[0],el("span","R"),bars[1]);
@@ -68,7 +68,8 @@ export function mixer({$, el, button, act, request, current, prefs, dialog, fixe
           const db = reading?.levels?.[index];
           bar.style.setProperty("--level",(Number.isFinite(db) ? level(db) : 0) + "%");
         });
-        channel.meters.title = "Input peak " + fixed(reading?.input) + " dBFS · Post-fader " +
+        channel.row.classList.toggle("noSample",!reading);
+        channel.meters.title = !reading ? "Waiting for meter data" : "Input peak " + fixed(reading?.input) + " dBFS · Post-fader " +
           (reading?.levels || []).map(n => fixed(n)).join(" / ") + " dBFS";
       }
     } finally { sampling = false; }

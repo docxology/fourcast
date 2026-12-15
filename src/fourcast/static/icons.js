@@ -1,4 +1,8 @@
 const paths = {
+  lock: "M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3",
+  edit: "m4 16 13-13 4 4L8 20l-5 1zM14 6l4 4",
+  later: "M3 6h18v15H3zM7 3v6M17 3v6M3 11h18",
+  check: "M4 12l5 5L20 6",
   bundle: "M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5",
   bookmark: "M6 3h12v18l-6-4-6 4z",
   up: "M12 20V4M5 11l7-7 7 7",

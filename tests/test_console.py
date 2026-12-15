@@ -382,6 +382,13 @@ class LocalHTTPChecks(unittest.TestCase):
         self.assertEqual(state["mode"], "rehearsal")
         self.assertTrue(json.loads(self.request("/meters", 200)))
 
+    def test_launch_data_never_travels_as_a_static_asset(self):
+        self.server.launch = {"bundle": {"title": "Local example"}}
+        self.request("/launch", 404, method="GET")
+        self.request("/launch", 403, headers={"X-Desk-Key": ""})
+        self.assertEqual(json.loads(self.request("/launch", 200)), self.server.launch)
+        self.assertNotIn(b"Local example", self.request("/state", 200))
+
     def test_path_allowlist_and_body_validation(self):
         self.assertIn(b"FourCast", self.request("/", 200, method="GET"))
         for path in ("/state", "/action", "/../obs_rpc.py", "/config.json"):

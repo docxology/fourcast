@@ -39,3 +39,35 @@ In **Rundown**, the list icon opens the editor. Rename, reorder, add or remove s
 **Start clock** starts a local wall clock. **Mark** records the currently selected segment as a draft chapter, independently of the scene on Program. Open **Log** for custom chapters and private notes. Export text for chapters alone or JSON for all entries. Verify the offsets against the final recording, especially after pauses, edits or a clock change.
 
 The plan, bindings and log are scoped to the current tab, mode, collection and profile. Reloading retains the saved plan and log in the same tab. The segment timer resets. Save exports before closing the tab, restarting the service or switching to a new show. Log files may include private notes and cannot be imported as bundles.
+
+## Launch directly into a show
+
+```sh
+fourcast --bundle src/fourcast/static/examples/review.json
+fourcast --mode test --bundle show.fourcast.json
+fourcast --mode test --bundle show.fourcast.json --bindings local.fourcast-bindings.json
+```
+
+The first example assumes a source checkout. In simulation, matching role names can resolve immediately. With real OBS and an agenda alone, review each mapping in the binding dialog. Use the editor to assign individual scenes to repeated roles, then save a new portable file and its local binding together.
+
+### Prepare a pair
+
+1. Open the target OBS collection in **Monitor** or **Test**. Load an agenda and assign the roles. In the editor, give each row its own scene as needed.
+2. Choose **Bundles → Export bundle**. Preserve the downloaded JSON exactly as written.
+3. In the same dialog choose **Save local bindings**. Save it beside the bundle outside the checkout. This second file contains the current profile, collection and scene UUIDs. Treat it as private.
+4. Use both paths on the command line. A successful launch restores the agenda. It never selects a scene in OBS. Inspect **Preflight** and compare the actual pictures before cueing.
+
+| Binding field | Contract |
+| --- | --- |
+| `profile` | Exact OBS profile name |
+| `collection` | Exact OBS scene collection name |
+| `scenes` | One scene UUID per segment in agenda order. Repeats are permitted. |
+| `sha256` | Lowercase SHA-256 of the original bundle bytes, including any whitespace |
+
+A mismatch in file bytes stops launch. This digest detects accidental pairing errors. It does not authenticate an author or verify a picture. A missing scene or wrong OBS context locks writes. Launching with a binding orders the scene panel by the first occurrence of each bound scene, then lists the others in their OBS order. Optional numeric cue keys follow the displayed order.
+
+## Check progress without changing OBS
+
+Each row shows planned start time from the beginning of the plan and its duration. These values stay fixed when a discussion runs over. Use **Mark done** or **Defer**, click again to undo, and open **Progress** to revisit an item. **Next pending** wraps to the first unmarked row after the last one.
+
+Progress export contains the segment number, title, duration and decision. Treat titles as potentially sensitive. Portable bundles omit decisions. A new bundle replaces the current plan and its decisions, but keeps the separate run clock and log. Export before replacing an agenda. A reload in the same tab preserves the selected row, decisions, layout and run clock, and resets the segment countdown.

@@ -15,3 +15,7 @@ The OBS password stays in the local Python process and OBS configuration. Keep c
 ## Reporting
 
 For sensitive issues, use GitHub's private reporting option if available on this repository. Otherwise ask the maintainer for a private contact route in a public issue without posting sensitive details. Include a minimal reproduction using the simulated show and a version or commit. Keep session URLs, credentials, recordings and personal data out of reports.
+
+## Offline tests and exported files
+
+Test mode operates a real OBS connection. Output commands are disabled, and detected output activity blocks further commands. A change from another controller can still take effect between observations. Keep the machine under operator control. The optional per-segment binding stores the profile, collection and scene UUIDs. A digest matches file bytes and provides no proof of authorship. Treat the binding, logs, progress exports and captured stills as local data.

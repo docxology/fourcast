@@ -1,0 +1,28 @@
+# FourCast operator library
+
+If you are sitting at OBS, start with [the short run sheet](run-sheet.md). Keep the operator tab and these notes outside any captured display. The default command opens a simulated show.
+
+| What you need | Guide |
+| --- | --- |
+| Test the dashboard with a real, idle OBS session | [Setup and recovery](operations.md) |
+| Run a timed show or pick up deferred items | [Run sheet](run-sheet.md) |
+| Prepare an agenda with a different card for each work | [Bundles and machine-local bindings](bundles.md) |
+| Practice transitions and check what changed | [Rehearsal experiment](manuscript/05_exercise.md) |
+| Calculate an exact crop and trace input vs output audio | [Picture and sound](manuscript/04_preflight.md) |
+| Investigate stale commands or an uncertain take | [Command lifecycle](manuscript/03_commands.md) |
+| Build the PDF, site and standalone field guide | [Manuscript sources and render instructions](manuscript/README.md) |
+| Extend the dashboard | [Architecture and roadmap](architecture.md) |
+| Verify a code change | [Contributing](../CONTRIBUTING.md) |
+| Work with sensitive material | [Security and operator privacy](../SECURITY.md) |
+
+## Choose the smallest useful scope
+
+| Session | Real OBS reads | Real scene and mixer writes | Real output commands |
+| --- | --- | --- | --- |
+| Default rehearsal | No | No | No |
+| Monitor | Yes | No | No |
+| Test | Yes | Only while monitored outputs appear idle | No |
+| Control | Yes | Yes, including during a broadcast | No |
+| Control with `--outputs` | Yes | Yes | Yes, with confirmation |
+
+**Test operates real OBS.** Its interlock applies to requests through this bridge. Native OBS, hotkeys and other clients retain their own authority. Use a dedicated scene collection, leave external controls unattended only when safe and check output indicators in OBS itself.

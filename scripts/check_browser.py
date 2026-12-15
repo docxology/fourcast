@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import argparse
+from hashlib import sha256
 import json
 import os
 import threading
@@ -23,6 +24,7 @@ def exercise(b, url, screenshot=None):
     )
     page.set_default_timeout(4500)
     page.goto(url)
+    expect(page).to_have_title("FourCast · OBS")
     locate = page.locator
 
     def click(selector):
@@ -42,7 +44,7 @@ def exercise(b, url, screenshot=None):
     button("ReviewStream · Year in review")
     button("Load rundown")
     expect(locate("#showTitle")).to_have_text("ReviewStream · Year in review")
-    locate("#segment").select_option(index=1)
+    locate(".cueRow").nth(1).click()
     click("#cueSegment")
     expect(locate("#preview .sceneName")).to_have_text("Slides")
     click("#startClock")
@@ -53,6 +55,16 @@ def exercise(b, url, screenshot=None):
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     if screenshot:
         page.screenshot(path=screenshot, full_page=True)
+    click("#checkShow")
+    expect(locate("#body")).to_contain_text("8 segments bound")
+    click("#close")
+    click("#defer")
+    expect(locate("#summary")).to_have_text("0/8 done · 1 deferred")
+    click("#done")
+    click("#report")
+    progress = json.loads(download("Export progress"))
+    assert progress["segments"][1]["status"] == "done"
+    click("#close")
     click("#mark")
     click("#notes")
     locate("#body input[type=text]").fill("Confidential test note")
@@ -80,9 +92,26 @@ def exercise(b, url, screenshot=None):
     locate(".source button[aria-label^='Crop ']:enabled").first.click()
     expect(locate(".coords input").first).to_have_value("12")
     click("#close")
+    click("#settings")
+    page.get_by_text("Automatic scene snapshots", exact=True).click()
+    click("#close")
+    expect(locate("#preview img")).to_be_hidden()
+    click("#framesInfo")
+    expect(locate("#preview img")).to_be_visible()
+    page.wait_for_timeout(1500)
+    expect(locate("#preview img")).to_be_visible()
+    click("#settings")
+    page.get_by_text("Automatic scene snapshots", exact=True).click()
+    click("#close")
+    page.reload()
+    expect(locate(".cueRow").nth(1)).to_have_attribute("aria-current", "true")
+    expect(locate("#summary")).to_have_text("1/8 done · 0 deferred")
     click("#bundles")
     data = download("Export bundle")
     result = json.loads(data)
+    binding = json.loads(download("Save local bindings"))
+    assert binding["sha256"] == sha256(data).hexdigest()
+    assert binding["scenes"][1] == "Slides" and "scenes" not in result
     assert result["segments"][0]["role"] == "Shot 1" and b"Confidential" not in data
     locate("#body input[type=file]").set_input_files(
         {"name": "test.json", "mimeType": "application/json", "buffer": data}
