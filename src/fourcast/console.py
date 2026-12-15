@@ -66,7 +66,8 @@ OUTPUTS = {
 
 
 class Console:
-    def __init__(self, link, *, mode="monitor", outputs=False, binding=None):
+    def __init__(self, link, *, mode="monitor", outputs=False, binding=None, lesson=None):
+        self.lesson = lesson
         self.binding = binding
         self.test_context = None
         self.link = link
@@ -216,6 +217,8 @@ class Console:
         state["thumbnails"] = (self.binding["scenes"] if self.binding and self.mode == "test" and not state["lock"] else [])
         state["edit"] = bool(state["preview"] and state["preview"] != state["program"]
                              and not self.call("GetSourceActive", sourceUuid=state["preview"])["videoActive"])
+        if self.lesson and self.mode == "test":
+            state["media"] = self.lesson.observe(self, state)
         state["mixer"] = self.mixer()
         state["health"] = self.health.sample(self.call("GetStats"), stream, self.link.epoch)
         return state
@@ -290,6 +293,8 @@ class Console:
         transitions = self.call("GetSceneTransitionList")["transitions"]
         target = next((t["transitionName"] for t in transitions if t["transitionKind"] == style + "_transition"), None)
         require(target, "This transition is unavailable.")
+        if self.lesson and self.mode == "test" and state["preview"] == self.lesson.native_scene(self.binding):
+            require(self.lesson.observe(self, state)["verified"], "Check the lesson source and file in Preview.")
         self.check_override(state["preview"])
         original = self.call("GetCurrentSceneTransition")
         previous = original["transitionName"]
@@ -319,6 +324,9 @@ class Console:
             self.checked(payload)
             self.check_override(state["preview"])
             self.check_transition(target, selected_duration)
+            if self.lesson and self.mode == "test" and state["preview"] == self.lesson.native_scene(self.binding):
+                require(self.lesson.observe(self, state)["verified"], "Lesson source changed before the take.")
+                self.checked(payload)
             self.call("TriggerStudioModeTransition")
             self.wait_for(lambda: scene_pair(self.call("GetSceneList"), True)[0] == state["preview"],
                           2 + duration / 1000)
@@ -451,6 +459,8 @@ class Console:
             self.source_action(state, payload)
         elif action in ("mute", "volume"):
             self.audio_action(payload)
+        elif action == "media" and self.lesson and self.mode == "test":
+            self.lesson.control(self, state, payload)
         elif action == "output":
             self.output_action(state, payload)
         else:

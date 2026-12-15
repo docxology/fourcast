@@ -16,7 +16,7 @@ ASSETS = {
     "/mark.svg": ("mark.svg", "image/svg+xml"),
     **{"/" + name: (name, "text/javascript") for name in
        ("desk.js", "icons.js", "rundown.js", "crop.js", "mixer.js", "workspace.js", "bundles.mjs",
-        "session.js", "panels.mjs", "logbook.mjs", "tools.js")},
+        "session.js", "media.mjs", "panels.mjs", "logbook.mjs", "tools.js")},
     **{f"/examples/{name}.json": (f"examples/{name}.json", "application/json")
        for name in EXAMPLES},
 }
@@ -64,7 +64,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Content-Security-Policy",
                          "default-src 'none'; script-src 'self'; connect-src 'self'; "
-                         "img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
+                         "media-src blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; "
                          "frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
         self.end_headers()
         try:
@@ -96,7 +96,7 @@ class Handler(BaseHTTPRequestHandler):
                 or self.headers.get("Origin") != self.server.origin
                 or not secrets.compare_digest(self.headers.get("X-Desk-Key", "").encode(), self.server.token.encode())):
             return self.reply(403, {"error": "Open the window from the local launcher."})
-        if self.path not in ("/state", "/meters", "/snapshot", "/action", "/launch"):
+        if self.path not in ("/state", "/meters", "/snapshot", "/action", "/launch", "/lesson"):
             return self.reply(404, {})
         try:
             length = int(self.headers.get("Content-Length", ""))
@@ -110,6 +110,16 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/launch":
             return self.reply(200, self.server.launch)
         console = self.server.console
+        if self.path == "/lesson":
+            types = {"lesson.mp4": "video/mp4", "captions.vtt": "text/vtt", "poster.jpg": "image/jpeg"}
+            name = data.get("name")
+            if (not isinstance(name, str) or name not in types or console.mode != "rehearsal"
+                    or not console.lesson):
+                return self.reply(404, {})
+            try:
+                return self.reply(200, console.lesson.content(name), types[name])
+            except (OSError, ValueError):
+                return self.reply(409, {"error": "Check the original lesson pack and relaunch."})
         if self.path == "/meters":
             return self.reply(200, console.link.meters())
         # Never queue a delayed operator action while a transition or a slow

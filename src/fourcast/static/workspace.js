@@ -234,7 +234,7 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
     refresh();
   };
 
-  function mapRoles(bundle, before) {
+  function mapRoles(bundle, before, digest, lesson) {
     const {catalog,rehearsal}=getPlan();
     const body=dialog("Bind scenes");
     const selects=new Map();
@@ -274,7 +274,7 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
         const roles=new Map([...selects].map(([r,select])=>[r,select.value]));
         const plan=bind(bundle,roles,getPlan().catalog);
         title=bundle.title;
-        setPlan(plan);
+        setPlan(plan,digest,lesson);
         storage.setItem("launchConsumed","1");
         save(); close();
         toast("Rundown loaded. Cue a segment when ready.");
@@ -297,7 +297,7 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
           if(!active() || serial!==selection) return;
           if (!data) throw Error("Launch bundle unavailable.");
           const bundle=validate(data.bundle);
-          if (!data.binding) return mapRoles(bundle,before);
+          if (!data.binding) return mapRoles(bundle,before,data.sha256,data.lesson);
           const bound=data.binding;
           const pane=dialog("Load launch plan?");
           pane.append(el("strong",bundle.title),
@@ -310,7 +310,7 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
                 pane.append(el("p","Check the launch binding in Preflight."));return;
               }
               title=bundle.title;
-              setPlan(bundle.segments.map(({minutes,label},i)=>({id:bound.scenes[i],label,seconds:minutes*60})));
+              setPlan(bundle.segments.map(({minutes,label},i)=>({id:bound.scenes[i],label,seconds:minutes*60})),data.sha256,data.lesson);
               save();storage.setItem("launchConsumed","1");close();
             },"primary"));
         } catch(e) { if(active()) message.textContent="Launch bundle unavailable. Check the connection."; }
@@ -323,8 +323,11 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
       try {
         const file=await source();
         if (file.size>MAX_BYTES) throw Error("Use a JSON file up to 128 KiB.");
-        const data=parseBundle(await file.arrayBuffer());
-        if (serial===selection && active()) mapRoles(data,before);
+        const bytes=await file.arrayBuffer();
+        const data=parseBundle(bytes);
+        const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
+        const digest=Array.from(hash,n=>n.toString(16).padStart(2,"0")).join("");
+        if (serial===selection && active()) mapRoles(data,before,digest);
       } catch (error) {
         if (serial===selection && active()) message.textContent=error instanceof SyntaxError ? "Invalid JSON file." : error.message;
       }
@@ -482,11 +485,11 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
       }));
       if ((!local && !rehearsal) || rows.some(row=>!catalog.has(row.id))) {
         storage.setItem("launchPending","1");
-        mapRoles(bundle,id);
+        mapRoles(bundle,id,data.sha256,data.lesson);
         return;
       } else {
         title=bundle.title;
-        setPlan(rows);save();
+        setPlan(rows,data.sha256,data.lesson);save();
       }
       storage.setItem("launchConsumed","1");
     } catch {

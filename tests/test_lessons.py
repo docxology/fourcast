@@ -1,0 +1,108 @@
+from hashlib import sha256
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from fourcast.console import Console
+from fourcast.identity import Refused
+from fourcast.kits import example_path
+from fourcast.launch import load_plan
+from fourcast.lesson import load_lesson
+from fourcast.rehearsal import Rehearsal, source_item
+
+
+class MediaDesk(Rehearsal):
+    def __init__(self, path):
+        super().__init__()
+        self.settings = {"local_file": str(path), "looping": False}
+        self.layers["Gateway"] = [source_item("Gateway", 1, "Lesson", "ffmpeg_source")]
+        self.commands = []
+
+    def call(self, request, **args):
+        if request == "GetInputSettings":
+            return dict(inputSettings=self.settings)
+        if request == "GetMediaInputStatus":
+            return dict(mediaState="OBS_MEDIA_STATE_PLAYING", mediaCursor=1234, mediaDuration=5000)
+        if request == "TriggerMediaInputAction":
+            self.commands.append(args)
+            return {}
+        return super().call(request, **args)
+
+
+class Lessons(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.path = Path(tmp.name).resolve()
+        self.launch = load_plan(example_path("synthobs"))
+        blobs = {"lesson.mp4": b"0000ftyp", "poster.jpg": b"\xff\xd8\xff", "captions.vtt": b"WEBVTT\n",
+                 "captions.srt": b"1", "transcript.txt": b"Wind"}
+        for name, blob in blobs.items():
+            (self.path / name).write_bytes(blob)
+        self.data = dict(title="Wind", version=1, bundle="synthobs", segment=3, duration_ms=5000,
+                         agenda_sha256=self.launch["sha256"], credits=["Weather"], rights="Fixture",
+                         sha256={k: sha256(v).hexdigest() for k, v in blobs.items()},
+                         chapters=[dict(start_ms=0, title="First")])
+        self.binding = dict(profile="Rehearsal", collection="Practice show", sha256=self.launch["sha256"],
+                            scenes=[s["role"] for s in self.launch["bundle"]["segments"]])
+        self.desk = MediaDesk(self.path / "lesson.mp4")
+        self.console = Console(self.desk, mode="test", binding=self.binding, lesson=self.pack())
+
+    def pack(self, **overrides):
+        (self.path / "lesson.json").write_text(json.dumps(dict(self.data, **overrides)))
+        return load_lesson(self.path, self.launch)
+
+    def test_rejects_malformed_packs(self):
+        for bad in (dict(segment=0), dict(segment=True), dict(version=True), dict(duration_ms=180500),
+                    dict(duration_ms=-1), dict(agenda_sha256="b"*64), dict(credits=[]), dict(rights=None),
+                    dict(sha256={"../private": "a"*64}), dict(url="file:///"), dict(bundle="../a"),
+                    dict(chapters=[dict(start_ms=1, title="Late")])):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.pack(**bad)
+        with self.assertRaises(ValueError):
+            self.pack().content("../other")
+        with self.assertRaises(ValueError):
+            self.pack(segment=2).native_scene(self.binding)
+        target = self.path / "poster.jpg"
+        target.replace(self.path / "image")
+        target.symlink_to(self.path / "image")
+        with self.assertRaises(ValueError):
+            self.pack()
+
+    def test_guards_and_source_changes(self):
+        def send(operation="PAUSE", **kwargs):
+            state = self.console.state()
+            args = dict(action="media", operation=operation, source=state["media"].get("source"), guard=state["guard"])
+            self.console.dispatch({**args, **kwargs})
+        with self.assertRaises(Refused):
+            send()
+        self.desk.program = "Gateway"
+        send()
+        self.assertEqual(self.desk.commands[0]["mediaAction"], "OBS_WEBSOCKET_MEDIA_INPUT_ACTION_PAUSE")
+        for invalid in [dict(source="other"), dict(guard="old"),dict(operation="NEXT"),dict(operation="PLAY")]:
+            with self.assertRaises(Refused):
+                send(**invalid)
+        self.desk.settings["looping"] = True
+        with self.assertRaises(Refused):
+            send()
+        self.desk.settings["looping"] = False
+        (self.path / "lesson.mp4").write_bytes(b"changed")
+        self.assertFalse(self.console.state()["media"]["verified"])
+        with self.assertRaises(ValueError):
+            self.pack()
+        self.assertEqual(len(self.desk.commands), 1)
+
+    def test_reject_unverified_take_and_wrong_modes(self):
+        self.desk.preview = "Gateway"
+        self.desk.settings["local_file"] = "/other"
+        state = self.console.state()
+        with self.assertRaises(Refused):
+            self.console.dispatch(dict(action="take", style="cut", guard=state["guard"]))
+        self.assertEqual(self.desk.program, "Opening")
+        for mode in ["monitor", "control", "rehearsal"]:
+            console = Console(self.desk, mode=mode, binding=self.binding, lesson=self.console.lesson)
+            state = console.state()
+            self.assertNotIn("media",state)
+            with self.assertRaises(Refused):
+                console.dispatch(dict(action="media",guard=state["guard"],operation="RESTART"))

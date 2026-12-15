@@ -1,3 +1,4 @@
+import {lessonDeck} from "./media.mjs";
 import {tools} from "./tools.js";
 import {storage,saved} from "./session.js";
 import {panels} from "./panels.mjs";
@@ -86,7 +87,16 @@ $("close").onclick = close;
 $("dialog").onclose = () => { if (!$("dialog").open) $("body").replaceChildren(); };
 let frameGuard, lastTake = -Infinity, outputPrompt = null, healthSamples = [];
 const audio = mixer({$, el, button, act, request, current:()=>state, prefs, dialog, fixed});
-const showPlan = rundown({$, el, button, dialog, close, toast, request, replaceAudience:()=>deskTools.newEpisode(), cue:id => act("cue", {scene:id})});
+const media=lessonDeck({$,el,button,dialog,close,toast,act,current:()=>state,
+  choose:i=>showPlan.choose(i), writable,
+  async read(name) {
+    const r=await fetch("/lesson",{method:"POST",redirect:"error",cache:"no-store",
+      headers:{"Content-Type":"application/json","X-Desk-Key":key||""},
+      body:JSON.stringify({name}),signal:AbortSignal.timeout(30000)});
+    if (!r.ok) throw Error("Check the lesson folder and relaunch.");
+    return r.blob();
+  }});
+const showPlan = rundown({media,$, el, button, dialog, close, toast, request, replaceAudience:()=>deskTools.newEpisode(), cue:(id,index) => act("cue", {scene:id},state?.guard,index)});
 const deskTools=tools({$,el,button,dialog,close,toast,plan:showPlan,prefs,layout,current:()=>state});
 const capturedAt={preview:0,program:0};
 const isRecent=(time,age)=>performance.now()-time<age;
@@ -122,6 +132,7 @@ function controls() {
   const enabled = writable();
   showReview();
   showPlan.update(state,enabled);
+  media.update(state);
   $("checkShow").disabled = !state;
   $("framesInfo").disabled = !state;
   $("rundownButton").setAttribute("aria-label","Toggle rundown");
@@ -175,7 +186,7 @@ function offline(reason) {
   audio.clear();
   paintHealth({});
 }
-async function act(action, args, guard = state?.guard) {
+async function act(action, args, guard = state?.guard, index) {
   if (!writable() || state.guard !== guard || (action==="take" && prefs.frames && !hasPicture())) {
     toast("State changed. Recheck OBS before acting.");
     return;
@@ -202,9 +213,11 @@ async function act(action, args, guard = state?.guard) {
     storage.removeItem(reviewKey);
     deskTools.record(title,next.advisory?"Check transition":"Accepted");
     if(next.advisory) {
+      media.interrupt();
       dialog("Check OBS").append(el("p",next.advisory),button("Dismiss",close));
       return;
     }
+    media.confirm(action,args,index,next);
     if (action === "take") toast("Program · " + names().get(next.program));
     if (action === "output") toast(args.operation + " " + args.output + (next.mode === "rehearsal" ? " · Simulated" : " · OBS request accepted"));
   } catch (error) {
