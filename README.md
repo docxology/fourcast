@@ -1,2 +1,58 @@
-# fourcast
-A local-first streaming workspace for OBS. Rehearse, run and archive shows with portable bundles.
+# FourCast
+
+A local streaming workspace for **OBS Studio**. Plan a show, rehearse it in a browser, cue the next scene and keep a chapter log as you go.
+
+![FourCast in rehearsal with the ReviewStream rundown and simulated audio meters](docs/fourcast.png)
+
+The name plays on *forecast*. The tetrahedron mark nods to William Blake's fourfold vision. Its four faces stand for planning, rehearsal, operation and review.
+
+## Start a rehearsal
+
+Use Python 3.11 or newer. With [uv](https://docs.astral.sh/uv/), run this directly from the repository.
+
+```sh
+uvx --from git+https://github.com/docxology/fourcast.git fourcast
+```
+
+Or clone the source and use the included lockfile.
+
+```sh
+git clone https://github.com/docxology/fourcast.git
+cd fourcast
+uv sync --locked
+uv run --locked fourcast
+```
+
+Standard Python installations can also run `python -m pip install .` in a virtual environment, then `python -m fourcast`.
+
+A local bridge opens a tab in your default browser. Keep the terminal open. The default show uses generated artwork, simulated sound levels and in-memory outputs. It works without an OBS installation, a channel account or a streaming destination.
+
+1. Choose **Bundles** and load Guest interview, Roundtable or ReviewStream.
+2. Select a segment and press **Cue**. Check Preview, then try **Cut** or **Fade**.
+3. Start the local clock, mark a chapter and add a note. Export the log or chapter text.
+4. Press Control-C in the launcher terminal to close the bridge. Closing a browser tab alone leaves the bridge running.
+
+## Connect to OBS
+
+Enable the authenticated OBS WebSocket server and keep the dashboard off captured displays. Begin with Monitor. These commands assume the installed `fourcast` executable. Prefix them with `uv run --locked` in a source checkout.
+
+| Command | Scope |
+| --- | --- |
+| `fourcast` | Rehearse with synthetic scenes and a simulated mixer. |
+| `fourcast --mode monitor` | Read OBS and work on a local agenda. OBS mutations are refused. |
+| `fourcast --mode control` | Control real scenes, Preview items and shared audio. Output commands are locked. |
+| `fourcast --mode control --outputs` | Also allow individual confirmed output operations including streaming. |
+
+**Control changes real OBS.** A take changes Program. Mute and gain affect every use of that input. The images are periodic scene snapshots. Check the native Program pane and actual delivery independently. Stopping FourCast leaves OBS outputs alone.
+
+## Explore
+
+- [Operator guide](docs/operations.md) covers setup, source cropping, audio, outputs and recovery.
+- [Stream Bundles](docs/bundles.md) describes the portable agenda format, local bindings and log exports.
+- [Architecture and roadmap](docs/architecture.md) describes the modules, boundaries and future work.
+- [Contributing](CONTRIBUTING.md) explains the test and packaging checks.
+- [Security](SECURITY.md) describes the local trust model and responsible reporting.
+
+FourCast is an independent project. The first version provides a single-operator workspace. YouTube chat, multi-user control, automatic publication imports and hosted archives are future work.
+
+[MIT license](LICENSE)

@@ -1,0 +1,465 @@
+import {mixer} from "./mixer.js";
+import {editCrop} from "./crop.js";
+import {rundown} from "./rundown.js";
+import {icon} from "./icons.js";
+
+const $ = id => document.getElementById(id);
+const all = selector => document.querySelectorAll(selector);
+const el = (tag, text = "", cls = "") => {
+  const node = document.createElement(tag);
+  node.className = cls;
+  node.textContent = text;
+  return node;
+};
+function button(text, fn, cls = "") {
+  const node = el("button", text, cls);
+  node.onclick = fn;
+  return node;
+}
+function symbol(name, label, fn) {
+  const node = button("", fn, "icon");
+  node.title = label;
+  node.setAttribute("aria-label", label);
+  node.append(icon(name));
+  return node;
+}
+all("[data-icon]").forEach(node => node.prepend(icon(node.dataset.icon)));
+
+const key = location.hash.slice(1) || sessionStorage.getItem("desk");
+history.replaceState(null, "", "/");
+if (key) sessionStorage.setItem("desk", key);
+const prefs = {scenePanel: true, sourcePanel: true, mixerPanel: true, health: true, frames: true, keys: false};
+try { Object.assign(prefs, JSON.parse(sessionStorage.getItem("layout"))); } catch {}
+let state, busy = false, revision = 0, seen = 0, polling = false, toastTimer;
+let rendered = {}, historyPoints = [];
+const monitors = ["preview", "program"];
+const outputNames = {stream:"Stream", record:"Recording", camera:"Virtual camera", replay:"Replay buffer"};
+const names = () => new Map(state.scenes.map(scene => [scene.id, scene.name]));
+const writable = () => state && state.mode !== "monitor" && !busy;
+const fixed = (n, d = 1) => Number.isFinite(n) ? n.toFixed(d) : "—";
+const clock = n => [Math.floor(n/3600000), Math.floor(n/60000)%60, Math.floor(n/1000)%60]
+  .map(value => String(value).padStart(2,"0")).join(":");
+
+async function request(path, data = {}) {
+  const response = await fetch("/" + path, {
+    method: "POST", headers: {"Content-Type":"application/json", "X-Desk-Key":key || ""},
+    body: JSON.stringify(data), signal: AbortSignal.timeout(path === "action" ? 15000 : 9000),
+    cache: "no-store", redirect: "error"
+  });
+  const result = await response.json();
+  if (!response.ok) throw Object.assign(new Error(result.error), {status:response.status});
+  return result;
+}
+function toast(text) {
+  clearTimeout(toastTimer);
+  $("toast").textContent = text;
+  $("toast").hidden = false;
+  toastTimer = setTimeout(() => $("toast").hidden = true, 3500);
+}
+function dialog(title, wide = false) {
+  outputPrompt = null;
+  $("dialogTitle").textContent = title;
+  $("body").replaceChildren();
+  $("dialog").classList.toggle("wide", wide);
+  if (!$("dialog").open) $("dialog").showModal();
+  return $("body");
+}
+function close() { $("dialog").close(); }
+$("close").onclick = close;
+$("dialog").onclose = () => { if (!$("dialog").open) $("body").replaceChildren(); };
+let frameGuard, lastTake = -Infinity, outputPrompt = null, healthSamples = [];
+const audio = mixer({$, el, button, act, request, current:()=>state, prefs, dialog, fixed});
+const showPlan = rundown({$, el, button, dialog, close, toast, cue:id => act("cue", {scene:id})});
+function controls() {
+  const enabled = writable();
+  showPlan(state,enabled);
+  $("studio").disabled = !enabled || Object.keys(outputNames).some(k => state[k] !== false);
+  $("studio").title = $("studio").disabled ? "Change Studio Mode in OBS when any output is active or unknown" : "Toggle Studio Mode";
+  $("cut").disabled = $("fade").disabled = !enabled || !state.studio || state.preview === state.program ||
+    (prefs.frames && frameGuard !== state.guard) || performance.now() - lastTake < 850;
+  $("stream").disabled = $("record").disabled = $("outputs").disabled = !state || busy;
+  for (const node of all("#scenes button")) node.disabled = !enabled || !state.studio;
+  for (const node of all("#items button")) node.disabled = !enabled || !state.edit || node.dataset.block === "yes";
+  for (const node of all("#mixer button, #mixer input")) node.disabled = !enabled;
+}
+function clearFrame(which, message) {
+  if (which === "preview") frameGuard = null;
+  const img = $(which).querySelector("img");
+  img.hidden = true;
+  img.removeAttribute("src");
+  const label = $(which).querySelector(".frame span");
+  label.hidden = false;
+  label.textContent = message;
+  $(which).querySelector("button").disabled = true;
+}
+function offline(reason) {
+  if (state) close();
+  state = null;
+  healthSamples = [];
+  rendered = {};
+  revision++;
+  controls();
+  $("mode").textContent = "Disconnected";
+  $("notice").hidden = false;
+  $("notice").textContent = reason;
+  $("stream").replaceChildren(icon("radio"), "Stream unknown");
+  $("record").replaceChildren(icon("record"), "Record unknown");
+  $("studio").setAttribute("aria-checked", "false");
+  for (const which of monitors) {
+    $(which).querySelector(".sceneName").textContent = "—";
+    clearFrame(which,"No connection");
+  }
+  for (const id of ["scenes","items","mixer","identity","extra","framesInfo"]) $(id).replaceChildren();
+  audio.clear();
+  paintHealth({});
+}
+async function act(action, args, guard = state?.guard) {
+  if (!writable() || performance.now() - seen > 4500 || state.guard !== guard) {
+    toast("State changed. Recheck OBS before acting.");
+    return;
+  }
+  busy = true;
+  revision++;
+  controls();
+  try {
+    const next = await request("action", {action, guard, ticket:state.ticket, ...args});
+    busy = false;
+    receive(next);
+    if (action === "take") toast("Program · " + names().get(next.program));
+    if (action === "output") toast(args.operation + " " + args.output + (next.mode === "rehearsal" ? " · Simulated" : " · OBS request accepted"));
+  } catch (error) {
+    busy = false;
+    offline(error.status ? error.message : "Action unconfirmed. Inspect OBS before retrying.");
+    dialog("Check OBS").append(el("p",$("notice").textContent), button("Dismiss",close));
+  }
+}
+
+function receive(next) {
+  const changed = next.guard !== state?.guard;
+  if (changed && outputPrompt != null && $("dialog").open) {
+    close();
+    toast("OBS changed. Recheck outputs before confirming.");
+  }
+  if (changed) {
+    revision++;
+    for (const which of monitors) clearFrame(which,"Refreshing…");
+  }
+  if (next.profile !== state?.profile || next.collection !== state?.collection ||
+      next.stream !== state?.stream || next.timers.stream < state?.timers.stream) {
+    historyPoints = [];
+    healthSamples = [];
+  }
+  state = next;
+  seen = performance.now();
+  const s = state;
+  $("mode").textContent = {monitor:"Monitor only",control:"Control",rehearsal:"Rehearsal"}[s.mode];
+  $("mode").className = s.mode;
+  $("notice").hidden = !s.reconnecting && s.studio;
+  $("notice").textContent = s.reconnecting ? "Stream reconnecting · Check ingest in OBS" :
+    "Studio Mode is off. Enable it to cue scenes and use Preview.";
+  $("studio").setAttribute("aria-checked",String(s.studio));
+  for (const k of ["stream","record"]) {
+    const label = k === "stream" ? (s.reconnecting ? "Reconnecting" : "Stream") : (s.paused ? "Paused" : "Record");
+    $(k).replaceChildren(icon(k === "stream" ? "radio":"record"),
+      label + " " + (s[k] ? clock(s.timers[k]) : k === "stream" ? "offline" : "idle"));
+    $(k).classList.toggle("active",s[k]);
+  }
+  for (const which of monitors) {
+    const title = $(which).querySelector(".sceneName");
+    title.textContent = title.title = names().get(s[which]) || "—";
+    if (!s[which] || !prefs.frames) clearFrame(which,!s[which] ? "Studio Mode off" : "Snapshots off");
+  }
+  $("framesInfo").textContent = prefs.frames ? "Scene snapshots · 2 s" : "Snapshots off";
+  $("identity").textContent = [s.version === "Simulation" ? "Simulated OBS" : "OBS " + s.version, s.collection, s.profile].join("  /  ");
+  $("extra").textContent = "CPU " + fixed(s.health.cpu) + "%   ·   Render " + fixed(s.health.ms) + " ms   ·   Free " + fixed(s.health.disk/1024) + " GB";
+  paintScenes();
+  paintItems();
+  audio.paint();
+  healthSamples = healthSamples.filter(([time]) => seen - time < 60000);
+  healthSamples.push([seen,s.health]);
+  paintHealth(s.health);
+  controls();
+  if (changed) refreshFrames();
+}
+async function poll() {
+  if (busy || polling || document.hidden || !key) return;
+  const version = revision;
+  polling = true;
+  try {
+    const next = await request("state");
+    if (version === revision) receive(next);
+  } catch (error) {
+    if (version === revision) offline(error.status ? error.message : "Bridge unavailable. Relaunch FourCast.");
+  } finally { polling = false; }
+}
+let capturing = false;
+async function refreshFrames() {
+  if (!state || document.hidden || busy || capturing || !prefs.frames) return;
+  capturing = true;
+  const version = revision;
+  try {
+    for (const which of ["program","preview"]) {
+      if (version !== revision || !state || !prefs.frames) break;
+      if (!state[which]) continue;
+      try {
+        const shot = await request("snapshot",{which, guard:state.guard});
+        if (version !== revision || !prefs.frames || shot.guard !== state?.guard) break;
+        const img = $(which).querySelector("img");
+        img.src = shot.data;
+        await img.decode();
+        if (version !== revision || !prefs.frames || shot.guard !== state?.guard) break;
+        img.hidden = false;
+        if (which === "preview") frameGuard = shot.guard;
+        $(which).querySelector(".frame span").hidden = true;
+        $(which).querySelector("button").disabled = false;
+      } catch {
+        if (version === revision) clearFrame(which, "Snapshot unavailable");
+      }
+    }
+  } finally {
+    capturing = false;
+    controls();
+    if (version !== revision && state && !busy) refreshFrames();
+  }
+}
+for (const which of monitors) {
+  $(which).querySelector("button").onclick = () => {
+    if (!state) return;
+    const img = $(which).querySelector("img");
+    if (img.hidden) return;
+    const body = dialog("Scene snapshot · " + names().get(state[which]),true);
+    body.append(img.cloneNode(),el("p","Still image. Verify the actual output in the OBS Program pane."));
+  };
+}
+
+function paintScenes() {
+  const stamp = JSON.stringify([state.scenes, state.program, state.preview, prefs.keys, $("search").value, state.mode === "rehearsal" && state.items]);
+  if (rendered.scenes === stamp) return;
+  rendered.scenes = stamp;
+  const list = $("scenes");
+  list.replaceChildren();
+  state.scenes.forEach(({id,name},index) => {
+    if (!name.toLowerCase().includes($("search").value.toLowerCase())) return;
+    const row = button("", () => act("cue",{scene:id}),"scene");
+    const pgm = id === state.program, pvw = id === state.preview;
+    row.title = [name, pgm && "Program", pvw && "Preview"].filter(Boolean).join(" · ");
+    row.setAttribute("aria-label",row.title);
+    row.classList.toggle("pgm",pgm);
+    row.classList.toggle("pvw",pvw);
+    const tile = el("span","","tile");
+    tile.append(icon("layers"));
+    row.append(tile,el("span",name,"label"));
+    if (prefs.keys && index < 9) row.append(el("kbd",String(index + 1)));
+    list.append(row);
+    if (state.mode === "rehearsal") {
+      request("snapshot",{which:"thumbnail",scene:id,guard:state.guard}).then(({data}) => {
+        const img = el("img");
+        img.alt = "";
+        img.src = data;
+        tile.replaceWith(img);
+      }).catch(() => {});
+    }
+  });
+  if (!list.childElementCount) list.append(el("p","No matching scenes","empty"));
+}
+function search() {
+  $("search").hidden = !$("search").hidden;
+  $("search").value = "";
+  if (!$("search").hidden) $("search").focus();
+  if (state) { paintScenes(); controls(); }
+}
+$("find").onclick = search;
+$("search").oninput = () => { if (state) { paintScenes(); controls(); } };
+document.addEventListener("keydown",event => {
+  if (event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || $("dialog").open) return;
+  if (event.key === "Escape" && !$("search").hidden) return search();
+  if (event.target.matches("input, select, textarea, [contenteditable]")) return;
+  if (event.key === "/" && prefs.scenePanel) {
+    event.preventDefault();
+    if ($("search").hidden) search(); else $("search").focus();
+  }
+  if (prefs.keys && prefs.scenePanel && $("search").hidden && writable() && state.studio && /^[1-9]$/.test(event.key)) {
+    $("scenes").children[Number(event.key)-1]?.click();
+  }
+});
+$("studio").onclick = () => act("studio",{enabled:!state.studio});
+for (const style of ["cut","fade"]) {
+  $(style).onclick = event => {
+    if (event.detail > 1 || performance.now() - lastTake < 850) return;
+    const guard = state.guard;
+    if (prefs.frames && frameGuard !== guard) return;
+    function take() {
+      lastTake = performance.now();
+      setTimeout(controls,875);
+      act("take",{style,duration:Number($("duration").value)},guard);
+    }
+    if (prefs.frames) take();
+    else {
+      const body = dialog("Confirm Preview in OBS");
+      body.append(el("p","Check the native Preview before taking " + names().get(state.preview) + " to Program."),
+        button("Take with " + style,() => { close(); take(); },"primary"));
+    }
+  };
+}
+
+function paintItems() {
+  const stamp = JSON.stringify([state.preview,state.items]);
+  if (rendered.items === stamp) return;
+  rendered.items = stamp;
+  const list = $("items");
+  list.replaceChildren();
+  if (!state.items.length) list.append(el("p","No sources in Preview","empty"));
+  for (const item of state.items) {
+    const type = item.kind.includes("text") ? "text" : /wave/i.test(item.name) ? "wave" :
+      item.kind.includes("image") || item.kind.includes("color") ? "image" : "monitor";
+    const row = el("div","","source" + (item.visible ? "" : " off"));
+    row.title = item.name + " · " + item.size.join(" × ") + " · #" + item.id;
+    const crop = symbol("crop","Crop " + item.name,() => editCrop(item, {state, $, el, dialog, close, button, request, act}));
+    if (item.locked || !item.visible || item.size.some(side => side <= 0)) crop.dataset.block = "yes";
+    if (item.locked) crop.title = "Unlock this item in OBS to crop";
+    const eye = symbol(item.visible ? "eye" : "hidden",(item.visible ? "Hide " : "Show ") + item.name,
+      () => act("visibility",{item:item.id, stamp:item.stamp, visible:!item.visible}));
+    row.append(icon(type),el("span",item.name),crop,eye);
+    list.append(row);
+  }
+}
+
+function paintHealth(h) {
+  $("fps").textContent = fixed(h.fps,2);
+  $("kbps").textContent = h.kbps == null ? "—" : h.kbps.toLocaleString() + " kbps";
+  for (const item of ["network","render","encode"]) $(item).textContent = h[item] ?? "—";
+  const now = performance.now();
+  historyPoints = state?.stream ? historyPoints.filter(p => now - p[0] < 60000) : [];
+  if (Number.isFinite(h.kbps)) historyPoints.push([now,h.kbps]);
+  const c = $("chart"), ctx = c.getContext("2d");
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.strokeStyle = "#555961";
+  ctx.beginPath(); ctx.moveTo(0,66); ctx.lineTo(c.width,66); ctx.stroke();
+  const max = Math.max(1,...historyPoints.map(p => p[1]));
+  ctx.beginPath();
+  historyPoints.forEach(([when,value]) => ctx.lineTo(c.width * (1 - (now-when)/60000),66-60*value/max));
+  ctx.lineWidth = 3; ctx.strokeStyle = "#77efad"; ctx.stroke();
+}
+
+function layout() {
+  for (const k of ["scenePanel","sourcePanel","mixerPanel","health"]) $(k).hidden = !prefs[k];
+  const count = all(".modules > section:not([hidden])").length;
+  const grid = document.querySelector(".modules");
+  grid.classList.toggle("pair",count === 2);
+  grid.classList.toggle("single",count === 1);
+  sessionStorage.setItem("layout",JSON.stringify(prefs));
+  rendered.scenes = "";
+  if (state) {
+    paintScenes();
+    if (!prefs.frames) for (const which of monitors) clearFrame(which,"Snapshots off");
+    $("framesInfo").textContent = prefs.frames ? "Scene snapshots · 2 s" : "Snapshots off";
+    controls();
+    refreshFrames();
+  }
+}
+$("settings").onclick = () => {
+  const body = dialog("Desk settings");
+  for (const [id,label] of Object.entries({scenePanel:"Scenes", sourcePanel:"Preview sources", mixerPanel:"Audio mixer",
+    health:"Output health", frames:"Automatic scene snapshots",keys:"Number keys 1–9 cue Preview"})) {
+    const row = el("label","","check");
+    const box = el("input");
+    box.type = "checkbox";
+    box.checked = prefs[id];
+    box.onchange = () => { prefs[id] = box.checked; layout(); };
+    row.append(box,label);
+    body.append(row);
+  }
+  body.append(el("p","Settings apply to this tab. Press / to search scenes. Mute and gain changes affect all scenes using that input."));
+};
+layout();
+controls();
+if (!key) offline("Open FourCast from its local launcher.");
+poll();
+setInterval(poll,1200);
+setInterval(refreshFrames,2000);
+
+document.addEventListener("visibilitychange",() => {
+  if (document.hidden) {
+    seen = -Infinity;
+    revision++;
+    if ($("dialog").open) close();
+    if (state) for (const which of monitors) clearFrame(which,"Refreshing…");
+    controls();
+  }
+  else { poll(); refreshFrames(); }
+});
+function showOutputs() {
+  if (!state) return;
+  const s = state;
+  const body = dialog("Output controls");
+  body.append(el("p",s.mode === "rehearsal" ? "Rehearsal simulates all outputs." :
+    s.outputs ? "These controls operate OBS on this computer." : "Outputs locked. Launch Control with --outputs to enable them."));
+  for (const [key,title] of Object.entries(outputNames)) {
+    const row = el("div","","line");
+    const active = s[key];
+    const status = active === null ? "Unavailable" : active ? (key === "record" && s.paused ? "Paused" : "On") : "Off";
+    row.append(el("strong",title + " · " + status));
+    const suffix = {stream:"Stream",record:"Record",camera:"VirtualCam",replay:"ReplayBuffer"}[key];
+    const operations = [active ? "Stop" : "Start"];
+    if (key === "record" && active) operations.unshift(s.paused ? "Resume" : "Pause");
+    if (key === "replay" && active) operations.unshift("Save");
+    for (const label of operations) {
+      const operation = label.toLowerCase();
+      const control = button(label,() => {
+        const question = label + " " + title.toLowerCase();
+        const pane = dialog(question + "?");
+        const issued = performance.now();
+        outputPrompt = issued;
+        setTimeout(() => {
+          if (outputPrompt === issued && $("dialog").open) {
+            close();
+            toast("Confirmation expired. Check the current output.");
+          }
+        },10000);
+        const line = el("div","","line");
+        const confirm = button(question,() => {
+          close();
+          if (outputPrompt !== issued || performance.now() - issued >= 10000) return;
+          act("output",{output:key,operation,confirm:operation+" "+key},s.guard);
+        },"primary");
+        line.append(button("Cancel",close),confirm);
+        const note = s.mode === "rehearsal" ? "Simulation only." :
+          key === "stream" && !active ? "The destination may publish immediately." : "This changes a real OBS output.";
+        pane.append(el("p",note),el("strong",s.profile + " · " + s.collection),
+          el("p","Program · " + s.scenes.find(scene => scene.id === s.program)?.name),line);
+        line.firstChild.focus();
+      });
+      control.setAttribute("aria-label", label + " " + title.toLowerCase());
+      control.disabled = !s.outputs || active === null || !s.available.includes(label+suffix);
+      row.append(control);
+    }
+    body.append(row);
+  }
+}
+for (const id of ["stream","record","outputs"]) $(id).onclick = showOutputs;
+
+
+function healthDetails() {
+  if (!state || !healthSamples.length) return;
+  const body = dialog("Output health");
+  const [start,base] = healthSamples[0];
+  const [end,h] = healthSamples.at(-1);
+  const valid = historyPoints.map(point => point[1]);
+  const seconds = Math.round((end-start)/1000);
+  body.append(el("p","Snapshot of the last " + seconds + " s of desk samples. Check destination health separately."));
+  for (const [key,label] of Object.entries({network:"Network drops",render:"Render lag",encode:"Encoder skips"})) {
+    const row = el("div","","line");
+    const change = seconds && h[key] != null && base[key] != null && h[key] >= base[key] ? h[key]-base[key] : null;
+    row.append(el("strong",label),el("span",change == null ? "—" : "+" + change,change ? "warning":""));
+    body.append(row);
+  }
+  if (valid.length) {
+    body.append(el("p","Bitrate range " + Math.min(...valid) + " – " + Math.max(...valid) + " kbps"));
+  }
+  body.append(el("p",state.reconnecting ? "Reconnecting" : state.stream ?
+    "Stream active · Congestion " + fixed(h.congestion*100) + "%" : "Stream offline"));
+}
+$("health").onclick = healthDetails;
+$("health").onkeydown = event => {
+  if (event.key === "Enter" || event.key === " ") { event.preventDefault(); healthDetails(); }
+};

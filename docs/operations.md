@@ -1,0 +1,53 @@
+# Operator guide
+
+## Launch and orient
+
+The default `fourcast` command starts a new simulation, with Holding in Preview and Opening on Program. A simulated output creates no media or network stream. The rehearsal tests the interface and command flow. Its meters and transitions do not predict a real encoder's behavior.
+
+Open OBS, enable the [password-protected WebSocket server](https://obsproject.com/kb/remote-control-guide) and launch `fourcast --mode monitor` for inspection. This app uses OBS WebSocket v5 requests with scene, input and source UUIDs. Use a current OBS build that supports those identifiers.
+
+| Host | Default OBS WebSocket configuration |
+| --- | --- |
+| macOS | `~/Library/Application Support/obs-studio/plugin_config/obs-websocket/config.json` |
+| Windows | `%APPDATA%/obs-studio/plugin_config/obs-websocket/config.json` |
+| Linux | `$XDG_CONFIG_HOME/obs-studio/plugin_config/obs-websocket/config.json`, falling back to `~/.config` as the base |
+
+Supply `--config PATH` for a custom installation. The file must be a UTF-8 JSON object with a nonempty `server_password` and an optional integer `server_port` from 1 to 65535. The default is 4455. Keep this file outside the checkout. The service connects only to local OBS.
+
+Compare the footer's profile and collection against native OBS. Verify the canvas, destinations, track assignments, devices and captured displays before controlling a show. Use one operator and one controlling bridge. Relaunch to change mode.
+
+## Prepare and take
+
+1. Enable Studio Mode in OBS. The dashboard can change it only when all four output states are known and inactive. Some hosts report replay status as unavailable.
+2. Select a scene to cue it. Green indicates Preview. Red indicates Program, even if streaming is offline. Press **/** to search. Enable optional keys 1-9 under the gear to cue by current order. No number key triggers a take.
+3. Check the native Preview. The browser requests scene snapshots roughly every two seconds. A saved scene and the copy held by Studio Mode can look different. Expand a still to inspect it. Disable automatic snapshots under the gear for a manual Preview check.
+4. **Cut** or **Fade** takes the queued scene immediately. Verify Program pixels, the mixer and next Preview. The bridge checks the expected scene UUID and attempts to restore a temporary transition when context still matches. Handle scene overrides and same-scene changes in OBS.
+5. Use the gear to hide or restore modules. Press **Rundown** to show the segment timer. See [bundles and clocks](bundles.md) for planning and exports.
+
+## Preview sources
+
+Use a Preview scene separate from Program. A scene nested on Program is also protected. The eye controls item visibility, which can affect sound if the same item carries audio. Inspect the raw source before changing a crop. Use a visible, unlocked item with positive source dimensions.
+
+Drag to keep an area or enter the left, top, right and bottom **edge coordinates** in native source pixels. The right and bottom are exclusive. On a 1920 × 1080 source, the rectangle 100, 50, 1820, 1030 removes 100 pixels per side and 50 at top and bottom. Save previous values if you may want to restore them. **Original** restores the editor's opening values while it is open. **Full frame** clears the crop on application.
+
+Applying writes just the four crop fields and verifies readback. Set position and aspect-preserving fit in OBS. Reinspect all edges after a screen share or layout change. A different picture can have exactly the same dimensions. Reselect an empty or stale meeting window through the native source picker.
+
+## Sound and health
+
+The mixer shows up to 32 active inputs with readable controls. Hover the bars to compare input peak with sampled post-fader peaks. Gain ranges from -60 to +6 dB with half-decibel steps. Use mute for silence. The information panel lists monitoring and track assignments. Assign tracks in OBS. Check each speaker alone and together against the intended output track. Avoid capturing the same call twice.
+
+The health strip reports FPS, measured stream throughput and cumulative network drops, render lag and encoder skips. Select it to inspect recent changes. Bitrate needs two valid samples and resets across interruptions. A dash means unavailable. Background tabs pause polling. Check sustained counter increases in native OBS and verify platform ingest separately.
+
+## Output operations and recovery
+
+Use `--mode control --outputs` only when intending to operate real outputs. Choose the stream or recording indicator or the controls button beside Rundown. Review the profile, destination, automatic publishing behavior, Program and recording path. Confirm the exact operation. Streaming can publish immediately. Recording pause and resume, replay save and virtual camera control depend on OBS availability and state.
+
+A replay save acknowledges a request. Check for the resulting file. A recording needs advancing time when unpaused and a playback check after stopping. A stream needs destination verification.
+
+| Problem | Response |
+| --- | --- |
+| Disconnected or rejected tab | Inspect the OBS process and authentication. Use the browser tab the launcher opened. Check outputs in OBS. |
+| Busy, expired or unconfirmed change | Inspect OBS before retrying. Look at Program, Preview, transition and output states. A successful write may have lost its reply. |
+| Missing capture or silent meter | Check source activation, native dimensions, permissions, mute, input peaks and track assignments. |
+| Snapshot unavailable | Inspect the native pane. Switch off snapshot polling if needed. |
+| Show finished | Export logs before closing the tab. Check intended outputs, then stop the bridge with Control-C. |

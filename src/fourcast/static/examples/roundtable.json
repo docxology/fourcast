@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "title": "Roundtable",
+  "segments": [
+    {
+      "role": "Opening",
+      "label": "Introductions",
+      "minutes": 4
+    },
+    {
+      "role": "Discussion",
+      "label": "First round",
+      "minutes": 10
+    },
+    {
+      "role": "Holding",
+      "label": "Intermission",
+      "minutes": 5
+    },
+    {
+      "role": "Discussion",
+      "label": "Open questions",
+      "minutes": 15
+    },
+    {
+      "role": "Closing",
+      "label": "Takeaways",
+      "minutes": 3
+    }
+  ]
+}

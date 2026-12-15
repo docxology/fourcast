@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "title": "Guest interview",
+  "segments": [
+    {
+      "role": "Opening",
+      "label": "Welcome",
+      "minutes": 2
+    },
+    {
+      "role": "Discussion",
+      "label": "Meet the guest",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "Guest presentation",
+      "minutes": 20
+    },
+    {
+      "role": "Discussion",
+      "label": "Viewer questions",
+      "minutes": 10
+    },
+    {
+      "role": "Closing",
+      "label": "Credits",
+      "minutes": 2
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# FourCast architecture
+
+FourCast runs on the operator's computer. A browser tab contains one workspace. A local Python service translates a limited set of operations into either changes to a simulated show or authenticated OBS requests.
+
+## Four parts of a show
+
+| Stage | Operator's job | Owning modules |
+| --- | --- | --- |
+| Plan | Inspect a bundle, bind scene roles and edit the rundown. | `bundles.mjs`, `workspace.js`, `rundown.js` |
+| Rehearse | Try transitions, mixer moves and timing on a generated set. | `rehearsal.py`, `desk.js` |
+| Operate | Check Preview, take a scene, adjust audio and monitor delivery. | `desk.js`, `mixer.js`, `crop.js`, `console.py`, `crop.py` |
+| Review | Save chapter marks and operator notes for the edit. | `workspace.js`, `bundles.mjs` |
+
+Python sources live in [src/fourcast](../src/fourcast). The browser uses native modules in [static](../src/fourcast/static). No Node build, CDN or remote service is required to run the installed application.
+
+## One command through the system
+
+1. The launcher selects a mode and constructs a link. Rehearsal uses generated imagery and an in-memory model. Monitor and Control use `link.py` and `obs.py` to connect locally.
+2. The bridge in `server.py` serves an explicit asset list. The authenticated tab reads state, fetches snapshots and samples meter levels. A separate OBS event connection keeps meter traffic away from the command channel.
+3. `Console` computes a fingerprint of the observed show, including its connection generation and Preview items. The bridge issues expiring, single-use tickets. A button submits an action with its ticket and the state the operator saw.
+4. The server serializes changes and checks the ticket. The console checks mode, expected context and the operation's preconditions. A crop also checks scene and source identity, lock, visibility and geometry before writing.
+5. The response refreshes the workspace. If a command loses its reply, check OBS manually. There is no automatic replay. OBS can change between independent requests, so a successful check cannot guarantee that an external operator left the scene untouched.
+
+## Extending the app
+
+A panel should have a clear owner, an accessible name, a disconnected state and a rehearsal example. Register its assets in the server allowlist. Keep show data and operator preferences separate. Add a new command only through a small, typed set of arguments checked on the server. Cover both permission denials and state changes while the operator is deciding. See [Contributing](../CONTRIBUTING.md).
+
+A production can keep its own launcher, real agendas, device choices, artwork, collection exports and integrations in a separate deployment. Install a reviewed revision of FourCast as a dependency. Import a local plan and bind it to the current collection at show time. The public example plans work independently of any deployment.
+
+## Roadmap
+
+| Next capability | First useful increment | Acceptance check |
+| --- | --- | --- |
+| Custom layouts | Save a choice and order of panels per show. | Import a layout on a second machine without device identifiers. The operator can always see Program and output state. |
+| Show preparation | Add an editable checklist and a preflight report for missing scenes or sources. | An incomplete checklist remains actionable with no OBS writes. |
+| Audience questions | Offer an optional, read-only YouTube live chat adapter and a local question queue. | Disconnecting chat leaves controls responsive. No message can execute a command or appear on Program automatically. |
+| Annual reviews | Import a bibliography and group works into short reviews and deep dives. | Check duplicates, unresolved identifiers and total time before replacing a plan. Keep citations with the export. |
+| Post-show handoff | Align chapters to recording time, including pauses, and export an edit list. | The operator can correct offsets and exclude private notes before sharing. |
+| Collaboration | Design a limited, read-only companion view with separate authorization. | A viewer receives only approved fields and can never send operator commands. |
+
+These are design targets. Version 0.1 runs locally for one operator. It includes the bundled rehearsal, OBS controls, editable agenda, timer and exports described in the [operator guide](operations.md).
