@@ -71,7 +71,7 @@ def load_plan(bundle=None, bindings=None):
         # Preserve exact OBS identities including any padding.
         for name in (local["profile"], local["collection"], *local["scenes"]):
             _label(name)
-    return {"bundle": data, "binding": local}
+    return {"bundle": data, "binding": local, "sha256": sha256(raw).hexdigest()}
 
 
 def validate_bundle(data):

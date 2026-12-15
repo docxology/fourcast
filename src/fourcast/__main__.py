@@ -7,6 +7,7 @@ import webbrowser
 from .briefing import brief_page, handoffs
 from .console import Console
 from .link import Link
+from .lesson import load_lesson
 from .diagnostics import doctor
 from .kits import EXAMPLES, catalog, example_path, library_zip, solar_kit, timeline
 from .launch import load_plan
@@ -26,6 +27,8 @@ def main():
                         help="Write the offline SynthOBS media kit and exit")
     source.add_argument("--bundle", type=Path, help="Load a local v1 agenda into the new tab")
     parser.add_argument("--bindings", type=Path, help="Use a local scene map paired to this bundle")
+    parser.add_argument("--lesson-pack", type=Path, metavar="DIR",
+                        help="Verify a lesson against this agenda for --check, rehearsal or bound Test")
     operation = parser.add_mutually_exclusive_group()
     operation.add_argument("--list-examples", action="store_true", help="Print the packaged catalog as JSON")
     operation.add_argument("--export-brief", metavar="NEW_HTML", type=Path,
@@ -41,6 +44,8 @@ def main():
         parser.error("Run inspection and export commands separately from an operator session.")
     if args.export_synthobs and (args.list_examples or args.export_library or args.export_brief or args.check or args.doctor):
         parser.error("Choose a single operation.")
+    if args.lesson_pack and ((offline and not args.check) or args.doctor or args.mode not in ("rehearsal", "test")):
+        parser.error("Use a lesson pack with --check, Rehearsal or Offline test.")
     if args.list_examples:
         if args.bindings or args.example or args.bundle:
             parser.error("List the catalog without selecting an agenda.")
@@ -62,6 +67,15 @@ def main():
         launch = load_plan(args.bundle, args.bindings)
     except (ValueError, OSError, RecursionError):
         parser.error("Cannot load the agenda. Check files, sizes, schema and binding digest.")
+    lesson = None
+    if args.lesson_pack:
+        try:
+            lesson = load_lesson(args.lesson_pack, launch)
+            if args.mode == "test":
+                lesson.native_scene(launch["binding"])
+            launch["lesson"] = lesson.manifest
+        except (ValueError, OSError, RecursionError):
+            parser.error("Check the lesson files, exact agenda, segment and dedicated OBS scene binding.")
     if args.export_brief:
         if not launch or args.export_brief.suffix.lower() != ".html":
             parser.error("Choose --example or --bundle and a new .html file for --export-brief.")
@@ -75,7 +89,10 @@ def main():
     if args.check:
         if launch is None:
             parser.error("Choose --example or --bundle for --check.")
-        print(json.dumps(timeline(launch["bundle"]), ensure_ascii=False, indent=2))
+        report = timeline(launch["bundle"])
+        if lesson:
+            report["lesson"] = lesson.manifest
+        print(json.dumps(report, ensure_ascii=False, indent=2))
         return
     if args.doctor:
         if launch and not launch["binding"]:
@@ -90,7 +107,7 @@ def main():
     if not 0 <= args.port <= 65535:
         parser.error("Use a port from 0 to 65535")
     link = Rehearsal() if args.mode == "rehearsal" else Link(args.config)
-    console = Console(link, mode=args.mode, outputs=args.outputs, binding=launch and launch["binding"])
+    console = Console(link, mode=args.mode, outputs=args.outputs, binding=launch and launch["binding"], lesson=lesson)
     try:
         with Server(console, args.port, launch=launch) as server:
             print(f"FourCast · {args.mode} · {server.origin} (use the window opened by this command)")

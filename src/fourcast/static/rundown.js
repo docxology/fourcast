@@ -4,7 +4,7 @@ import {restorePlan,nextPending} from "./panels.mjs";
 import {timestamp,validLabel} from "./bundles.mjs";
 import {icon} from "./icons.js";
 
-export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudience}) {
+export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudience,media}) {
   let show, list=[], current=0, elapsed=0, started=null, catalog=new Map();
   let state, canCue=false, previousDecision, interaction=0;
   const selected=()=>list[current];
@@ -19,7 +19,7 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
   const updateWorkspace=workspace({$,el,button,dialog,close,toast,request,
     getPlan:()=>({list,catalog,interaction,rehearsal:state?.mode==="rehearsal",connected:!!state,
       profile:state?.profile,collection:state?.collection,segment:selected()?.label}),
-    setPlan:rows=>{replaceAudience();previousDecision=null;list=rows;expand(true);choose(0,true);$("agendaTab").click();}
+    setPlan:(rows,digest,lesson)=>{media.bind(rows,digest,lesson);replaceAudience();previousDecision=null;list=rows;expand(true);choose(0,true);$("agendaTab").click();}
   });
   const now=()=>elapsed+(started==null?0:performance.now()-started);
   function clock() {
@@ -183,7 +183,7 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
   };
   $("segment").onchange=()=>choose(Number($("segment").value));
   $("nextSegment").onclick=()=>choose(current+1);
-  $("cueSegment").onclick=()=>{ interaction++;cue(selected().id); };
+  $("cueSegment").onclick=()=>{ interaction++;cue(selected().id,current); };
   $("resetTimer").onclick=()=>{ interaction++;reset();persist(); };
   $("goTimer").onclick=()=>{
     interaction++;
@@ -239,7 +239,7 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
         }
         try { for(const row of next) row.label=validLabel(row.label); }
         catch(e) { error.textContent=e.message;return; }
-        list = next; previousDecision=null;
+        media.clear();list = next; previousDecision=null;
         choose(0,true);
         close();
       },"primary"));
@@ -256,7 +256,7 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
     const scenes=new Map(state.scenes.map(s=>[s.id,s.name]));
     const changed=show!==id;
     if (changed) {
-      persist();
+      media.clear();persist();
       previousDecision=null;show=id;
       const stored=restorePlan(saved(show));
       list=stored?.list || state.scenes.slice(0,256).map((s,i)=>({id:s.id,label:"Segment "+(i+1),seconds:300}));
@@ -275,7 +275,7 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
     }
     updateWorkspace("workspace:"+id);
   }
-  return {update,inspect, scope:()=>show,
+  return {update,inspect, choose, scope:()=>show,
     pending,
     reveal:()=>{expand(true);persist();draw(true);}
   };

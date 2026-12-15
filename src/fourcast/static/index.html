@@ -35,6 +35,7 @@
   </section>
   <section class="workspace" aria-label="Show workspace">
     <button id="bundles" data-icon="layers" disabled>Bundles</button>
+    <button id="mediaButton" disabled>Media</button>
     <strong id="showTitle">Untitled show</strong>
     <button id="activity" data-icon="pulse" aria-label="Action history" title="Recent OBS requests and outcomes"></button>
     <button id="checkShow" aria-label="Preflight" data-icon="check" disabled>Preflight</button>
@@ -42,6 +43,16 @@
     <output id="runTime" hidden aria-label="Run clock" aria-live="off"></output>
     <button id="mark" disabled data-icon="bookmark" title="Mark current segment as a draft chapter">Mark</button>
     <button id="notes" disabled>Log (0)</button>
+  </section>
+  <section id="lessonDeck" class="panel" aria-label="Lesson playback" hidden>
+    <button id="lessonJump" title="Select lesson in the rundown"></button>
+    <span id="lessonStatus" role="status"></span>
+    <progress id="lessonProgress" max="1" value="0" aria-label="Lesson progress"></progress>
+    <time id="lessonClock"></time>
+    <button id="lessonPlay">Play</button>
+    <button id="lessonRestart">Restart</button>
+    <button id="lessonCC" aria-pressed="true" aria-label="Show captions">CC</button>
+    <button id="lessonReturn" title="Select the following segment and cue Preview">Cue return</button>
   </section>
   <div class="production">
   <div class="monitors">
