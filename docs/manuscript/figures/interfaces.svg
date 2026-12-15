@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="910" viewBox="0 0 1000 910" role="img" aria-labelledby="title desc">
+<title id="title">Five HTTP routes connect the operator to a bridge with two OBS WebSocket connections.</title>
+<desc id="desc">A browser sends JSON to the FourCast loopback server. The host, origin and desk key are checked first. Launch returns the local show plan. Meters reads a sample cache. State, snapshot and action use a shared lock.
+
+Only the bridge holds the OBS password. The request connection handles scene queries, snapshots and commands. InputVolumeMeters events arrive over a separate connection. A meter reading carries no evidence about delivery to a viewer.</desc>
+<rect x="0" y="0" width="1000" height="910" rx="0" fill="#ffffff"/>
+<rect x="0" y="0" width="1000" height="73" rx="0" fill="#181a1d"/>
+<rect x="0" y="0" width="9" height="73" rx="0" fill="#b92c1e"/>
+<text x="30" y="46" font-family="DejaVu Sans Mono, monospace" font-size="22" letter-spacing="0" font-weight="700" text-anchor="start" fill="#ff8979">02 / 03</text>
+<text x="164" y="46" font-family="DejaVu Sans, sans-serif" font-size="20" letter-spacing="2" font-weight="700" text-anchor="start" fill="#ffffff">INTERFACES</text>
+<text x="970" y="46" font-family="DejaVu Sans Mono, monospace" font-size="20" letter-spacing="0" font-weight="400" text-anchor="end" fill="#d5d6d6">Browser → Python → OBS</text>
+<text x="0" y="131" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#b92c1e">OPERATOR TAB</text>
+<text x="0" y="178" font-family="DejaVu Sans, sans-serif" font-size="32" letter-spacing="0" font-weight="700" text-anchor="start" fill="#181a1d">Local HTTP</text>
+<text x="0" y="215" font-family="DejaVu Sans Mono, monospace" font-size="21" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">POST · JSON</text>
+<path d="M260 166L315 166" fill="none" stroke="#b92c1e" stroke-width="4" />
+<path d="M321 166l-12.0 6.6l0.0 -13.2Z" fill="#b92c1e" stroke="#b92c1e" stroke-width="1" />
+<rect x="343" y="99" width="657" height="136" rx="0" fill="#f5f5f2"/>
+<text x="367" y="144" font-family="DejaVu Sans, sans-serif" font-size="28" letter-spacing="0" font-weight="700" text-anchor="start" fill="#181a1d">Bridge admission</text>
+<text x="367" y="185" font-family="DejaVu Sans Mono, monospace" font-size="24" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">Host   +   Origin   +   X-Desk-Key</text>
+<text x="367" y="217" font-family="DejaVu Sans, sans-serif" font-size="20" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Each request stays on the local machine.</text>
+<text x="0" y="292" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#181a1d">ROUTE</text>
+<text x="243" y="292" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#181a1d">RESULT</text>
+<text x="731" y="292" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#181a1d">ACCESS</text>
+<path d="M0 309L1000 309" fill="none" stroke="#d5d6d6" stroke-width="2" />
+<text x="0" y="346" font-family="DejaVu Sans Mono, monospace" font-size="25" letter-spacing="0" font-weight="700" text-anchor="start" fill="#181a1d">/launch</text>
+<text x="243" y="346" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">Bundle and bindings</text>
+<text x="731" y="346" font-family="DejaVu Sans, sans-serif" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Launch data</text>
+<path d="M0 370L1000 370" fill="none" stroke="#d5d6d6" stroke-width="2" />
+<text x="0" y="407" font-family="DejaVu Sans Mono, monospace" font-size="25" letter-spacing="0" font-weight="700" text-anchor="start" fill="#181a1d">/meters</text>
+<text x="243" y="407" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">Latest audio samples</text>
+<text x="731" y="407" font-family="DejaVu Sans, sans-serif" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Meter cache</text>
+<path d="M0 431L1000 431" fill="none" stroke="#d5d6d6" stroke-width="2" />
+<text x="0" y="468" font-family="DejaVu Sans Mono, monospace" font-size="25" letter-spacing="0" font-weight="700" text-anchor="start" fill="#181a1d">/state</text>
+<text x="243" y="468" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">Desk state, guard and ticket</text>
+<text x="731" y="468" font-family="DejaVu Sans, sans-serif" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Shared lock</text>
+<path d="M0 492L1000 492" fill="none" stroke="#d5d6d6" stroke-width="2" />
+<text x="0" y="529" font-family="DejaVu Sans Mono, monospace" font-size="25" letter-spacing="0" font-weight="700" text-anchor="start" fill="#181a1d">/snapshot</text>
+<text x="243" y="529" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">Image and guard</text>
+<text x="731" y="529" font-family="DejaVu Sans, sans-serif" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Shared lock</text>
+<path d="M0 553L1000 553" fill="none" stroke="#d5d6d6" stroke-width="2" />
+<text x="0" y="590" font-family="DejaVu Sans Mono, monospace" font-size="25" letter-spacing="0" font-weight="700" text-anchor="start" fill="#b92c1e">/action</text>
+<text x="243" y="590" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">Dispatch, then refresh state</text>
+<text x="731" y="590" font-family="DejaVu Sans, sans-serif" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Shared lock</text>
+<path d="M948 442h20v165h-20" fill="none" stroke="#b92c1e" stroke-width="3" />
+<path d="M0 611L1000 611" fill="none" stroke="#181a1d" stroke-width="3" />
+<text x="0" y="655" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#181a1d">OBS WEBSOCKET</text>
+<text x="1000" y="655" font-family="DejaVu Sans, sans-serif" font-size="21" letter-spacing="0" font-weight="400" text-anchor="end" fill="#575c61">The bridge holds the OBS credential.</text>
+<rect x="0" y="686" width="615" height="224" rx="0" fill="#181a1d"/>
+<rect x="624" y="686" width="376" height="224" rx="0" fill="#f5f5f2"/>
+<text x="25" y="730" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#ffffff">REQUESTS</text>
+<path d="M238 722L574 722" fill="none" stroke="#ff8678" stroke-width="3" />
+<path d="M580 722l-12.0 6.6l0.0 -13.2Z" fill="#ff8678" stroke="#ff8678" stroke-width="1" />
+<text x="25" y="778" font-family="DejaVu Sans, sans-serif" font-size="25" letter-spacing="0" font-weight="700" text-anchor="start" fill="#ffffff">Cue and take</text>
+<text x="25" y="827" font-family="DejaVu Sans Mono, monospace" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#ffffff">SetCurrentPreviewScene</text>
+<text x="25" y="870" font-family="DejaVu Sans Mono, monospace" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#ffffff">TriggerStudioModeTransition</text>
+<text x="650" y="730" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#181a1d">EVENTS</text>
+<path d="M970 722L816 722" fill="none" stroke="#b92c1e" stroke-width="3" />
+<path d="M810 722l12.0 -6.6l0.0 13.2Z" fill="#b92c1e" stroke="#b92c1e" stroke-width="1" />
+<text x="650" y="778" font-family="DejaVu Sans, sans-serif" font-size="25" letter-spacing="0" font-weight="700" text-anchor="start" fill="#181a1d">Audio samples</text>
+<text x="650" y="827" font-family="DejaVu Sans Mono, monospace" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">InputVolumeMeters</text>
+<text x="650" y="870" font-family="DejaVu Sans, sans-serif" font-size="21" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Separate connection</text>
+</svg>

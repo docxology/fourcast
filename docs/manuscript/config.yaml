@@ -1,13 +1,20 @@
 paper:
   title: "FourCast"
-  subtitle: "A field guide to rehearsing and operating OBS Studio"
+  subtitle: "Rehearsal and command verification in OBS Studio"
+  frontmatter:
+    - "00_b_workflow.md"
+    - "00_c_interfaces.md"
+    - "00_d_recovery.md"
   cover:
-    image: "docs/fourcast.png"
-    alt: "The FourCast operator workspace with Preview, Program, an episode rundown and audio meters."
+    image: "docs/manuscript/figures/cover.png"
+    alt: "A glass tetrahedron splits a vermilion signal into traces against a black sky."
 
 authors:
-  - name: "FourCast contributors"
-    orcid_status: "not applicable to a collective author"
+  - name: "Daniel Ari Friedman"
+    orcid: "0000-0001-6232-9096"
+    email: "daniel@activeinference.institute"
+    affiliation: "Active Inference Institute"
+    corresponding: true
 
 publication:
   release_status: "unreleased"
@@ -35,7 +42,8 @@ render:
 
 rendering:
   section_breaks: false
-  cover_height_fraction: 0.54
+  cover_height_fraction: 0.53
+  front_matter_figure_height_fraction: 0.70
   include_date: false
 
 bibliography:

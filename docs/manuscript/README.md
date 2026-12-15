@@ -1,42 +1,51 @@
-# FourCast field guide
+# FourCast
 
-Read the chapters directly or build the combined manual. The manuscript uses the native project layout of [docxology/template](https://github.com/docxology/template/tree/12312ca8697d00a375b902d3e7a8867c4e3e3781).
+*Rehearsal and command verification in OBS Studio* by Daniel Ari Friedman, Active Inference Institute. [ORCID](https://orcid.org/0000-0001-6232-9096)
 
-1. [Abstract](00_abstract.md)
-2. [One desk, three independent decisions](01_operator.md)
-3. [Turn a plan into a runnable show](02_plan.md)
-4. [Follow one command from request to readback](03_commands.md)
-5. [Inspect the picture and the sound](04_preflight.md)
-6. [Run a repeatable rehearsal](05_exercise.md)
-7. [References](99_references.md) and [BibTeX records](references.bib)
+The manuscript asks how an operator can tell whether a cut happened after the control desk reports an error. It combines a reproducible experiment with a ReviewStream 2026 rehearsal and a proposed comparison of operator interfaces.
 
-## Build
+## Reading paths
 
-Use a trusted local template checkout containing the pinned revision. Prepare its Python environment and the native publishing tools per the [template instructions](https://github.com/docxology/template/blob/12312ca8697d00a375b902d3e7a8867c4e3e3781/README.md). The verified toolchain includes Python 3.14, Pandoc, pandoc-crossref, XeLaTeX, BibTeX and Poppler. FourCast runtime dependencies alone do not include those tools.
+| Start here | Follow through |
+| --- | --- |
+| New to the desk | [Scene changes](00_b_workflow.md), [local API](00_c_interfaces.md), [recovery](00_d_recovery.md) |
+| Producing a show | [Which picture comes next?](01_operator.md), [running order](02_plan.md), [picture and audio](04_preflight.md), [two-pass rehearsal](05_exercise.md) |
+| Investigating a command | [The API contract](03_commands.md), [controlled test](03_experiment.md), [raw observations](experiment.json) |
+| Evaluating the design | [Abstract](00_abstract.md), [study plan and conclusions](06_evaluation.md), [reproduction](07_reproduction.md), [references](99_references.md), [BibTeX](references.bib) |
 
-From the FourCast root, run the following with the path to that checkout.
+## Repeat the command experiment
+
+From the FourCast root, use the prepared project environment. The probe starts a temporary loopback HTTP server per case with the simulation adapter. It never launches OBS. Keep regenerated output separate while investigating a change.
+
+```sh
+PYTHONPATH=src python -B scripts/probe_protocol.py
+PYTHONPATH=src:. python -B -m unittest discover -s tests -p 'test_probe.py'
+```
+
+The test compares the observed data to the stored array and the manuscript table. Review the handler, state guard and simulated scene swap together when interpreting differences. A successful rerun establishes behavior on scripted cases only.
+
+## Build the paper
+
+Use a trusted checkout containing the [pinned template revision](https://github.com/docxology/template/tree/12312ca8697d00a375b902d3e7a8867c4e3e3781). Prepare its Python environment and native toolchain following the [template instructions](https://github.com/docxology/template/blob/12312ca8697d00a375b902d3e7a8867c4e3e3781/README.md). The verified setup includes Python 3.14, Pandoc, pandoc-crossref, XeLaTeX, BibTeX, Poppler and SVG conversion support. FourCast runtime dependencies alone do not include these tools.
 
 ```sh
 python3 scripts/render_docs.py --template ../template --dest build/manual
 ```
 
-Use `--python` to point at a prepared template interpreter outside its default virtual environment. Choose a fresh destination for a repeat build. The script preserves previous output. Set `SOURCE_DATE_EPOCH` for a release-specific build time. The default timestamp comes from the pinned template commit and carries no publication-date claim.
+Use `--python` for a template interpreter outside its default virtual environment. Choose a fresh destination for each build. Set `SOURCE_DATE_EPOCH` to control the build timestamp. By default the script uses the pinned template commit timestamp.
 
-## What is verified
+The builder archives the pinned engine into a temporary directory. It copies the manuscript, registry, experiment and supporting inputs into the native project structure, maps the existing [rehearsal image](../fourcast.png) to the registered figures directory and derives timing and crop calculations from the [example agenda](../../src/fourcast/static/examples/review.json) and source geometry. It runs Markdown validation, native Stage 03 rendering and Stage 04 validation. Builds leave the template checkout and OBS untouched.
 
-The builder uses a temporary archive of the pinned rendering engine. It stages only the numbered chapters, configuration, preamble, bibliography, cover and project metadata in a disposable project. It derives the example timing evidence from [the bundled review agenda](../../src/fourcast/static/examples/review.json) and calculates crop coordinates for a symmetric inset of one twelfth on each edge. The evidence registry checks supported numerical claims against those artifacts.
-
-The build runs Markdown validation, native Stage 03 rendering and native Stage 04 validation. It requires a passing validation summary, a combined PDF, web entry point, composition report and rendered provenance. There is no change to the template checkout or OBS.
-
-| Result | Use |
+| Output | Distribution |
 | --- | --- |
-| `FourCast.pdf` | Combined PDF with cover, contents, numbered sections and references. |
-| `web/index.html` | Native combined HTML. Keep its assets and chapter files together. The template includes a hosted math loader. |
-| `FourCast.html` | Standalone reading copy built from the validated HTML with embedded dashboard image, linked contents and local system fonts. The guide needs no scripts or network connection. |
-| `reports/` | Native validation, composition, provenance, example calculations and input hashes. Keep build records local. |
+| `FourCast.pdf` | Cover, three graphical abstracts, contents, body and references. |
+| `FourCast.html` | Single-file edition with embedded illustrations, expandable descriptions and linked contents. No scripts or network required. |
+| `web/index.html` | Native template edition. Distribute the complete `web/` and sibling `figures/` directories together. The native head includes a hosted math loader. |
+| `reports/` | Validation, composition, provenance, experiment data, worked examples and source hashes. Retain these as local build records. |
 
-Inspect the cover at full size, read the crop table and follow the run sheet before sharing a build. The standalone HTML is an additional edition derived after template validation. Check it in a browser separately.
+## Maintain the edition
 
-## Change a chapter
-
-Keep one top-level heading in each numbered file. Cite entries from [references.bib](references.bib) by key. Keep the bibliography block at the end of the last chapter. Change the worked-example generator and tests alongside any new example measurements. Never copy an unsupported number into the evidence file to silence a failed check. Refresh the public cover only from the in-memory example with fictional labels.
+- Use the author and front matter declarations in [config.yaml](config.yaml). Each graphical abstract has a single top-level heading and a labeled figure. Its full caption must fit the same physical page.
+- Keep the editable SVGs, alt text and long descriptions together in [the figure registry](figures/figure_registry.json). The cover is generated artwork. The body screenshot uses the fictional rehearsal. Exclude live sources, session URLs and private labels.
+- Update the data, explanatory text and tests together. The timeline is drawn to scale. The revised schedule illustrates a manual deferral. The crop uses exclusive right and bottom coordinates.
+- Inspect the rendered front pages, contents, tables, figures, captions and bibliography. Open the standalone HTML without a network, try a narrow viewport and follow the contents and reference links. The native validation report does not cover the derived reader.

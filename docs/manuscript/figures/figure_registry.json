@@ -1,0 +1,32 @@
+{
+  "fig:workflow": {
+    "filename": "workflow.svg",
+    "alt_text": "The rundown, Preview and Program change at different steps.",
+    "long_description": "Three successive rows follow an operator moving from Opening to Slides. Selecting the review leaves Holding queued and Opening current. Cue places Slides in Preview. Taking the queued scene puts Slides on Program. Red outlines identify the field changed at each step.\n\nRead Preview again after the transition. The next queued scene depends on the studio configuration. A matching scene label still requires a visual content check."
+  },
+  "fig:interfaces": {
+    "filename": "interfaces.svg",
+    "alt_text": "Five HTTP routes connect the operator to a bridge with two OBS WebSocket connections.",
+    "long_description": "A browser sends JSON to the FourCast loopback server. The host, origin and desk key are checked first. Launch returns the local show plan. Meters reads a sample cache. State, snapshot and action use a shared lock.\n\nOnly the bridge holds the OBS password. The request connection handles scene queries, snapshots and commands. InputVolumeMeters events arrive over a separate connection. A meter reading carries no evidence about delivery to a viewer."
+  },
+  "fig:recovery": {
+    "filename": "recovery.svg",
+    "alt_text": "The same HTTP 503 reply follows two different simulated outcomes.",
+    "long_description": "Both episodes start with Opening on Program and Holding queued. In the left branch dispatch fails at entry. In the right branch the simulator completes the cut and the bridge fails during the state refresh. Both requests return HTTP 503.\n\nA separate state request reveals Opening in the first episode and Holding in the second. In a real rehearsal, check OBS directly before issuing a new command."
+  },
+  "fig:agenda": {
+    "filename": "agenda.svg",
+    "alt_text": "Proportional timeline of all eight segments in the eighty-minute review.",
+    "long_description": "Opening lasts five minutes. The first eighteen-minute review and twelve-minute discussion end at minute thirty-five. A five-minute break separates them from a second pair ending at minute seventy. Questions and closing take the remaining ten minutes.\n\nThe lower trace shows the first pair running three minutes late. A full break and a shorter second review recover the schedule by the end of the second block."
+  },
+  "fig:crop": {
+    "filename": "crop.svg",
+    "alt_text": "A retained rectangle with inclusive upper-left and exclusive lower-right coordinates.",
+    "long_description": "The outer frame measures 1920 by 1080 source pixels. The retained rectangle runs from (160, 90) up to but excluding (1760, 990). A symmetric inset removes 160 pixels per horizontal edge and 90 per vertical edge. The retained 1600 by 900 image has the original aspect ratio."
+  },
+  "fig:desk": {
+    "filename": "fourcast.png",
+    "alt_text": "FourCast rehearsal with Slides queued and Opening still on Program.",
+    "long_description": "The selected short review appears in the rundown to the right of two monitor images. The left monitor shows a presentation card in Preview. Opening remains on the right monitor in Program.\n\nScene selection, source controls, synthetic mixer readings and the running clock are visible below the monitors. The rehearsal label and output indicators appear across the top."
+  }
+}

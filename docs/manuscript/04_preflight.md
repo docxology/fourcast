@@ -1,29 +1,27 @@
-# Inspect the picture and the sound
+# What a scene name leaves out
 
-Before changing a real show, record enough of the initial state to restore it. Include the profile, collection, Studio Mode setting, Program and Preview scenes, transition and duration, input gains and mute states. Verify streaming, recording, replay buffer and virtual camera status in OBS. For an offline exercise, use a dedicated collection with idle outputs and a test card whose edges are easy to recognize.
+An operator can select the correct scene and still show a presenter tile, hide a figure legend or capture the same remote voice twice. The following checks use the image boundary and the audio route as independent evidence. Perform them on isolated material with all real outputs idle.
 
-## Work in source pixels
+## Locate the picture within the source
 
-Choose an unlocked image item in Preview. Confirm its scene differs from Program and check whether Program nests that scene. A nested scene can contribute visible pixels even when its name differs from the top-level Program scene. FourCast checks the active scene, item identity, geometry and lock before applying a crop [@geometry].
+Use a test slide with visible corner marks, a title and a small label near the bottom edge. Choose a visible, unlocked item in Preview. Confirm that Program does not include the same scene through nesting. Check the current capture again if a meeting window changes size or adds a participant strip. An old rectangle can remain valid in pixels while cutting through the new page.
 
-Consider a source 1920 pixels wide and 1080 pixels high. Its useful picture starts at horizontal coordinate 160 and vertical coordinate 90. The first pixels outside the useful picture on the other two sides are at 1760 and 990. Enter the four edges in the order left, top, right and bottom.
+The crop editor takes four coordinates in native source pixels. The first retained pixel is at the left and top coordinates. The right and bottom coordinates point just beyond the retained region. A source of 1920 by 1080 pixels with an inset of one twelfth on each edge gives the following construction.
 
-| Quantity | Horizontal | Vertical |
-| --- | --- | --- |
-| Source extent | 1920 | 1080 |
-| First retained coordinate | 160 | 90 |
-| Exclusive end coordinate | 1760 | 990 |
-| Retained size | 1600 | 900 |
-| Far edge removed | 160 | 90 |
+![The gray band is removed. The upper-left dot is included in the result. The lower-right dot marks the exclusive boundary. Subtraction within each axis gives the retained size, while subtraction from the source extent gives the margin to remove.](figures/crop.svg){#fig:crop}
 
-Subtracting the start from the exclusive end gives a 1600 by 900 picture. The retained image keeps the original sixteen-to-nine aspect ratio. The right crop is the source width minus 1760. Entering 160 as the right **edge** would leave a rectangle of zero width.
+Enter the edges in order as 160, 90, 1760 and 990. Subtracting the first coordinate on each axis from the last yields 1600 by 900. The picture retains its original aspect ratio. Typing 160 for the right edge would leave zero width, since that number also names the first retained column.
 
-After applying the crop, compare the returned coordinates with the plan. Inspect all four corners of the native Preview after the renderer updates. Check that the smallest labels are legible and that the frame still fits the layout. Position and scale require separate attention. Restore the original coordinates before leaving the exercise.
+## Verify the composition at display size
 
-## Trace one audio path at a time
+Read back the crop, then inspect all four marks and the smallest label in native Preview. A correct rectangle can still occupy too little of the canvas. Adjust scale and placement separately in OBS. If the capture mixes a participant strip and slides, inspect the gap between them before removing it. A layout change during the talk can move content across that boundary.
 
-An input can feed several scenes. Changing its mute or gain can affect Program while the operator edits a different scene in Preview. Choose an isolated test input and check its track assignments and monitoring route before touching the fader.
+Save the original edges and transform before experimenting. Restore them afterward and verify the result visually. A screenshot taken before the shared window settled is a poor basis for the next crop. Wait for a stable source and repeat the corner check.
 
-Observe a short phrase from the local speaker, then one from the remote speaker. Compare input peaks and post-fader peaks for each phrase. FourCast receives meter events on a separate connection and expires old samples [@meters]. An unavailable reading calls for a fresh observation. Silence during a pause gives little evidence about the signal path.
+## Follow the voice from input to track
 
-If the input peak rises while the post-fader reading stays low, inspect mute and gain. If both rise, verify the desired track assignment. If two remote channels respond to the same phrase, inspect overlapping application and desktop captures. Restore the original mixer settings. An offline check ends at the local signal path. Audience delivery requires separate verification.
+Ask the local speaker to say a short phrase while the remote speaker is quiet. Reverse the roles with a different phrase. Hover over the meter to compare the input peak and post-fader readings. The two bars show left and right post-fader levels. Observe which other channels respond. A moving microphone meter while the guest speaks may indicate acoustic pickup. A second application channel moving in step suggests overlapping capture paths.
+
+If input activity is present but the post-fader peak is low, inspect mute and gain. If both respond, check the track assignments and monitoring route. Shared inputs can affect Program even during a Preview edit. A missing meter sample calls for a fresh observation. Silence during a pause is inconclusive.
+
+Restore the mixer settings and record which path was actually checked. The offline exercise can test whether the intended local channels responded independently. Determining what a listener heard requires a separate observation downstream.

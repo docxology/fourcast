@@ -1,11 +1,13 @@
-"""Build the operator guide using an isolated snapshot of docxology/template."""
+"""Build the FourCast manuscript using an isolated snapshot of docxology/template."""
 
 import argparse
 import base64
 import hashlib
+import html
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tarfile
@@ -16,26 +18,50 @@ TEMPLATE = "12312ca8697d00a375b902d3e7a8867c4e3e3781"
 PROJECT = "working/fourcast"
 
 
-def standalone(source, target, cover):
-    """Wrap the validated manuscript body for offline reading without external assets."""
-    html = source.read_text()
-    body = html.split("<body>", 1)[1].split("</body>", 1)[0]
+def standalone(source, target, author):
+    """Embed the native figures and promote the contents to an independent rail."""
+    body = source.read_text().split("<body>", 1)[1].split("</body>", 1)[0]
     if "<script" in body or "<math " in body or 'class="math ' in body:
         raise ValueError("Review standalone rendering before adding scripts or math.")
-    image = base64.b64encode(cover.read_bytes()).decode("ascii")
-    body = body.replace(
-        "</header>",
-        '<img alt="FourCast rehearsal, showing the agenda alongside Preview and Program" src="data:image/png;base64,'
-        + image
-        + '"></header>',
-        1,
+    types = {".png": "image/png", ".svg": "image/svg+xml"}
+    web = source.parent.resolve()
+    roots = [web / "assets", web.parent / "figures"]
+
+    def embed(match):
+        path = (web / match[1]).resolve()
+        if path.parent not in roots or path.suffix not in types:
+            raise ValueError(f"Unexpected diagram path {match[1]}")
+        image = base64.b64encode(path.read_bytes()).decode("ascii")
+        return f'src="data:{types[path.suffix]};base64,{image}"'
+
+    # Native full-size links point at sibling files. Use a local viewport
+    # instead, preserving the registry alt text and extended descriptions.
+    body = re.sub(
+        r'<a class="figure-full-size-link"[^>]*>(<img [^>]*>)<span class="figure-full-size-label".*?</span></a>',
+        r'<div class="illustration">\1</div>',
+        body,
+        flags=re.S,
     )
+    if "figure-full-size-link" in body:
+        raise ValueError("Review the template's figure link markup.")
+    body = re.sub(r'\bsrc="([^"]+)"', embed, body)
+    (toc,) = re.findall(r'<nav id="TOC".*?</nav>', body, flags=re.S)
+    body = body.replace(toc, "").replace("<main ", toc + "\n<main ", 1)
+    affiliation, email, orcid = (
+        html.escape(author[field]) for field in ("affiliation", "email", "orcid")
+    )
+    details = (
+        f'<p class="affiliation">{affiliation}</p>'
+        f'<p class="contact"><a href="mailto:{email}">{email}</a> · '
+        f'<a href="https://orcid.org/{orcid}">ORCID {orcid}</a></p>'
+    )
+    body = body.replace("</header>", details + "</header>", 1)
     css = (ROOT / "docs" / "reader.css").read_text()
     header = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>FourCast · Operator field guide</title><style>"""
+<title>FourCast · Rehearsal and command verification in OBS Studio</title><style>"""
     target.write_text(
         header + css + "</style></head><body>" + body + "</body></html>",
         encoding="utf-8",
@@ -122,6 +148,12 @@ def render(template, destination, python):
         manifest = {}
         for path in [
             *sorted(source.glob("[0-9][0-9]_*.md")),
+            *sorted((source / "figures").glob("*.svg")),
+            source / "figures" / "figure_registry.json",
+            source / "figures" / "cover.png",
+            source / "experiment.json",
+            ROOT / "scripts" / "probe_protocol.py",
+            ROOT / "scripts" / "render_docs.py",
             source / "config.yaml",
             source / "preamble.md",
             ROOT / "docs" / "reader.css",
@@ -133,17 +165,43 @@ def render(template, destination, python):
             relative = path.relative_to(ROOT)
             if path.is_symlink() or not path.resolve().is_relative_to(ROOT):
                 raise ValueError(f"Unexpected source path {relative}")
+            (project / relative).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, project / relative)
             manifest[str(relative)] = hashlib.sha256(path.read_bytes()).hexdigest()
 
+        # Include the implementation and comparison test in the provenance
+        # manifest without copying executable modules into the renderer.
+        for path in [
+            *sorted((ROOT / "src" / "fourcast").glob("*.py")),
+            ROOT / "tests" / "test_probe.py",
+        ]:
+            if path.is_symlink() or not path.resolve().is_relative_to(ROOT):
+                raise ValueError("Unexpected experiment source")
+            manifest[str(path.relative_to(ROOT))] = hashlib.sha256(
+                path.read_bytes()
+            ).hexdigest()
+
+        # Keep one public dashboard asset shared with the repository README.
+        # The template resolves registered illustrations from its figures directory.
+        operator = manual / "01_operator.md"
+        operator.write_text(
+            operator.read_text().replace(
+                "](../fourcast.png)", "](figures/fourcast.png)"
+            )
+        )
+        shutil.copyfile(
+            project / "docs" / "fourcast.png", manual / "figures" / "fourcast.png"
+        )
         data = project / "data"
         data.mkdir()
+        shutil.copyfile(manual / "experiment.json", data / "experiment.json")
         facts = worked_examples()
         (data / "worked_examples.json").write_text(json.dumps(facts, indent=2))
         manifest["src/fourcast/static/examples/review.json"] = facts["source_digest"]
         figures = project / "output" / "figures"
         figures.mkdir(parents=True)
-        shutil.copyfile(project / "docs" / "fourcast.png", figures / "fourcast.png")
+        shutil.copytree(manual / "figures", figures, dirs_exist_ok=True)
+
         epoch = subprocess.check_output(
             ["git", "-C", str(template), "show", "-s", "--format=%ct", TEMPLATE],
             text=True,
@@ -184,13 +242,25 @@ def render(template, destination, python):
         destination.mkdir(parents=True)
         shutil.copyfile(pdf, destination / "FourCast.pdf")
         shutil.copytree(website, destination / "web")
-        standalone(
-            website / "index.html",
-            destination / "FourCast.html",
-            project / "docs" / "fourcast.png",
+        shutil.copytree(figures, destination / "figures")
+        (author,) = json.loads(
+            subprocess.check_output(
+                [
+                    str(python),
+                    "-B",
+                    "-c",
+                    "import yaml,json,sys; print(json.dumps(yaml.safe_load(sys.stdin)['authors']))",
+                ],
+                input=(manual / "config.yaml").read_text(),
+                text=True,
+                cwd=base,
+                env=env,
+            )
         )
+        standalone(website / "index.html", destination / "FourCast.html", author)
         evidence = destination / "reports"
         evidence.mkdir()
+        shutil.copyfile(data / "experiment.json", evidence / "experiment.json")
         shutil.copyfile(
             data / "worked_examples.json", evidence / "worked_examples.json"
         )
