@@ -4,6 +4,7 @@ If you are sitting at OBS, start with [the short run sheet](run-sheet.md). Keep 
 
 | What you need | Guide |
 | --- | --- |
+| Run a solar-wind show with recorded or current observations | [SynthOBS host guide](../src/fourcast/solar/README.md) |
 | Arrange the workspace, run Q&A and edit timestamps | [Desk guide](desk.md) |
 | Reproduce property tests and browser interruptions | [Offline audit](testing.md) |
 | Test the dashboard with a real, idle OBS session | [Setup and recovery](operations.md) |

@@ -17,7 +17,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(names, {name for name, _ in server.ASSETS.values()})
         self.assertEqual(server.ASSETS["/"][0], "index.html")
         examples = [name for name in names if name.startswith("examples/")]
-        self.assertEqual(len(examples), 3)
+        self.assertEqual(len(examples), 4)
         for example in examples:
             self.assertEqual(json.loads((static / example).read_bytes())["version"], 1)
 

@@ -9,6 +9,7 @@ import uuid
 from PIL import Image, ImageDraw, ImageFont
 
 from .console import OUTPUTS
+from .kits import MEDIA, SOLAR
 
 
 TITLES = {"Opening": "FourCast", "Holding": "Stand by", "Discussion": "Discussion",
@@ -26,8 +27,11 @@ def font(size):
     return ImageFont.load_default(size=size)
 
 
-@lru_cache(maxsize=20)
+@lru_cache(maxsize=22)
 def artwork(scene, layer):
+    if scene in SOLAR:
+        with Image.open(MEDIA / SOLAR[scene]) as graphic:
+            return graphic.convert("RGBA").resize(SIZE, Image.Resampling.LANCZOS)
     image = Image.new("RGBA", SIZE)
     draw = ImageDraw.Draw(image)
     if layer == 1:
@@ -86,6 +90,9 @@ class Rehearsal:
                    source_item(name, 3, "Standby title" if name == "Holding" else name + " title", "text_ft2_source_v2")]
             for name in TITLES
         }
+        # Image Sources match the four offline stills, including their replay labels.
+        for name in SOLAR:
+            self.layers[name] = [source_item(name, 1, name + " · SynthOBS", "image_source")]
 
     def reset(self):
         pass
@@ -149,7 +156,7 @@ class Rehearsal:
                 return dict(obsVersion="Simulation", availableRequests=methods + ["PauseRecord", "ResumeRecord", "SaveReplayBuffer"])
             case "GetSceneList":
                 return dict(currentProgramSceneUuid=self.program, currentPreviewSceneUuid=self.preview if self.studio else None,
-                            scenes=[dict(sceneUuid=s, sceneName=s, sceneIndex=i) for i, s in enumerate(TITLES)])
+                            scenes=[dict(sceneUuid=s, sceneName=s, sceneIndex=i) for i, s in enumerate(self.layers)])
             case "GetSceneCollectionList":
                 return dict(currentSceneCollectionName="Practice show")
             case "GetProfileList":

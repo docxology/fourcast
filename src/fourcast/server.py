@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 
 from .console import Refused
+from .kits import EXAMPLES, MEDIA, solar_kit
 
 
 ASSETS = {
@@ -17,7 +18,7 @@ ASSETS = {
        ("desk.js", "icons.js", "rundown.js", "crop.js", "mixer.js", "workspace.js", "bundles.mjs",
         "session.js", "panels.mjs", "logbook.mjs", "tools.js")},
     **{f"/examples/{name}.json": (f"examples/{name}.json", "application/json")
-       for name in ("interview", "roundtable", "review")},
+       for name in EXAMPLES},
 }
 
 
@@ -72,7 +73,13 @@ class Handler(BaseHTTPRequestHandler):
             pass
 
     def do_GET(self):
-        if self.headers.get("Host") != self.server.host or self.path not in ASSETS:
+        if self.headers.get("Host") != self.server.host:
+            return self.reply(404, {})
+        if self.path == "/kits/synthobs.zip":
+            return self.reply(200, solar_kit(), "application/zip")
+        if self.path == "/kits/synthobs.jpg":
+            return self.reply(200, (MEDIA / "opening.jpg").read_bytes(), "image/jpeg")
+        if self.path not in ASSETS:
             return self.reply(404, {})
         name, mime = ASSETS[self.path]
         self.reply(200, (Path(__file__).parent / "static" / name).read_bytes(), mime)

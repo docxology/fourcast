@@ -317,6 +317,9 @@ function paintScenes() {
   if (rendered.scenes === stamp) return;
   rendered.scenes = stamp;
   const list = $("scenes");
+  const previousScroll = list.scrollTop;
+  const followPreview = rendered.follow !== state.preview;
+  rendered.follow = state.preview;
   list.replaceChildren();
   state.scenes.forEach(({id,name},index) => {
     if (!name.toLowerCase().includes($("search").value.toLowerCase())) return;
@@ -339,6 +342,15 @@ function paintScenes() {
 
   });
   if (!list.childElementCount) list.append(el("p","No matching scenes","empty"));
+  list.scrollTop = previousScroll;
+  // Follow a newly cued scene without scrolling the page or stealing keyboard focus.
+  const preview = list.querySelector(".pvw");
+  if (followPreview && preview && list.clientHeight && !$("search").value) {
+    const area = list.getBoundingClientRect(), row = preview.getBoundingClientRect();
+    if (row.top < area.top || row.bottom > area.bottom) {
+      list.scrollTop += row.top - area.top - (area.height - row.height) / 2;
+    }
+  }
 }
 function search() {
   $("search").hidden = !$("search").hidden;

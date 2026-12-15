@@ -316,12 +316,24 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
         if (serial===selection && active()) message.textContent=error instanceof SyntaxError ? "Invalid JSON file." : error.message;
       }
     }
+    const selectExample=(id,label)=>button(label,()=>load(async()=>{
+      const r=await fetch("/examples/"+id+".json",{redirect:"error"});
+      if (!r.ok) throw Error("Example unavailable. Check the installation.");
+      return r.blob();
+    }));
+    const feature=el("section","","solarKit");
+    const image=el("img");
+    image.src="/kits/synthobs.jpg";
+    image.alt="SynthOBS eclipse opening slate";
+    const kit=el("a","Download media kit");
+    kit.href="/kits/synthobs.zip";
+    kit.download="SynthOBS.zip";
+    const detail=el("div");
+    detail.append(selectExample("synthobs","SynthOBS · Solar wind"),el("p","18 min · 7 segments · NOAA replay"),kit);
+    feature.append(image,detail);
+    body.append(feature);
     for (const [id,label] of [["interview","Guest interview"],["roundtable","Roundtable"],["review","ReviewStream · Year in review"]]) {
-      body.append(button(label,()=>load(async()=>{
-        const r=await fetch("/examples/"+id+".json",{redirect:"error"});
-        if (!r.ok) throw Error("Example unavailable. Check the installation.");
-        return r.blob();
-      })));
+      body.append(selectExample(id,label));
     }
     const input=el("input");
     input.type="file";

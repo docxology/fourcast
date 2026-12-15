@@ -506,3 +506,10 @@ h2 { height:40px; background:linear-gradient(#1c1d20,#141516); }
   .workspace #showTitle {flex:1 1 calc(100% - 48px);white-space:nowrap}
   .workspace #runTime {font-size:.72rem}
 }
+
+.solarKit {display:grid;grid-template-columns:37% minmax(0,1fr);align-items:center;gap:15px;border:1px solid #5c4431;border-radius:9px;background:#15110e;padding:12px}
+.solarKit img {width:100%;border-radius:5px}
+.solarKit button {background:#372416;border:1px solid #96602f;color:#ffca8d;width:100%;font-weight:600}
+.solarKit p {font-size:.84rem;margin:7px 0}
+.solarKit a {font-size:.9rem}
+@media(max-width:520px){.solarKit{grid-template-columns:1fr}.solarKit img{max-height:140px;object-fit:contain;background:#000}}
