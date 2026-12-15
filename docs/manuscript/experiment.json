@@ -1,0 +1,75 @@
+[
+  {
+    "case": "baseline",
+    "http": [
+      200
+    ],
+    "triggers": 1,
+    "program": "Holding",
+    "preview": "Opening"
+  },
+  {
+    "case": "changed_preview",
+    "http": [
+      409
+    ],
+    "triggers": 0,
+    "program": "Opening",
+    "preview": "Slides"
+  },
+  {
+    "case": "replayed_ticket",
+    "http": [
+      200,
+      409
+    ],
+    "triggers": 1,
+    "program": "Holding",
+    "preview": "Opening"
+  },
+  {
+    "case": "expired_ticket",
+    "http": [
+      409
+    ],
+    "triggers": 0,
+    "program": "Opening",
+    "preview": "Holding"
+  },
+  {
+    "case": "busy",
+    "http": [
+      429
+    ],
+    "triggers": 0,
+    "program": "Opening",
+    "preview": "Holding"
+  },
+  {
+    "case": "active_recording",
+    "http": [
+      409
+    ],
+    "triggers": 0,
+    "program": "Opening",
+    "preview": "Holding"
+  },
+  {
+    "case": "dispatch_failure",
+    "http": [
+      503
+    ],
+    "triggers": 0,
+    "program": "Opening",
+    "preview": "Holding"
+  },
+  {
+    "case": "refresh_failure",
+    "http": [
+      503
+    ],
+    "triggers": 1,
+    "program": "Holding",
+    "preview": "Opening"
+  }
+]

@@ -1,26 +1,79 @@
-:root{font:17px/1.65 system-ui,sans-serif;color:#212329;background:#fafafa;--line:#dadcdf;--link:#ab2034}
-body{max-width:1160px;margin:0 auto;padding:40px clamp(18px,4vw,56px);display:grid;grid-template-columns:255px minmax(0,1fr);gap:0 54px}
-.skip-link{position:absolute;top:-80px}.skip-link:focus{top:0}
-header,main{grid-column:2;min-width:0}
-header{border-top:5px solid var(--link);padding-top:24px}
-header h1{font-size:clamp(48px,8vw,88px);margin:0;letter-spacing:-.065em}
-header img{width:100%;display:block;margin:34px 0;border-radius:8px}
-.subtitle{font-size:1.36rem;margin:0;line-height:1.35}
-.author{font-size:.9rem}
-nav{position:sticky;top:35px;max-height:88vh;overflow:auto;align-self:start;grid-column:1;grid-row:1/3;font-size:.87rem;border-top:1px solid var(--line);padding-top:17px}
-nav:before{content:"Contents";font-weight:750}
-ul{padding-left:0;list-style:none}nav ul ul{padding-left:16px;font-size:.82rem;margin:8px 0 14px}
-nav li{margin:6px 0}nav>ul>li>a{font-weight:640}
-a{color:var(--link);text-underline-offset:.16em;overflow-wrap:anywhere}
-nav a{text-decoration:none;color:inherit}nav a:hover{text-decoration:underline}
-h1,h2{line-height:1.2;letter-spacing:-.035em;scroll-margin:1em}
-main h1{padding-top:1em;border-top:1px solid var(--line);margin:1.6em 0 .7em;font-size:1.85rem}
-main h2{font-size:1.32rem;margin:1.6em 0 .6em}
-.header-section-number,.toc-section-number{color:var(--link);margin-right:.18em}
-table{width:100%;border-collapse:collapse;font-size:.91rem}
-th,td{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;vertical-align:top}
-code{overflow-wrap:anywhere;font-size:.91em}main li{margin-bottom:.7rem}
-.csl-entry{padding-block:.55rem}main:focus{outline:none}
-@media(prefers-color-scheme:dark){:root{color:#ececee;background:#111214;--line:#434448;--link:#ff7682}}
-@media(max-width:850px){body{display:block;padding-top:20px}nav{position:static;max-height:none}main h1{font-size:1.53rem}table{font-size:.8rem}}
-@media print{body{display:block;padding:0}nav{position:static;max-height:none}header,nav{break-after:page}h1,h2{break-after:avoid}tr{break-inside:avoid}}
+:root {
+  font: 18px/1.65 Georgia, "Iowan Old Style", serif;
+  color: #202123;
+  background: #fbfaf7;
+  --rule: #cfceca;
+  --muted: #505357;
+  --link: #a22b20;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+body {
+  max-width: 1200px;
+  margin: auto;
+  padding: 44px clamp(16px, 4vw, 60px);
+  display: grid;
+  grid-template-columns: minmax(235px, 27%) minmax(0, 1fr);
+  column-gap: clamp(32px, 5vw, 88px);
+}
+.skip-link { position: absolute; top: -6rem }
+.skip-link:focus { top: 0 }
+header, main { grid-column: 2; min-width: 0 }
+header, h1, h2, nav, summary, figcaption, details, caption, table { font-family: var(--sans) }
+header { border-top: 5px solid var(--link); padding: 1.6rem 0 1.8rem }
+header h1 { font-size: clamp(54px, 8vw, 96px); letter-spacing: -.065em; margin: 0 }
+.subtitle { font-size: clamp(20px, 2.1vw, 31px); line-height: 1.29; margin: .25rem 0 1.45rem; text-wrap: balance }
+.author { font-weight: 700; margin: 0 }
+.affiliation, .contact { margin: 0; font-size: .83rem; color: var(--muted) }
+nav {
+  grid-column: 1; grid-row: 1/3; position: sticky; top: 30px;
+  max-height: calc(100vh - 65px); overflow: auto; align-self: start;
+  padding: 18px 12px 0 0; border-top: 1px solid var(--rule);
+  font-size: .79rem; line-height: 1.4;
+}
+nav::before { content: "Contents"; text-transform: uppercase; letter-spacing: .14em; font-weight: 760; color: var(--link) }
+nav ul { padding: 0; list-style: none }
+nav ul ul { padding-left: 16px; font-size: .75rem; margin: 8px 0 15px; color: var(--muted) }
+nav li { margin: 7px 0 }
+nav > ul > li > a { font-weight: 660 }
+a { color: var(--link); text-underline-offset: .18em; overflow-wrap: anywhere }
+nav a { text-decoration: none; color: inherit }
+nav a:hover { text-decoration: underline }
+h1, h2 { line-height: 1.16; letter-spacing: -.035em; scroll-margin: 1em; text-wrap: balance }
+main h1 { padding-top: .8em; border-top: 1px solid var(--rule); margin: 1.7em 0 .8em; font-size: clamp(27px, 3.2vw, 39px) }
+main h2 { font-size: 1.33rem; margin: 1.55em 0 .7em }
+.header-section-number, .toc-section-number { color: var(--link); margin-right: .27em; font-variant-numeric: tabular-nums }
+main { overflow-wrap: anywhere }
+main p { max-width: 74ch; text-wrap: pretty }
+figure { margin: 1.8rem 0 }
+img { display: block; width: 100%; height: auto }
+.illustration { background: #fff; padding: 2.3%; border: 1px solid var(--rule) }
+figcaption, caption, details { color: var(--muted); font-size: .85rem; line-height: 1.55; text-align: left; margin: .8rem 0 }
+figcaption { padding-left: 1rem; border-left: 3px solid var(--link) }
+summary { color: var(--link); cursor: pointer }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .81rem; line-height: 1.45 }
+caption { caption-side: bottom }
+th, td { border-bottom: 1px solid var(--rule); padding: .55rem .35rem; text-align: left; vertical-align: top }
+thead { border-top: 2px solid currentColor }
+code { font-size: .87em; overflow-wrap: anywhere }
+pre { padding: .85rem; background: #1c1d20; color: #f3f0ec; white-space: pre-wrap }
+main li { margin-bottom: .65rem }
+.csl-entry { padding-block: .5rem }
+main:focus { outline: none }
+@media (prefers-color-scheme: dark) {
+  :root { color: #efefee; background: #151618; --rule: #47484c; --link: #ff8d7d; --muted: #cbccce }
+}
+@media (max-width: 850px) {
+  body { display: block; padding-top: 20px }
+  nav { position: static; max-height: 33vh; margin-bottom: 1.5rem; border-bottom: 1px solid var(--rule) }
+  table { font-size: clamp(11px, 2.7vw, 15px) }
+  th, td { padding: .45rem .16rem }
+}
+@media print {
+  :root { background: white; color: black; --muted: #333; --link: #811e13; font-size: 11pt }
+  body { display: block; padding: 0 }
+  nav, details { display: none }
+  .paper-cover, .paper-frontmatter-page { break-after: page }
+  .paper-frontmatter-page h1 { padding: 0; margin: 0; font-size: 20pt }
+  h1, h2 { break-after: avoid }
+  tr, figure { break-inside: avoid }
+}

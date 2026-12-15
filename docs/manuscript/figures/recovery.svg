@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="890" viewBox="0 0 1000 890" role="img" aria-labelledby="title desc">
+<title id="title">The same HTTP 503 reply follows two different simulated outcomes.</title>
+<desc id="desc">Both episodes start with Opening on Program and Holding queued. In the left branch dispatch fails at entry. In the right branch the simulator completes the cut and the bridge fails during the state refresh. Both requests return HTTP 503.
+
+A separate state request reveals Opening in the first episode and Holding in the second. In a real rehearsal, check OBS directly before issuing a new command.</desc>
+<rect x="0" y="0" width="1000" height="890" rx="0" fill="#ffffff"/>
+<rect x="0" y="0" width="1000" height="73" rx="0" fill="#181a1d"/>
+<rect x="0" y="0" width="9" height="73" rx="0" fill="#b92c1e"/>
+<text x="30" y="46" font-family="DejaVu Sans Mono, monospace" font-size="22" letter-spacing="0" font-weight="700" text-anchor="start" fill="#ff8979">03 / 03</text>
+<text x="164" y="46" font-family="DejaVu Sans, sans-serif" font-size="20" letter-spacing="2" font-weight="700" text-anchor="start" fill="#ffffff">FAILURE INJECTION</text>
+<text x="970" y="46" font-family="DejaVu Sans Mono, monospace" font-size="20" letter-spacing="0" font-weight="400" text-anchor="end" fill="#d5d6d6">Two independent rehearsals</text>
+<text x="0" y="131" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#181a1d">INITIAL STATE</text>
+<text x="1000" y="131" font-family="DejaVu Sans, sans-serif" font-size="24" letter-spacing="0" font-weight="700" text-anchor="end" fill="#181a1d">Program   Opening       /       Preview   Holding</text>
+<rect x="0" y="166" width="1000" height="80" rx="0" fill="#f5f5f2"/>
+<text x="500" y="216" font-family="DejaVu Sans Mono, monospace" font-size="27" letter-spacing="0" font-weight="700" text-anchor="middle" fill="#181a1d">POST  /action      take · cut</text>
+<path d="M500 247v38M245 286H755" fill="none" stroke="#181a1d" stroke-width="3" />
+<path d="M245 285L245 315" fill="none" stroke="#181a1d" stroke-width="3" />
+<path d="M245 321l-6.6 -12.0l13.2 -0.0Z" fill="#181a1d" stroke="#181a1d" stroke-width="1" />
+<path d="M755 285L755 315" fill="none" stroke="#181a1d" stroke-width="3" />
+<path d="M755 321l-6.6 -12.0l13.2 -0.0Z" fill="#181a1d" stroke="#181a1d" stroke-width="1" />
+<rect x="0" y="336" width="490" height="161" rx="0" fill="#181a1d"/>
+<text x="24" y="379" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#ff8979">A    BEFORE THE CUT</text>
+<text x="24" y="428" font-family="DejaVu Sans, sans-serif" font-size="30" letter-spacing="0" font-weight="700" text-anchor="start" fill="#ffffff">Dispatch fails</text>
+<text x="24" y="470" font-family="DejaVu Sans, sans-serif" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#ffffff">No completed transition</text>
+<path d="M245 497L245 534" fill="none" stroke="#b92c1e" stroke-width="3" />
+<path d="M245 540l-6.6 -12.0l13.2 -0.0Z" fill="#b92c1e" stroke="#b92c1e" stroke-width="1" />
+<rect x="0" y="551" width="490" height="70" rx="0" fill="#f9eeeb"/>
+<text x="245" y="597" font-family="DejaVu Sans Mono, monospace" font-size="31" letter-spacing="0" font-weight="700" text-anchor="middle" fill="#b92c1e">HTTP 503</text>
+<path d="M93 622L93 675" fill="none" stroke="#575c61" stroke-width="3" />
+<path d="M93 681l-6.6 -12.0l13.2 -0.0Z" fill="#575c61" stroke="#575c61" stroke-width="1" />
+<text x="121" y="661" font-family="DejaVu Sans Mono, monospace" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">POST  /state</text>
+<path d="M0 693L490 693" fill="none" stroke="#d5d6d6" stroke-width="2" />
+<text x="12" y="747" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Program</text>
+<text x="472" y="747" font-family="DejaVu Sans, sans-serif" font-size="35" letter-spacing="0" font-weight="700" text-anchor="end" fill="#181a1d">Opening</text>
+<rect x="510" y="336" width="490" height="161" rx="0" fill="#181a1d"/>
+<text x="534" y="379" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#ff8979">B    AFTER THE CUT</text>
+<text x="534" y="428" font-family="DejaVu Sans, sans-serif" font-size="30" letter-spacing="0" font-weight="700" text-anchor="start" fill="#ffffff">State refresh fails</text>
+<text x="534" y="470" font-family="DejaVu Sans, sans-serif" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#ffffff">One completed transition</text>
+<path d="M755 497L755 534" fill="none" stroke="#b92c1e" stroke-width="3" />
+<path d="M755 540l-6.6 -12.0l13.2 -0.0Z" fill="#b92c1e" stroke="#b92c1e" stroke-width="1" />
+<rect x="510" y="551" width="490" height="70" rx="0" fill="#f9eeeb"/>
+<text x="755" y="597" font-family="DejaVu Sans Mono, monospace" font-size="31" letter-spacing="0" font-weight="700" text-anchor="middle" fill="#b92c1e">HTTP 503</text>
+<path d="M603 622L603 675" fill="none" stroke="#575c61" stroke-width="3" />
+<path d="M603 681l-6.6 -12.0l13.2 -0.0Z" fill="#575c61" stroke="#575c61" stroke-width="1" />
+<text x="631" y="661" font-family="DejaVu Sans Mono, monospace" font-size="22" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">POST  /state</text>
+<path d="M510 693L1000 693" fill="none" stroke="#d5d6d6" stroke-width="2" />
+<text x="522" y="747" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">Program</text>
+<text x="982" y="747" font-family="DejaVu Sans, sans-serif" font-size="35" letter-spacing="0" font-weight="700" text-anchor="end" fill="#181a1d">Holding</text>
+<rect x="0" y="785" width="1000" height="105" rx="0" fill="#f5f5f2"/>
+<rect x="0" y="785" width="6" height="105" rx="0" fill="#b92c1e"/>
+<text x="25" y="826" font-family="DejaVu Sans, sans-serif" font-size="25" letter-spacing="0" font-weight="700" text-anchor="start" fill="#181a1d">Inspect Program before deciding what to do next.</text>
+<text x="25" y="863" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">A second take could undo the first transition or take a different scene.</text>
+</svg>

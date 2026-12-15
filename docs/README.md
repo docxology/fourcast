@@ -9,8 +9,10 @@ If you are sitting at OBS, start with [the short run sheet](run-sheet.md). Keep 
 | Prepare an agenda with a different card for each work | [Bundles and machine-local bindings](bundles.md) |
 | Practice transitions and check what changed | [Rehearsal experiment](manuscript/05_exercise.md) |
 | Calculate an exact crop and trace input vs output audio | [Picture and sound](manuscript/04_preflight.md) |
+| Inspect the local API and OBS channels | [Illustrated interface](manuscript/00_c_interfaces.md) |
+| Reproduce a command with uncertain completion | [Controlled experiment](manuscript/03_experiment.md) |
 | Investigate stale commands or an uncertain take | [Command lifecycle](manuscript/03_commands.md) |
-| Build the PDF, site and standalone field guide | [Manuscript sources and render instructions](manuscript/README.md) |
+| Build the PDF, site and standalone manuscript | [Manuscript sources and render instructions](manuscript/README.md) |
 | Extend the dashboard | [Architecture and roadmap](architecture.md) |
 | Verify a code change | [Contributing](../CONTRIBUTING.md) |
 | Work with sensitive material | [Security and operator privacy](../SECURITY.md) |

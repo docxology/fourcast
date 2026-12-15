@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="457" viewBox="0 0 1000 457" role="img" aria-labelledby="title desc">
+<title id="title">A retained rectangle with inclusive upper-left and exclusive lower-right coordinates.</title>
+<desc id="desc">The outer frame measures 1920 by 1080 source pixels. The retained rectangle runs from (160, 90) up to but excluding (1760, 990). A symmetric inset removes 160 pixels per horizontal edge and 90 per vertical edge. The retained 1600 by 900 image has the original aspect ratio.</desc>
+<rect x="0" y="0" width="1000" height="457" rx="0" fill="#ffffff"/>
+<rect x="0" y="50" width="624" height="351" rx="0" fill="#d5d6d6"/>
+<rect x="52" y="79.25" width="520" height="292.5" rx="0" fill="#181a1d"/>
+<path d="M225.33333333333334 79L225.33333333333334 372" fill="none" stroke="#575c61" stroke-width="1" />
+<path d="M52 176.5L572 176.5" fill="none" stroke="#575c61" stroke-width="1" />
+<path d="M398.6666666666667 79L398.6666666666667 372" fill="none" stroke="#575c61" stroke-width="1" />
+<path d="M52 274L572 274" fill="none" stroke="#575c61" stroke-width="1" />
+<text x="0" y="28" font-family="DejaVu Sans Mono, monospace" font-size="21" letter-spacing="0" font-weight="400" text-anchor="start" fill="#575c61">(0, 0)</text>
+<text x="620" y="435" font-family="DejaVu Sans Mono, monospace" font-size="21" letter-spacing="0" font-weight="400" text-anchor="end" fill="#575c61">(1920, 1080)</text>
+<circle cx="52" cy="79" r="9" fill="#b92c1e"/>
+<circle cx="572" cy="372" r="9" fill="#b92c1e"/>
+<text x="75" y="121" font-family="DejaVu Sans Mono, monospace" font-size="22" letter-spacing="0" font-weight="700" text-anchor="start" fill="#ffffff">(160, 90)</text>
+<text x="547" y="345" font-family="DejaVu Sans Mono, monospace" font-size="22" letter-spacing="0" font-weight="700" text-anchor="end" fill="#ffffff">(1760, 990)</text>
+<rect x="155" y="192" width="315" height="63" rx="0" fill="#181a1d"/>
+<text x="312" y="236" font-family="DejaVu Sans, sans-serif" font-size="33" letter-spacing="0" font-weight="700" text-anchor="middle" fill="#ffffff">1600 × 900</text>
+<text x="666" y="81" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2" font-weight="700" text-anchor="start" fill="#b92c1e">RETAINED SIZE</text>
+<text x="666" y="131" font-family="DejaVu Sans Mono, monospace" font-size="24" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">1760 − 160 = 1600</text>
+<text x="666" y="173" font-family="DejaVu Sans Mono, monospace" font-size="24" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d"> 990 −  90 =  900</text>
+<path d="M666 218L999 218" fill="none" stroke="#d5d6d6" stroke-width="2" />
+<text x="666" y="268" font-family="DejaVu Sans, sans-serif" font-size="18" letter-spacing="2" font-weight="700" text-anchor="start" fill="#b92c1e">FAR EDGES REMOVED</text>
+<text x="666" y="318" font-family="DejaVu Sans Mono, monospace" font-size="24" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">1920 − 1760 = 160</text>
+<text x="666" y="360" font-family="DejaVu Sans Mono, monospace" font-size="24" letter-spacing="0" font-weight="400" text-anchor="start" fill="#181a1d">1080 −  990 =  90</text>
+</svg>

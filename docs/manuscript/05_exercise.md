@@ -1,25 +1,38 @@
-# Run a repeatable rehearsal
+# Rehearsal and recovery at the desk
 
-Use the following exercise to compare two installations or to check a change to the dashboard. Record the software revision, operating mode, bundle version and initial state. Keep operator notes local. The steps below specify expected behavior so a different operator can repeat the exercise.
+The procedure has two passes. The first teaches the sequence with generated material. The second checks a real installation while its outputs are idle. For each step record the intended result, the observation and the action taken if they disagree. Leave a check open when its evidence is unavailable.
 
-## Pass one with simulated scenes
+## Choose the scope before launching
 
-1. Launch the default rehearsal. Load the annual review bundle. Identify Opening on Program and Holding in Preview before cueing anything.
-2. Select the first short-review block. Check that the agenda selection changes while both scene identities remain stable. Cue the selected block and verify Slides in Preview.
-3. Start the run clock and mark the segment. Take Slides with Cut. Check Program and identify the newly queued scene. Cue Holding explicitly and use Fade to take the break.
-4. Add a private note containing an invented phrase. Export chapter text and the run log. Locate the phrase in the log and check that the chapter text omits it. Review chapter labels separately for sensitive text.
-5. Use the simulated recording controls to cancel a pending start, then confirm a start and a stop. Record the displayed states after each action. These operations exercise the interface without producing a media file.
+| Session | Source of observations | Changes available through the desk |
+| --- | --- | --- |
+| Rehearsal | Simulated show | In-memory scenes, mixer and outputs |
+| Monitor | Real OBS | Observation only |
+| Test | Real OBS | Scene and mixer edits subject to output checks |
+| Control | Real OBS | Production changes, including during an active show |
 
-## Pass two with an idle OBS collection
+Table: FourCast permissions apply to one bridge. OBS and other controllers retain their own authority. Real output commands additionally require the explicit output option in Control.
 
-Open **Preflight** and compare each row to the native application. A bound segment points to a scene that exists. It cannot establish that the scene contains the right picture. Check the content separately.
+Start with `fourcast` for Rehearsal. Use `fourcast --mode monitor` to inspect an installation before considering writes. For the second pass, `fourcast --mode test` can change real scenes, sources and audio. Leave Control and its optional output controls out of this exercise.
 
-Confirm the preflight conditions. Start Test mode with an agenda and bindings prepared for this collection. Use two visibly different cards. Cue the second card and compare the native picture with the selected title. Apply and restore a small crop on an isolated item. Take the second card, check Program, then deliberately cue and restore the first card. Recheck the transition, input settings and all output indicators.
+## Pass one with the simulated review
 
-For a controlled mismatch, select a segment and cue its card. Change Preview in OBS before the next take. Observe the dashboard update and compare the new scene with the selected segment. **Leave Cut untouched until the intended card is queued again.** This drill checks whether the operator can recognize disagreement. The automated command tests separately exercise expired tickets, changed targets and failed replies [@tests].
+1. Load the annual review. Read Opening on Program and Holding in Preview. Select the first review block. Check that the two scene identities remain unchanged.
+2. Cue Slides. Inspect the new picture. Start the run clock and mark the segment. Press Cut once, read Program and identify the scene now in Preview.
+3. Cue Holding explicitly and use Fade to take the break. Verify Holding on Program and Slides in Preview. The simulator swaps scene identities immediately. Mark one topic complete and defer another. Confirm the two decisions in **Progress**.
+4. Add a private note with an invented phrase. Export the run log and chapter text. Check that the phrase appears only in the log. Review chapter labels for sensitive details before sharing them.
+5. In the simulator only, cancel a pending recording start. Then confirm a simulated start and stop. Observe each state change. The adapter creates no media file.
 
-## Close the run
+## Pass two with isolated cards in OBS
 
-For each step, keep the intended target, observed result and any discrepancy together. Classify a step as verified only when its check was observed. Record skipped checks and unresolved discrepancies separately. A successful rehearsal can coexist with unverified remote speech or an unknown destination state.
+Use a dedicated collection with unmistakably different cards. Record the profile, collection, Studio Mode setting, both scene identities, transition and duration, input gains and mutes. Check streaming, recording, replay buffer, virtual camera and any additional outputs in OBS. If an output is active or its state is unclear, stay in Monitor.
 
-Export the log before closing the operator tab. Save the deferred list with the next episode plan and reconcile chapter times during editing. Verify that the original output states still hold in OBS. Stop the local bridge when the operator session ends.
+Compare every **Preflight** row against OBS. Once the checks are complete, open Test with the prepared bundle and bindings. Cue the second card. Compare the title in native Preview with the selected agenda entry. Apply and restore a small crop on an isolated item. Take the second card and verify Program. Recheck the transition and all output indicators.
+
+To practice recovery from an interruption, select a topic and cue its card. Change Preview directly in OBS. Return to the desk and name the newly queued picture before touching Cut. Wait for the dashboard to update. Reconcile the mismatch, then deliberately cue the intended card again. Record whether the discrepancy was noticed before any action.
+
+## When a command is unconfirmed
+
+Pause additional commands and look at native Program. If the intended card is already current, leave it there. Check the newly queued picture and the transition settings. If the old picture remains, find out whether the intended card is still queued and the context is still valid. Only then decide whether a fresh take is needed.
+
+If Program shows an unexpected third picture, identify who currently controls the show. Check the profile, collection, output activity and source contents with that person before resuming. Preserve the observed discrepancy in the run log. At closeout restore the baseline, inspect each output and export the deferred list before closing the tab.
