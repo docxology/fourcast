@@ -1,0 +1,85 @@
+[
+  {
+    "case": "dispatch_failure",
+    "policy": "replay",
+    "http": [
+      503,
+      409
+    ],
+    "observed_program": "Opening",
+    "observed_preview": "Holding",
+    "retry_reply_program": null,
+    "triggers": 0,
+    "program": "Opening",
+    "preview": "Holding"
+  },
+  {
+    "case": "dispatch_failure",
+    "policy": "fresh",
+    "http": [
+      503,
+      200
+    ],
+    "observed_program": "Opening",
+    "observed_preview": "Holding",
+    "retry_reply_program": "Holding",
+    "triggers": 1,
+    "program": "Holding",
+    "preview": "Opening"
+  },
+  {
+    "case": "dispatch_failure",
+    "policy": "conditional",
+    "http": [
+      503,
+      200
+    ],
+    "observed_program": "Opening",
+    "observed_preview": "Holding",
+    "retry_reply_program": "Holding",
+    "triggers": 1,
+    "program": "Holding",
+    "preview": "Opening"
+  },
+  {
+    "case": "refresh_failure",
+    "policy": "replay",
+    "http": [
+      503,
+      409
+    ],
+    "observed_program": "Holding",
+    "observed_preview": "Opening",
+    "retry_reply_program": null,
+    "triggers": 1,
+    "program": "Holding",
+    "preview": "Opening"
+  },
+  {
+    "case": "refresh_failure",
+    "policy": "fresh",
+    "http": [
+      503,
+      200
+    ],
+    "observed_program": "Holding",
+    "observed_preview": "Opening",
+    "retry_reply_program": "Opening",
+    "triggers": 2,
+    "program": "Opening",
+    "preview": "Holding"
+  },
+  {
+    "case": "refresh_failure",
+    "policy": "conditional",
+    "http": [
+      503
+    ],
+    "observed_program": "Holding",
+    "observed_preview": "Opening",
+    "retry_reply_program": null,
+    "triggers": 1,
+    "program": "Holding",
+    "preview": "Opening"
+  }
+]

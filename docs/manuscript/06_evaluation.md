@@ -1,31 +1,52 @@
-# How to evaluate the operator interface
+# Can an operator recover the right paper?
 
-The protocol experiment concerns what happened to a scene. A different study is needed to determine whether people use that evidence effectively. In particular, seeing three correct labels may encourage an operator to skip the more demanding task of reading a small title in the image.
+An operator can correctly identify Slides, perform exactly one transition and still show the wrong paper. The experiments measure scene changes. To investigate the decision a person makes after an interruption, we propose a study in which the unit of observation is a scheduled change of topic. The study has yet to be conducted.
 
-## A comparison under interruption
+## Two competing predictions
 
-Altmann and colleagues found that brief interruptions increased sequence errors in a laboratory task [@altmann2014]. A webcast provides a useful setting for testing whether a persistent selection helps a producer resume the intended sequence. A plausible competing effect is that stale highlights draw attention away from a changed Preview.
+Brief interruptions can selectively impair a person’s ability to maintain a sequence. In a laboratory task, Altmann and colleagues found that interruptions averaging 2.8 seconds doubled the rate of sequence errors on resumption. Interruptions averaging 4.4 seconds tripled it. Errors unrelated to sequence showed a different pattern [@altmann2014]. Those ratios describe that task. They supply neither an expected effect size nor a timing threshold for a webcast.
 
-Compare the FourCast desk with OBS Studio Mode and a separate copy of the same running order. Have each participant operate both arrangements with equivalent training. Counterbalance the order of interfaces and assign different papers to matched scripts. Use fabricated titles, isolated scenes and inactive outputs throughout. Include uninterrupted runs so the cost of checking an uncomplicated take remains visible.
+If the selected title helps a producer retrieve the suspended goal, keeping the title beside Preview should reduce skipped topics after an interruption. If the same highlight encourages the producer to trust the selection without reading the picture, it could increase wrong titles when a slide changes within the expected scene. Pooling the two kinds of error would obscure this distinction.
 
-Interrupt the operator between selection and cue on some trials and between cue and take on others. In separate trials change the queued scene, replace the paper within an unchanged scene, or leave everything intact. The unchanged condition estimates the cost of unnecessary recues. The shared-scene condition tests whether operators inspect content as well as identity.
+## A comparison within operators
 
-## Define an error before timing the response
+Each participant would use both FourCast and OBS Studio Mode with a separate running order. Match training and script difficulty, counterbalance interface order and use different fictional titles on the two runs. Keep the outputs idle. Collect a local research record of the Program monitor with participant consent. Crop the clips to exclude controls that reveal the interface to coders.
 
-The primary outcome would be the proportion of eligible transitions on which the wrong **paper** first appears on Program. Define eligibility from the script before observing the run. Preserve a separate category for a missed transition, so an operator who never takes a picture cannot appear perfectly accurate. Have reviewers code the first stable title after the transition, using masked output clips where feasible.
+Assign matched boundaries to uninterrupted trials, interruptions after selection and interruptions after cueing. Within each timing condition, leave the queued material intact, substitute another scene or replace only the title within the correct scene. Include consecutive papers that require a page advance without a scene change. Prespecify comparisons of omissions by interruption timing and wrong titles by substitution type. On intact trials, count unnecessary cues and measure any delay.
 
-Report scene errors, content errors within a correct scene, deferrals, duplicate actions and time to a verified recovery separately. A deliberate hold while the source is uncertain can be a good decision. Work on team adaptation under time pressure suggests that people may change strategies as demands rise [@adelman2003]. The performance of those teams supplies no timing threshold for a solo producer.
+## Deciding which events count
 
-Estimate paired differences by participant and report uncertainty that accounts for repeated transitions within each operator. Examine practice order and prior OBS experience. Specify how missing clips and unresolved disagreements will be handled before collecting data. A pilot can inform sample size and reveal whether the scripts place equal demands on both arrangements.
+List eligible paper boundaries before each run. Exclude scripted breaks and expressly authorized holds in advance. Start the observation window at the scripted handoff or, for an interrupted handoff, when the interruption ends. In a pilot, test a ten-second window and require a title to be continuously legible for half a second. Freeze both thresholds before the main study. A title still visible from the preceding topic counts as an omission if the producer never moves on.
 
-## Limits of the present evidence
+Two reviewers would independently identify the first stable new title. Code a correct first title, a wrong first title or an omission at the deadline. Record actual holds as a separate flag so a prudent pause remains distinguishable from losing one’s place. Adjudicate disagreements against the original clip and report their frequency before adjudication. Treat missing or unreadable recordings as unknown outcomes.
 
-The current apparatus substitutes a deterministic adapter for rendering, device capture and network delivery. It cannot reproduce every timing interleaving in OBS, quantify perceptual delay or assess intelligibility. No operator study was conducted. The proposed comparison and its measures are a research plan.
+## Estimating differences and recovery time
 
-## Conclusion
+For each operator and interface, divide wrong first titles by all scorable eligible boundaries, including omissions. Report omission rates alongside the primary outcome. Report missing counts. Include only operators with at least one scorable trial on each interface in paired estimation, and report exclusions. For sensitivity bounds, include all scheduled observations and assign unknowns as wrong in FourCast and correct in OBS, then reverse the assignments. A desk that encourages inaction could lower the wrong-title rate while increasing omissions.
 
-A cut has two consequences that an interface can easily conflate. The picture changes in the switcher, and the operator learns whether it changed. In the paired experiment, losing the second observation left two incompatible possibilities for the first. Repeating a take would have been useful in one episode and counterproductive in the other.
+Estimate the mean of the operator differences, subtracting the OBS rate from the FourCast rate. Resample whole operators with their paired runs for an uncertainty interval. Preserve the within-operator correlation if fitting a secondary model. With sufficient independent operators, generalized estimating equations could estimate the association between interface and error while accounting for interruption, their interaction and order [@liang1986]. Use a pilot to assess variation between operators before setting the main study size.
 
-For the producer returning to a conversation, the recovery question is concrete. Does the current picture already show the paper the guest is discussing? Look at Program to establish the answer. If a change remains necessary, inspect Preview to predict its effect and read the title before committing to it. A claim about what a viewer received still requires evidence at the destination.
+Measure time to the first correct stable title from the same origin. Right-censor unresolved trials at the deadline and report their number. After title coding, join the masked ratings to synchronized scene and action logs to distinguish wrong scenes, wrong titles in the right scene and repeated cuts. Research on hierarchical teams under time pressure demonstrates that strategy can change with demand [@adelman2003]. Here a fast cut to a wrong title and a deliberate pause have different consequences, even if both delay the right picture.
+
+## Limits of transfer to a live show
+
+Both fault injections occur inside the bridge. A lost network reply, a stalled video source and a disconnected OBS process could produce different evidence at the desk. Repeating these deterministic trials confirms their reproducibility. It supplies no additional independent observations about the prevalence of faults. A field study would need to distinguish the point at which each observation was made.
+
+| Observation | What it can establish | What still needs checking |
+| --- | --- | --- |
+| HTTP status | How the bridge classified a request | Which writes took effect |
+| Fresh scene pair | Which scenes OBS reports now | What happened between reads |
+| Native Program picture | Which title appears locally | What a receiver displayed |
+| Independent receiver | What arrived there at that time | Whether other viewers saw the same thing |
+
+Table: Each observation has a scope. A brief loss at one receiver may coexist with an intact local picture and a different experience at another receiver.
+
+A useful next engineering test would pair a time-stamped recording of a dedicated test monitor with the bridge log and a second controller’s event log. Introduce a known intervening cue and compare what each record can reconstruct. Report discrepancies in order and missing intervals before estimating delay. This would test the limits of the one-controller assumption used here.
+
+## What the producer can conclude
+
+In the six recovery trials, a refusal could leave the intended scene current and a successful command could put the wrong scene back. The producer’s first question after an ambiguous response should be whether the intended picture is already on Program. The next question is what a new transition would put there.
+
+For the host introducing *Fourfold Vision*, a correct scene name answers neither question in full. Read the paper title in the frame. If Opening is queued, another Cut would remove the slides. The appropriate change is in the document, with a holding card first if the audience must be shielded from navigation. A claim about what viewers received still requires a check at a receiver.
 
 \clearpage

@@ -1,18 +1,18 @@
 {
   "fig:workflow": {
     "filename": "workflow.svg",
-    "alt_text": "The rundown, Preview and Program change at different steps.",
-    "long_description": "Three successive rows follow an operator moving from Opening to Slides. Selecting the review leaves Holding queued and Opening current. Cue places Slides in Preview. Taking the queued scene puts Slides on Program. Red outlines identify the field changed at each step.\n\nRead Preview again after the transition. The next queued scene depends on the studio configuration. A matching scene label still requires a visual content check."
+    "alt_text": "Selecting a review, cueing Slides and taking the first paper change different parts of the desk.",
+    "long_description": "The schematic follows DAF ReviewStream episode one. With Opening on Program and Holding in Preview, selecting paper 233 changes only the rundown. Cue replaces Holding with Slides. Cut exchanges the two scenes. Program now shows Blakean Entomology, with Opening in Preview.\n\nPaper 196, Fourfold Vision, uses the same scene. Advance the document and inspect its title. A second cut in this configuration would restore Opening."
   },
   "fig:interfaces": {
     "filename": "interfaces.svg",
-    "alt_text": "Five HTTP routes connect the operator to a bridge with two OBS WebSocket connections.",
-    "long_description": "A browser sends JSON to the FourCast loopback server. The host, origin and desk key are checked first. Launch returns the local show plan. Meters reads a sample cache. State, snapshot and action use a shared lock.\n\nOnly the bridge holds the OBS password. The request connection handles scene queries, snapshots and commands. InputVolumeMeters events arrive over a separate connection. A meter reading carries no evidence about delivery to a viewer."
+    "alt_text": "Sequence of a state request, a cue and a take across the browser, Python bridge and OBS Studio.",
+    "long_description": "Read down the three lifelines. Solid arrows show requests. Dashed arrows summarize the observed results of one or more calls. A state read returns a guard and a ticket. Cue supplies a scene identifier to SetCurrentPreviewScene. The operator checks Preview before using a new ticket. TriggerStudioModeTransition has no target argument. The bridge reads the scene list to check Program.\n\nA separate OBS connection supplies InputVolumeMeters events to the meter cache. A browser can read that cache while the command path is busy."
   },
   "fig:recovery": {
     "filename": "recovery.svg",
-    "alt_text": "The same HTTP 503 reply follows two different simulated outcomes.",
-    "long_description": "Both episodes start with Opening on Program and Holding queued. In the left branch dispatch fails at entry. In the right branch the simulator completes the cut and the bridge fails during the state refresh. Both requests return HTTP 503.\n\nA separate state request reveals Opening in the first episode and Holding in the second. In a real rehearsal, check OBS directly before issuing a new command."
+    "alt_text": "Six rehearsal trials compare three responses to the same HTTP 503 at two fault points.",
+    "long_description": "The target is Holding. The first column fails before a cut and leaves Opening current. The second fails during refresh after the cut and leaves Holding current. Reusing the original ticket yields HTTP 409 in each case, with zero and one total cuts. Issuing a fresh Cut without checking the target returns 200 in each case, with one and two total cuts. The second cut restores Opening.\n\nThe last row uses the new scene pair to decide. It cuts only in the first column. Both trials end with Holding current and exactly one simulated transition."
   },
   "fig:agenda": {
     "filename": "agenda.svg",
@@ -38,5 +38,10 @@
     "filename": "shows.svg",
     "alt_text": "Running time and cue count in eight FourCast agendas.",
     "long_description": "The plans last five, ten, eighteen, twenty, thirty-seven, thirty-nine, eighty and eighty minutes. The last two both last eighty minutes. The grouped review has eight cues and the DAF episode has eighteen."
+  },
+  "fig:boundaries": {
+    "filename": "boundaries.svg",
+    "alt_text": "The fourteen titles in episode one require two entries into Slides and twelve consecutive uses of the same role.",
+    "long_description": "The first seven catalog numbers are 233, 196, 7, 3, 4, 115 and 179. After the break they are 234, 109, 126, 183, 191, 258 and 125. Each row begins with a role change. The six following titles in each row retain the Slides role. Every episode in the nine-part example has this same structure."
   }
 }

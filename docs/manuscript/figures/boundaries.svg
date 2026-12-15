@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="405" viewBox="0 0 1080 405" role="img" aria-labelledby="title desc">
+<title id="title">The fourteen titles in episode one require two entries into Slides and twelve consecutive uses of the same role.</title>
+<desc id="desc">The first seven catalog numbers are 233, 196, 7, 3, 4, 115 and 179. After the break they are 234, 109, 126, 183, 191, 258 and 125. Each row begins with a role change. The six following titles in each row retain the Slides role. Every episode in the nine-part example has this same structure.</desc>
+<rect x="0" y="0" width="1080" height="405" fill="#ffffff"/>
+<rect x="0" y="0" width="1080" height="80" fill="#15181e"/>
+<rect x="0" y="0" width="86" height="80" fill="#ac2d21"/>
+<text x="43" y="52" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="32" text-anchor="middle" fill="#ffffff">01</text>
+<text x="116" y="51" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="start" fill="#ffffff">DAF ReviewStream</text>
+<text x="1054" y="50" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="24" text-anchor="end" fill="#e9e9ed">Catalog numbers   /   two blocks</text>
+<text x="10" y="158" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="27" text-anchor="start" fill="#15181e">After opening</text>
+<rect x="225" y="114" width="110" height="69" fill="#ac2d21"/>
+<text x="280" y="160" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="33" text-anchor="middle" fill="#ffffff">233</text>
+<rect x="348" y="114" width="110" height="69" fill="#ddf2ea"/>
+<text x="403" y="160" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="33" text-anchor="middle" fill="#006855">196</text>
+<rect x="471" y="114" width="110" height="69" fill="#ddf2ea"/>
+<text x="526" y="160" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="33" text-anchor="middle" fill="#006855">7</text>
+<rect x="594" y="114" width="110" height="69" fill="#ddf2ea"/>
+<text x="649" y="160" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="33" text-anchor="middle" fill="#006855">3</text>
+<rect x="717" y="114" width="110" height="69" fill="#ddf2ea"/>
+<text x="772" y="160" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="33" text-anchor="middle" fill="#006855">4</text>
+<rect x="840" y="114" width="110" height="69" fill="#ddf2ea"/>
+<text x="895" y="160" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="33" text-anchor="middle" fill="#006855">115</text>
+<rect x="963" y="114" width="110" height="69" fill="#ddf2ea"/>
+<text x="1018" y="160" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="33" text-anchor="middle" fill="#006855">179</text>
+<text x="10" y="256" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="27" text-anchor="start" fill="#15181e">After break</text>
+<rect x="225" y="212" width="110" height="69" fill="#ac2d21"/>
+<text x="280" y="258" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="33" text-anchor="middle" fill="#ffffff">234</text>
+<rect x="348" y="212" width="110" height="69" fill="#ddf2ea"/>
+<text x="403" y="258" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="33" text-anchor="middle" fill="#006855">109</text>
+<rect x="471" y="212" width="110" height="69" fill="#ddf2ea"/>
+<text x="526" y="258" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="33" text-anchor="middle" fill="#006855">126</text>
+<rect x="594" y="212" width="110" height="69" fill="#ddf2ea"/>
+<text x="649" y="258" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="33" text-anchor="middle" fill="#006855">183</text>
+<rect x="717" y="212" width="110" height="69" fill="#ddf2ea"/>
+<text x="772" y="258" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="33" text-anchor="middle" fill="#006855">191</text>
+<rect x="840" y="212" width="110" height="69" fill="#ddf2ea"/>
+<text x="895" y="258" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="33" text-anchor="middle" fill="#006855">258</text>
+<rect x="963" y="212" width="110" height="69" fill="#ddf2ea"/>
+<text x="1018" y="258" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="33" text-anchor="middle" fill="#006855">125</text>
+<line x1="0" y1="314" x2="1080" y2="314" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<rect x="10" y="348" width="36" height="31" fill="#ac2d21"/>
+<text x="59" y="374" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="28" text-anchor="start" fill="#15181e">First Slides cue in block</text>
+<rect x="490" y="348" width="36" height="31" fill="#ddf2ea"/>
+<text x="539" y="374" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="28" text-anchor="start" fill="#15181e">Slides follows Slides</text>
+</svg>

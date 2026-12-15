@@ -15,10 +15,12 @@ Use the [contributor environment](../CONTRIBUTING.md) with Node and the project 
 ```sh
 bash scripts/gate.sh
 PYTHONPATH=src python -B scripts/probe_protocol.py
+PYTHONPATH=src:. python -B -m scripts.probe_recovery
+python -B scripts/plot_abstracts.py --check
 uv build
 ```
 
-The gate runs the Python and Node suites, a CLI help check and JavaScript syntax checks. The probe prints the eight command traces used in the manuscript. The browser test is separate. Run [the wheel check](../CONTRIBUTING.md#browser-verification) with Chromium and Playwright. It launches a temporary simulated desk on loopback. Tests do not need a real OBS profile.
+The gate runs the Python and Node suites, a CLI help check and JavaScript syntax checks. The probes print eight command traces and [six recovery trials](manuscript/03_recovery.md). The diagram check compares the opening pages and paper sequence with their inputs. The browser test is separate. Run [the wheel check](../CONTRIBUTING.md#browser-verification) with Chromium and Playwright. It launches a temporary simulated desk on loopback. Tests do not need a real OBS profile.
 
 ## Generated cases
 

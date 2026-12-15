@@ -409,7 +409,10 @@ def solar_show(browser, url, screenshot=None):
     """The same assets feed the offline ZIP and simulated scene monitor."""
     from fourcast.kits import solar_kit
 
-    page = browser.new_page(viewport={"width": 1480, "height": 1060}, accept_downloads=True)
+    page = browser.new_page(
+        viewport={"width": 1480, "height": 1060}, accept_downloads=True,
+        device_scale_factor=2 if screenshot else 1,
+    )
     page.set_default_timeout(12000)
     errors, external = [], []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
@@ -442,6 +445,9 @@ def solar_show(browser, url, screenshot=None):
             expect(locate("#toast")).to_be_hidden()
             expect(locate("#preview img")).to_be_visible()
             expect(locate("#program img")).to_be_visible()
+            for bus in ("#preview", "#program"):
+                locate(bus + " img").evaluate("img => img.decode()")
+            expect(locate("#stream")).to_contain_text("offline")
             page.screenshot(path=screenshot)
         locate("#cut").click()
         expect(locate("#program .sceneName")).to_have_text(role)

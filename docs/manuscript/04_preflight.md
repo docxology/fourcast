@@ -1,8 +1,8 @@
-# What a scene name leaves out
+# Verifying the picture and sound
 
 An operator can select the correct scene and still show a presenter tile, hide a figure legend or capture the same remote voice twice. The following checks use the image boundary and the audio route as independent evidence. Perform them on isolated material with all real outputs idle.
 
-## Locate the picture within the source
+## Crop coordinates and retained pixels
 
 Use a test slide with visible corner marks, a title and a small label near the bottom edge. Choose a visible, unlocked item in Preview. Confirm that Program does not include the same scene through nesting. Check the current capture again if a meeting window changes size or adds a participant strip. An old rectangle can remain valid in pixels while cutting through the new page.
 
@@ -12,13 +12,13 @@ The crop editor takes four coordinates in native source pixels. The first retain
 
 Enter the edges in order as 160, 90, 1760 and 990. Subtracting the first coordinate on each axis from the last yields 1600 by 900. The picture retains its original aspect ratio. Typing 160 for the right edge would leave zero width, since that number also names the first retained column.
 
-## Verify the composition at display size
+## Legibility at display size
 
 Read back the crop, then inspect all four marks and the smallest label in native Preview. A correct rectangle can still occupy too little of the canvas. Adjust scale and placement separately in OBS. If the capture mixes a participant strip and slides, inspect the gap between them before removing it. A layout change during the talk can move content across that boundary.
 
 Save the original edges and transform before experimenting. Restore them afterward and verify the result visually. A screenshot taken before the shared window settled is a poor basis for the next crop. Wait for a stable source and repeat the corner check.
 
-## Follow the voice from input to track
+## Separating the microphone and the remote voice
 
 Ask the local speaker to say a short phrase while the remote speaker is quiet. Reverse the roles with a different phrase. Hover over the meter to compare the input peak and post-fader readings. The two bars show left and right post-fader levels. The short gray and red traces follow the input and strongest post-fader peaks respectively. Observe which other channels respond. A moving microphone meter while the guest speaks may indicate acoustic pickup. A second application channel moving in step suggests overlapping capture paths.
 

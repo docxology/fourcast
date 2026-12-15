@@ -1,5 +1,6 @@
 paper:
   title: "FourCast"
+  version: "0.5.0"
   subtitle: "Rehearsal and command verification in OBS Studio"
   frontmatter:
     - "00_b_workflow.md"
@@ -7,7 +8,7 @@ paper:
     - "00_d_recovery.md"
   cover:
     image: "docs/manuscript/figures/cover.png"
-    alt: "A glass tetrahedron splits a vermilion signal into traces against a black sky."
+    alt: "FourCast in rehearsal with the SynthOBS Solar wind replay on Program, Gateway in Preview and a seven-item rundown."
 
 authors:
   - name: "Daniel Ari Friedman"
@@ -18,6 +19,10 @@ authors:
 
 publication:
   release_status: "unreleased"
+  doi: "10.5281/zenodo.25259003"
+  doi_status: "Reserved on Zenodo"
+  version_doi: "10.5281/zenodo.25259003"
+  version_record: "25259003"
 
 metadata:
   language: "en"
@@ -43,7 +48,7 @@ render:
 rendering:
   section_breaks: false
   cover_height_fraction: 0.53
-  front_matter_figure_height_fraction: 0.70
+  front_matter_figure_height_fraction: 0.76
   include_date: false
 
 bibliography:

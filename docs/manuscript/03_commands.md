@@ -1,57 +1,51 @@
-# What a Take request commits to
+# What a command can promise
 
-A cue names a target. A take acts on whatever is queued when OBS processes the transition. That difference matters if another operator, a hotkey or a second client can change Preview. It also explains why repeating the last request can produce an entirely different picture.
+Cue names the scene the operator wants. Take acts on whatever is queued when the switcher processes the transition. The difference is easy to miss because both commands can produce exactly the picture the operator expects. It becomes consequential the first time a reply arrives late or a second operator intervenes.
 
-## An observer with a smaller view
+## The path from the browser to OBS
 
-The optional Model Context Protocol service offers a separate way to inspect a running order. A client discovers named tools and submits typed arguments [@mcptools]. FourCast exposes the public examples, derived timing, bibliographic records and inline agenda checks through standard input and output. By default the service has no connection to OBS.
+The browser sends JSON to a Python server on the loopback interface. This bridge checks the host, origin and session key. It keeps the OBS credential on the server. The launch link, bindings and screenshots can reveal local details, so the operator keeps them private.
 
-With an operator-selected option, an additional tool compares two observations of the local switcher. It reports the scene count, output flags and whether Preview matches Program. It omits names, source imagery and local identifiers. Agreement across these observations is evidence of consistency at the sampling times. It cannot rule out an intervening change or identify a paper visible within a scene. The service exposes no transition command.
+The browser reads the show plan through `/launch`. Three other routes share a lock. The `/state` route reads the switcher, `/snapshot` retrieves a monitor image and `/action` submits a command. The bridge allows 550 milliseconds to acquire the lock. If a screenshot occupies it for longer than the waiting request can tolerate, the bridge returns HTTP 429 before it looks up an action ticket. The bound applies to waiting for entry. A request that has entered can take longer to finish.
 
-## Two interfaces and one controlling tab
+Meter events arrive on a separate connection. The browser can read recent samples from `/meters` while the command path is busy. A moving meter beside a stalled picture therefore tells the producer little about the last transition.
 
-The browser sends JSON to a Python server on the loopback interface. The bridge checks the host, origin and session key. The OBS credential stays with the bridge. Keep the launch link, local bindings and operator tab private. A screenshot can expose a meeting even in a read-only session.
+## What the operator reviewed
 
-Scene identity comes from one list containing both buses and the available scenes. If the current identity is absent, duplicated or missing from the list, FourCast refuses to rely on it. An image request checks context again after capture. A refusal after a write attempt produces an unconfirmed result because the switcher may already have acted.
+A **guard** is a fingerprint of selected observations. These include the connection generation, profile, collection, scene identities and order, Preview items and monitored output state. The bridge obtains Program and Preview identities from one scene list. It tracks output restarts through changes in activity and decreases in elapsed duration. Advancing clocks and pixels within a shared window fall outside the fingerprint.
 
-A client reads the launch plan through `/launch` and the current desk through `/state`. A monitor image comes from `/snapshot`. The state, image and action routes compete for a shared lock. If the bridge cannot acquire it within the wait interval it reports that the desk is busy. This limits the risk that an operator action will sit behind a slow image request until the show has moved on.
+A **ticket** allows one attempt with a particular guard. At the ticket check the bridge removes the supplied ticket and checks its pairing and age. Tickets older than five seconds fail this check. Acceptance clears the remaining tickets. Polling replenishes them, so a producer may spend longer than five seconds examining a slide.
 
-A separate connection receives meter events. The `/meters` route reads the latest samples independently of the command lock. A responsive meter beside a stalled picture is therefore a plausible observation. It says little about whether the last scene command reached OBS.
+The dispatcher checks the current context again before acting. A second controller can still intervene after the last check. The guard also remains unchanged when a guest advances a page inside an otherwise unchanged capture. The operator must read the actual slide.
 
-## The reviewed state and the ticket
+## A cue has an explicit destination
 
-A state response includes a **guard**, a fingerprint of selected observations. Among them are the connection generation, profile, collection, scene identities and order, Preview item descriptions and monitored output state. The bridge tracks output restarts through changes in activity and decreases in elapsed duration. The guard excludes the continuously advancing clock. It also excludes the pixels inside a shared window.
-
-A **ticket** associates that guard with a short-lived permission to try an action. In this implementation the bridge rejects a ticket older than five seconds. Polling supplies new tickets while the operator inspects the picture. The operator can take time to decide. Expiry limits the lifetime of an individual request.
-
-When a request reaches the ticket check, the bridge removes its ticket, verifies the pairing and age, and clears other outstanding tickets on acceptance. The dispatcher checks the current context again. A change after the last check can still race with the write. No transaction spans the browser, the bridge, OBS and the presenter’s application.
-
-## How a cue differs from a cut
-
-For a cue, the bridge requests `SetCurrentPreviewScene` with a scene UUID, then queries Preview for that identity. For a cut or fade it chooses the requested transition kind, checks for an override where supported and temporarily adjusts the transition if necessary. The OBS request `TriggerStudioModeTransition` invokes the current transition in Studio Mode [@obsprotocol]. Its target is implicit.
-
-The bridge waits for Program to match the reviewed Preview. It allows time for the swap to settle before attempting to restore temporary settings. A changed context, a newly active output or an intervening transition edit can make restoration inappropriate. Check the current picture and the selected transition separately. The intended picture can be correct while a temporary fade remains selected.
-
-## Read the request as a decision
-
-In the simulator the following body asks the bridge to cue Slides. The symbols G and T stand for the guard and ticket obtained together in one state response. In OBS the scene field carries the identifier returned in the scene list.
+The first request below asks the simulator to queue Slides. In a real collection the scene field carries the scene’s unique identifier. G and T stand for values returned together by the bridge. Both examples omit the session header.
 
 ~~~json
 {"action": "cue", "scene": "Slides", "guard": "G", "ticket": "T"}
 ~~~
 
-After the cue succeeds, the operator inspects Preview. The next request uses a fresh pair from the updated desk. Both examples represent the body of a local action request. The browser supplies the session header separately.
+The bridge calls `SetCurrentPreviewScene`, then checks Preview. After inspecting the result, the operator can request a cut with a fresh pair of values.
 
 ~~~json
 {"action": "take", "style": "cut", "guard": "G2", "ticket": "T2"}
 ~~~
 
-The second body has no scene field. A programmer inspecting the request in isolation cannot reconstruct the intended title. To explain a disputed take, retain the operator’s intended title and observed scene identities alongside the outcome. Keep the credentials and actual tickets out of that record.
+The second body contains no destination. The bridge checks the transition, considers scene overrides where supported and temporarily changes settings if needed. The OBS request `TriggerStudioModeTransition` acts on the queued scene [@obsprotocol]. The bridge waits for Program to match the reviewed Preview and allows the swap to settle. An intervening settings change can prevent restoration of a temporary transition. Inspect the current picture and the selected transition separately.
 
-## Why an automatic retry is unsafe
+## Three identifiers answer three questions
 
-Birrell and Nelson describe a persistent difficulty of remote procedure calls. A caller can learn that communication failed while remaining uncertain whether the operation executed [@birrell1984]. The distinction also applies across a local process boundary. The HTTP specification ties safe automatic retries to the intended effect of repetition and the evidence available about the first attempt [@http2022].
+An OBS WebSocket `requestId` matches a response to a particular call. A FourCast ticket indicates eligibility to attempt a command. A durable operation identifier could let a caller ask for the outcome of an earlier attempt. Only the first two appear on this path.
 
-A second take may put the old Program back on screen if the first transition swapped the scenes. If someone cued a third composition in the interim, it could show that instead. A fresh ticket makes another attempt possible. It cannot establish what the prior attempt did.
+The distinction matters even across processes on one machine. In Birrell and Nelson’s remote procedure call system, an exception could leave a caller uncertain whether the callee ran once or never ran [@birrell1984]. Their guarantee applies to that protocol. A FourCast action can issue several OBS requests, including a transition change, the cut itself and an attempt to restore prior settings.
 
-One stronger design couples an operation with a durable completion record that a retry can locate [@lee2015]. FourCast keeps tickets in memory and cannot commit such a record atomically with an OBS transition. The distinction sets the scope of the claim tested below. A replay with the same consumed ticket should fail. Whether a prior take occurred is a separate empirical question.
+HTTP defines idempotence in terms of the intended effect of repetition. Its guidance on retrying a request depends on that effect and on evidence about the original attempt [@http2022]. A second Cut after a scene swap can restore the old picture. A third composition cued in the meantime can produce a third outcome.
+
+Google’s request identification guidance recommends returning a previous successful result for a recognized duplicate where possible [@aip155]. RIFL pairs a stable identifier with a completion record stored atomically with the mutation and locates that record on retry [@lee2015]. FourCast cannot commit a local record atomically with an OBS transition. A consumed ticket can prevent replay while leaving the original outcome unknown.
+
+## What an external observer can learn
+
+A separate Model Context Protocol service exposes tools for inspecting public examples, computing timings, finding bibliographic records and checking an inline agenda [@mcptools]. It uses standard input and output. By default it has no OBS connection.
+
+An optional read-only tool compares two switcher observations. It reports scene counts, output flags and whether Preview matches Program. It omits names, images and local identifiers. Agreement at two times is compatible with a change and a reversal between them. The tool cannot identify the paper on screen or initiate a transition.

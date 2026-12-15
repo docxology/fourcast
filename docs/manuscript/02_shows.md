@@ -1,8 +1,16 @@
-# How much can a scene name tell us?
+# When the scene stays the same
 
-**Fourteen works, one scene**
+## Fourteen works in one slide source
 
-A running order encodes decisions at the scale of a topic. A video switcher encodes decisions at the scale of a composition. The distinction becomes measurable in the DAF ReviewStream 2026 series. The first episode begins with three papers about attention, fourfold vision and perception. The display changes twice between them while the Slides scene can remain on Program. A transition log would miss both changes.
+A running order encodes decisions at the scale of a topic. A video switcher encodes decisions at the scale of a composition. The distinction becomes measurable in the DAF ReviewStream 2026 series. The first three entries after the opening card are *Blakean Entomology*, *Fourfold Vision* and *The Doors of Perception are the Threshold of Prediction*. The operator must change the displayed work twice. A log of scene transitions could miss both changes.
+
+![Each box represents one scheduled work, regardless of duration. The first paper after the opening card and the first after intermission require a change of role. The remaining twelve begin while the preceding paper’s role is still selected.](figures/boundaries.svg){#fig:boundaries}
+
+## How often can a scene name distinguish the next work?
+
+Count each entry into a paper as one boundary, including the first after a break. In each of the nine episode files, two runs of seven papers supply fourteen boundaries. Each run begins with a change to Slides. The six remaining boundaries in that run keep the same role. Across the series, 108 of 126 paper starts therefore follow another Slides entry. Only eighteen follow a different role.
+
+A producer who binds every Slides entry to one scene could present six out of every seven papers without a scene change at the handoff. This is a property of the scripts. An operator might still insert a holding card, and another studio might bind successive entries to different sources. These handoffs are useful places to test whether an operator notices an old title. Their frequency gives no estimate of how often a producer makes that mistake.
 
 \clearpage
 
@@ -10,13 +18,13 @@ A running order encodes decisions at the scale of a topic. A video switcher enco
 
 For the nine episodes we assigned each of the 126 records dated 2026 in the December 15 catalog snapshot to one episode by citation key [@dafcatalog]. Each episode allocates twelve short reviews and two deep dives. The resulting 720 scheduled minutes include breaks and questions. Neither the number of unique research contributions nor the number of completed presentations follows from this assignment. A catalog can contain versions of the same work, and the snapshot precedes year end.
 
-**A check at the paper boundary**
+## Checking the title at minute eight
 
 At minute eight of episode one, the expected catalog number changes from 233 to 196. Ask the operator to locate the new number in the rundown and read the visible title in Program. If the previous paper remains visible, advance the source. Taking Preview could replace the slides with another composition. A useful rehearsal intervention is to leave the old slide on screen for one boundary and measure the time until someone detects the mismatch.
 
 \clearpage
 
-## One image, three clocks
+## Distinguishing a replay from a current measurement
 
 Solar wind provides a second case. Two visually similar cards can display observations collected hours apart. The observation timestamp identifies the measurement. The local polling clock identifies the last retrieval attempt. The show clock determines when the presenter plans to discuss it. All three can advance independently.
 
