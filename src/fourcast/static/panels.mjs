@@ -65,9 +65,9 @@ export function restorePlan(data) {
   const runningSince=Number.isSafeInteger(data.runningSince) && data.runningSince>0 ? data.runningSince : null;
   return {list,current:data.current,expanded:data.expanded!==false,elapsed,runningSince};
 }
-export function nextPending(list,index) {
+export function nextPending(list,index,direction=1) {
   for(let step=1;step<=list.length;step++){
-    const i=(index+step)%list.length;
+    const i=(index+direction*step+list.length)%list.length;
     if (!["deferred","done"].includes(list[i].status)) return i;
   }
   return -1;

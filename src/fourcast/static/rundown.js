@@ -43,6 +43,13 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
       else if (row.id===state.preview) {text="In Preview";flag="ready";}
       else text="Not cued";
     }
+    // A matching identifier cannot confirm which slide or window is visible.
+    const shared=flag==="program" && current>0 && row.id===list[current-1].id;
+    const handoff=$("handoff");
+    if (handoff.hidden===shared) {
+      handoff.hidden=!shared;
+      handoff.textContent=shared?"Same scene as the previous row. Check the title on Program before switching.":"";
+    }
     const title=row?.label||"Select a segment";
     if (status.dataset.flag===flag && status.title===title && status.lastChild?.textContent===text) return;
     status.dataset.flag=flag;status.title=title;
@@ -54,6 +61,8 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
     $("cueSegment").disabled=!canCue || !catalog.has(row?.id);
     $("cueSegment").title=row?.id===state?.program?"Already on Program. Cue stages this same scene.":"Stage selected scene in Preview";
     $("nextSegment").disabled=current+1>=list.length;
+    const pending=nextPending(list,current);
+    $("pendingSegment").disabled=pending<0 || pending===current;
     for(const k of ["goTimer","resetTimer","done","defer","report"]) $(k).disabled=!row;
   }
   function inspect() {
@@ -64,6 +73,7 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
   function draw(follow=false) {
     const select=$("segment"),agenda=$("agenda");
     const pos=agenda.scrollTop;
+    const focus=[...agenda.children].indexOf(document.activeElement);
     select.replaceChildren(); agenda.replaceChildren();
     let offset=0;
     list.forEach(({label,id,seconds,status},i)=>{
@@ -78,6 +88,7 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
       const number=status==="done"?"✓":String(i+1).padStart(2,"0");
       row.append(el("span",number),info,el("time",timestamp(offset)),el("small",Math.floor(seconds/60)+"m"));
       row.setAttribute("aria-current",String(i===current));
+      row.tabIndex=i===current?0:-1;
       row.title=label+" · "+name;
       row.classList.toggle("deferred",status==="deferred");
       row.classList.toggle("missing",!catalog.has(id));
@@ -86,7 +97,9 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
     });
     select.value=String(current);
     agenda.scrollTop=pos;
-    if (follow && agenda.children[current]) {
+    // Keep keyboard focus across poll-driven repaints without moving the window.
+    if (focus>=0) agenda.children[focus]?.focus({preventScroll:true});
+    if (follow && focus<0 && agenda.children[current]) {
       const active=agenda.children[current];
       const top=active.offsetTop-agenda.scrollTop;
       if (top<0 || top+active.offsetHeight>agenda.clientHeight)
@@ -104,8 +117,37 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
   }
   function choose(index,force=false) {
     if (!list[index] || (!force && index===current)) return;
+    const focused=$("agenda").contains(document.activeElement);
     interaction++; current=index;reset();draw(true);persist();
+    if (focused) focusRow(index);
   }
+  function focusRow(i) {
+    const agenda=$("agenda"), row=agenda.children[i];
+    if (!row) return;
+    row.focus({preventScroll:true});
+    const y=row.offsetTop;
+    if (y<agenda.scrollTop) agenda.scrollTop=y;
+    else if (y+row.offsetHeight>agenda.scrollTop+agenda.clientHeight)
+      agenda.scrollTop=y+row.offsetHeight-agenda.clientHeight;
+  }
+  // Arrows browse pending rows. Native Enter or Space selects a row. Browsing
+  // alone must preserve the active segment, elapsed time and switcher state.
+  $("agenda").addEventListener("keydown",event=>{
+    const i=[...$("agenda").children].indexOf(event.target);
+    if (i<0 || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey || event.isComposing) return;
+    const key=event.key;
+    if (!["ArrowDown","ArrowUp","Home","End"].includes(key)) return;
+    event.preventDefault();
+    const target=key==="Home"?0:key==="End"?list.length-1:nextPending(list,i,key==="ArrowDown"?1:-1);
+    if (target>=0) focusRow(target); else toast("No pending segments.");
+  });
+  function pending() {
+    const next=nextPending(list,current);
+    if (next<0) toast("No pending segments.");
+    else if(next===current) toast("Only the selected segment is pending.");
+    else choose(next);
+  }
+  $("pendingSegment").onclick=pending;
   function decide(status) {
     if (!selected()) return;
     interaction++;previousDecision={row:selected(),status:selected().status||"pending"};
@@ -234,7 +276,7 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
     updateWorkspace("workspace:"+id);
   }
   return {update,inspect, scope:()=>show,
-    pending:()=>{const next=nextPending(list,current); if (next<0) toast("No pending segments."); else choose(next);},
+    pending,
     reveal:()=>{expand(true);persist();draw(true);}
   };
 }

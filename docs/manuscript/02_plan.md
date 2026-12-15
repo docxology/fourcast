@@ -1,8 +1,8 @@
-# Budgeting an eighty-minute review
+# Planning a review that can run late
 
 Consider a ReviewStream 2026 episode devoted to the year’s publications. The example gives the producer an eighty-minute budget. Each row of the bundle assigns a label, a role and a duration in whole minutes. A role names a job such as Slides. The binding supplied at launch identifies the scene that performs that job on this installation. A colleague can rehearse the same sequence against a different set of cameras and cards.
 
-## Bind the agenda to a collection
+## Matching an agenda to a studio
 
 Load the portable plan with `--bundle`. Use `--bindings` for the local profile, collection and scene identifiers. Check the first and last card and the cards adjacent to the break. A list shifted by one row may contain entirely valid identifiers. Reading the paper title on both sides of the break tests the correspondence that a successful lookup cannot establish.
 

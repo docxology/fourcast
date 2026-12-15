@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Cite the paper for the experiments. Cite the repository revision for the software you ran."
+type: software
+title: FourCast
+version: "0.6.0"
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/docxology/fourcast"
+authors:
+  - family-names: Friedman
+    given-names: Daniel Ari
+    orcid: "https://orcid.org/0000-0001-6232-9096"
+    affiliation: Active Inference Institute
+preferred-citation:
+  type: report
+  title: "FourCast — Recovering from an uncertain cut in OBS Studio"
+  authors:
+    - family-names: Friedman
+      given-names: Daniel Ari
+      orcid: "https://orcid.org/0000-0001-6232-9096"
+      affiliation: Active Inference Institute
+  year: 2026
+  version: "0.6.0"
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25259003"
+  url: "https://zenodo.org/records/25259003"

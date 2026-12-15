@@ -23,6 +23,7 @@ The offline flag assumes installation already populated the cache. For a wheel i
 | --- | --- | --- |
 | `list_examples` | `{}` | Public IDs, titles, durations, counts and roles |
 | `example_plan` | `{"example":"daf-01"}` | Eighteen cues with minute offsets and repeated roles |
+| `example_brief` | `{"example":"daf-01"}` | Cue-by-cue checks, planned start and end minutes, twelve repeated roles. Local bindings stay private. |
 | `review_bibliography` | `{"example":"daf-01"}` | Fourteen source records, snapshot time and original catalog link |
 | `check_agenda` | `{"agenda":{"version":1,"title":"Welcome","segments":[{"role":"Opening","label":"Start","minutes":1}]}}` | Normalized timing after schema validation |
 | `obs_status` | `{}` | Optional redacted switcher observations, available only with `--obs` |

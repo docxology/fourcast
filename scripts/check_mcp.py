@@ -13,7 +13,7 @@ async def check(args):
         await client.initialize()
         tools = (await client.list_tools()).tools
         assert all(t.annotations.readOnlyHint for t in tools)
-        expected = {"list_examples", "example_plan", "check_agenda", "review_bibliography"}
+        expected = {"list_examples", "example_plan", "check_agenda", "review_bibliography", "example_brief"}
         if args:
             expected.add("obs_status")
             report = await client.call_tool("obs_status", {})
@@ -24,6 +24,10 @@ async def check(args):
         assert len(entries.structuredContent["examples"]) == 16
         plan = await client.call_tool("example_plan", {"example":"daf-01"})
         assert plan.structuredContent["minutes"] == 80
+        brief = await client.call_tool("example_brief", {"example":"daf-01"})
+        assert brief.structuredContent["repeats"] == 12
+        assert brief.structuredContent["cues"][2]["handoff"] == "same_role"
+        assert (await client.call_tool("example_brief", {"example":"../outside"})).isError
         sources = await client.call_tool("review_bibliography", {"example":"daf-09"})
         assert len(sources.structuredContent["entries"]) == 14
         assert (await client.call_tool("example_plan", {"example":"../outside"})).isError

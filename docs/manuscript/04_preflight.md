@@ -1,4 +1,4 @@
-# Verifying the picture and sound
+# Reading the frame and tracing the sound
 
 An operator can select the correct scene and still show a presenter tile, hide a figure legend or capture the same remote voice twice. The following checks use the image boundary and the audio route as independent evidence. Perform them on isolated material with all real outputs idle.
 

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import webbrowser
 
+from .briefing import brief_page, handoffs
 from .console import Console
 from .link import Link
 from .diagnostics import doctor
@@ -27,16 +28,18 @@ def main():
     parser.add_argument("--bindings", type=Path, help="Use a local scene map paired to this bundle")
     operation = parser.add_mutually_exclusive_group()
     operation.add_argument("--list-examples", action="store_true", help="Print the packaged catalog as JSON")
+    operation.add_argument("--export-brief", metavar="NEW_HTML", type=Path,
+                           help="Write a printable rehearsal sheet without connecting to OBS")
     operation.add_argument("--check", action="store_true", help="Validate and time an agenda without OBS")
     operation.add_argument("--doctor", action="store_true", help="Read redacted OBS diagnostics and exit")
     operation.add_argument("--export-library", type=Path, metavar="NEW_ZIP",
                            help="Write forkable kits for all examples or the selected --example")
     args = parser.parse_args()
-    offline = args.list_examples or args.check or args.export_library or args.export_synthobs
+    offline = args.export_brief or args.list_examples or args.check or args.export_library or args.export_synthobs
     if (offline or args.doctor) and (args.mode != "rehearsal" or args.outputs or args.port or
                                      (offline and args.config)):
         parser.error("Run inspection and export commands separately from an operator session.")
-    if args.export_synthobs and (args.list_examples or args.export_library or args.check or args.doctor):
+    if args.export_synthobs and (args.list_examples or args.export_library or args.export_brief or args.check or args.doctor):
         parser.error("Choose a single operation.")
     if args.list_examples:
         if args.bindings or args.example or args.bundle:
@@ -59,6 +62,16 @@ def main():
         launch = load_plan(args.bundle, args.bindings)
     except (ValueError, OSError, RecursionError):
         parser.error("Cannot load the agenda. Check files, sizes, schema and binding digest.")
+    if args.export_brief:
+        if not launch or args.export_brief.suffix.lower() != ".html":
+            parser.error("Choose --example or --bundle and a new .html file for --export-brief.")
+        report = handoffs(timeline(launch["bundle"]), launch["binding"])
+        try:
+            with args.export_brief.open("x", encoding="utf-8") as out:
+                out.write(brief_page(report))
+        except OSError:
+            parser.error("Choose a new, writable HTML file.")
+        return
     if args.check:
         if launch is None:
             parser.error("Choose --example or --bundle for --check.")

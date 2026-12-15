@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
+from .briefing import handoffs
 from .diagnostics import doctor
 from .kits import catalog, review_sources, show_plan, timeline
 from .launch import MAX_BYTES, validate_bundle
@@ -25,6 +26,11 @@ def build_server(*, obs=False, config=None):
     def example_plan(example: str) -> dict[str, object]:
         """Return a packaged show's timed rundown, including repeated scene roles."""
         return show_plan(example)
+
+    @server.tool(annotations=hints)
+    def example_brief(example: str) -> dict[str, object]:
+        """Compare adjacent roles and return rehearsal checks. No local scene identities."""
+        return handoffs(show_plan(example))
 
     @server.tool(annotations=hints)
     def review_bibliography(example: str) -> dict[str, object]:

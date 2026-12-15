@@ -1,0 +1,33 @@
+{
+  "title": "FourCast — Recovering from an uncertain cut in OBS Studio",
+  "creators": [
+    {
+      "name": "Friedman, Daniel Ari",
+      "orcid": "0000-0001-6232-9096",
+      "affiliation": "Active Inference Institute"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "access_right": "open",
+  "version": "0.6.0",
+  "language": "eng",
+  "publication_date": "2026-12-15",
+  "license": "cc-by-4.0",
+  "description": "<p>When a video switcher reports an error, would a second cut finish the intended change or reverse it? FourCast connects a browser rundown to OBS Studio. Three deterministic experiments exercise its HTTP bridge with a simulated switcher. The 22 scripted trials compare failures before and after a transition, three recovery policies and another operator changing Preview. An up-to-date state can authorize a cut to the wrong scene if the original intention is lost.</p><p>The paper also examines 126 publication handoffs across nine example agendas. It distinguishes scene identity from the content of a frame and proposes a study of producers returning from interruption. No human performance or live delivery outcomes are claimed.</p><p><a href=\"https://github.com/docxology/fourcast\">FourCast source, diagrams, examples and reproduction instructions</a>. The paper is licensed under CC BY 4.0. The software is licensed under MIT.</p>",
+  "keywords": [
+    "OBS Studio",
+    "live production",
+    "human-computer interaction",
+    "video switching",
+    "fault injection",
+    "interruption recovery"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/docxology/fourcast",
+      "scheme": "url",
+      "relation": "isSupplementTo"
+    }
+  ]
+}

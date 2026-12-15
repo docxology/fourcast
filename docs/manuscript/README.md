@@ -1,19 +1,19 @@
 # FourCast
 
-*Rehearsal and command verification in OBS Studio* by Daniel Ari Friedman, Active Inference Institute. [ORCID](https://orcid.org/0000-0001-6232-9096)
+*Recovering from an uncertain cut in OBS Studio* by Daniel Ari Friedman, Active Inference Institute. [ORCID](https://orcid.org/0000-0001-6232-9096)
 
-Zenodo reserved DOI `10.5281/zenodo.25259003` for this working paper on December 15, 2026. The identifier will resolve when the deposit is published. Retain the existing draft and reserved identifier for the first release. See [Zenodo’s DOI guidance](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/).
+Read the [Zenodo paper](https://doi.org/10.5281/zenodo.25259003) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [citation file](../../CITATION.cff) distinguishes the software from the preferred paper citation. [Paper metadata](zenodo.json) accompanies this edition. The repository-level Zenodo metadata describes the MIT software.
 
-A producer presses Cut and receives an error. Should the producer press it again? Eight scripted rehearsals demonstrate why the reply can leave the outcome uncertain. Six more compare ways to recover. A second example counts the 108 of 126 paper starts in the DAF ReviewStream plans where the preceding topic also uses Slides.
+A producer presses Cut and receives an error. Should the producer press it again? Eight scripted rehearsals demonstrate why the reply can leave the outcome uncertain. Six more compare ways to recover. Eight further trials introduce a competing operator. A second example counts the 108 of 126 paper starts in the DAF ReviewStream plans where the preceding topic also uses Slides.
 
 ## Reading paths
 
 | Start here | Follow through |
 | --- | --- |
 | New to the desk | [Scene changes](00_b_workflow.md), [local API](00_c_interfaces.md), [recovery](00_d_recovery.md) |
-| Producing a show | [What can the producer verify?](01_operator.md), [running order](02_plan.md), [picture and audio](04_preflight.md), [two-pass rehearsal](05_exercise.md) |
+| Producing a show | [Shared scenes](01_operator.md), [broadcast practice](01_production.md), [running order](02_plan.md), [picture and audio](04_preflight.md), [two-pass rehearsal](05_exercise.md) |
 | Comparing actual show data | [DAF ReviewStream and Solar Wind](02_shows.md), [generated charts](../../scripts/plot_shows.py) |
-| Investigating a command | [The API contract](03_commands.md), [controlled test](03_experiment.md), [first traces](experiment.json), [three responses](03_recovery.md), [recovery traces](recovery.json) |
+| Investigating a command | [The API contract](03_commands.md), [controlled test](03_experiment.md), [first traces](experiment.json), [three responses](03_recovery.md), [recovery traces](recovery.json), [a competing cue](03_switching.md), [intervention data](intervention.json) |
 | Evaluating the design | [Abstract](00_abstract.md), [study plan and conclusions](06_evaluation.md), [reproduction](07_reproduction.md), [references](99_references.md), [BibTeX](references.bib) |
 
 ## Repeat the command experiments
@@ -23,22 +23,24 @@ From the FourCast root, use the prepared project environment. The probe starts a
 ```sh
 PYTHONPATH=src python -B scripts/probe_protocol.py
 PYTHONPATH=src:. python -B -m scripts.probe_recovery
+PYTHONPATH=src:. python -B -m scripts.probe_intervention
+PYTHONPATH=src:. python -B -m unittest discover -s tests -p 'test_intervention.py'
 PYTHONPATH=src:. python -B -m unittest discover -s tests -p 'test_recovery.py'
 PYTHONPATH=src:. python -B -m unittest discover -s tests -p 'test_probe.py'
 ```
 
-The tests compare new observations to both stored arrays, check the printed protocol table and verify the second action’s reported Program against the subsequent state read. Review the handler, state guard and simulated scene swap together when interpreting differences. A successful rerun establishes behavior on scripted cases only.
+The tests compare new observations to all three stored arrays, check the printed protocol table and verify the second action’s reported Program against the subsequent state read. Review the handler, state guard and simulated scene swap together when interpreting differences. A successful rerun establishes behavior on scripted cases only.
 
 ## Capture the cover and regenerate the diagrams
 
 With the project dependencies, Playwright and Chromium installed, run these commands from the root of a source checkout. Set `CHROMIUM_PATH` for a custom browser binary. The browser suite starts its own rehearsal servers and captures an unmodified 2960 by 2120 pixel viewport after two completed Solar wind cues. It uses the archived replay, including the artwork supplied by the bundle. The meters and monitor data are simulated. Visual details can vary with fonts, browser version and sample timing.
 
 ```sh
-PYTHONPATH=src:. python -B scripts/check_browser.py --solar-screenshot cover-review.png
+PYTHONPATH=src:. python -B scripts/check_browser.py --solar-screenshot cover-review.png --review-screenshot review.png --screenshot desk.png
 python -B scripts/plot_abstracts.py --check
 ```
 
-Inspect the image for Gateway in Preview, Solar wind on Program and the offline indicator before replacing `figures/cover.png`. Put the DOI and status in the author block via the configuration. Keep the cover screenshot free of overlays. The PDF footer in `preamble.md` labels the draft. On publication update the status there and in `config.yaml` together.
+Inspect the image for Gateway in Preview, Solar wind on Program and the offline indicator before replacing `figures/cover.png`. Put the DOI and status in the author block via the configuration. Keep the cover screenshot free of overlays. The title page in `preamble.md` carries the license and repository link. The page footers carry only page numbers.
 
 Run `python -B scripts/plot_abstracts.py` to regenerate the diagrams from the registry, six recovery trials and nine episode plans. Keep the first three frames on pages 2–4. Figure 1 is a schematic. Its simplified titles illustrate the planned show.
 
@@ -68,6 +70,6 @@ The builder archives the pinned engine into a temporary directory. It copies the
 ## Maintain the edition
 
 - Use the author and front matter declarations in [config.yaml](config.yaml). Each graphical abstract has a single top-level heading and a labeled figure. Its full caption must fit the same physical page.
-- Keep the editable SVGs, alt text and long descriptions together in [the figure registry](figures/figure_registry.json). The cover and body use two different rehearsal screenshots. Exclude live sources, session URLs and private labels.
+- Keep the editable SVGs, alt text and long descriptions together in [the figure registry](figures/figure_registry.json). All three screenshots come from rehearsal. Exclude live sources, session URLs and private labels.
 - Update the data, explanatory text and tests together. The timeline is drawn to scale. The revised schedule illustrates a manual deferral. The crop uses exclusive right and bottom coordinates.
 - Inspect the rendered front pages, contents, tables, figures, captions and bibliography. Open the standalone HTML without a network, try a narrow viewport and follow the contents and reference links. The native validation report does not cover the derived reader.

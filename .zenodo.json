@@ -1,0 +1,21 @@
+{
+  "title": "FourCast",
+  "upload_type": "software",
+  "version": "0.6.0",
+  "creators": [
+    {
+      "name": "Friedman, Daniel Ari",
+      "orcid": "0000-0001-6232-9096",
+      "affiliation": "Active Inference Institute"
+    }
+  ],
+  "description": "A local operator dashboard for rehearsing, switching and reviewing OBS Studio shows.",
+  "license": "mit",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25259003",
+      "scheme": "doi",
+      "relation": "isDescribedBy"
+    }
+  ]
+}

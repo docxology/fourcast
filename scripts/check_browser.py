@@ -466,6 +466,9 @@ def library_show(browser, url, screenshot):
     from fourcast.kits import library_zip
     page = browser.new_page(viewport={"width": 1360, "height": 960},accept_downloads=True)
     page.set_default_timeout(8500)
+    errors, writes = [], []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    page.on("request", lambda r: writes.append("action") if r.url.endswith("/action") else None)
     page.goto(url)
     page.locator("#bundles").click()
     original_program = page.locator("#program .sceneName").inner_text()
@@ -494,8 +497,151 @@ def library_show(browser, url, screenshot):
     page.locator(".cueRow").nth(2).click()
     page.locator("#cueSegment").click()
     expect(page.locator("#preview .sceneName")).to_have_text("Slides")
-    page.close()
     print("PASS library search, ZIP, timing, narrow layout and DAF ReviewStream cue")
+    # Selecting the next title uses the very same scene. Arrow keys only browse.
+    locate = page.locator
+    rows = locate(".cueRow")
+    locate("#cut").click()
+    expect(locate("#program .sceneName")).to_have_text("Slides")
+    assert len(writes) == 2
+    locate("#defer").click()
+    rows.nth(3).click()
+    locate("#done").click()
+    rows.nth(1).click()
+    locate("#goTimer").click()
+    rows.nth(1).focus()
+    page.keyboard.press("ArrowDown")
+    expect(rows.nth(4)).to_be_focused()
+    expect(rows.nth(1)).to_have_attribute("aria-current", "true")
+    expect(locate("#goTimer")).to_have_text("Pause")
+    page.keyboard.press("ArrowUp")
+    expect(rows.nth(1)).to_be_focused()
+    page.keyboard.press("End")
+    expect(rows.last).to_be_focused()
+    page.keyboard.press("ArrowDown")
+    expect(rows.first).to_be_focused()
+    page.keyboard.press("ArrowUp")
+    page.keyboard.press("Home")
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("Enter")
+    expect(rows.nth(4)).to_have_attribute("aria-current", "true")
+    expect(rows.nth(4)).to_be_focused()
+    expect(locate("#goTimer")).to_have_text("Start")
+    expect(locate("#handoff")).to_contain_text("Check the title on Program")
+    locate("#pendingSegment").click()
+    expect(rows.nth(5)).to_have_attribute("aria-current", "true")
+    expect(locate("#handoff")).to_be_visible()
+    assert len(writes) == 2
+    print("PASS pending navigation, focus, status skipping and same-scene handoff without OBS writes")
+    # Hide a successful simulated transition behind a 503. A state poll or
+    # same-tab reload must not erase the review or repeat the command.
+    page.evaluate("""() => {
+      const request=window.fetch.bind(window);
+      window.fetch=async (path,options)=>{
+        const reply=await request(path,options);
+        if (path!=='/action' || !reply.ok) return reply;
+        return new Response(JSON.stringify({error:'Command unconfirmed.'}),{status:503});
+      };
+    }""")
+    locate("#cut").click()
+    expect(locate("#reviewHeading")).to_contain_text("Unconfirmed cut")
+    expect(locate("#reviewBefore")).to_contain_text("Program · Slides")
+    expect(locate("#reviewNow")).to_contain_text("Program · " + original_program)
+    expect(locate("#cut")).to_be_disabled()
+    expect(locate("#cueSegment")).to_be_disabled()
+    assert page.evaluate("""()=>Object.keys(JSON.parse(sessionStorage.getItem('unconfirmedCommand')))
+        .sort().join(',')==='before,take,title'""")
+    page.reload()
+    expect(locate("#reviewChecked")).to_be_enabled()
+    expect(locate("#reviewNow")).to_contain_text("Program · " + original_program)
+    expect(locate("#handoff")).to_be_hidden()
+    for width in (320, 390, 830, 1100):
+        page.set_viewport_size({"width":width,"height":800})
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), width
+    expect(locate("#fade")).to_be_disabled()
+    expect(locate(".scene").first).to_be_disabled()
+    expect(locate(".channel input").first).to_be_disabled()
+    locate("#outputs").click()
+    expect(page.get_by_role("button",name="Start recording")).to_be_disabled()
+    locate("#close").click()
+    locate("#reviewChecked").click()
+    expect(locate("#review")).to_be_hidden()
+    expect(locate("#cut")).to_be_enabled()
+    assert len(writes)==3 and not errors
+    print("PASS unconfirmed Cut, preserved observations, reload, output lock and local acknowledgment")
+    # A known refusal only concerns the attempted command. It must not
+    # leave an outstanding review after the normal refusal dialog closes.
+    page.set_viewport_size({"width":390,"height":844})
+    rows.nth(5).focus()
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("Space")
+    expect(rows.nth(6)).to_have_attribute("aria-current","true")
+    for code in (409, 429):
+        page.route("**/action", lambda route: route.fulfill(status=code, json={"error":"Recheck state."}), times=1)
+        locate("#cueSegment").click()
+        expect(locate("#dialog")).to_be_visible()
+        expect(locate("#dialogTitle")).to_have_text("Check OBS")
+        expect(locate("#review")).to_be_hidden()
+        assert page.evaluate("sessionStorage.getItem('unconfirmedCommand')===null")
+        locate("#close").click()
+        expect(locate("#cueSegment")).to_be_enabled()
+    assert len(writes)==5 and not errors
+    # A new bridge on this origin must not inherit private labels or suppress its launch.
+    page.evaluate("""() => {
+        sessionStorage.setItem('desk','previous-launch');
+        sessionStorage.setItem('launchConsumed','previous');
+        sessionStorage.setItem('launchPending','previous');
+        sessionStorage.setItem('unconfirmedCommand',JSON.stringify({before:'Old room'}));
+    }""")
+    page.goto("about:blank")
+    page.goto(url)
+    expect(locate("#program img")).to_be_visible()
+    expect(locate("#review")).to_be_hidden()
+    assert page.evaluate("""()=>sessionStorage.getItem('unconfirmedCommand')===null &&
+        sessionStorage.getItem('launchPending')===null &&
+        sessionStorage.getItem('launchConsumed')!=='previous'""")
+    assert len(writes)==5 and not errors
+    page.close()
+    print("PASS refused and busy actions recover without an unresolved command")
+
+
+def review_capture(browser, destination):
+    """Illustrate an unconfirmed action that never reached dispatch."""
+    with Server(Console(Rehearsal(), mode="rehearsal")) as server:
+        worker = threading.Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            page = browser.new_page(viewport={"width": 1240, "height": 920}, device_scale_factor=2)
+            page.set_default_timeout(10000)
+            page.goto(server.launch_url())
+            locate = page.locator
+            expect(locate("#program img")).to_be_visible()
+            locate("#bundles").click()
+            page.get_by_role("button", name="ReviewStream · Year in review").click()
+            page.get_by_role("button", name="Load rundown").click()
+            locate(".cueRow").nth(1).click()
+            locate("#cueSegment").click()
+            expect(locate("#preview .sceneName")).to_have_text("Slides")
+            locate("#cut").click()
+            expect(locate("#program .sceneName")).to_have_text("Slides")
+            locate(".cueRow").nth(2).click()
+            expect(locate("#handoff")).to_be_visible()
+            expect(locate("#toast")).to_be_hidden()
+            page.route("**/action", lambda route: route.fulfill(status=503, json={"error": "Unconfirmed."}))
+            locate("#cut").click()
+            expect(locate("#reviewChecked")).to_be_enabled()
+            expect(locate("#reviewNow")).to_contain_text("Program · Slides")
+            page.mouse.move(0, 0)
+            for bus in ("#program", "#preview"):
+                expect(locate(bus + " img")).to_be_visible()
+                locate(bus + " img").evaluate("img => img.decode()")
+            page.screenshot(path=destination)
+            page.close()
+            print("PASS held Cut and refreshed review in a separate rehearsal")
+        finally:
+            server.shutdown()
+            worker.join(2)
 
 
 def main():
@@ -505,6 +651,7 @@ def main():
     )
     parser.add_argument("--solar-screenshot", type=Path, help="Save the SynthOBS rehearsal monitors")
     parser.add_argument("--library-screenshot", type=Path, help="Save the searchable episode catalog")
+    parser.add_argument("--review-screenshot", type=Path, help="Save an unconfirmed Cut rehearsal")
     args = parser.parse_args()
     with (
         Server(Console(Rehearsal(), mode="rehearsal")) as server,
@@ -515,6 +662,8 @@ def main():
         try:
             browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
             try:
+                if args.review_screenshot:
+                    review_capture(browser, args.review_screenshot)
                 interruptions(browser, server.launch_url())
                 exercise(browser, server.launch_url(), args.screenshot)
                 # Use a clean simulated collection, independent of the mixer and crop exercise.
