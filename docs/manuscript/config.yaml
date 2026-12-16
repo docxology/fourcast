@@ -1,6 +1,6 @@
 paper:
   title: "FourCast"
-  version: "0.6.0"
+  version: "0.7.0"
   subtitle: "What a cut can tell us about a live stream"
   frontmatter:
     - "00_b_workflow.md"
@@ -18,12 +18,12 @@ authors:
     corresponding: true
 
 publication:
-  release_status: "draft"
-  draft_label: "Expanded draft · December 16, 2026"
-  # This identifier belongs only to the archived predecessor.
+  release_status: "published"
+  doi: "10.5281/zenodo.25303666"
+  doi_status: "Version 0.7.0 · December 16, 2026 · Zenodo · CC BY 4.0"
   concept_doi: "10.5281/zenodo.25259002"
-  version_doi: "10.5281/zenodo.25259003"
-  version_record: "https://zenodo.org/records/25259003"
+  version_doi: "10.5281/zenodo.25303666"
+  version_record: "https://zenodo.org/records/25303666"
   github_repository: "docxology/fourcast"
 
 metadata:

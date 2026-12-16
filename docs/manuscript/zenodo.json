@@ -1,5 +1,5 @@
 {
-  "title": "FourCast — Recovering from an uncertain cut in OBS Studio",
+  "title": "FourCast — What a cut can tell us about a live stream",
   "creators": [
     {
       "name": "Friedman, Daniel Ari",
@@ -10,18 +10,21 @@
   "upload_type": "publication",
   "publication_type": "workingpaper",
   "access_right": "open",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "language": "eng",
-  "publication_date": "2026-12-15",
+  "publication_date": "2026-12-16",
   "license": "cc-by-4.0",
-  "description": "<p>When a video switcher reports an error, would a second cut finish the intended change or reverse it? FourCast connects a browser rundown to OBS Studio. Three deterministic experiments exercise its HTTP bridge with a simulated switcher. The 22 scripted trials compare failures before and after a transition, three recovery policies and another operator changing Preview. An up-to-date state can authorize a cut to the wrong scene if the original intention is lost.</p><p>The paper also examines 126 publication handoffs across nine example agendas. It distinguishes scene identity from the content of a frame and proposes a study of producers returning from interruption. No human performance or live delivery outcomes are claimed.</p><p><a href=\"https://github.com/docxology/fourcast\">FourCast source, diagrams, examples and reproduction instructions</a>. The paper is licensed under CC BY 4.0. The software is licensed under MIT.</p>",
+  "description": "<p>How can the producer of a live webcast tell whether the intended paper is on screen? FourCast connects a browser running order to OBS Studio. In 22 scripted trials with a simulated switcher, two distinct failures produce the same error response. A blind retry can undo a successful transition. Across nine ReviewStream schedules, 108 of 126 paper starts retain the preceding scene role.</p><p>This expanded edition relates live direction, interruption recovery and caption access to the evidence available to producers and viewers. It uses a finite observation model to distinguish information gain from surprise, examines the limits of a proposed Markov blanket, and compares projective and classical accounts of sequential judgments. Missing Preview readings, repeated questions and caption timing are worked examples. The proposed human studies have not been conducted.</p><p>The paper includes reproducible calculations, rehearsal procedures and an operator guide. The paper is licensed under CC BY 4.0. The <a href=\"https://github.com/docxology/fourcast\">FourCast software and examples</a> are available on GitHub. The software is MIT licensed.</p>",
   "keywords": [
     "OBS Studio",
     "live production",
+    "media studies",
     "human-computer interaction",
-    "video switching",
-    "fault injection",
-    "interruption recovery"
+    "interruption recovery",
+    "caption accessibility",
+    "holographic free energy principle",
+    "quantum cognition",
+    "sequential judgments"
   ],
   "related_identifiers": [
     {
@@ -30,7 +33,7 @@
       "relation": "isSupplementTo"
     },
     {
-      "identifier": "https://github.com/docxology/fourcast/tree/47e7f8ced9d94841f0abc1981cd793807c80de7f",
+      "identifier": "https://github.com/docxology/fourcast/tree/191828f0b345db2aaaabad5b68d345ea4838b262",
       "scheme": "url",
       "relation": "isSupplementTo"
     }

@@ -1,7 +1,7 @@
 {
   "title": "FourCast",
   "upload_type": "software",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "creators": [
     {
       "name": "Friedman, Daniel Ari",
@@ -13,7 +13,7 @@
   "license": "mit",
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.25259003",
+      "identifier": "10.5281/zenodo.25303666",
       "scheme": "doi",
       "relation": "isDescribedBy"
     }

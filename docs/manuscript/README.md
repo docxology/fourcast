@@ -2,21 +2,21 @@
 
 *What a cut can tell us about a live stream* by Daniel Ari Friedman, Active Inference Institute. [ORCID](https://orcid.org/0000-0001-6232-9096)
 
-This is the **December 16 expanded draft**. It connects the original experiments to media studies, the holographic free energy principle and quantum cognitive semantics. Its new calculations use the existing rehearsal traces, published schedules and explicitly constructed examples. This draft has no assigned DOI. The operator and viewer studies remain proposals.
+This is the **December 16, 2026 edition (0.7.0)**. It connects the original experiments to media studies, the holographic free energy principle and quantum cognitive semantics. Its new calculations use the existing rehearsal traces, published schedules and explicitly constructed examples. The operator and viewer studies remain proposals.
 
-Read the earlier paper, [Recovering from an uncertain cut in OBS Studio](https://doi.org/10.5281/zenodo.25259003) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [citation file](../../CITATION.cff) distinguishes the software from the preferred paper citation. [Paper metadata](zenodo.json) describes the archived edition. The repository-level Zenodo metadata describes the MIT software.
+Read the earlier paper, [Recovering from an uncertain cut in OBS Studio](https://doi.org/10.5281/zenodo.25259003) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [citation file](../../CITATION.cff) distinguishes the software from the preferred paper citation. [Paper metadata](zenodo.json) describes edition 0.7.0. The repository-level Zenodo metadata describes the MIT software.
 
 A producer presses Cut and receives an error. Should the producer press it again? Eight scripted rehearsals demonstrate why the reply can leave the outcome uncertain. Six more compare ways to recover. Eight further trials introduce a competing operator. A second example counts the 108 of 126 paper starts in the DAF ReviewStream plans where the preceding topic also uses Slides.
 
 ## Published edition
 
-[Read the archived PDF](https://zenodo.org/records/25259003/files/FourCast.pdf) or [browse all editions](https://doi.org/10.5281/zenodo.25259002). The DOI labeled *Earlier edition* identifies the file deposited on December 15, 2026. The all-editions DOI follows future releases. [The publication record](publication.json) holds the exact software revision and the archived file’s SHA-256 digest.
+[Read the version 0.7.0 PDF](https://zenodo.org/records/25303666/files/FourCast.pdf) · [Cite this version](https://doi.org/10.5281/zenodo.25303666) · [All editions](https://doi.org/10.5281/zenodo.25259002)
 
-For the matching checkout use [47e7f8ce](https://github.com/docxology/fourcast/tree/47e7f8ced9d94841f0abc1981cd793807c80de7f). The published build set `SOURCE_DATE_EPOCH` to that commit’s Unix timestamp. Use the version DOI when reporting results from this edition. To check a copy of the original PDF, compare `shasum -a 256 FourCast.pdf` with `sha256` in the publication record. A rebuild with other tools or fonts may render differently.
+The [publication record](publication.json) gives the software revision and SHA-256 digest of the deposited file. Compare a download with the digest using `shasum -a 256 FourCast.pdf`. The first edition’s [publication record](editions/0.6.0.json) remains available for its original experiments. A rebuild with other tools or fonts may render differently.
 
 ## Companion rehearsal
 
-The [FourCast in Action films](../in-action.md) and [lesson exercise](../lessons.md) extend the operator materials after publication. Try the exercise alongside the section on same-scene handoffs. The dashboard in the films has a Media strip. The archived PDF and experiment results describe the earlier software revision identified above.
+The [FourCast in Action films](../in-action.md) and [lesson exercise](../lessons.md) complement the operator materials. Try the exercise alongside the section on same-scene handoffs. The dashboard in the films has a Media strip. The experiments use a simulated switcher. The films are separate demonstrations.
 
 ## Reading paths
 
@@ -28,7 +28,7 @@ The [FourCast in Action films](../in-action.md) and [lesson exercise](../lessons
 | Investigating a command | [The API contract](03_commands.md), [controlled test](03_experiment.md), [first traces](experiment.json), [three responses](03_recovery.md), [recovery traces](recovery.json), [a competing cue](03_switching.md), [intervention data](intervention.json) |
 | Evaluating the design | [Abstract](00_abstract.md), [study plan and conclusions](06_evaluation.md), [reproduction](07_reproduction.md), [references](99_references.md), [BibTeX](references.bib) |
 
-## A research route through the draft
+## A research route through the paper
 
 1. [When does a cut become an event?](01_reception.md) distinguishes a crew’s release cue, a film edit, a reported topic change and a message arriving in chat. Compare the delayed message with [the example shows](02_shows.md).
 2. [How much can the scene pair tell us?](04_boundaries.md) derives an exact decoding test and partitions the [intervention traces](intervention.json) four ways by fault and timing. Read the [diagram](figures/evidence.svg) from left to right.
@@ -72,7 +72,7 @@ PYTHONPATH=src:. python -B scripts/check_browser.py --solar-screenshot cover-rev
 python -B scripts/plot_abstracts.py --check
 ```
 
-Inspect the image for Gateway in Preview, Solar wind on Program and the offline indicator before replacing `figures/cover.png`. Label the original edition’s DOI explicitly in the draft cover and reader. Keep the cover screenshot free of overlays. The title page in `preamble.md` carries the license and repository link. The page footers carry only page numbers.
+Inspect the image for Gateway in Preview, Solar wind on Program and the offline indicator before replacing `figures/cover.png`. Match the cover and reader to the DOI assigned to this version. Keep the cover screenshot free of overlays. The title page in `preamble.md` carries the license and repository link. The page footers carry only page numbers.
 
 Run `python -B scripts/plot_abstracts.py` to regenerate the diagrams from the registry, recovery and competing-cue trials and nine episode plans, plus the three synthetic disagreement cases. Keep the first three frames on pages 2–4. Figure 1 is a schematic. Its simplified titles illustrate the planned show.
 
@@ -101,7 +101,7 @@ The builder archives the pinned engine into a temporary directory. It copies the
 
 ## Maintain the edition
 
-- Keep the source draft and the archived DOI distinct in the cover and reader. Use the author and front matter declarations in [config.yaml](config.yaml). Each graphical abstract has a single top-level heading and a labeled figure. Its full caption must fit the same physical page.
+- Reserve a new version DOI before rendering another release. Retain the shared concept DOI across versions. Use the author and front matter declarations in [config.yaml](config.yaml). Each graphical abstract has a single top-level heading and a labeled figure. Its full caption must fit the same physical page.
 - Keep the editable SVGs, alt text and long descriptions together in [the figure registry](figures/figure_registry.json). All three screenshots come from rehearsal. Exclude live sources, session URLs and private labels.
 - Update the data, explanatory text and tests together. The timeline is drawn to scale. The revised schedule illustrates a manual deferral. The crop uses exclusive right and bottom coordinates.
 - Inspect the rendered front pages, contents, tables, figures, captions and bibliography. Open the standalone HTML without a network, try a narrow viewport and follow the contents and reference links. The native validation report does not cover the derived reader.

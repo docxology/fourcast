@@ -1,19 +1,20 @@
 {
-  "title": "FourCast — Recovering from an uncertain cut in OBS Studio",
-  "version": "0.6.0",
-  "date": "2026-12-15",
+  "title": "FourCast — What a cut can tell us about a live stream",
+  "version": "0.7.0",
+  "date": "2026-12-16",
   "document": "working paper",
-  "doi": "10.5281/zenodo.25259003",
+  "doi": "10.5281/zenodo.25303666",
   "concept_doi": "10.5281/zenodo.25259002",
-  "record": "https://zenodo.org/records/25259003",
+  "record": "https://zenodo.org/records/25303666",
   "license": "CC-BY-4.0",
-  "url": "https://zenodo.org/records/25259003/files/FourCast.pdf",
-  "bytes": 3161231,
-  "sha256": "3d224b46b95b024c7306eecbaf6dae4c750626bce9b37206c5895604918c4d2c",
+  "url": "https://zenodo.org/records/25303666/files/FourCast.pdf",
+  "bytes": 3814299,
+  "sha256": "93c8718dd335a1078de31795aa234a24c50043fb24bb9b89ac360072baf8f066",
   "software": {
     "repository": "https://github.com/docxology/fourcast",
-    "revision": "47e7f8ced9d94841f0abc1981cd793807c80de7f",
-    "source": "https://github.com/docxology/fourcast/tree/47e7f8ced9d94841f0abc1981cd793807c80de7f",
+    "revision": "191828f0b345db2aaaabad5b68d345ea4838b262",
+    "source": "https://github.com/docxology/fourcast/tree/191828f0b345db2aaaabad5b68d345ea4838b262",
     "license": "MIT"
-  }
+  },
+  "previous_version": "10.5281/zenodo.25259003"
 }

@@ -26,7 +26,7 @@
 \definecolor{Signal}{HTML}{992A20}
 \AddToHook{env/titlepage/end}{%
   \par\centering\sffamily\small
-  \textbf{Expanded draft · December 16, 2026}\enspace Earlier edition · \href{https://doi.org/10.5281/zenodo.25259003}{doi.org/10.5281/zenodo.25259003}\par
+  \textbf{Version 0.7.0 · December 16, 2026}\par
   \textbf{SynthOBS in rehearsal}\enspace Solar wind on Program, Gateway in Preview\par
   \vspace{0.6em}\textcolor{Signal}{Working paper\enspace\textbullet\enspace \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\enspace\textbullet\enspace \href{https://github.com/docxology/fourcast}{github.com/docxology/fourcast}}\par}
 \usepackage{needspace}
