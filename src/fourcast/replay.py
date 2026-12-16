@@ -2,6 +2,7 @@
 import argparse
 from array import array
 from hashlib import file_digest, sha256
+from html import unescape
 import json
 import math
 from pathlib import Path
@@ -83,7 +84,10 @@ def captions(blob, duration):
         a, b = ms(*parts[:4]), ms(*parts[4:])
         require((not result or result[-1][1] <= a) and a < b <= duration,
                 "Caption outside the edit or overlapping.")
-        result.append([a, b, _label(" ".join(lines), 1000)])
+        # Decode WebVTT transport escapes exactly once. The browser renders
+        # the resulting cue as text, including literal angle brackets.
+        text = re.sub(r"&(amp|lt|gt|lrm|rlm|nbsp);", lambda m: unescape(m[0]), " ".join(lines))
+        result.append([a, b, _label(text, 1000)])
     return result
 
 
