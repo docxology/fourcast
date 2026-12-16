@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "title": "Within the Wind · FourCast × SynthOBS",
+  "segments": [
+    {"role": "Opening", "label": "Why might a slower wind give a higher score?", "minutes": 1},
+    {"role": "Slides", "label": "Within the Wind · narrated film", "minutes": 10},
+    {"role": "Discussion", "label": "Which number did the instrument measure?", "minutes": 3},
+    {"role": "Closing", "label": "Credit the observations, model and score", "minutes": 1}
+  ]
+}

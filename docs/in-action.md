@@ -4,6 +4,12 @@
 
 How does a three-minute lesson fit into an eighteen-minute show? Follow the operator from a recorded hour of solar wind to a narrated explanation of phase and lock. Check the sound, return to Discussion, interrupt the display and verify the timestamp before showing the readings again. Both editions use the same continuous performance. Keep the film's selectable English captions on for the scientific terms.
 
+## Within the Wind
+
+[Download the narrated film](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-Narrated.mp4) · [Rehearsal ZIP](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-FourCast.zip) · [Transcript and picture descriptions](../examples/within-the-wind/Transcript.md)
+
+Why does a score climb as the wind slows? At 03:30, calculate one phase angle. At 08:00, watch the desk appear inside its own Program monitor. Compare the original score with the isolated voice in a player that offers audio track selection. The [screening guide](../examples/within-the-wind) includes a separate fifteen-minute agenda. Use it for this ten-minute film. The handoff below is for the shorter Gateway lesson.
+
 ## Try the handoff
 
 Unzip the lesson library. Run these commands from its root with FourCast installed. The browser reads the film and captions without connecting to a streaming service.
