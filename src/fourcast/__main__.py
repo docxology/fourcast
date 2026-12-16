@@ -1,10 +1,11 @@
 """Start FourCast with a local, per-launch browser session."""
 import argparse
 import json
+import os
 from pathlib import Path
 import webbrowser
 
-from .briefing import brief_page, handoffs
+from .briefing import brief_page, elapsed_time, handoffs, inspect_plan
 from .console import Console
 from .link import Link
 from .lesson import load_lesson
@@ -37,7 +38,11 @@ def main():
     operation.add_argument("--doctor", action="store_true", help="Read redacted OBS diagnostics and exit")
     operation.add_argument("--export-library", type=Path, metavar="NEW_ZIP",
                            help="Write forkable kits for all examples or the selected --example")
+    parser.add_argument("--at", metavar="HH:MM:SS", type=elapsed_time,
+                        help="Locate a scheduled cue at an elapsed show time with --check")
     args = parser.parse_args()
+    if args.at is not None and not args.check:
+        parser.error("--at requires --check")
     offline = args.export_brief or args.list_examples or args.check or args.export_library or args.export_synthobs
     if (offline or args.doctor) and (args.mode != "rehearsal" or args.outputs or args.port or
                                      (offline and args.config)):
@@ -71,7 +76,7 @@ def main():
     if args.lesson_pack:
         try:
             lesson = load_lesson(args.lesson_pack, launch)
-            if args.mode == "test":
+            if args.mode == "test" or (args.check and launch["binding"] is not None):
                 lesson.native_scene(launch["binding"])
             launch["lesson"] = lesson.manifest
         except (ValueError, OSError, RecursionError):
@@ -81,7 +86,8 @@ def main():
             parser.error("Choose --example or --bundle and a new .html file for --export-brief.")
         report = handoffs(timeline(launch["bundle"]), launch["binding"])
         try:
-            with args.export_brief.open("x", encoding="utf-8") as out:
+            with open(args.export_brief, "x", encoding="utf-8",
+                      opener=lambda path, flags: os.open(path, flags, 0o600)) as out:
                 out.write(brief_page(report))
         except OSError:
             parser.error("Choose a new, writable HTML file.")
@@ -89,7 +95,7 @@ def main():
     if args.check:
         if launch is None:
             parser.error("Choose --example or --bundle for --check.")
-        report = timeline(launch["bundle"])
+        report = inspect_plan(timeline(launch["bundle"]), launch["binding"], args.at)
         if lesson:
             report["lesson"] = lesson.manifest
         print(json.dumps(report, ensure_ascii=False, indent=2))

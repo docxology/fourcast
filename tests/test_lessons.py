@@ -1,3 +1,7 @@
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
+from unittest.mock import patch
+from fourcast import __main__ as cli
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -54,6 +58,23 @@ class Lessons(unittest.TestCase):
     def pack(self, **overrides):
         (self.path / "lesson.json").write_text(json.dumps(dict(self.data, **overrides)))
         return load_lesson(self.path, self.launch)
+
+    def test_preflight_needs_dedicated_scene_only_when_mapped(self):
+        self.pack(segment=2)
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        mapping = Path(folder.name) / "scenes.json"
+        mapping.write_text(json.dumps(self.binding))
+        cmd = ["fourcast", "--example", "synthobs", "--check", "--lesson-pack", str(self.path)]
+        with patch("sys.argv", cmd), redirect_stdout(StringIO()):
+            cli.main()
+        with patch("sys.argv", cmd + ["--bindings", str(mapping)]), redirect_stderr(StringIO()) as err:
+            with self.assertRaises(SystemExit):
+                cli.main()
+            self.assertIn("dedicated OBS scene", err.getvalue())
+            self.pack(segment=3)
+            with redirect_stdout(StringIO()):
+                cli.main()
 
     def test_rejects_malformed_packs(self):
         for bad in (dict(segment=0), dict(segment=True), dict(version=True), dict(duration_ms=180500),

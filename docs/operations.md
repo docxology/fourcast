@@ -4,9 +4,20 @@
 
 The default `fourcast` command starts a new simulation, with Holding in Preview and Opening on Program. A simulated output creates no media or network stream. The rehearsal tests the interface and command flow. Its meters and transitions do not predict a real encoder's behavior.
 
+### Locate a scheduled cue offline
+
+```sh
+fourcast --check --example daf-01 --at 00:08:00
+fourcast --check --bundle show.json --bindings local.json --at 00:08:00
+```
+
+Use two to four hour digits and exactly two digits each for minutes and seconds. Offsets are elapsed show time. The existing `segments` stay intact. The new `handoffs` summary lists one-based `repeatCues` and a `basis` of role or scene. Local bindings compare exact adjacent identifiers after the digest check, without adding those identifiers to the report. Treat any report or print sheet with private labels as private.
+
+Only `--at` adds `position`. Read `currentCue.check`, `remainingSeconds` and `nextCue` together. At and after the planned end, `complete` is true, both cues are null and zero seconds remain. The checker never queries OBS or infers what has aired. Add `--lesson-pack DIR` with a binding to reject a shared lesson scene before Test. Without bindings the lesson check covers the pack and its agenda only.
+
 ### Observe before launching
 
-Run `fourcast --doctor` for a redacted connection report. With a stored map use `fourcast --doctor --bundle show.json --bindings local.json`. An observed result checks the reported state at two instants. A null output field remains unknown. Read the [status definitions](mcp.md) and confirm data in OBS before operating.
+Run `fourcast --doctor` for a redacted connection report. With a stored map use `fourcast --doctor --bundle show.json --bindings local.json`. An observed result checks the reported state at two instants. The field `outputListChecked` requires two successful reads of the optional output list. An earlier lock can prevent those reads. A null output field remains unknown. Read the [status definitions](mcp.md) and confirm data in OBS before operating.
 
 If a new collection has no Program identity, stop scene operations and wait for a complete list. In an idle session, save and reopen the intended collection if Program stays empty. Verify both buses and all outputs again. FourCast reads the two identities together from GetSceneList and rejects incomplete observations. A missing image during a switch calls for a fresh inspection. Treat a failed readback after a write as unconfirmed.
 
@@ -34,7 +45,7 @@ An external controller can start an output between checks. If this happens, insp
 
 ## Prepare and take
 
-Use the [desk guide](desk.md) for panel layouts, shortcuts, preflight checks and the Q&A queue. Automatic monitor images expire after 5.5 seconds measured from request start. With automatic images enabled, the desk waits for a fresh Preview before taking. State older than 4.5 seconds inhibits writes. Delays, disconnected state or another controller can invalidate a decision earlier.
+Use the [desk guide](desk.md) for panel layouts, shortcuts, preflight checks and the Q&A queue. Preflight refreshes its observation rows without replacing the manual checklist. A stale sample loses its readings until a fresh reply arrives. Reconnecting and paused outputs have their own labels. Automatic monitor images expire after 5.5 seconds measured from request start. With automatic images enabled, the desk waits for a fresh Preview before taking. State older than 4.5 seconds inhibits writes. Delays, disconnected state or another controller can invalidate a decision earlier.
 
 1. Enable Studio Mode in OBS. The dashboard can change it only when all four output states are known and inactive. Some hosts report replay status as unavailable.
 2. Select a scene to cue it. Green indicates Preview. Red indicates Program, even if streaming is offline. Press **/** to search. Enable optional keys 1-9 under the gear to cue by current order. No number key triggers a take.
@@ -51,6 +62,10 @@ Drag to keep an area or enter the left, top, right and bottom **edge coordinates
 Applying writes just the four crop fields and verifies readback. Set position and aspect-preserving fit in OBS. Reinspect all edges after a screen share or layout change. A different picture can have exactly the same dimensions. Reselect an empty or stale meeting window through the native source picker.
 
 ## Sound and health
+
+Open **Audio routing** from the mixer information button. Ask the host to speak alone. Wait for the levels to settle before choosing **Hold A**. Repeat with the guest alone and choose **Hold B**. Input covers all reported channels and post-fader covers the first two. Each column shows the highest sampled input / post-fader readings in dBFS over at most the preceding eight seconds, starting at dialog open or the previous hold. Each hold starts a new window. **Waiting** means a sample is missing. A dash in a measured pair means no finite value. A muted channel can still have an input peak.
+
+The comparison uses the existing meter feed. No audio is recorded. Closing, resetting, changing input settings or losing current routing clears the comparison. A mixer change between polls can escape detection. Similar maxima alone cannot identify a duplicate. Check the actual track by listening. See the [measurement limits](manuscript/04_preflight.md).
 
 The mixer shows up to 32 active inputs with readable controls. An active audio device may stay visible while its meter feed recovers. Hover the dimmed meter to check whether data is pending. Hover the bars to compare input peak with sampled post-fader peaks. Gain ranges from -60 to +6 dB with half-decibel steps. Use mute for silence. The information panel lists monitoring and track assignments. Assign tracks in OBS. Check each speaker alone and together against the intended output track. Avoid capturing the same call twice.
 

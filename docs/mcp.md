@@ -25,7 +25,7 @@ The offline flag assumes installation already populated the cache. For a wheel i
 | `example_plan` | `{"example":"daf-01"}` | Eighteen cues with minute offsets and repeated roles |
 | `example_brief` | `{"example":"daf-01"}` | Cue-by-cue checks, planned start and end minutes, twelve repeated roles. Local bindings stay private. |
 | `review_bibliography` | `{"example":"daf-01"}` | Fourteen source records, snapshot time and original catalog link |
-| `check_agenda` | `{"agenda":{"version":1,"title":"Welcome","segments":[{"role":"Opening","label":"Start","minutes":1}]}}` | Normalized timing after schema validation |
+| `check_agenda` | `{"agenda":{"version":1,"title":"Welcome","segments":[{"role":"Opening","label":"Start","minutes":1}]},"elapsed_seconds":45}` | Normalized timing, adjacent role repeats and 15 seconds left in cue 1 |
 | `obs_status` | `{}` | Optional redacted switcher observations, available only with `--obs` |
 
 For example, ask which paper follows catalog item 233, what minute it starts, and whether the scene changes. The first episode moves to item 196 at minute eight. Both rows use Slides. The tool can identify the intended change. The presenter must still advance the deck.
@@ -33,6 +33,8 @@ For example, ask which paper follows catalog item 233, what minute it starts, an
 ## Allow a local observation
 
 Append `--obs` to the server arguments on the OBS host and restart the client session. Use the optional `--config` path only at process launch. The tool accepts no host, file, credential or WebSocket method from the caller. It opens one short-lived authenticated loopback connection per observation.
+
+For `check_agenda`, omit `elapsed_seconds` for the full schedule and repeat summary alone. An optional integer from 0 through 35999999 adds `position` with the current cue, remaining time and next cue number. The exact end belongs to the following cue. At the show end both cue fields are null. Keep private maps on the local CLI. The [operations guide](operations.md) describes field names and mapping checks.
 
 The same diagnostics are available without an MCP client through `fourcast --doctor`. Two samples check scene identities and observed output flags. A changing context reports **unstable**. **Locked** means a monitored condition inhibits Test. **Studio_off** means the desk cannot cue. **Unavailable** indicates a connection or configuration problem. **Observed** means the two samples agreed on the checked context. A null camera or replay flag is unknown. Confirm native controls before action. Command-line diagnostics return 0 for observed, 1 for other reports and 2 for invalid arguments.
 

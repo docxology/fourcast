@@ -6,6 +6,8 @@ This audit exercises the local state machine, user interface, parsers and packag
 
 The Python suite checks every episode, 126 distinct citation keys, ordered source numbers and all 16 example files. It round-trips deterministic ZIPs and checks existing destinations. Browser checks exercise search, a single-episode download, the minute-eight cue, a narrow dialog and retention of Program on load. The fault tests change the connection or Preview during capture, revoke a ticket across an observation gap, and exercise a refusal after a simulated cut.
 
+Run [the installation check](../scripts/check_install.py) in the wheel environment. It uses an unrelated working directory, compares all 16 printed briefs with the ZIP and checks the packaged lookup at second zero. The Chrome test also pins a cue through a reload, navigates Q&A, returns to the paused countdown and tests an expired Preflight sample. These actions must emit zero requests to `/action`. Use `--mobile-screenshot mobile.png` for the narrow view and `--audio-screenshot sound.png` for the A/B comparison. The check exercises both holds, clear and close without an OBS write.
+
 The separate [MCP smoke test](mcp.md) requires the installed wheel and optional SDK. It opens two stdio sessions and never reads a real OBS configuration.
 
 ## Reproduce the checks

@@ -1,6 +1,7 @@
+import {soundCheck} from "./levels.mjs";
 import {icon} from "./icons.js";
 
-export function mixer({$, el, button, act, request, current, prefs, dialog, fixed}) {
+export function mixer({$, el, button, act, request, fresh, current, prefs, dialog, fixed}) {
   let channels = new Map();
   const rendered = {};
   function level(value) { return Math.min(100,Math.max(0,(value + 60)/.6)); }
@@ -92,12 +93,13 @@ export function mixer({$, el, button, act, request, current, prefs, dialog, fixe
   async function sample() {
     if (lastSample!==-Infinity && (performance.now()-lastSample>1500 || !prefs.mixerPanel)) expire();
     if (!current() || document.hidden || sampling || !prefs.mixerPanel) return;
-    const active=channels,version=generation;
+    const active=channels,version=generation,requested=performance.now();
     sampling = true;
     try {
       const values = await request("meters").catch(() => ({}));
       if (document.hidden || !prefs.mixerPanel || active!==channels || version!==generation) return;
-      lastSample=performance.now();
+      if (performance.now()-requested>=1500) {expire();return;}
+      lastSample=requested;
       for (const [name,channel] of channels) {
         const reading = Object.hasOwn(values,name) && Array.isArray(values[name]?.levels) ? values[name] : null;
         trace(channel,reading,lastSample);
@@ -111,17 +113,15 @@ export function mixer({$, el, button, act, request, current, prefs, dialog, fixe
       }
     } finally { sampling = false; }
   }
+  let updateCheck=null;
   $("routing").onclick = () => {
-    const body = dialog("Audio routing");
-    body.append(el("p","Mute and gain affect every scene using the input. The eight-second traces show input peak in gray and post-fader peak in red. Confirm the delivery track in OBS."));
-    if(current()?.mode==="rehearsal")body.append(el("p","Meters are simulated. The Playback fader controls local lesson sound up to 0 dB."));
-    for (const ch of current()?.mixer || []) {
-      const row = el("div");
-      row.append(el("strong",ch.name),el("p","Tracks " + (ch.tracks.join(", ") || "off") + " · Monitor " +
-        ch.monitor + (ch.mute ? " · Muted" : "")));
-      body.append(row);
-    }
+    const body=dialog("Audio routing",true);
+    updateCheck=soundCheck({el,button,body,current,fresh,fixed,channels:()=>channels,
+      visible:()=>prefs.mixerPanel});
   };
-  setInterval(sample,150);
+  setInterval(()=>{
+    sample();
+    if (updateCheck && !updateCheck()) updateCheck=null;
+  },150);
   return {paint:paintMixer, expire, clear() {expire();channels.clear(); rendered.mixer = null;}};
 }

@@ -15,7 +15,7 @@ Run `fourcast --example daf-01 --export-brief rehearsal.html` to print cue times
 
 1. Export to a new destination with `fourcast --example demo --export-library demo.zip`. Keep its license. Edit the agenda JSON in the named folder. A run sheet and sources file are supporting documents.
 2. Keep exactly version 1, a title and a list of 1–256 segments. Each segment has only role, label and minutes. Use 1–1440 whole minutes. Keep labels and the title within 80 UTF-16 units, roles within 40, all on one line. Repeat a role to return to the same composition.
-3. Run `fourcast --check --bundle SHOW`, or send public JSON to `check_agenda`. Check start times, total duration, topic order and break length. Inspect the title and labels for local names and secrets before sharing.
+3. Run `fourcast --check --bundle SHOW`, or send public JSON to `check_agenda`. Use `--at HH:MM:SS` with `--check` to inspect a boundary. A supplied local map changes the repeat comparison from roles to scenes. Check start times, total duration, topic order and break length. Inspect the title and labels for local names and secrets before sharing.
 4. Open `fourcast --bundle SHOW` in simulation. Map any custom roles to synthetic scenes. Verify first, last and adjacent break cues. For repeated roles, describe which slide the presenter must advance. Keep device setup separate.
 5. Export a new local map after any byte change. Never distribute bindings, collection exports, launch keys, raw logs, credentials or recordings with a public example.
 
@@ -23,4 +23,4 @@ For DAF shows, compare each Slides row with the episode's `sources.json` or `rev
 
 ## Pair a portable lesson
 
-Preserve v1 agenda bytes. Keep a six-file lesson folder separate from the agenda and check its digest and one-based segment with `fourcast --check --bundle SHOW --lesson-pack DIR`. Use the [lesson format](../../docs/lessons.md) and [example gallery](../../docs/in-action.md). Verify credits, permission for voice and images, subtitle timing, a single audible lesson and a clean return. Ship only reviewed assets. Keep OBS bindings and working captures out of every kit.
+Preserve v1 agenda bytes. Keep a six-file lesson folder separate from the agenda and check its digest and one-based segment with `fourcast --check --bundle SHOW --lesson-pack DIR`. Include `--bindings MAP` to verify the dedicated lesson scene offline. Use the [lesson format](../../docs/lessons.md) and [example gallery](../../docs/in-action.md). Verify credits, permission for voice and images, subtitle timing, a single audible lesson and a clean return. Ship only reviewed assets. Keep OBS bindings and working captures out of every kit.

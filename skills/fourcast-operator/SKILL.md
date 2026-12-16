@@ -9,7 +9,7 @@ Determine whether the user wants a simulated show, observations of real OBS, an 
 
 ## Recover after an interruption
 
-Use the arrow keys inside Rundown to browse pending rows. Enter selects a row locally. A shared-scene reminder means the current picture might need a page advance. Compare the title with the host's intention. An unconfirmed command pauses further writes in this tab. Compare Before and Now with native OBS. Acknowledge only after checking the affected controls. Acknowledgment never retries. Other clients remain independent.
+Pin the intended pending cue before changing rows. Compare the pin with the current assignment on return. A collaborator may already have finished the item. Return restores selection with the segment timer paused. Check the actual picture before acting. Use the arrow keys inside Rundown to browse pending rows. Enter selects a row locally. A shared-scene reminder means the current picture might need a page advance. Compare the title with the host's intention. An unconfirmed command pauses further writes in this tab. Compare Before and Now with native OBS. Acknowledge only after checking the affected controls. Acknowledgment never retries. Other clients remain independent.
 
 ## Establish the session
 
@@ -17,6 +17,10 @@ Use the arrow keys inside Rundown to browse pending rows. Enter selects a row lo
 - For a real desk, use `fourcast --doctor` or the opt-in `obs_status` MCP tool first. Null flags are unknown. Confirm native output state and Studio Mode. Use `fourcast --mode monitor` to inspect without writing.
 - A bound show needs one scene UUID per segment and an exact digest of the original agenda bytes. Run `fourcast --doctor --bundle SHOW --bindings MAP` to check the pair. If a collection was just created and Program is empty, wait for a complete scene list. Reopen the saved collection in OBS if idle and the identity remains absent. Avoid individual current-scene queries while the buses are missing.
 - For an authorized idle test, select a dedicated collection with known pictures, verify outputs idle and launch `fourcast --mode test --bundle SHOW --bindings MAP`. This changes real scenes. Native OBS buttons remain active. Never add output permission for an offline test.
+
+## Compare the two speaking paths
+
+Use Audio routing to hold one sampled pass with the host alone and a second with the guest alone. Wait for levels to settle before each hold. Inspect mute and delivery tracks. Equal peak values do not establish duplicate audio. Confirm by listening before adjusting any shared input.
 
 ## Operate and recover
 

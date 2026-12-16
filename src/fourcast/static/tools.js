@@ -14,7 +14,7 @@ export function tools({$,el,button,dialog,close,toast,plan,prefs,layout,current}
   }
   function switchRail(questions) {
     $("questions").hidden=!questions;
-    $("agenda").hidden=$("plan").hidden=$("total").hidden=questions;
+    $("agenda").hidden=$("agendaKeys").hidden=$("plan").hidden=$("total").hidden=questions;
     $("agendaTab").setAttribute("aria-pressed",String(!questions));
     $("questionsTab").setAttribute("aria-pressed",String(questions));
     if (questions) $("questionText").focus({preventScroll:true});
@@ -244,6 +244,7 @@ export function tools({$,el,button,dialog,close,toast,plan,prefs,layout,current}
   };
   const actions=[
     ["Find a scene","find"],["Show rundown","agendaTab"],["Audience questions","questionsTab"],
+    ["Pin or unpin cue","pinCue"],["Return to pinned cue","returnCue"],
     ["Next pending segment",null],["Run log","notes"],["Rundown progress","report"],
     ["Edit rundown","plan"],["Stream bundles","bundles"],["Preflight","checkShow"],
     ["Audio routing","routing"],["Action history","activity"],["Output health","health"],["Desk settings","settings"]

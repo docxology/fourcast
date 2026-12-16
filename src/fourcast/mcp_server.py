@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .briefing import handoffs
+from .briefing import handoffs, inspect_plan
 from .diagnostics import doctor
 from .kits import catalog, review_sources, show_plan, timeline
 from .launch import MAX_BYTES, validate_bundle
@@ -12,6 +12,7 @@ from .launch import MAX_BYTES, validate_bundle
 def build_server(*, obs=False, config=None):
     from mcp.server.fastmcp import FastMCP
     from mcp.types import ToolAnnotations
+    from pydantic import StrictInt
 
     server = FastMCP("FourCast", log_level="WARNING")
     hints = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True,
@@ -38,14 +39,14 @@ def build_server(*, obs=False, config=None):
         return review_sources(example)
 
     @server.tool(annotations=hints)
-    def check_agenda(agenda: dict) -> dict[str, object]:
-        """Validate an inline public v1 agenda. Return timings and roles. Never send local bindings."""
+    def check_agenda(agenda: dict, elapsed_seconds: StrictInt | None = None) -> dict[str, object]:
+        """Validate an inline public v1 agenda. Find repeats and optionally the scheduled cue at an elapsed second. Omit local bindings."""
         try:
             if len(json.dumps(agenda, ensure_ascii=False, allow_nan=False).encode()) > MAX_BYTES:
                 raise ValueError
-            return timeline(validate_bundle(agenda))
+            return inspect_plan(timeline(validate_bundle(agenda)), elapsed_seconds=elapsed_seconds)
         except (TypeError, ValueError, RecursionError):
-            raise ValueError("Expected a portable v1 agenda up to 128 KiB.") from None
+            raise ValueError("Expected a v1 agenda up to 128 KiB and optional whole seconds from 0 through 35999999.") from None
 
     if obs:
         @server.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,

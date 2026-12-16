@@ -43,3 +43,46 @@ The [four design cells](04_boundaries.md) come from [eight policy traces](interv
 | [Moreira and de Barros 2021](https://escholarship.org/uc/item/9cc2v2xh), p. 2490 | A dynamic Bayesian account can yield order effects. | The deliberately simple flip process in this manuscript is a separate construction. |
 
 [The proposed study](04_meaning.md) derives variance and covariance checks and works through three synthetic examples. All are reproducible with [the observation script](../../scripts/observables.py) and [tests](../../tests/test_observables.py). The projection model of a judgment and the physical boundary model make logically independent assumptions. Evidence about one cannot establish the other.
+
+## Remembering the next action
+
+The [interruption chapter](01_resumption.md) asks how a reminder might help or mislead. These studies concern different settings and outcomes. They supply design contrasts for a rehearsal.
+
+| Source and passage | What the study supports | What to test in FourCast |
+| --- | --- | --- |
+| [Hutchins 1995](https://doi.org/10.1207/s15516709cog1903_1), pp. 277–282, fig. 4 | A crew distributes memory across people and speed markers. | Can a producer compare a scheduled title with the work actually visible? |
+| [Gilbert 2015](https://doi.org/10.1080/17470218.2014.972963), experiments 1A and 1B | Participants chose more reminders with higher demand. | Randomize availability. Users who pin voluntarily may face harder cases. |
+| [Trafton and colleagues 2003](https://doi.org/10.1016/S1071-5819(03)00023-5), §4.2.5 | Preparation helped in the first session. | Estimate effects by practice and warning time. |
+| [Trafton and colleagues 2005](https://doi.org/10.1177/154193120504900354), fig. 4 | Marking the last action aided resumption speed. | A prospective cue has a different time direction. Score correctness separately. |
+| [Scullin and Bugg 2013](https://doi.org/10.1037/a0029198), finished-intention phase | A retired intention may still elicit the old action. | Include completed tasks with the old cue still visible. |
+| [Bailey and Konstan 2006](https://doi.org/10.1016/j.chb.2005.12.009), §4.3 | The between-group error comparison differs from the within-group trial comparison. | Randomize interruption timing and retain uninterrupted trials. |
+| [Nason and Wilbiks 2025](https://doi.org/10.1163/22134808-bja10147), abstract | Notification modality mattered for a sustained visual task. | A quiet persistent reference has different demands from a popup or an earcon. |
+
+## The receiver as an independent observation point
+
+Use [the receiver exercise](04_receiver.md) to distinguish access, recall, transfer and participation. The three timing cases are constructed examples. They are independent of every participant data set below.
+
+| Source and passage | Relevant comparison | Boundary of the claim |
+| --- | --- | --- |
+| [Mayer, Heiser and Lonn 2001](https://doi.org/10.1037/0022-0663.93.1.187), experiments 1–2 | Narrated animation with concurrent text. | Multimedia learning under these conditions cannot decide caption access policy. |
+| [Mayer and Johnson 2008](https://doi.org/10.1037/0022-0663.100.2.380), experiments 1–2 | Brief labels near the relevant graphic. | Retention and transfer differed. Several design factors changed across papers. |
+| [Thompson and colleagues 2026](https://doi.org/10.1145/3797867.3829032), [author manuscript](https://arxiv.org/pdf/2609.11408), §4.3.1 | Synchronized and delayed captions were rated within source type. | Delay differed between sources. Quality ratings do not identify comprehension. |
+| [Liu and colleagues 2023](https://doi.org/10.1145/3544549.3585609), §5.4.2 | Perceived comfort and visual stability. | Objective recall needs an independent task. |
+| [Lasecki and colleagues 2014](https://doi.org/10.1145/2596695.2596701), fig. 8 | Marking a reading position during a lecture. | Different groups tested highlighting and pausing on prerecorded material. |
+| [Cao and colleagues 2023](https://doi.org/10.1145/3544548.3581053), streamer interviews | Caption and signing access can break with display choices. | No universal size threshold. |
+| [Hammad and colleagues 2024](https://doi.org/10.1145/3663548.3675665), §§4.1.3 and 4.3.1 | Blind and low vision viewers reported competition among voices and navigation demands. | Proposed volume controls require their own test. |
+
+## Lossy observations and repeated judgments
+
+| Source and passage | Question | Scope |
+| --- | --- | --- |
+| [Rauh and colleagues 2017](https://doi.org/10.3390/e19100527), proposition 2 and example 2 | Can information rank all decisions? | The erasure model drops output information. Input preprocessing is a different operation. |
+| [Molenberghs and colleagues 2008](https://doi.org/10.1111/j.1467-9868.2007.00640.x), summary and construction | Can observed fit settle the mechanism of missing data? | The FourCast example holds only the total missing fraction fixed. |
+| [Khrennikov and colleagues 2014](https://doi.org/10.1371/journal.pone.0110909), propositions on repeatability | Which measurement assumptions constrain exact repetition? | A conditional mathematical restriction. |
+| [Busemeyer and Wang 2017](https://doi.org/10.1371/journal.pone.0187733), AA and ABA conditions | Does an intervening question change consistency? | Their survey tests correlations. Our worked example predicts sign agreement. |
+| [Ozawa and Khrennikov 2020](https://doi.org/10.3390/e22010037), construction with quantum instruments | Can other updates support both effects? | The construction extends the model family. It cannot establish a physical mechanism for a producer. |
+| [Leng and colleagues 2026](https://doi.org/10.1371/journal.pcbi.1014667), fig. 2 | Can deadline exclusions change parameter recovery? | Their accumulation model motivates an omission check. The manuscript uses binary completion bounds. |
+
+## Hearing a second voice
+
+[ITU-R BS.1770-5](https://www.itu.int/rec/R-REC-BS.1770-5-202311-I/en), annexes 1 and 2, separates programme loudness and true peak. [EBU R 128](https://tech.ebu.ch/publications/r128/) applies a broadcast policy to such measurements. Neither converts the [sampled meter history](../../src/fourcast/static/mixer.js) into a compliance meter. [Koelewijn and colleagues 2012](https://doi.org/10.1097/AUD.0b013e3182310019) compare competing sound at controlled intelligibility in a sentence task. This motivates a separate listening-effort outcome. Their work supplies no threshold for the dashboard.

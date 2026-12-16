@@ -9,15 +9,20 @@ class Reader:
 
     def __init__(self, client):
         self.client = client
+        self.output_list_reads = 0
 
     def call(self, request, **params):
         if not request.startswith("Get"):
             raise Refused("Diagnostics only support observations.")
-        return self.client.call(request, **params)
+        result = self.client.call(request, **params)
+        if request == "GetOutputList":
+            self.output_list_reads += 1
+        return result
 
 
 def inspect_obs(client, binding=None):
-    desk = Console(Reader(client), mode="test", binding=binding)
+    probe = Reader(client)
+    desk = Console(probe, mode="test", binding=binding)
     before, _ = desk.context()
     after, _ = desk.context()
     if before["guard"] != after["guard"]:
@@ -29,7 +34,7 @@ def inspect_obs(client, binding=None):
     return dict(status=result, studio=after["studio"], sceneCount=len(after["scenes"]),
                 previewMatchesProgram=after["preview"] == after["program"] if after["studio"] else None,
                 outputs=states, bindingChecked=binding is not None, reason=after["lock"] or None,
-                outputListChecked="GetOutputList" in desk.requests)
+                outputListChecked=probe.output_list_reads == 2)
 
 
 def doctor(config=None, binding=None):

@@ -10,6 +10,12 @@ The name plays on *forecast*. The tetrahedron mark nods to William Blake's fourf
 
 [Operator library](docs/README.md) · [ReviewStream 2026](docs/reviewstream.md) · [MCP](docs/mcp.md) · [Run sheet](docs/run-sheet.md) · [Field guide and rendering](docs/manuscript/README.md)
 
+## Try an interrupted handoff
+
+Run `fourcast --example synthobs` from an installed checkout. Select cue 03, start its timer and choose **Pin cue**. Browse cue 04 or open Q&A. **Return to 03** restores the paused segment timer. Read the actual title before cueing. The pin, return and clock controls stay local.
+
+For a paper change inside the same scene, run `fourcast --check --example daf-01 --at 00:08:00`. The report identifies cue 03, the remaining time and the repeated Slides role. See the [operator exercise](docs/desk-ergonomics.md) and [research on reminders and timing](docs/manuscript/README.md).
+
 ## Start a rehearsal
 
 Use Python 3.11 or newer. With [uv](https://docs.astral.sh/uv/), run this directly from the repository.

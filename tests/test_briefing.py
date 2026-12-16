@@ -1,9 +1,10 @@
 """Portable handoff sheets must work even on a machine without OBS."""
 
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from hashlib import sha256
 from io import BytesIO, StringIO
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -11,11 +12,46 @@ from unittest import TestCase
 from zipfile import ZipFile
 
 from fourcast import __main__ as cli
-from fourcast.briefing import brief_page, handoffs
+from fourcast.briefing import brief_page, elapsed_time, handoffs, inspect_plan
 from fourcast.kits import EXAMPLES, library_zip, show_plan, timeline
 
 
 class BriefTests(TestCase):
+    def test_every_offset_boundary_in_the_catalog(self):
+        for key in EXAMPLES:
+            plan = show_plan(key)
+            for i, row in enumerate(plan["segments"]):
+                for offset in (0, row["minutes"]*60-1):
+                    when = row["startMinute"]*60 + offset
+                    at = inspect_plan(plan, elapsed_seconds=when)["position"]
+                    self.assertEqual(at["currentCue"]["number"], i+1)
+                    self.assertEqual(at["remainingSeconds"], row["minutes"]*60 - offset)
+                    self.assertEqual(at["nextCue"], i+2 if i+1 < len(plan["segments"]) else None)
+            end = inspect_plan(plan, elapsed_seconds=plan["minutes"]*60)["position"]
+            self.assertTrue(end["complete"])
+            self.assertIsNone(end["currentCue"])
+        for value in (True, -1, 0.1, "60", 36000000):
+            with self.assertRaises(ValueError):
+                inspect_plan(plan, elapsed_seconds=value)
+        self.assertEqual(elapsed_time("6144:00:00"), 256*86400)
+        for value in ("1:00:00", "00:60:00", "00:00:60", " 01:00:00", "-1:00:00", "00000:00:00"):
+            with self.assertRaises(ValueError):
+                elapsed_time(value)
+
+    def test_offline_locator(self):
+        cmd = ["fourcast", "--example", "daf-01", "--at", "00:08:00"]
+        with patch.object(cli, "Link") as link, patch.object(cli, "Server") as server:
+            with patch("sys.argv", cmd), redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+                cli.main()
+            with patch("sys.argv", cmd + ["--check"]), redirect_stdout(StringIO()) as out:
+                cli.main()
+            data = json.loads(out.getvalue())
+            self.assertEqual(data["handoffs"]["repeats"], 12)
+            self.assertIn(3, data["handoffs"]["repeatCues"])
+            self.assertEqual(data["position"]["currentCue"]["number"], 3)
+            link.assert_not_called()
+            server.assert_not_called()
+
     def test_each_kit_has_a_printable_role_sheet(self):
         with ZipFile(BytesIO(library_zip())) as z:
             for name in EXAMPLES:
@@ -46,6 +82,14 @@ class BriefTests(TestCase):
             with patch("sys.argv", args):
                 cli.main()
             page = output.read_text()
+            if os.name == "posix":
+                self.assertEqual(output.stat().st_mode & 0o077, 0)
+            with patch("sys.argv", args[:-2]+["--check", "--at", "24:00:00"]), redirect_stdout(StringIO()) as out:
+                cli.main()
+            info = json.loads(out.getvalue())
+            self.assertEqual(info["handoffs"], dict(basis="scene", repeats=1, repeatCues=[2]))
+            self.assertEqual(info["position"]["currentCue"]["handoff"], "same_scene")
+            self.assertNotIn("Private", out.getvalue())
             self.assertEqual(page, brief_page(handoffs(timeline(data), binding)))
             self.assertIn("Same scene", page)
             self.assertIn("Scene changes", page)
