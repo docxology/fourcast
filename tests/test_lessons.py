@@ -166,3 +166,22 @@ class Lessons(unittest.TestCase):
             finally:
                 server.shutdown()
                 t.join()
+
+    def test_monitor_export_preserves_exact_original_agenda(self):
+        from fourcast.lesson_bindings import pair
+        agenda = example_path("synthobs")
+        copy = json.loads(agenda.read_bytes())
+        with TemporaryDirectory() as work:
+            exported = Path(work) / "export.json"
+            mapping = Path(work) / "map.json"
+            def save():
+                exported.write_text(json.dumps(copy))
+                mapping.write_text(json.dumps({**self.binding, "sha256":sha256(exported.read_bytes()).hexdigest()}))
+            for i, s in enumerate(copy["segments"]):
+                s["role"] = f"Shot {i+1}"
+            save()
+            self.assertEqual(pair(agenda,self.path,exported,mapping), self.binding)
+            copy["segments"].reverse()
+            save()
+            with self.assertRaises(ValueError):
+                pair(agenda,self.path,exported,mapping)

@@ -23,10 +23,11 @@ To load a pack after opening the browser, choose the original show under **Bundl
 Use a separate offline collection with Studio Mode enabled, no destination, all outputs idle and an authenticated loopback connection. Keep the operator window outside every captured view. A Test session can change real scenes, playback and inputs.
 
 1. Make one new scene for the lesson row. Add one new **Media Source** using the absolute local path to the pack's `lesson.mp4`. Enable local file and restart on activation. Disable looping. Keep that source independent of every other scene. Confirm the correct track, level and mute state. A native player may show a black or stopped Preview before activation.
-2. Assign that scene only to the lesson row. Preserve the other scene assignments, even when several entries share the same role. Use the local binding export with the exact unedited agenda bytes. A reserialized agenda needs a new digest. For repeated roles, edit the local scene list by row. Keep the binding private.
-3. Check the profile and collection in OBS and run the read-only check before opening Test.
+2. Start `fourcast --mode monitor --bundle agendas/synthobs.json`. Bind the roles and load the rundown. If a role repeats, open **Edit rundown** and assign the new scene to the lesson row alone. Keep the original show title, row order, labels and times. Inspect every assignment against OBS.
+3. In **Bundles**, choose **Export bundle**, then **Save local bindings**. Save the pair as `export.json` and `map.json`. This export assigns opaque role names and the map matches those new bytes. The original lesson still expects the unchanged agenda. Close Monitor and use the helper below to check both files and produce a new, private map. A title, label, duration or order change requires another review. Check the profile and collection before opening Test.
 
 ```sh
+python -m fourcast.lesson_bindings --agenda agendas/synthobs.json --pack lessons/synthobs --export export.json --bindings map.json --out local.json
 fourcast --doctor --bundle agendas/synthobs.json --bindings local.json
 fourcast --mode test --bundle agendas/synthobs.json --bindings local.json --lesson-pack lessons/synthobs
 ```
