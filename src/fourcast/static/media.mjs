@@ -60,6 +60,7 @@ export function lessonDeck({$,el,button,dialog,close,toast,act,current,choose,wr
   const deck=$("lessonDeck"), status=$("lessonStatus"), play=$("lessonPlay");
   const index=()=>pack.segment-1;
   const row=()=>rows[index()];
+  const sameReturn=()=>video && rows[index()+1]?.id===row().id;
   const native=()=>current()?.media;
   const ready=()=>video && video.readyState>=2 && !video.error && !problem;
   const active=()=>pack && (video ? onAir : native()?.verified && native().active && native().scene===row().id);
@@ -79,7 +80,7 @@ export function lessonDeck({$,el,button,dialog,close,toast,act,current,choose,wr
     if(!pack) return;
     const live=active(), state=current(), obs=native();
     const phase=video ? (video.ended?"Ended":video.paused?"Paused":"Playing") : obs?.phase;
-    const ms=video ? video.currentTime*1000 : obs?.position||0;
+    const ms=phase==="ENDED"?pack.duration_ms:video ? video.currentTime*1000 : obs?.position||0;
     const canPlay=live && writable() && (video?ready():["PLAYING","PAUSED","STOPPED","ENDED"].includes(phase));
     let text=video?(ready()?"Ready":"Loading…"):(obs?.verified?"OBS ready":"Check source");
     if(armed) text="Preview";
@@ -93,12 +94,20 @@ export function lessonDeck({$,el,button,dialog,close,toast,act,current,choose,wr
     play.textContent=(video?!video.paused:phase==="PLAYING")?"Pause":"Play";
     play.disabled=!canPlay || (!video && !["PLAYING","PAUSED"].includes(phase));
     $("lessonRestart").disabled=!canPlay;
+    $("lessonReturn").textContent=sameReturn()?"Return to scene":"Cue return";
+    $("lessonReturn").title=sameReturn()?"End the lesson and reveal this same scene":"Cue the next row in Preview";
     $("lessonReturn").disabled=!live || !writable() || !rows[index()+1];
     $("lessonJump").disabled=!state;
     $("lessonCC").hidden=!video;
     $("lessonCC").setAttribute("aria-pressed",String(cc));
     if(still) still.hidden=!armed;
-    if(video) video.hidden=!onAir;
+    if(video) {
+      video.hidden=!onAir;
+      const audio=state?.mixer?.find(c=>c.name==="Playback");
+      video.muted=!audio || audio.mute || audio.db<=-100;
+      video.volume=audio?Math.min(1,10**(audio.db/20)):0;
+      status.title="Rehearsal meters are simulated. Playback follows mute and gain up to unity.";
+    }
   }
   function attach(m,assets) {
     pack=validateLesson(m,digest,rows);
@@ -137,10 +146,10 @@ export function lessonDeck({$,el,button,dialog,close,toast,act,current,choose,wr
       if(serial===version) attach(m,assets);
     } catch {if(serial===version) toast("Lesson unavailable. Check the pack and relaunch.");}
   }
-  function update(state) {
+  function update(state,fresh) {
     $("mediaButton").disabled=!state;
     if(!pack)return;
-    if(!state?.studio || state.lock || !state.scenes.some(s=>s.id===row().id)) interrupt();
+    if(!fresh || !state?.studio || state.lock || !state.scenes.some(s=>s.id===row().id)) interrupt();
     else {
       if(onAir && state.program!==row().id) interrupt();
       if(armed && state.preview!==row().id && state.program!==row().id) armed=false;
@@ -172,7 +181,12 @@ export function lessonDeck({$,el,button,dialog,close,toast,act,current,choose,wr
   $("lessonPlay").onclick=()=>run(false);
   $("lessonRestart").onclick=()=>run(true);
   $("lessonJump").onclick=()=>{choose(index());toast("Check the row, then Cue to preview.");};
-  $("lessonReturn").onclick=()=>{if(active()){choose(index()+1);$("cueSegment").click();}};
+  $("lessonReturn").onclick=()=>{
+    if(!active() || !writable())return;
+    choose(index()+1);
+    if(sameReturn()){interrupt();paint();toast("Lesson ended. Check the next topic on the same scene.");}
+    else $("cueSegment").click();
+  };
   $("lessonCC").onclick=()=>{
     if(!video)return;
     cc=!cc;video.textTracks[0].mode=cc?"showing":"hidden";paint();
@@ -209,5 +223,5 @@ export function lessonDeck({$,el,button,dialog,close,toast,act,current,choose,wr
     body.append(input,note);
   };
   window.addEventListener("pagehide",interrupt);
-  return {bind,clear,update,confirm,interrupt};
+  return {bind,clear,update,confirm,interrupt,overlay:bus=>!!video && (bus==="program"?onAir:armed)};
 }
