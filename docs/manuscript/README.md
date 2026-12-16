@@ -12,7 +12,7 @@ A producer presses Cut and receives an error. Should the producer press it again
 
 [Read the version 0.7.0 PDF](https://zenodo.org/records/25303666/files/FourCast.pdf) · [Cite this version](https://doi.org/10.5281/zenodo.25303666) · [All editions](https://doi.org/10.5281/zenodo.25259002)
 
-The [publication record](publication.json) gives the software revision and SHA-256 digest of the deposited file. Compare a download with the digest using `shasum -a 256 FourCast.pdf`. The first edition’s [publication record](editions/0.6.0.json) remains available for its original experiments. A rebuild with other tools or fonts may render differently.
+The [version 0.7.0 source](https://github.com/docxology/fourcast/tree/751ada8082453221d0820b5e5aef50e8cf41ef75) contains the exact manuscript inputs. The [publication record](publication.json) gives the software revision and SHA-256 digest of the deposited file. Compare a download with the digest using `shasum -a 256 FourCast.pdf`. The first edition’s [publication record](editions/0.6.0.json) remains available for its original experiments. A rebuild with other tools or fonts may render differently.
 
 ## Companion rehearsal
 
