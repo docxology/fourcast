@@ -3,6 +3,7 @@ import argparse
 from array import array
 from hashlib import file_digest, sha256
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -16,7 +17,7 @@ from .lesson import load_lesson
 ASSETS = Path(__file__).with_name("replay_assets")
 MAX_MS = 3_600_000
 NAME = r"[A-Za-z0-9_-][A-Za-z0-9_.-]{0,99}"
-FIELDS = {"id", "title", "delivery", "recipe", "lesson", "lesson_at_ms",
+FIELDS = {"id", "title", "delivery", "lesson", "lesson_at_ms",
           "desk", "program", "events"}
 CLOCK = r"(\d{2}):([0-5]\d):([0-5]\d)\.(\d{3})"
 
@@ -61,9 +62,9 @@ def unique(pairs):
     return dict(pairs)
 
 
-def document(path):
+def document(path, *, versioned=True):
     data = json.loads(read(path).decode("utf-8-sig"), object_pairs_hook=unique)
-    require(isinstance(data, dict) and number(data["version"]) == 1)
+    require(isinstance(data, dict) and (not versioned or number(data["version"]) == 1))
     return data
 
 
@@ -121,6 +122,45 @@ def timeline(recipe, report, lesson, anchor):
     return spans, cuts
 
 
+def shot_timeline(edit, report, lesson, anchor):
+    """Map 30 fps composite shots. Cards have no source time or bus state."""
+    require(number(edit["fps"]) == 30 and number(edit["duration_ms"]) == number(report["duration_ms"]))
+    require(report["verification"]["lesson_sha256"] == lesson["sha256"]["lesson.mp4"],
+            "The edit references a different lesson.")
+    spans, cuts, cursor = [], [], 0
+    anchors = {number(a["start_ms"]): a["title"] for a in rows(edit["anchors_ms"])}
+    require(all(anchors.get(c["start_ms"]) == c["title"] for c in rows(report["chapters"])),
+            "Edit anchors and chapters disagree.")
+    for index, shot in enumerate(rows(edit["shots"])):
+        require(number(shot["index"]) == index and number(shot["start"]) == cursor)
+        frames = number(shot["frames"])
+        require(frames > 0)
+        first, end = round(cursor * 1000 / 30), round((cursor + frames) * 1000 / 30)
+        kind = shot["kind"]
+        require(kind in ("pair", "native-audio", "replay", "lesson", "card"))
+        value = shot["source"]
+        require(type(value) in (float, int) and 0 <= value <= MAX_MS / 1000
+                and math.isclose(value * 30, round(value * 30), abs_tol=1e-6))
+        start = round(value * 1000)
+        if kind == "lesson":
+            require(start + end - first <= lesson["duration_ms"])
+            start += anchor
+        require(start + end - first <= MAX_MS)
+        cuts.append([first, kind])
+        if kind == "card":
+            spans.append([first, end, None])
+        elif spans and spans[-1][2] is not None and abs(
+                spans[-1][2] + first - spans[-1][0] - start) <= 1:
+            # Two independent frame-to-ms conversions can round in opposite directions.
+            spans[-1][1] = end
+        else:
+            spans.append([first, end, start])
+        cursor += frames
+    require(cursor == number(report["frames"]) and spans[-1][1] == report["duration_ms"]
+            and any(s is not None for _, _, s in spans), "Incomplete shot map.")
+    return spans, cuts
+
+
 def states(events, count, spans, initial_preview=0):
     """Fold source events before each edit join. Keep agenda indexes even for reused roles."""
     changes = []
@@ -138,6 +178,9 @@ def states(events, count, spans, initial_preview=0):
         changes.append([at, kind, preview, program])
     result = []
     for first, end, source in spans:
+        if source is None:
+            result.append([first, "card", 0, 0])
+            continue
         active = next(row for row in reversed(changes) if row[0] <= source)
         result.append([first, "join" if first or source else "start", *active[2:]])
         result.extend([first + at - source, kind, p, g] for at, kind, p, g in changes
@@ -163,20 +206,25 @@ def waveform(path, duration):
 
 
 def film_data(root, spec, measure):
-    require(isinstance(spec, dict) and FIELDS <= set(spec) <= FIELDS | {"agenda", "example", "note", "initial_preview"})
+    require(isinstance(spec, dict) and FIELDS <= set(spec) <= FIELDS | {"agenda", "example", "note", "initial_preview", "recipe", "shot_map"})
     require(("agenda" in spec) != ("example" in spec))
     require(re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,79}", spec["id"]))
     plan = load_plan(example_path(spec["example"]) if "example" in spec else local(root, spec["agenda"]))
     lesson = load_lesson(local(root, spec["lesson"], True), plan).manifest
     delivery = local(root, spec["delivery"], True)
     report = document(delivery / "report.json")
-    recipe = document(local(root, spec["recipe"]))
-    require(isinstance(report["lesson"], dict) and type(report["lesson"].get("segment")) is int)
-    require(report["lesson"] == {key: lesson[key] for key in
-            ("bundle", "agenda_sha256", "segment", "credits", "rights")},
-            "Film and lesson refer to different agendas or credits.")
     anchor = number(spec["lesson_at_ms"])
-    spans, cuts = timeline(recipe, report, lesson, anchor)
+    require(("recipe" in spec) != ("shot_map" in spec))
+    if "recipe" in spec:
+        recipe = document(local(root, spec["recipe"]))
+        require(isinstance(report["lesson"], dict) and type(report["lesson"].get("segment")) is int)
+        require(report["lesson"] == {key: lesson[key] for key in
+                ("bundle", "agenda_sha256", "segment", "credits", "rights")},
+                "Film and lesson refer to different agendas or credits.")
+        spans, cuts = timeline(recipe, report, lesson, anchor)
+    else:
+        edit = document(local(root, spec["shot_map"]), versioned=False)
+        spans, cuts = shot_timeline(edit, report, lesson, anchor)
     duration = report["duration_ms"]
     segments = plan["bundle"]["segments"]
     changes = states(spec["events"], len(segments), spans, spec.get("initial_preview", 0))

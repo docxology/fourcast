@@ -8,7 +8,7 @@ const master = $("#edit video");
 const monitors = ["desk", "program", "lesson"];
 const player = name => byId(name).querySelector("video");
 const pad = n => String(n).padStart(2, "0");
-const clock = ms => pad(Math.floor(ms / 60000)) + ":" + pad(Math.floor(ms / 1000) % 60);
+const clock = ms => ms === null ? "—" : pad(Math.floor(ms / 60000)) + ":" + pad(Math.floor(ms / 1000) % 60);
 const clamp = (n, max) => Math.min(max, Math.max(0, n));
 const node = (tag, text, cls) => {
   const item = document.createElement(tag);
@@ -54,17 +54,18 @@ let pending = 0, generation = 0, visibleSpan, running = false, lastPaint = -1;
 const notes = [];
 const unavailable = new Set();
 let animation, paired = [];
-function matchTime(t) {
+function matchTime(t, choices = paired) {
   const source = sourceAt(t);
-  for (const other of paired) {
+  if (source === null) return;
+  for (const other of choices) {
     for (const [first, end, start] of other.spans) {
+      if (start === null) continue;
       const ms = first + source - start;
       if (ms >= first && ms < end) return [other, ms];
     }
   }
 }
-function matchEdition() {
-  const match = matchTime(time());
+function matchEdition(match = matchTime(time())) {
   if (!match) return;
   const [other, at] = match;
   const resume = !master.paused;
@@ -84,10 +85,14 @@ function active(rows, ms) {
   return rows[a - 1];
 }
 const spanAt = t => active(film.spans, t);
-const sourceAt = t => t - spanAt(t)[0] + spanAt(t)[2];
-const inLesson = t => sourceAt(t) >= film.lessonAt && sourceAt(t) < film.lessonAt + film.lessonLength;
+function sourceAt(t) {
+  const [first, , start] = spanAt(t);
+  return start === null ? null : t - first + start;
+}
+const inLesson = t => sourceAt(t) !== null && sourceAt(t) >= film.lessonAt && sourceAt(t) < film.lessonAt + film.lessonLength;
 function lessonEntry() {
   for (const [a, b, s] of film.spans) {
+    if (s === null) continue;
     const start = a + Math.max(0, film.lessonAt - s);
     if (start < b && s < film.lessonAt + film.lessonLength) return start;
   }
@@ -102,6 +107,7 @@ function failure(name) {
   unavailable.add(name);
   if (name === "edit") {
     master.pause();
+    $("#play").disabled = true;
     status("The finished film could not play. Check the media folder and reopen this page.");
     return;
   }
@@ -116,6 +122,7 @@ function angle(name) {
   }
   if (unavailable.has(name) || (name === "compare" &&
       (unavailable.has("desk") || unavailable.has("program")))) name = "edit";
+  if (sourceAt(time()) === null) name = "edit";
   view = name;
   for (const item of [...monitors, "edit"]) {
     byId(item).hidden = item !== name && !(name === "compare" && ["desk", "program"].includes(item));
@@ -131,6 +138,7 @@ function angle(name) {
 }
 function sync() {
   const t = time(), span = spanAt(t);
+  if (view !== "edit" && span[2] === null) return angle("edit");
   if (view === "lesson" && !inLesson(t)) return angle("edit");
   const jump = visibleSpan !== span;
   visibleSpan = span;
@@ -141,7 +149,8 @@ function sync() {
       continue;
     }
     if (!el.readyState) continue;
-    const target = (sourceAt(t) - (name === "lesson" ? film.lessonAt : 0)) / 1000;
+    const subms = pending === null ? master.currentTime - t / 1000 : 0;
+    const target = Math.max(0, (sourceAt(t) - (name === "lesson" ? film.lessonAt : 0)) / 1000 + subms);
     const drift = target - el.currentTime;
     const moving = running && !master.paused && !master.seeking;
     if (jump || Math.abs(drift) > (moving ? 0.115 : 0.011)) el.currentTime = target;
@@ -185,9 +194,14 @@ function toggleLoop() {
 }
 function step(delta) {
   master.pause();
-  seek((Math.round(time() * .03) + delta) * 1000 / 30);
+  // The displayed frame contains the playhead. Aim inside the next frame
+  // so neither media timescale nor millisecond rounding can turn it back.
+  const seconds = pending === null ? master.currentTime : pending / 1000;
+  const frame = Math.floor(seconds * 30 + 1e-7);
+  seek((frame + delta + .5) * 1000 / 30);
 }
 function start() {
+  if (unavailable.has("edit")) return;
   if (master.ended || time() >= film.duration) seek(0);
   const token = generation;
   master.play().catch(error => {
@@ -232,7 +246,9 @@ for (const name of ["edit", ...monitors]) {
   el.onloadedmetadata = () => {
     const end = Math.max(...film.spans.map(([a,b,s]) => s + b - a));
     const required = name === "edit" ? film.duration : name === "lesson" ? film.lessonLength : end;
-    if (el.duration * 1000 + 40 < required) return failure(name);
+    const difference = el.duration * 1000 - required;
+    if (!Number.isFinite(difference) || difference < -40 ||
+        (name === "edit" && difference > 40)) return failure(name);
     if (name === "edit" && pending !== null) seek(pending);
     else sync();
   };
@@ -291,12 +307,13 @@ function rowButton(at, text, tag) {
   return el;
 }
 const tags = {program:"Program", preview:"Preview", join:"Edit join", start:"Start",
-              desk:"Desk", lesson:"Lesson"};
+              desk:"Desk", lesson:"Lesson", pair:"Pair", "native-audio":"OBS", replay:"Replay", card:"Card"};
 function listCues() {
   all("[data-tab]").forEach(el => pressed(el, el.dataset.tab === tab));
   $("#events").replaceChildren(...film[tab].map(([t, kind, p, g]) => {
     if (tab === "chapters") return rowButton(t, kind);
     if (tab === "cuts") return rowButton(t, active(film.chapters, t)[1], tags[kind]);
+    if (kind === "card") return rowButton(t, "Edit only", tags.card);
     const row = kind === "preview" ? p : g;
     const [role, label] = film.roles[row-1];
     const button = rowButton(t, role, tags[kind]);
@@ -335,6 +352,10 @@ function paint(t, force = false) {
   }
   $("#time").textContent = clock(t);
   $("#sourceTime").textContent = clock(sourceAt(t));
+  for (const button of all("[data-view]")) {
+    const mode = button.dataset.view;
+    if (mode !== "lesson") button.disabled = sourceAt(t) === null && mode !== "edit";
+  }
   $("#origin").textContent = tags[active(film.cuts, t)[1]] + " · " + clock(sourceAt(t));
   $("#playhead").style.left = pct(t);
   $("#seek").value = t;
@@ -354,8 +375,8 @@ function paint(t, force = false) {
 function navigate(dir) {
   const here = time();
   const points = film[tab].map(r => r[0]);
-  const target = dir < 0 ? points.findLast(p => p < here - 250) ?? 0 :
-                        points.find(p => p > here + 1) ?? film.duration;
+  const target = dir < 0 ? points.findLast(p => p < here) ?? 0 :
+                        points.find(p => p > here) ?? film.duration;
   seek(target);
 }
 function load(next, at = 0) {
@@ -363,13 +384,16 @@ function load(next, at = 0) {
   master.pause();
   running = false;
   film = next;
-  paired = films.filter(f => f !== film && f.desk === film.desk && f.program === film.program);
+  const index = films.indexOf(next);
+  paired = films.slice(index+1).concat(films.slice(0,index))
+    .filter(f => f.desk === film.desk && f.program === film.program);
   selection = null;
   lastPaint = -1;
   pending = clamp(at, film.duration);
   clearLoop();
   status("");
   unavailable.clear();
+  $("#play").disabled = false;
   document.title = film.title + " · FourCast Replay";
   $("h1").textContent = film.title;
   $("#lessonTitle").textContent = film.lessonTitle;
@@ -400,21 +424,34 @@ function dialog(title) {
 }
 function library() {
   const list = dialog("All films · " + films.length);
+  const options = paired.map(f => matchTime(time(), [f])).filter(Boolean);
+  if (options.length) {
+    list.append(node("p","This moment in other editions"));
+    for (const [f, at] of options) {
+      const option = rowButton(at, f.title);
+      option.classList.add("other");
+      option.onclick = () => { $("#panel").close(); matchEdition([f, at]); };
+      list.append(option);
+    }
+    list.append(node("p","Start at the beginning"));
+  }
   for (const f of films) {
     const item = rowButton(f.duration, f.title);
+    item.classList.add("edition");
     item.classList.toggle("current", film === f);
     item.onclick = () => {
       $("#panel").close();
       if (film !== f) {
         load(f);
         location.hash = f.id;
-      }
+      } else seek(0);
     };
     list.append(item);
   }
 }
 function notebook() {
   const at = Math.round(time()), source = sourceAt(at);
+  const context = {film:film.id, sha256:film.digest, edit_ms:at, source_ms:source, view};
   const box = dialog("Review notes · " + clock(at));
   box.append(node("p", film.title + " · Source " + clock(source)));
   const text = node("textarea");
@@ -428,8 +465,7 @@ function notebook() {
   save.disabled = !notes.length;
   add.onclick = () => {
     if (!text.value.trim()) return text.focus();
-    notes.push({film:film.id, sha256:film.digest, edit_ms:at, source_ms:source,
-                view, note:text.value.trim()});
+    notes.push({...context, note:text.value.trim()});
     notebook();
   };
   save.onclick = () => {
@@ -479,13 +515,13 @@ function fullscreen() {
 all("[data-view]").forEach(el => el.onclick = () => angle(el.dataset.view));
 all("[data-max]").forEach(el => el.onclick = () => angle(view === "compare" ? el.dataset.max : "compare"));
 all("[data-tab]").forEach(el => el.onclick = () => {tab = el.dataset.tab; listCues();});
-$("#match").onclick = matchEdition;
+$("#match").onclick = () => matchEdition();
 $("#seek").onpointermove = event => {
   const rect = event.target.getBoundingClientRect();
   const x = clamp(event.clientX - rect.left, rect.width);
   const t = Math.round(x * film.duration / rect.width);
   const hint = $("#hoverTime");
-  hint.textContent = clock(t) + " · " + film.roles[active(film.changes, t)[3] - 1][0];
+  hint.textContent = clock(t) + " · " + (film.roles[active(film.changes, t)[3] - 1]?.[0] || "Edit only");
   hint.hidden = false;
   hint.style.maxWidth = rect.width + "px";
   const half = hint.offsetWidth / 2;
