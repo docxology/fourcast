@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="526" viewBox="0 0 1080 526" role="img" aria-labelledby="title desc">
+<title id="title">Three examples with equal disagreement across orders, only one inside the covariance interval.</title>
+<desc id="desc">The horizontal scale is the probability of disagreement. With first yes rates 0.80 and 0.60, a disagreement of 0.25 lies within the permitted interval. At 0.90 and 0.10, disagreement of 0.10 falls below the variance floor of 0.64. At 0.99 and 0.50, disagreement of 0.30 clears the floor of 0.2401 but lies below the covariance interval of approximately 0.401 to 0.599. All examples are synthetic.</desc>
+<rect x="0" y="0" width="1080" height="526" fill="#ffffff"/>
+<rect x="0" y="0" width="1080" height="80" fill="#15181e"/>
+<rect x="0" y="0" width="86" height="80" fill="#ac2d21"/>
+<text x="43" y="52" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="32" text-anchor="middle" fill="#ffffff">04</text>
+<text x="116" y="51" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="start" fill="#ffffff">Which reports can coexist?</text>
+<text x="1054" y="50" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="24" text-anchor="end" fill="#e9e9ed">Synthetic judgments</text>
+<text x="30" y="133" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="25" text-anchor="start" fill="#424b55">First yes rates</text>
+<line x1="375.0" y1="148" x2="375.0" y2="417" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<text x="375.0" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="middle" fill="#424b55">0</text>
+<line x1="540.0" y1="148" x2="540.0" y2="417" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<text x="540.0" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="middle" fill="#424b55">0.25</text>
+<line x1="705.0" y1="148" x2="705.0" y2="417" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<text x="705.0" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="middle" fill="#424b55">0.5</text>
+<line x1="870.0" y1="148" x2="870.0" y2="417" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<text x="870.0" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="middle" fill="#424b55">0.75</text>
+<line x1="1035.0" y1="148" x2="1035.0" y2="417" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<text x="1035.0" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="middle" fill="#424b55">1</text>
+<text x="30" y="201" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="27" text-anchor="start" fill="#15181e">A 0.80     B 0.60</text>
+<line x1="375" y1="193" x2="1035" y2="193" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<line x1="406.7338831620964" y1="193" x2="924.0661168379036" y2="193" stroke="#006855" stroke-width="17" stroke-dasharray="none"/>
+<line x1="401.40000000000003" y1="171" x2="401.40000000000003" y2="215" stroke="#15181e" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="540.0" cy="193" r="12" fill="#ac2d21" stroke="white" stroke-width="3"/>
+<text x="540.0" y="171" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#ac2d21">0.25</text>
+<text x="30" y="289" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="27" text-anchor="start" fill="#15181e">A 0.90     B 0.10</text>
+<line x1="375" y1="281" x2="1035" y2="281" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<line x1="797.3999999999999" y1="281" x2="1035.0" y2="281" stroke="#006855" stroke-width="17" stroke-dasharray="none"/>
+<line x1="797.4000000000001" y1="259" x2="797.4000000000001" y2="303" stroke="#15181e" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="441.0" cy="281" r="12" fill="#ac2d21" stroke="white" stroke-width="3"/>
+<text x="441.0" y="259" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#ac2d21">0.10</text>
+<text x="30" y="377" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="27" text-anchor="start" fill="#15181e">A 0.99     B 0.50</text>
+<line x1="375" y1="369" x2="1035" y2="369" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<line x1="639.330829150963" y1="369" x2="770.669170849037" y2="369" stroke="#006855" stroke-width="17" stroke-dasharray="none"/>
+<line x1="533.466" y1="347" x2="533.466" y2="391" stroke="#15181e" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="573.0" cy="369" r="12" fill="#ac2d21" stroke="white" stroke-width="3"/>
+<text x="573.0" y="347" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#ac2d21">0.30</text>
+<line x1="0" y1="440" x2="1080" y2="440" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<line x1="30" y1="483" x2="86" y2="483" stroke="#006855" stroke-width="16" stroke-dasharray="none"/>
+<text x="102" y="491" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="start" fill="#15181e">Covariance interval</text>
+<line x1="427" y1="463" x2="427" y2="502" stroke="#15181e" stroke-width="4" stroke-dasharray="none"/>
+<text x="447" y="491" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="start" fill="#15181e">Variance floor</text>
+<circle cx="748" cy="483" r="11" fill="#ac2d21"/>
+<text x="772" y="491" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="25" text-anchor="start" fill="#15181e">Disagreement</text>
+</svg>

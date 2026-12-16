@@ -48,5 +48,15 @@
     "filename": "review.png",
     "alt_text": "An unconfirmed cut pauses the desk while the operator compares the previous and current scenes.",
     "long_description": "In this separate rehearsal, Slides remains on Program and Opening remains in Preview after a simulated failure. A banner shows both readings and asks for a local acknowledgement. A second reminder flags that the selected review uses the same scene as the previous item. Neither reminder can verify the document in the scene."
+  },
+  "fig:evidence": {
+    "filename": "evidence.svg",
+    "alt_text": "Four competing cues grouped by status, Program, and the pair of scene names at the read.",
+    "long_description": "Every first response is 503. Both dispatch failures leave Opening on Program, but only the late competing cue leaves Holding in Preview at the read. In both refresh failures Holding is on Program. The early cue leaves Slides in Preview and the late cue leaves Opening.\n\nUnder equal weights the status, Program and pair distinguish one, two and four groups respectively. A check of present eligibility cannot guard against a later intervention."
+  },
+  "fig:disagreement": {
+    "filename": "disagreement.svg",
+    "alt_text": "Three examples with equal disagreement across orders, only one inside the covariance interval.",
+    "long_description": "The horizontal scale is the probability of disagreement. With first yes rates 0.80 and 0.60, a disagreement of 0.25 lies within the permitted interval. At 0.90 and 0.10, disagreement of 0.10 falls below the variance floor of 0.64. At 0.99 and 0.50, disagreement of 0.30 clears the floor of 0.2401 but lies below the covariance interval of approximately 0.401 to 0.599. All examples are synthetic."
   }
 }
