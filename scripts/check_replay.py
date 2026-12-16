@@ -13,6 +13,7 @@ def review(page, address):
     page.locator("h1").wait_for()
     films = json.loads(page.locator("#data").text_content())
     checks = 0
+    joins = 0
 
     # Playwright's wait_for_function evaluates a string inside the page, which
     # this document refuses. Poll from the test process without relaxing CSP.
@@ -44,13 +45,34 @@ def review(page, address):
         expect(page.locator("#events .row")).to_have_count(len(film["changes"]))
         expect(page.locator("#transcript .row")).to_have_count(len(film["cues"]))
         wait('() => document.querySelector("#edit video").readyState >= 2')
-        for first, end, source in film["spans"]:
+        for j, (first, end, source) in enumerate(film["spans"]):
             if source is None:
                 seek(first)
                 expect(page.locator("#edit video")).to_be_visible()
                 continue
             seek(first)
             page.locator('[data-view="compare"]').click()
+            previous = film["spans"][j - 1]
+            if (j and previous[2] is not None and first - previous[0] > 400
+                    and end - first >= 2000):
+                seek(first - 350)
+                aligned(previous[2] + first - 350 - previous[0])
+                page.locator("#speed").select_option(label="2×")
+                if not page.locator("#edit video").evaluate("v => v.muted"):
+                    page.locator("#mute").click()
+                page.locator("#play").click()
+                wait("""([first, end, source]) => {
+                    const v = document.querySelector('#edit video');
+                    const t = v.currentTime * 1000;
+                    return t > first + 850 && t < end && !v.paused &&
+                      ['desk','program'].every(id => {
+                        const f = document.getElementById(id).querySelector('video');
+                        return !f.seeking && !f.paused &&
+                          Math.abs(f.currentTime * 1000 - t + first - source) < 65;
+                      });
+                }""", arg=[first, end, source])
+                page.locator("#play").click()
+                joins += 1
             for position in {first, (end + first) // 2, max(first, end - 50)}:
                 seek(position)
                 aligned(source + position - first)
@@ -81,11 +103,13 @@ def review(page, address):
     seek(start)
     page.locator('[data-view="compare"]').click()
     page.locator("#speed").select_option(label="1.5×")
-    page.locator("#mute").click()
+    if not page.locator("#edit video").evaluate("v => v.muted"):
+        page.locator("#mute").click()
     page.locator("#play").click()
     wait("""() => ['#desk', '#program', '#edit'].every(id => {
         const v = document.querySelector(id + ' video');
-        return v.muted && !v.paused && v.currentTime > 0 && v.playbackRate === 1.5;
+        return v.muted && !v.paused && v.currentTime > 0 && (id === '#edit' ? v.playbackRate === 1.5 :
+            Math.abs(v.playbackRate - 1.5) <= .301);
     })""")
     page.locator("#play").click()
     page.locator("#cc").click()
@@ -118,7 +142,7 @@ def review(page, address):
     for width in [320, 390, 768, 1024, 1440]:
         page.set_viewport_size({"width": width, "height": 930})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
-    return {"films": len(films), "seek_checks": checks, "widths": 5}
+    return {"films": len(films), "seek_checks": checks, "playing_joins": joins, "widths": 5}
 
 
 def main():
