@@ -16,10 +16,12 @@ FIELDS = {"version", "bundle", "title", "agenda_sha256", "segment", "duration_ms
 
 
 def _read(path, limit):
-    if not stat.S_ISREG(path.lstat().st_mode):
+    entry = path.lstat()
+    if not stat.S_ISREG(entry.st_mode) or entry.st_size > limit:
         raise ValueError("Expected a regular lesson file.")
     with path.open("rb") as f:
-        data = f.read(limit + 1)
+        data = f.read(entry.st_size + 1)
+    _check(len(data) == entry.st_size)
     if not 0 < len(data) <= limit:
         raise ValueError("Invalid lesson file size.")
     return data
@@ -95,6 +97,43 @@ class Lesson:
         except (OSError, RuntimeError, KeyError, ValueError, TypeError, AttributeError, IndexError):
             return info
 
+    def before_take(self, console, state):
+        scene = self.native_scene(console.binding)
+        if scene not in (state["program"], state["preview"]):
+            return None
+        media = self.observe(console, state)
+        if not media["verified"]:
+            # Never block a safety cut away from an unverified Program.
+            if state["preview"] == scene:
+                raise Refused("Check the dedicated lesson source before the take.")
+            return None
+        identity = media["source"]
+        if state["preview"] == scene:
+            if (console.call("GetSourceActive", sourceUuid=identity)["videoActive"] is not False
+                    or media["phase"] not in ("NONE", "ENDED", "STOPPED")):
+                raise Refused("The lesson is already active. Use a dedicated input.")
+            if (console.call("GetInputMute", inputUuid=identity)["inputMuted"] is not False
+                    or not any(console.call("GetInputAudioTracks", inputUuid=identity)["inputAudioTracks"].values())):
+                raise Refused("Check lesson mute and audio routing.")
+        elif any(item["source"] == identity and item["visible"] for item in state["items"]):
+            raise Refused("This return scene reuses the lesson input. Choose a separate scene.")
+        return media
+
+    def after_take(self, console, before):
+        if before["active"]:
+            console.wait_for(lambda: console.call("GetSourceActive", sourceUuid=before["source"])["videoActive"] is False)
+        else:
+            self.confirm(console, before, "PLAYING")
+
+    def confirm(self, console, before, phase, *, restarting=False):
+        def observed():
+            state, _ = console.context()
+            now = self.observe(console, state)
+            if not now.get("active") or now["source"] != before["source"]:
+                raise Refused("Lesson source changed. Check Program and audio.")
+            return now["phase"] == phase and (not restarting or now["position"] < 1000)
+        console.wait_for(observed)
+
     def control(self, console, state, payload):
         media = self.observe(console, state)
         operation = payload.get("operation")
@@ -104,15 +143,20 @@ class Lesson:
                 or not isinstance(operation, str) or media["phase"] not in valid.get(operation, ())):
             raise Refused("Recheck the dedicated lesson on Program.")
         # Status reads can span a context change. Recheck the output and bus guard.
-        console.checked(payload)
+        latest = self.observe(console, console.checked(payload))
+        if not latest.get("active") or (latest["source"], latest["phase"]) != (media["source"], media["phase"]):
+            raise Refused("Lesson changed. Check playback.")
         console.call("TriggerMediaInputAction", inputUuid=media["source"],
                      mediaAction="OBS_WEBSOCKET_MEDIA_INPUT_ACTION_" + operation)
+        self.confirm(console, media, "PAUSED" if operation == "PAUSE" else "PLAYING",
+                     restarting=operation == "RESTART")
 
 
 def load_lesson(directory, launch):
     if not launch or directory.is_symlink() or not directory.is_dir():
         raise ValueError("Supply a lesson directory and its agenda.")
     directory = directory.resolve(strict=True)
+    _check({p.name for p in directory.iterdir()} == set(LIMITS) | {"lesson.json"})
     data = _read(directory / "lesson.json", 128 << 10)
     m = json.loads(data.decode("utf-8"), object_pairs_hook=_pairs)
     _check(isinstance(m, dict) and set(m) == FIELDS)

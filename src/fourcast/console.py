@@ -324,8 +324,9 @@ class Console:
             self.checked(payload)
             self.check_override(state["preview"])
             self.check_transition(target, selected_duration)
-            if self.lesson and self.mode == "test" and state["preview"] == self.lesson.native_scene(self.binding):
-                require(self.lesson.observe(self, state)["verified"], "Lesson source changed before the take.")
+            media = None
+            if self.lesson and self.mode == "test":
+                media = self.lesson.before_take(self, state)
                 self.checked(payload)
             self.call("TriggerStudioModeTransition")
             self.wait_for(lambda: scene_pair(self.call("GetSceneList"), True)[0] == state["preview"],
@@ -333,6 +334,8 @@ class Console:
             # Program can switch before OBS finishes swapping the Studio Mode
             # scene copies. Do not change the transition in that same frame.
             time.sleep((duration / 1000 if style == "fade" else 0) + .18)
+            if media:
+                self.lesson.after_take(self, media)
         finally:
             current = self.call("GetCurrentSceneTransition")
             same_show = (self.link.epoch == epoch and

@@ -270,6 +270,16 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
       }
       clock();
     }
+    if (changed && next.media && next.hasLaunch && storage.getItem("launchConsumed")) {
+      const original=list;
+      request("launch").then(data=>{
+        if(!data?.lesson || original!==list || !state || data.binding?.profile!==state.profile ||
+          data.binding.collection!==state.collection || data.binding.sha256!==data.sha256 ||
+          list.length!==data.bundle.segments.length || list.some((r,i)=>r.id!==data.binding.scenes[i] ||
+          r.label!==data.bundle.segments[i].label || r.seconds!==60*data.bundle.segments[i].minutes))return;
+        media.bind(list,data.sha256,data.lesson);
+      }).catch(()=>toast("Reopen the bound lesson to use its controls."));
+    }
     if (changed || moved || JSON.stringify([...scenes])!==JSON.stringify([...catalog])) {
       catalog=scenes;draw(true);
     }

@@ -18,14 +18,16 @@ class MediaDesk(Rehearsal):
         self.settings = {"local_file": str(path), "looping": False}
         self.layers["Gateway"] = [source_item("Gateway", 1, "Lesson", "ffmpeg_source")]
         self.commands = []
+        self.phase = "PLAYING"
 
     def call(self, request, **args):
         if request == "GetInputSettings":
             return dict(inputSettings=self.settings)
         if request == "GetMediaInputStatus":
-            return dict(mediaState="OBS_MEDIA_STATE_PLAYING", mediaCursor=1234, mediaDuration=5000)
+            return dict(mediaState="OBS_MEDIA_STATE_" + self.phase, mediaCursor=1234, mediaDuration=5000)
         if request == "TriggerMediaInputAction":
             self.commands.append(args)
+            self.phase = "PAUSED" if args["mediaAction"].endswith("PAUSE") else "PLAYING"
             return {}
         return super().call(request, **args)
 
@@ -80,7 +82,7 @@ class Lessons(unittest.TestCase):
         self.desk.program = "Gateway"
         send()
         self.assertEqual(self.desk.commands[0]["mediaAction"], "OBS_WEBSOCKET_MEDIA_INPUT_ACTION_PAUSE")
-        for invalid in [dict(source="other"), dict(guard="old"),dict(operation="NEXT"),dict(operation="PLAY")]:
+        for invalid in [dict(source="other"), dict(guard="old"),dict(operation="NEXT"),dict(operation="PAUSE")]:
             with self.assertRaises(Refused):
                 send(**invalid)
         self.desk.settings["looping"] = True
@@ -106,3 +108,61 @@ class Lessons(unittest.TestCase):
             self.assertNotIn("media",state)
             with self.assertRaises(Refused):
                 console.dispatch(dict(action="media",guard=state["guard"],operation="RESTART"))
+
+    def test_lost_confirmation_is_not_a_second_write(self):
+        self.desk.program = "Gateway"
+        original = self.desk.call
+        def ignore(request, **args):
+            if request == "TriggerMediaInputAction":
+                self.desk.commands.append(args)
+                return {}
+            return original(request, **args)
+        self.desk.call = ignore
+        state = self.console.state()
+        with self.assertRaises(Refused):
+            self.console.dispatch(dict(action="media", operation="PAUSE", guard=state["guard"],
+                                       source=state["media"]["source"]))
+        self.assertEqual(len(self.desk.commands), 1)
+        self.assertEqual(self.console.write_count, 1)
+
+    def test_reject_already_playing_lesson_before_native_take(self):
+        self.desk.preview = "Gateway"
+        state = self.console.state()
+        with self.assertRaises(Refused):
+            self.console.dispatch(dict(action="take", style="cut", guard=state["guard"]))
+        self.assertEqual(self.desk.program, "Opening")
+
+    def test_only_authenticated_rehearsal_can_read_named_assets(self):
+        from http.client import HTTPConnection
+        from threading import Thread
+        from fourcast.server import Server
+
+        console = Console(Rehearsal(), mode="rehearsal", lesson=self.console.lesson)
+        with Server(console) as server:
+            t = Thread(target=server.serve_forever, args=(.01,), daemon=True)
+            t.start()
+            def fetch(name, code, *, method="POST", key=server.token):
+                client = HTTPConnection(*server.server_address, timeout=3)
+                try:
+                    client.request(method, "/lesson", headers={"Content-Type":"application/json",
+                        "Origin":server.origin, "X-Desk-Key":key}, body=json.dumps({"name":name}))
+                    response = client.getresponse()
+                    data = response.read()
+                    self.assertEqual(response.status, code)
+                    self.assertNotIn(str(self.path).encode(),data)
+                    return data
+                finally:
+                    client.close()
+            try:
+                fetch("lesson.mp4",404,method="GET")
+                fetch("lesson.mp4",403,key="")
+                for value in (None, [], "../lesson.mp4", "lesson.json", "transcript.txt", "captions.srt"):
+                    fetch(value,404)
+                self.assertEqual(fetch("lesson.mp4",200),b"0000ftyp")
+                (self.path/"lesson.mp4").write_bytes(b"replaced")
+                fetch("lesson.mp4",409)
+                server.console=self.console
+                fetch("poster.jpg",404)
+            finally:
+                server.shutdown()
+                t.join()

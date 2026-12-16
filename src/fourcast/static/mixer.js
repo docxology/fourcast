@@ -114,6 +114,7 @@ export function mixer({$, el, button, act, request, current, prefs, dialog, fixe
   $("routing").onclick = () => {
     const body = dialog("Audio routing");
     body.append(el("p","Mute and gain affect every scene using the input. The eight-second traces show input peak in gray and post-fader peak in red. Confirm the delivery track in OBS."));
+    if(current()?.mode==="rehearsal")body.append(el("p","Meters are simulated. The Playback fader controls local lesson sound up to 0 dB."));
     for (const ch of current()?.mixer || []) {
       const row = el("div");
       row.append(el("strong",ch.name),el("p","Tracks " + (ch.tracks.join(", ") || "off") + " · Monitor " +

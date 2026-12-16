@@ -132,7 +132,7 @@ function controls() {
   const enabled = writable();
   showReview();
   showPlan.update(state,enabled);
-  media.update(state);
+  media.update(state,fresh() && !review);
   $("checkShow").disabled = !state;
   $("framesInfo").disabled = !state;
   $("rundownButton").setAttribute("aria-label","Toggle rundown");
@@ -346,6 +346,7 @@ for (const which of monitors) {
   $(which).querySelector("button").onclick = () => {
     if (!state) return;
     const img = $(which).querySelector("img");
+    if (media.overlay(which)) return toast("Lesson visible. Use Media to inspect its chapters.");
     if (img.hidden) return;
     const body = dialog("Scene snapshot · " + names().get(state[which]),true);
     body.append(img.cloneNode(),el("p","Still image. Verify the actual output in the OBS Program pane."));
@@ -531,6 +532,7 @@ $("checkShow").onclick=()=>{
     ["Preview",names().get(s.preview) || "Unavailable"],
     ["Program",names().get(s.program) || "Unavailable"],
     ["Preview image",prefs.frames && hasPicture()?"Current selection":"Check in OBS"],
+    ...($("lessonDeck").hidden?[]:[["Lesson", $("lessonJump").textContent],["Playback", $("lessonStatus").textContent]]),
     ...Object.entries(outputNames).map(([key,label])=>[label,s[key]===null?"Unavailable":s[key]?"Active":"Off"]),
     ...s.mixer.map(ch=>[ch.name,(ch.mute?"Muted":"Open")+" · "+fixed(ch.db)+" dB · tracks "+(ch.tracks.join(", ")||"off")])
   ];
