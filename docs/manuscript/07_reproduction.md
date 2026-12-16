@@ -12,7 +12,7 @@ python -B scripts/plot_abstracts.py --check
 python -B scripts/observables.py
 ~~~
 
-Compare the outputs to `experiment.json`, `recovery.json` and `intervention.json` in the manuscript directory, in that order. Their eight, six and eight records correspond to the three experiments. The fourth command checks the diagrams against the trials and public episode plans. The last prints the observation groups, bits, nats, schedule counts, hypothetical chat interval and synthetic judgment tables. The reading order within each judgment row is yes–yes, yes–no, no–yes and no–no. Recompute from the four combinations before rounding.
+Compare the outputs to `experiment.json`, `recovery.json` and `intervention.json` in the manuscript directory, in that order. Their eight, six and eight records correspond to the three experiments. The fourth command checks the diagrams against the trials and public episode plans. The last prints the observation groups, bits, nats, schedule counts, hypothetical chat interval, noisy channels, receiver windows, constructed audio levels and synthetic judgments. The reported values retain their study citations. The reading order within each judgment row is yes–yes, yes–no, no–yes and no–no. Recompute from the four combinations before rounding.
 
 ## Follow one result through the code
 
@@ -28,7 +28,7 @@ Table: The first three modules are in the FourCast package. For the competing cu
 
 ## Reconstruct the two shows
 
-Run `python scripts/plot_shows.py` in a source copy. The schedule plot uses the same JSON examples as the desk. The solar wind plot uses the active measurements packaged with the SynthOBS example. Preserve its observation times and replay label. To check the title change in the opening example, run `fourcast --check --example daf-01` and compare the Slides entries beginning at minutes five and eight.
+Run `python scripts/plot_shows.py` in a source copy. The schedule plot uses the same JSON examples as the desk. The solar wind plot uses the active measurements packaged with the SynthOBS example. Preserve its observation times and replay label. To check the title change in the opening example, run `fourcast --check --example daf-01 --at 00:08:00` and compare the Slides entries beginning at minutes five and eight.
 
 ## Open materials and attribution
 
@@ -36,6 +36,6 @@ The [FourCast repository](https://github.com/docxology/fourcast) contains the MI
 
 Daniel Ari Friedman, Active Inference Institute, is the corresponding author. His [ORCID record](https://orcid.org/0000-0001-6232-9096) identifies the author. Send correspondence to daniel@activeinference.institute.
 
-The cover is a browser screenshot of FourCast rehearsing the SynthOBS Solar wind bundle. The operator has completed two items and cued Gateway. The body screenshot shows a separate ReviewStream rehearsal. Both use simulated controls and meters. Figure 1 illustrates paper 233 and explains the move to paper 196. No participant images or live audio are required.
+The cover is a browser screenshot of FourCast rehearsing the SynthOBS Solar wind bundle. The operator has completed two items, pinned cue three and cued Gateway. The body screenshot shows a separate ReviewStream rehearsal. Both use simulated controls and meters. Figure 1 illustrates paper 233 and explains the move to paper 196. No participant images or live audio are required.
 
 \clearpage

@@ -46,3 +46,19 @@ fourcast --example daf-01 --export-brief episode.html
 ~~~
 
 Use the sheet to rehearse the change at minute eight. Let the person at the desk choose *Fourfold Vision* while the presenter waits on *Blakean Entomology*. Have each person state the title they can see. If those titles differ, agree who will change the document and whether that change can be shown. Repeat the exercise with a holding card in place. The sheet records which check to make. The operator still has to look at the picture.
+
+## Return to the planned time or to the unfinished work?
+
+Rehearse the same interruption with Solar Wind. Start the local run clock. In the first minute, select the third item and pin it. Start its three-minute countdown, then select the fourth item and open Q&A. Ask the producer where a return would lead. The answer depends on which question the producer is trying to resolve.
+
+- **Return to 03** selects the saved item with its countdown paused. The planned start of this item is minute five. Returning early leaves the run clock unchanged.
+- **Progress** reads the schedule at the run-clock time when the dialog opens. In the first minute it locates the opening item even if someone already marked it done.
+- **Next pending** searches from the selection, skipping completed and deferred items. If necessary, it goes back to the beginning.
+
+Now compare these choices with an offline reading at the first second of the host’s question period.
+
+~~~sh
+fourcast --example synthobs --check --at 00:08:00
+~~~
+
+The third cue ends at that instant. The fourth has 240 seconds remaining. Marking the third cue done changes the list of pending work and clears its pin. It cannot move the scheduled boundary. A correct answer about the plan can still be wrong about the picture. Ask a second person to read the label and timestamp on Program before deciding whether the host needs a transition.

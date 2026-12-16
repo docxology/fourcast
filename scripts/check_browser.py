@@ -301,6 +301,112 @@ def exercise(b, url, screenshot=None):
     page.close()
 
 
+def resume_cue(browser, url, mobile=None, sound=None):
+    """A local intention may never cue, switch or acknowledge an OBS action."""
+    page = browser.new_page(viewport={"width": 1360, "height": 960})
+    errors, writes = [], []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("request", lambda r: writes.append(r.method) if r.url.endswith("/action") else None)
+    page.set_default_timeout(8500)
+    page.add_init_script("""
+    {
+      const native=window.fetch.bind(window), now=performance.now.bind(performance);
+      window.shift=0;
+      performance.now=()=>now()+window.shift;
+      window.fetch=async (path,options)=>{
+        const r=await native(path,options);
+        if(path==='/state' && window.hold) {
+          document.documentElement.dataset.wait='yes';
+          await new Promise(resolve=>{window.release=resolve;});
+        }
+        if(path==='/state' && window.paused){
+          const sample=await r.json();
+          return new Response(JSON.stringify({...sample,record:true,paused:true,guard:"sim-paused"}));
+        }
+        return r;
+      };
+    }
+    """)
+    page.goto(url)
+    loc = page.locator
+    loc("#bundles").click()
+    page.get_by_role("button", name="SynthOBS · Solar wind").click()
+    page.get_by_role("button", name="Load rundown").click()
+    loc(".cueRow").nth(2).click()
+    loc("#startClock").click()
+    loc("#goTimer").click()
+    loc("#pinCue").click()
+    expect(loc("#timer")).to_have_text("02:59")
+    loc(".cueRow").nth(3).click()
+    expect(loc("#cueIndex")).to_have_text("Pinned 03")
+    expect(loc("#cueDetail")).to_have_text("Selected 04")
+    expect(loc("#cueWindow")).to_have_text("00:05:00 – 00:08:00")
+    loc("#questionsTab").click()
+    expect(loc("#agendaKeys")).to_be_hidden()
+    page.reload()
+    expect(loc("#cueIndex")).to_have_text("Pinned 03")
+    loc("#questionsTab").click()
+    for width in (1024, 768, 320, 390):
+        page.set_viewport_size({"width": width, "height": 844})
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), width
+    if mobile:
+        expect(loc("#preview img")).to_be_visible()
+        expect(loc("#program img")).to_be_visible()
+        page.evaluate("scrollTo(0,0)")
+        page.screenshot(path=mobile, full_page=True)
+    loc("#returnCue").click()
+    expect(loc("#agenda")).to_be_visible()
+    expect(loc("#segment")).to_have_value("2")
+    expect(loc("#goTimer")).to_have_text("Resume")
+    expect(loc("#timer")).not_to_have_text("03:00")
+    loc("#done").click()
+    expect(loc("#pinCue")).to_be_disabled()
+    expect(loc("#pinCue")).to_have_attribute("aria-pressed","false")
+    loc("#report").click()
+    page.get_by_role("button", name="Select scheduled cue 1", exact=True).click()
+    expect(loc("#segment")).to_have_value("0")
+    loc("#pinCue").click()
+    loc("#defer").click()
+    expect(loc("#pinCue")).to_have_attribute("aria-pressed","false")
+    loc("#routing").click()
+    hold_a = page.get_by_role("button", name="Hold A", exact=True)
+    hold_b = page.get_by_role("button", name="Hold B", exact=True)
+    hold_a.click()
+    value_a = loc(".passRow").first.locator("span").nth(1)
+    expect(value_a).to_contain_text("/")
+    first_pass = value_a.inner_text()
+    hold_b.click()
+    expect(value_a).to_have_text(first_pass)
+    expect(loc(".passRow").first.locator("span").last).to_contain_text("/")
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.set_viewport_size({"width": 1200, "height": 760})
+    if sound:
+        page.mouse.move(0,0)
+        expect(hold_a).to_be_enabled()
+        expect(loc("#toast")).to_be_hidden()
+        page.screenshot(path=sound)
+    page.get_by_role("button", name="Clear passes", exact=True).click()
+    expect(value_a).to_have_text("—")
+    hold_a.click()
+    loc("#close").click()
+    loc("#routing").click()
+    expect(value_a).to_have_text("—")
+    loc("#close").click()
+    loc("#checkShow").click()
+    expect(loc("#observedChecks")).to_contain_text("Last sample requested")
+    page.evaluate("window.hold=true")
+    expect(loc("html")).to_have_attribute("data-wait","yes")
+    page.evaluate("window.shift=4800")
+    expect(loc("#observedChecks")).to_contain_text("State expired")
+    expect(loc("#observedChecks")).not_to_contain_text("Recording")
+    expect(loc("#cueMatch")).to_have_text("Recheck state")
+    page.evaluate("window.shift=0; window.hold=false; window.paused=true; window.release()")
+    expect(loc("#observedChecks")).to_contain_text("Paused",timeout=7500)
+    assert not errors and not writes, (errors, writes)
+    print("PASS cue pin, paused return, reload, scheduled jump, A/B audio holds, stale and updated preflight without actions")
+    page.close()
+
+
 def interruptions(browser, url):
     """Delay real responses at the browser boundary of a simulated desk."""
     page = browser.new_page(viewport={"width": 790, "height": 844})
@@ -338,6 +444,15 @@ def interruptions(browser, url):
     }
     """)
     page.goto(url)
+    expect(page.locator("html")).to_have_attribute("data-launch", "waiting")
+    # Pinning also counts as work, even when no row or status has changed.
+    page.locator("#pinCue").click()
+    page.evaluate("window.resumeLaunch()")
+    expect(page.locator("#toast")).to_contain_text("Kept the active rundown")
+    expect(page.locator("#cueIndex")).to_have_text("Pinned 01")
+    page.locator("#pinCue").click()
+    page.evaluate("sessionStorage.removeItem('launchPending')")
+    page.reload()
     expect(page.locator("html")).to_have_attribute("data-launch", "waiting")
     # Reset alone counts as work, even if the restored plan has the same rows.
     page.locator("#resetTimer").click()
@@ -441,6 +556,7 @@ def solar_show(browser, url, screenshot=None):
           return row.top>=area.top-1 && row.bottom<=area.bottom+1;
         }""")
         if screenshot and i == 2:
+            locate("#pinCue").click()
             page.mouse.move(0, 0)
             expect(locate("#toast")).to_be_hidden()
             expect(locate("#preview img")).to_be_visible()
@@ -632,6 +748,8 @@ def review_capture(browser, destination):
             locate("#cut").click()
             expect(locate("#reviewChecked")).to_be_enabled()
             expect(locate("#reviewNow")).to_contain_text("Program · Slides")
+            expect(locate("#handoff")).to_be_visible()
+            expect(locate("#cueSegment")).to_be_disabled()
             page.mouse.move(0, 0)
             for bus in ("#program", "#preview"):
                 expect(locate(bus + " img")).to_be_visible()
@@ -649,6 +767,8 @@ def main():
     parser.add_argument(
         "--screenshot", type=Path, help="Save a simulated dashboard screenshot"
     )
+    parser.add_argument("--audio-screenshot", type=Path, help="Save the local audio comparison")
+    parser.add_argument("--mobile-screenshot", type=Path, help="Save a narrow rehearsal with a pinned cue")
     parser.add_argument("--solar-screenshot", type=Path, help="Save the SynthOBS rehearsal monitors")
     parser.add_argument("--library-screenshot", type=Path, help="Save the searchable episode catalog")
     parser.add_argument("--review-screenshot", type=Path, help="Save an unconfirmed Cut rehearsal")
@@ -664,6 +784,7 @@ def main():
             try:
                 if args.review_screenshot:
                     review_capture(browser, args.review_screenshot)
+                resume_cue(browser, server.launch_url(), args.mobile_screenshot, args.audio_screenshot)
                 interruptions(browser, server.launch_url())
                 exercise(browser, server.launch_url(), args.screenshot)
                 # Use a clean simulated collection, independent of the mixer and crop exercise.

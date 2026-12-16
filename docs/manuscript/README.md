@@ -35,6 +35,10 @@ The [FourCast in Action films](../in-action.md) and [lesson exercise](../lessons
 3. [Free energy at the control surface](04_inference.md) compares posterior uncertainty with surprisal, explains the reference and pointer distinction and constructs a failed Markov blanket. Its finite channel calculation uses ordinary probability.
 4. [Quantum cognitive semantics](04_meaning.md) gives the sequential projection rule, a classical model with the same predictions and [two bounds](figures/disagreement.svg) that rule out a projective fit to two further examples. Compare the proposed frozen display study with [the timed production task](06_evaluation.md).
 
+5. [Returning after Q&A](01_resumption.md) grounds the [cue pin](../desk-ergonomics.md) and its [three-case evaluation](05_resumption.md) in research on reminders and obsolete intentions.
+6. [Losing Preview](04_erasure.md) gives an explicit noisy channel. [Repeating a judgment](04_order.md) compares two histories of answers that agree on the first pair.
+7. [Caption timing](04_receiver.md) compares [three playback scenarios](figures/participation.svg) with the same spoken question. Reading time, recall and opportunity to participate need separate observations.
+
 The [source notes](sources.md) connect claims to particular passages, objections and transfer limits. For the exact numerical examples and the table checks, use the expanded checkout.
 
 ~~~sh

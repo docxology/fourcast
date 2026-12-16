@@ -584,3 +584,59 @@ h2 { height:40px; background:linear-gradient(#1c1d20,#141516); }
 #lessonFiles {width:100%;padding:16px;border:1px dashed var(--edge);border-radius:8px}
 @media(max-width:950px) {.workspace{flex-wrap:wrap}#lessonJump{max-width:100%}#lessonDeck{gap:7px}}
 @media(max-width:540px) {#lessonJump{flex-basis:100%}#lessonClock{font-size:.85rem}#lessonProgress{min-width:40px}}
+
+/* The reference stays visible when the rundown is collapsed or showing questions. */
+#cueStrip {
+  display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1fr) auto;
+  gap:12px 22px;align-items:center;margin:0 0 12px;padding:9px 13px;
+  background:linear-gradient(100deg,#232429,#18191c 74%);border:1px solid #3c3e44;
+  border-left:3px solid #777a82;border-radius:7px;line-height:1.3;
+}
+#cueStrip[data-pinned=true] {border-left-color:var(--red)}
+#cueStrip small {display:block;color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:650;margin-bottom:3px}
+#cueStrip strong {display:block;font-size:1.03rem;overflow-wrap:anywhere}
+#cueStrip .cueFollowing {border-left:1px solid var(--edge);padding-left:22px}
+#cueStrip .cueFollowing strong {font-weight:500;color:#d8dae0}
+#cueStrip[data-pinned=true] #cueIndex,#cueMatch[data-flag=program] {color:#ff858b}
+#cueMatch[data-flag=ready] {color:var(--mint)}
+#cueMatch[data-flag=warn] {color:#ffcd85}
+.cueTiming {font-size:.86rem;color:var(--muted);min-width:168px}
+#cueWindow {display:block;color:#e3e4e8;letter-spacing:.035em;margin-bottom:3px}
+.cueActions {display:flex;gap:7px;flex-wrap:wrap}
+.cueActions button {font-size:.9rem;gap:6px}
+#pinCue[aria-pressed=true] .glyph {fill:var(--red);color:var(--red)}
+#returnCue {background:#eceef1;color:#111214}
+#returnCue:hover {background:white}
+#observedChecks {display:grid;gap:6px}
+#observedChecks>p {color:var(--muted);font-size:.9rem}
+#observedChecks>p.warning {color:#ffcd85}
+@media(max-width:950px) {
+  #cueStrip {grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
+  #cueStrip .cueFollowing {padding:0;border:0}
+  .cueActions,.cueTiming {justify-self:end;text-align:right}
+}
+@media(max-width:540px) {
+  #cueStrip {gap:8px;padding:10px}
+  #cueStrip strong {font-size:.9rem}
+  #cueStrip small {font-size:.68rem}
+  .cueTiming {min-width:0;font-size:.75rem}
+  .cueActions {flex-direction:column;gap:5px}
+  .cueActions button {font-size:.82rem;min-height:38px;padding:6px 9px}
+}
+@media(max-width:365px) {
+  #cueStrip {grid-template-columns:minmax(0,1fr)}
+  .cueTiming,.cueActions {justify-self:start;text-align:left;flex-direction:row}
+  #cueWindow {display:inline-block;margin-right:7px}
+}
+
+.passGrid {display:grid;gap:8px}
+.passRow {display:grid;grid-template-columns:minmax(0,1.65fr) repeat(3,minmax(0,1fr));gap:8px;
+  background:#111215;border:1px solid #434448;border-radius:7px;padding:12px;align-items:center}
+.passRow small {display:block;color:var(--muted);margin:3px 0}
+.passRow>div:not(:first-child) {text-align:center;font-size:.92rem}
+.passRow>div:nth-child(2) span {color:var(--mint)}
+@media(max-width:790px) {
+  .passRow {grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px}
+  .passRow>div:first-child {grid-column:1/-1}
+  .passRow>div:not(:first-child) {font-size:.8rem}
+}

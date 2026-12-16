@@ -27,7 +27,7 @@
   "fig:desk": {
     "filename": "fourcast.png",
     "alt_text": "FourCast rehearsal with Slides queued and Opening still on Program.",
-    "long_description": "The selected short review appears in the rundown to the right of two monitor images. The left monitor shows a presentation card in Preview. Opening remains on the right monitor in Program.\n\nScene selection, source controls, synthetic mixer readings and the running clock are visible below the monitors. The rehearsal label and output indicators appear across the top."
+    "long_description": "The cue strip names the selected short review and the next pending item. The rundown is to the right of two monitor images. The left monitor shows a presentation card in Preview. Opening remains on the right monitor in Program.\n\nScene selection, source controls, synthetic mixer readings and the running clock are visible below the monitors. The rehearsal label and output indicators appear across the top."
   },
   "fig:wind": {
     "filename": "wind.svg",
@@ -58,5 +58,10 @@
     "filename": "disagreement.svg",
     "alt_text": "Three examples with equal disagreement across orders, only one inside the covariance interval.",
     "long_description": "The horizontal scale is the probability of disagreement. With first yes rates 0.80 and 0.60, a disagreement of 0.25 lies within the permitted interval. At 0.90 and 0.10, disagreement of 0.10 falls below the variance floor of 0.64. At 0.99 and 0.50, disagreement of 0.30 clears the floor of 0.2401 but lies below the covariance interval of approximately 0.401 to 0.599. All examples are synthetic."
+  },
+  "fig:participation": {
+    "filename": "participation.svg",
+    "alt_text": "The same two-second caption delay permits different response windows.",
+    "long_description": "In three hypothetical replays the speaker finishes at 58 seconds and a reply must leave by 61. The bars show when the picture and correct caption are legible. Red marks their overlap before the deadline. With a one-second delay in A, the overlap is one second. With a two-second delay in B it vanishes. Keeping the picture two seconds longer in C restores one second despite the same delay as B."
   }
 }

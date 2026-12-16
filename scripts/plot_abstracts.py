@@ -1,4 +1,4 @@
-"""Draw opening plates, the paper sequence and the two formal comparisons. Requires only the standard library."""
+"""Draw opening plates, the paper sequence and formal comparisons. Requires only the standard library."""
 
 import argparse
 from html import escape
@@ -7,9 +7,9 @@ from pathlib import Path
 from itertools import groupby
 
 if __package__:
-    from .observables import channel_table, design_cells, disagreement_checks
+    from .observables import channel_table, design_cells, disagreement_checks, receiver_cases
 else:
-    from observables import channel_table, design_cells, disagreement_checks
+    from observables import channel_table, design_cells, disagreement_checks, receiver_cases
 
 
 MANUAL = Path(__file__).resolve().parents[1] / "docs" / "manuscript"
@@ -286,12 +286,40 @@ def disagreement(meta):
     return p.finish()
 
 
+def participation(meta):
+    """A common time axis and separate bars for visual and caption availability."""
+    plate = Plate(meta, 5, "Time to answer", "Receiver clock   /   hypothetical", height=445)
+    x = lambda t: 212 + 78*(t-54)
+    cases = receiver_cases()
+    for t in range(54, 64):
+        plate.line(x(t), 143, x(t), 407)
+        plate.text(x(t), 132, str(t), 22, TEXT, False, "middle")
+    plate.text(23, 132, "Seconds", 22, TEXT)
+    for letter, case, y in zip("ABC", cases, (165, 253, 341), strict=True):
+        plate.text(22, y+36, letter, 28, INK, True)
+        for label, key, offset, color in (("Picture", "visual", 0, INK), ("Caption", "caption", 31, TEAL)):
+            start, end = case[key]
+            plate.text(74, y+offset+20, label, 21, TEXT)
+            plate.box(x(start), y+offset, x(end)-x(start), 22, color)
+        joint = case["joint_seconds"]
+        start = max(case["visual"][0], case["caption"][0])
+        if joint:
+            plate.box(x(start), y, x(start+joint)-x(start), 53, RED)
+        plate.text(1045, y+36, f"{joint} s", 27, RED if joint else INK, True, "end")
+    plate.text(1045, 132, "Joint", 21, INK, True, "end")
+    for label, key in (("Speech ends", "spoken"), ("Send by", "deadline")):
+        t = cases[0][key]
+        plate.line(x(t), 143, x(t), 405, INK, 3, "5 5")
+        plate.text(x(t), 432, label, 21, INK, True, "middle")
+    return plate.finish()
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--check", action="store_true", help="Detect stale diagrams without writing")
     args = cli.parse_args()
     registry = json.loads((FIGURES / "figure_registry.json").read_text())
-    for draw in (workflow, interfaces, recovery, boundaries, evidence, disagreement):
+    for draw in (workflow, interfaces, recovery, boundaries, evidence, disagreement, participation):
         entry = registry["fig:" + draw.__name__]
         path = FIGURES / entry["filename"]
         svg = draw(entry)

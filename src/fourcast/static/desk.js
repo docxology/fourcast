@@ -37,6 +37,7 @@ const key = location.hash.slice(1) || previousKey;
 if (key !== previousKey) {
   for (const item of [reviewKey, "launchPending", "launchConsumed"]) storage.removeItem(item);
 }
+if (key !== previousKey || !storage.getItem("pinScope")) storage.setItem("pinScope",crypto.randomUUID());
 history.replaceState(null, "", "/");
 if (key) storage.setItem("desk", key);
 const prefs = {scenePanel: true, sourcePanel: true, mixerPanel: true, health: true, frames: true, keys: false};
@@ -87,7 +88,7 @@ function close() { $("dialog").close(); }
 $("close").onclick = close;
 $("dialog").onclose = () => { if (!$("dialog").open) $("body").replaceChildren(); };
 let frameGuard, lastTake = -Infinity, outputPrompt = null, healthSamples = [];
-const audio = mixer({$, el, button, act, request, current:()=>state, prefs, dialog, fixed});
+const audio = mixer({$, el, button, act, request, fresh, current:()=>state, prefs, dialog, fixed});
 const media=lessonDeck({$,el,button,dialog,close,toast,act,current:()=>state,
   choose:i=>showPlan.choose(i), writable,
   async read(name) {
@@ -132,9 +133,10 @@ $("reviewChecked").onclick=()=>{
 function controls() {
   const enabled = writable();
   showReview();
-  showPlan.update(state,enabled);
+  showPlan.update(state,enabled,!!state && fresh() && !busy);
   media.update(state,fresh() && !review);
   $("checkShow").disabled = !state;
+  updatePreflight();
   $("framesInfo").disabled = !state;
   $("rundownButton").setAttribute("aria-label","Toggle rundown");
   $("studio").disabled = !enabled || state.reconnecting || Object.keys(outputNames).some(k => state[k] !== false);
@@ -521,10 +523,25 @@ $("framesInfo").onclick=()=>{
 };
 $("checkShow").onclick=()=>{
   if (!state) return;
-  const s=state, body=dialog("Preflight");
-  const counts=showPlan.inspect();
+  const body=dialog("Preflight"), observed=el("div");
+  observed.id="observedChecks";
   deskTools.checklist(body);
-  body.append(el("strong","Observed state"));
+  body.append(el("strong","Observed state"),observed,
+    el("p","Verify picture, audio and destination in OBS. This check makes no changes."));
+  updatePreflight();
+};
+function updatePreflight() {
+  const body=$("observedChecks"), s=state;
+  if (!body || !$("dialog").open) return;
+  if (!s || !fresh()) {
+    const stale=el("p","State expired. Waiting for a fresh observation. Check outputs in OBS.","warning");
+    stale.setAttribute("role","status");
+    if (body.textContent!==stale.textContent) body.replaceChildren(stale);
+    return;
+  }
+  const observedAt=new Date(Date.now()-(performance.now()-seen));
+  const counts=showPlan.inspect();
+  body.replaceChildren(el("p","Last sample requested at "+observedAt.toLocaleTimeString()+" · updates automatically"));
   const rows=[
     ["OBS context",s.profile+" · "+s.collection],
     ["Access",s.lock || $("mode").textContent+" · output commands "+(s.outputs?"enabled":"locked")],
@@ -534,15 +551,16 @@ $("checkShow").onclick=()=>{
     ["Program",names().get(s.program) || "Unavailable"],
     ["Preview image",prefs.frames && hasPicture()?"Current selection":"Check in OBS"],
     ...($("lessonDeck").hidden?[]:[["Lesson", $("lessonJump").textContent],["Playback", $("lessonStatus").textContent]]),
-    ...Object.entries(outputNames).map(([key,label])=>[label,s[key]===null?"Unavailable":s[key]?"Active":"Off"]),
+    ...Object.entries(outputNames).map(([key,label])=>[label,
+      key==="stream" && s.reconnecting?"Reconnecting":key==="record" && s.paused?"Paused":
+      s[key]==null?"Unavailable":s[key]?"Active":"Off"]),
     ...s.mixer.map(ch=>[ch.name,(ch.mute?"Muted":"Open")+" · "+fixed(ch.db)+" dB · tracks "+(ch.tracks.join(", ")||"off")])
   ];
   if (!s.mixer.length) rows.push(["Mixer","No active channels observed"]);
   for (const [label,value] of rows) {
     const row=el("div","","checkRow"); row.append(el("span",label),el("strong",value)); body.append(row);
   }
-  body.append(el("p","Snapshot at "+new Date().toLocaleTimeString()+". Verify picture, audio and destination in OBS. This check makes no changes."));
-};
+}
 layout();
 controls();
 if (!key) offline("Open FourCast from its local launcher.");

@@ -8,11 +8,28 @@ Open **Rundown** and Tab into the selected row. The red edge marks the selected 
 | --- | --- |
 | Up or Down arrow inside the list | Browse pending items in either direction. Skip completed and deferred rows. Wrap at each end. |
 | Home or End | Focus the first or last row, including completed items. |
-| Enter or Space on a row | Select that segment. A change of selection resets the segment timer. |
+| Enter or Space on a row | Select that segment. A new selection starts with a fresh timer except when returning to a pinned row. |
 | **Next** | Select the following row, whatever its status. Stop at the end. |
 | **Next pending** | Select the next pending row and wrap to the start when needed. The button is unavailable when no other item is pending. |
 
-Browsing preserves both clocks. Choosing another segment resets the countdown and leaves the run clock alone. All five operations stay local. **Cue** sends a scene request to Preview. **Cut** and **Fade** act on the queued scene.
+Browsing preserves both clocks. Choosing another segment leaves the run clock alone. All five operations stay local. **Cue** sends a scene request to Preview. **Cut** and **Fade** act on the queued scene.
+
+## Keep one cue in view through a question
+
+Start `fourcast --example synthobs` in Rehearsal. Select **03 · From speed to phase and lock**. The strip shows the planned interval 00:05:00–00:08:00, where that scene appears and the next pending item. At the last row, **Earlier pending** marks a wrap to the unfinished part of the show.
+
+1. Start the segment timer, wait a few seconds and choose **Pin cue**. Select **04 · Questions for the host**. The timer on 03 pauses when you leave. The strip retains 03 on the left and identifies the row you selected separately. **Cue** still targets the selection.
+2. Open **Q&A**. Simply opening that tab leaves the timer running if you stayed on 03. Answer the question. If the host changed the assignment, **Unpin** the old intention. Pin a new pending item if useful.
+3. If the original plan stands, choose **Return to 03**. The list opens on 03 with the saved timer paused. Inspect both pictures and the title. **Resume** continues the countdown. When another operator has already shown the right item, you may have nothing to switch.
+4. Mark the pinned row done or defer it to remove the reminder. Undoing the status leaves it unpinned. Editing or replacing the plan clears the pin as well. Each pin belongs to one launcher, tab and show context. Reload requires working tab storage.
+
+Pin and return are also in **Quick actions**. They send no OBS requests to change state and cannot acknowledge an unconfirmed command. A scene match is a comparison of identifiers. It cannot verify a slide, a guest, a caption track or a receiving player.
+
+## Locate a cue by the show clock
+
+Start the run clock, then open **Progress**. The scheduled cue uses the elapsed time when the dialog opened. Reopen for a new reading. Selecting it leaves the run clock and all statuses alone. **Next pending** instead follows the unfinished rows. A late show can put these controls on different cues.
+
+The planned end belongs to the next segment. At the end of the final segment the schedule is complete. The production can still have unfinished work. For the same calculation without a dashboard see [offline inspection](operations.md).
 
 ## Read the title, even when the scene matches
 

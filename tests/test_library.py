@@ -110,6 +110,25 @@ class Observations(unittest.TestCase):
             self.assertEqual(result["status"], "unavailable")
             self.assertNotIn("private", json.dumps(result))
 
+    def test_advertised_output_list_is_not_a_read(self):
+        show = Rehearsal()
+        original = show.call
+        reads = []
+        def observe(request, **kwargs):
+            if request == "GetOutputList":
+                reads.append(request)
+                return {"outputs": []}
+            result = original(request, **kwargs)
+            if request == "GetVersion":
+                result["availableRequests"].append("GetOutputList")
+            return result
+        with patch.object(show, "call", observe):
+            self.assertTrue(inspect_obs(show)["outputListChecked"])
+            self.assertEqual(len(reads), 2)
+            show.starts["record"] = 1
+            self.assertFalse(inspect_obs(show)["outputListChecked"])
+            self.assertEqual(len(reads), 2)
+
     def test_untyped_output_flags_cannot_enter_diagnostics(self):
         show = Rehearsal()
         original = show.call

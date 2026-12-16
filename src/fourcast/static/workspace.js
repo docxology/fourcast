@@ -17,6 +17,7 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
   let show, title, run, generation=0;
   const persist = () => storage.setItem(show, JSON.stringify({title,run}));
 
+  const runTime=()=>run?.start==null ? null : elapsedSeconds(run);
   function tick() {
     const value = timestamp(elapsedSeconds(run));
     $("runTime").textContent = (run?.pausedAt != null ? "⏸ " : "") + value;
@@ -503,7 +504,7 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
     }
     finally {loading=false;}
   }
-  return id=>{
+  function updateWorkspace(id) {
     $("bundles").disabled=!id;
     if (!id) {generation++;return;}
     if (id===show) {startup(id);return;}
@@ -521,5 +522,6 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
     run=saved?.run || emptyRun();
     paint();
     startup(id);
-  };
+  }
+  return {updateWorkspace,runTime};
 }

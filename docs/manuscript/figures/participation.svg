@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="445" viewBox="0 0 1080 445" role="img" aria-labelledby="title desc">
+<title id="title">The same two-second caption delay permits different response windows.</title>
+<desc id="desc">In three hypothetical replays the speaker finishes at 58 seconds and a reply must leave by 61. The bars show when the picture and correct caption are legible. Red marks their overlap before the deadline. With a one-second delay in A, the overlap is one second. With a two-second delay in B it vanishes. Keeping the picture two seconds longer in C restores one second despite the same delay as B.</desc>
+<rect x="0" y="0" width="1080" height="445" fill="#ffffff"/>
+<rect x="0" y="0" width="1080" height="80" fill="#15181e"/>
+<rect x="0" y="0" width="86" height="80" fill="#ac2d21"/>
+<text x="43" y="52" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="32" text-anchor="middle" fill="#ffffff">05</text>
+<text x="116" y="51" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="start" fill="#ffffff">Time to answer</text>
+<text x="1054" y="50" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="24" text-anchor="end" fill="#e9e9ed">Receiver clock   /   hypothetical</text>
+<line x1="212" y1="143" x2="212" y2="407" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<text x="212" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#424b55">54</text>
+<line x1="290" y1="143" x2="290" y2="407" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<text x="290" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#424b55">55</text>
+<line x1="368" y1="143" x2="368" y2="407" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<text x="368" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#424b55">56</text>
+<line x1="446" y1="143" x2="446" y2="407" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<text x="446" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#424b55">57</text>
+<line x1="524" y1="143" x2="524" y2="407" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<text x="524" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#424b55">58</text>
+<line x1="602" y1="143" x2="602" y2="407" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<text x="602" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#424b55">59</text>
+<line x1="680" y1="143" x2="680" y2="407" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<text x="680" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#424b55">60</text>
+<line x1="758" y1="143" x2="758" y2="407" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<text x="758" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#424b55">61</text>
+<line x1="836" y1="143" x2="836" y2="407" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<text x="836" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#424b55">62</text>
+<line x1="914" y1="143" x2="914" y2="407" stroke="#c6cdd0" stroke-width="2" stroke-dasharray="none"/>
+<text x="914" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#424b55">63</text>
+<text x="23" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="22" text-anchor="start" fill="#424b55">Seconds</text>
+<text x="22" y="201" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="28" text-anchor="start" fill="#15181e">A</text>
+<text x="74" y="185" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="21" text-anchor="start" fill="#424b55">Picture</text>
+<rect x="212" y="165" width="468" height="22" fill="#15181e"/>
+<text x="74" y="216" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="21" text-anchor="start" fill="#424b55">Caption</text>
+<rect x="602" y="196" width="234" height="22" fill="#006855"/>
+<rect x="602" y="165" width="78" height="53" fill="#ac2d21"/>
+<text x="1045" y="201" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="27" text-anchor="end" fill="#ac2d21">1 s</text>
+<text x="22" y="289" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="28" text-anchor="start" fill="#15181e">B</text>
+<text x="74" y="273" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="21" text-anchor="start" fill="#424b55">Picture</text>
+<rect x="212" y="253" width="468" height="22" fill="#15181e"/>
+<text x="74" y="304" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="21" text-anchor="start" fill="#424b55">Caption</text>
+<rect x="680" y="284" width="234" height="22" fill="#006855"/>
+<text x="1045" y="289" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="27" text-anchor="end" fill="#15181e">0 s</text>
+<text x="22" y="377" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="28" text-anchor="start" fill="#15181e">C</text>
+<text x="74" y="361" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="21" text-anchor="start" fill="#424b55">Picture</text>
+<rect x="212" y="341" width="624" height="22" fill="#15181e"/>
+<text x="74" y="392" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="21" text-anchor="start" fill="#424b55">Caption</text>
+<rect x="680" y="372" width="234" height="22" fill="#006855"/>
+<rect x="680" y="341" width="78" height="53" fill="#ac2d21"/>
+<text x="1045" y="377" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="27" text-anchor="end" fill="#ac2d21">1 s</text>
+<text x="1045" y="132" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="21" text-anchor="end" fill="#15181e">Joint</text>
+<line x1="524" y1="143" x2="524" y2="405" stroke="#15181e" stroke-width="3" stroke-dasharray="5 5"/>
+<text x="524" y="432" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="21" text-anchor="middle" fill="#15181e">Speech ends</text>
+<line x1="758" y1="143" x2="758" y2="405" stroke="#15181e" stroke-width="3" stroke-dasharray="5 5"/>
+<text x="758" y="432" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="21" text-anchor="middle" fill="#15181e">Send by</text>
+</svg>

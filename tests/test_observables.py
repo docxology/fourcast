@@ -6,13 +6,55 @@ from shutil import which
 import unittest
 
 from scripts.observables import (
-    candidate_cues, design_cells, examples, flip_model, sequential,
+    candidate_cues, design_cells, erasure, examples, flip_model, participation, sequential,
 )
 from scripts.plot_abstracts import disagreement, evidence, FIGURES
 from scripts.render_docs import native_math, add_author_details
 
 
 class ObservationTests(unittest.TestCase):
+    def test_erasure_channels_under_the_same_reporting_rate(self):
+        data = examples()
+        cells = data["design"]["cells"]
+        for probability in (0, .1, .25, .5, .8, 1):
+            obs = erasure(cells, probability, probability, probability)
+            self.assertAlmostEqual(obs["information_bits"], 2-probability)
+            self.assertAlmostEqual(obs["eligibility_remaining_bits"], probability/2)
+            self.assertAlmostEqual(obs["error"], probability/4)
+        _, independent, targeted, _ = data["noisy_preview"]
+        self.assertEqual(independent["missing"], targeted["missing"])
+        self.assertAlmostEqual(independent["mean_minimum_free_energy_nats"], 2.5*math.log(2))
+        self.assertEqual(targeted["error"], 0)
+        with self.assertRaises(ValueError):
+            erasure(cells, 0, -1, 0)
+
+    def test_constructed_source_pairs_are_scoped_to_a_fixed_gain(self):
+        audio = examples()["illustrative_audio"]
+        self.assertEqual(audio["microphone"], [[-12, -18], [-44, -50]])
+        self.assertEqual(audio["desktop"], audio["guest"])
+        self.assertEqual(audio["guest"], [None, [-10, -16]])
+
+    def test_receiver_windows_and_unknown_evidence(self):
+        cases = examples()["hypothetical_receivers"]
+        self.assertEqual([r["joint_seconds"] for r in cases], [1, 0, 1])
+        self.assertEqual([r["delay"] for r in cases], [1, 2, 2])
+        self.assertIsNone(participation(None, (2, 3), 1, 5))
+        self.assertEqual(participation((1, 4), (2, 4), 1, 0)["joint_seconds"], 0)
+        with self.assertRaises(ValueError):
+            participation((4, 2), (2, 3), 1, 4)
+
+    def test_repeated_question_predictions_preserve_every_pair(self):
+        results = examples()
+        for order, table in results["repeated_judgments"].items():
+            self.assertEqual(len(table), 8)
+            for cell in table.values():
+                self.assertAlmostEqual(cell["memoryless"], cell["projective"])
+            for model, repeat in [("memoryless", .625), ("cached", 1), ("projective", .625)]:
+                self.assertAlmostEqual(sum(v[model] for k,v in table.items() if k[0]==k[2]), repeat)
+                pairs = results["synthetic_judgments"][order[:2]]["projective"]
+                for label, mass in zip(("++", "+-", "-+", "--"), pairs, strict=True):
+                    self.assertAlmostEqual(table[label+"+"][model]+table[label+"-"][model], mass)
+
     def test_four_conditions_not_eight_independent_observations(self):
         data = examples()["design"]
         self.assertEqual(len(data["cells"]), 4)
@@ -63,6 +105,7 @@ class ObservationTests(unittest.TestCase):
             self.assertAlmostEqual(data["schedule"]["bits_given_" + level], math.log2(count))
         chat = data["hypothetical_chat"]
         self.assertEqual(chat["interval_seconds"], [477, 483])
+        self.assertEqual(chat["minutes_seconds"], [(7, 57), (8, 3)])
         self.assertEqual([s.split()[0] for s in chat["scheduled_candidates"]], ["233", "196"])
 
     def test_closed_delay_range_meets_half_open_cues(self):

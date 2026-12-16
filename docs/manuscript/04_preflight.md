@@ -25,3 +25,21 @@ Ask the local speaker to say a short phrase while the remote speaker is quiet. R
 If input activity is present but the post-fader peak is low, inspect mute and gain. If both respond, check the track assignments and monitoring route. Shared inputs can affect Program even during a Preview edit. A missing meter sample calls for a fresh observation. Silence during a pause is inconclusive.
 
 Restore the mixer settings and record which path was actually checked. The offline exercise can test whether the intended local channels responded independently. Determining what a listener heard requires a separate observation downstream.
+
+## What the eight-second peaks measure
+
+Open **Audio routing**. Ask the host to speak alone. Let the levels settle before choosing **Hold A**. Repeat with the guest and choose **Hold B**. The desk starts a new window at each hold. It keeps the largest sampled input peak and the largest sampled post-fader peak for each source over at most eight seconds. Input covers all reported channels and post-fader the first two. The two maxima can occur at different times. Subtracting them does not measure the gain at any one instant.
+
+| Illustrative input | Host speaks, A | Guest speaks, B |
+| --- | --- | --- |
+| Local microphone | $-12$ / $-18$ | $-44$ / $-50$ |
+| Guest application | No finite peak | $-10$ / $-16$ |
+| Desktop capture | No finite peak | $-10$ / $-16$ |
+
+Table: Constructed input and post-fader peaks in dBFS with a fixed gain of $-6$ dB and no filters. The matching rows in B suggest a routing check. Two different signals can share these maxima. To investigate duplication, inspect sources and the mix sent to the delivery track. No audio was collected for this table.
+
+A request samples a meter cache. A short transient may fall between observations, and a cached reading may cross a pass boundary. Allow a quiet interval and repeat an ambiguous comparison. **Waiting** indicates a gap. A dash within a sampled pair means no finite peak was reported. Even with complete readings the traces cannot establish programme loudness. ITU-R BS.1770-5 specifies separate procedures for loudness and true peak [@itu1770]. EBU R 128 puts these measurements into a normalization policy for broadcast exchange [@ebu128]. A streaming destination can have a different delivery specification.
+
+## Hearing a number through another voice
+
+Koelewijn and colleagues adjusted competing sound to obtain comparable sentence intelligibility. A single competing talker elicited greater peak pupil dilation than the noise conditions, consistent with greater listening effort [@koelewijn2012]. A correct answer can therefore coexist with a demanding listening task. For a consented replay compare two narrations of the same measurement, with and without a competing voice. Keep the rest of the mix fixed. Ask listeners to report the value and unit, then rate the effort required. A meter cannot supply either answer.

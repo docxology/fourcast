@@ -16,7 +16,7 @@ ASSETS = {
     "/mark.svg": ("mark.svg", "image/svg+xml"),
     **{"/" + name: (name, "text/javascript") for name in
        ("desk.js", "icons.js", "rundown.js", "crop.js", "mixer.js", "workspace.js", "bundles.mjs",
-        "session.js", "media.mjs", "panels.mjs", "logbook.mjs", "tools.js")},
+        "session.js", "media.mjs", "panels.mjs", "logbook.mjs", "handoff.mjs", "levels.mjs", "tools.js")},
     **{f"/examples/{name}.json": (f"examples/{name}.json", "application/json")
        for name in EXAMPLES},
 }

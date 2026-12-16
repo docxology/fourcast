@@ -35,6 +35,10 @@ async def check(args):
         agenda = {"version":1,"title":"Demo","segments":[{"role":"Slides","label":"Show","minutes":2}]}
         result = await client.call_tool("check_agenda", {"agenda":agenda})
         assert result.structuredContent["minutes"] == 2
+        at = await client.call_tool("check_agenda", {"agenda":agenda, "elapsed_seconds":119})
+        assert at.structuredContent["position"]["remainingSeconds"] == 1
+        for bad in (-1, True, "60", 0.5):
+            assert (await client.call_tool("check_agenda", {"agenda":agenda, "elapsed_seconds":bad})).isError
         print(f"PASS {len(tools)} read-only MCP tools, SDK handshake and tool calls")
 
 

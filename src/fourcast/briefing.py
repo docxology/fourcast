@@ -1,6 +1,7 @@
 """Private, offline handoff sheets for rehearsal and printing."""
 
 from html import escape
+import re
 
 LABELS = {
     "start": "Check opening",
@@ -40,6 +41,32 @@ def handoffs(plan, binding=None):
     return dict(title=plan["title"], minutes=plan["minutes"],
                 basis="scene" if scenes is not None else "role",
                 repeats=sum(r["handoff"].startswith("same_") for r in cues), cues=cues)
+
+
+def elapsed_time(value):
+    """Read a show offset, including shows longer than a day."""
+    if not re.fullmatch(r"[0-9]{2,4}:[0-5][0-9]:[0-5][0-9]", value):
+        raise ValueError("Use HH:MM:SS with two to four digits for hours.")
+    hours, minutes, seconds = map(int, value.split(":"))
+    return hours * 3600 + minutes * 60 + seconds
+
+
+def inspect_plan(plan, binding=None, elapsed_seconds=None):
+    """Summarize repeats and optionally locate a cue in scheduled time, offline."""
+    report = handoffs(plan, binding)
+    cues = report["cues"]
+    summary = dict(basis=report["basis"], repeats=report["repeats"],
+                   repeatCues=[c["number"] for c in cues if c["handoff"].startswith("same_")])
+    result = dict(plan, handoffs=summary)
+    if elapsed_seconds is None:
+        return result
+    if type(elapsed_seconds) is not int or not 0 <= elapsed_seconds < 36_000_000:
+        raise ValueError("Expected whole seconds from 0 through 35999999.")
+    cue = next((c for c in cues if elapsed_seconds < c["endMinute"] * 60), None)
+    result["position"] = dict(elapsedSeconds=elapsed_seconds, complete=cue is None,
+                              currentCue=cue, remainingSeconds=cue["endMinute"] * 60 - elapsed_seconds if cue else 0,
+                              nextCue=cue["number"] + 1 if cue and cue["number"] < len(cues) else None)
+    return result
 
 
 def _clock(minutes):

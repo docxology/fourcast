@@ -54,6 +54,15 @@
     <button id="lessonCC" aria-pressed="true" aria-label="Show captions">CC</button>
     <button id="lessonReturn" title="Select the following segment and cue Preview">Cue return</button>
   </section>
+  <section id="cueStrip" aria-label="Cue reference" hidden>
+    <div class="cueHeading"><small id="cueIndex"></small><strong id="cueName"></strong></div>
+    <div class="cueTiming"><time id="cueWindow" title="Planned show time"></time><span id="cueMatch"></span></div>
+    <div class="cueFollowing"><small id="cueDetail"></small><strong id="cueOther"></strong></div>
+    <div class="cueActions">
+      <button id="returnCue" hidden>Return</button>
+      <button id="pinCue" aria-pressed="false" data-icon="bookmark" disabled>Pin cue</button>
+    </div>
+  </section>
   <div class="production">
   <div class="monitors">
     <section class="panel monitor" id="preview">

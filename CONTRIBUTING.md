@@ -20,7 +20,9 @@ Install Chromium for Playwright once, or set `CHROMIUM_PATH` to an existing comp
 
 ```sh
 uv run --isolated --no-project --with playwright python -m playwright install chromium
-uv run --isolated --no-project --with playwright --with dist/*.whl python scripts/check_browser.py
+uv run --isolated --no-project --with dist/*.whl python -I scripts/check_install.py
+uv run --isolated --no-project --with 'mcp>=1.26,<2' --with dist/*.whl python -I scripts/check_mcp.py
+uv run --isolated --no-project --with playwright --with dist/*.whl python -I scripts/check_browser.py
 ```
 
 The browser check uses a fresh local rehearsal. It loads and rebinds a bundle, takes scenes, checks mixer and crop changes, confirms simulated recording, exports marks, checks narrow layouts and verifies log access during a disconnect. Pass `--screenshot docs/fourcast.png` to refresh the simulated example after a visual change. Inspect the image before committing.

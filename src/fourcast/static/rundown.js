@@ -2,24 +2,27 @@ import {workspace,download} from "./workspace.js";
 import {storage,saved} from "./session.js";
 import {restorePlan,nextPending} from "./panels.mjs";
 import {timestamp,validLabel} from "./bundles.mjs";
+import {cueSummary,locate,pending as isPending,restorePin,sceneMatch} from "./handoff.mjs";
 import {icon} from "./icons.js";
 
 export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudience,media}) {
   let show, list=[], current=0, elapsed=0, started=null, catalog=new Map();
   let state, canCue=false, previousDecision, interaction=0;
+  let pin=null, observed=false;
+  const scope=storage.getItem("pinScope");
   const selected=()=>list[current];
   function persist() {
-    if (show) storage.setItem(show,JSON.stringify({list,current,expanded:!$("rundown").hidden,
+    if (show) storage.setItem(show,JSON.stringify({list,current,pin,expanded:!$("rundown").hidden,
       elapsed:now(),runningSince:started==null?null:Date.now()}));
   }
   function expand(open) {
     $("rundown").hidden=!open;
     $("rundownButton").setAttribute("aria-expanded",String(open));
   }
-  const updateWorkspace=workspace({$,el,button,dialog,close,toast,request,
+  const {updateWorkspace,runTime}=workspace({$,el,button,dialog,close,toast,request,
     getPlan:()=>({list,catalog,interaction,lockedLesson:!!state?.media,rehearsal:state?.mode==="rehearsal",connected:!!state,
       profile:state?.profile,collection:state?.collection,segment:selected()?.label}),
-    setPlan:(rows,digest,lesson)=>{media.bind(rows,digest,lesson);replaceAudience();previousDecision=null;list=rows;expand(true);choose(0,true);$("agendaTab").click();}
+    setPlan:(rows,digest,lesson)=>{media.bind(rows,digest,lesson);replaceAudience();previousDecision=null;pin=null;list=rows;expand(true);choose(0,true);$("agendaTab").click();}
   });
   const now=()=>elapsed+(started==null?0:performance.now()-started);
   function clock() {
@@ -31,18 +34,43 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
     $("goTimer").textContent=started!=null?"Pause":elapsed?"Resume":"Start";
   }
   function reset(){started=null;elapsed=0;clock();}
-  function alignment() {
-    const row=selected(), status=$("segmentState");
-    const scene=catalog.get(row?.id);
-    let text="No selection", flag="";
-    if (row) {
-      if (!state) text="Offline";
-      else if (!scene) {text="Missing scene";flag="warn";}
-      else if (row.id===state.program) {text="On Program";flag="program";}
-      else if (!state.studio) text="Studio off";
-      else if (row.id===state.preview) {text="In Preview";flag="ready";}
-      else text="Not cued";
+  function reference() {
+    const cue=cueSummary(list,current,pin);
+    $("cueStrip").hidden=!cue;
+    $("pinCue").disabled=!cue || (!pin && !isPending(selected()));
+    $("returnCue").hidden=$("returnCue").disabled=!cue?.away;
+    if (!cue) return;
+    const [match,flag]=sceneMatch(cue.row,state,observed,catalog.has(cue.row.id));
+    const fields={cueIndex:cue.heading,cueName:cue.row.label,cueWindow:cue.window,
+      cueMatch:match,cueDetail:cue.detail,cueOther:cue.other,returnCue:"Return to "+cue.number};
+    for (const [key,value] of Object.entries(fields)) {
+      if ($(key).textContent!==value) $(key).textContent=value;
     }
+    $("cueMatch").dataset.flag=flag;
+    $("cueStrip").dataset.pinned=String(!!pin);
+    $("pinCue").setAttribute("aria-pressed",String(!!pin));
+    $("pinCue").setAttribute("aria-label",pin?"Unpin cue":"Pin cue");
+    const label=pin?"Unpin":"Pin cue";
+    if ($("pinCue").lastChild.textContent!==label) $("pinCue").lastChild.textContent=label;
+    $("pinCue").title=pin?"Forget this local reminder":"Keep a pending cue in view while browsing";
+    $("returnCue").title="Select the pinned row with its timer paused. No OBS change.";
+  }
+  $("pinCue").onclick=()=>{
+    if (!pin && !isPending(selected())) return;
+    interaction++;
+    pin=pin?null:{index:current,elapsed:Math.floor(now()),scope};
+    reference();persist();
+    toast(pin?"Cue pinned. Returning restores its paused timer.":"Cue unpinned.");
+  };
+  $("returnCue").onclick=()=>{
+    if (!pin || pin.index===current) return;
+    expand(true);$("agendaTab").click();choose(pin.index);focusRow(current);
+    toast("Returned to the pinned cue. Check the title before switching.");
+  };
+  function alignment() {
+    reference();
+    const row=selected(), status=$("segmentState");
+    const [text,flag]=row ? sceneMatch(row,state,observed,catalog.has(row.id),false) : ["No selection",""];
     // A matching identifier cannot confirm which slide or window is visible.
     const shared=flag==="program" && current>0 && row.id===list[current-1].id;
     const handoff=$("handoff");
@@ -59,7 +87,7 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
     const row=selected();
     alignment();
     $("cueSegment").disabled=!canCue || !catalog.has(row?.id);
-    $("cueSegment").title=row?.id===state?.program?"Already on Program. Cue stages this same scene.":"Stage selected scene in Preview";
+    $("cueSegment").title=observed && row?.id===state?.program?"Already on Program. Cue stages this same scene.":"Stage selected scene in Preview";
     $("nextSegment").disabled=current+1>=list.length;
     const pending=nextPending(list,current);
     $("pendingSegment").disabled=pending<0 || pending===current;
@@ -81,7 +109,7 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
       select.append(new Option((i+1)+" · "+label+" / "+name,i));
       const row=button("",()=>choose(i),"cueRow");
       const info=el("span","","cueLabel");
-      const position=i!==current?"":id===state?.program?"Program":id===state?.preview?"Preview":"";
+      const position=!observed || i!==current?"":id===state?.program?"Program":id===state?.preview?"Preview":"";
       const tag=status==="deferred"?"Deferred":status==="done"?"Done":position;
       const secondary=tag?tag+" · "+name:name;
       info.append(el("strong",label),el("small",secondary));
@@ -118,7 +146,10 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
   function choose(index,force=false) {
     if (!list[index] || (!force && index===current)) return;
     const focused=$("agenda").contains(document.activeElement);
-    interaction++; current=index;reset();draw(true);persist();
+    if (pin?.index===current) pin.elapsed=Math.floor(now());
+    interaction++;current=index;reset();
+    if (pin?.index===current) elapsed=pin.elapsed;
+    draw(true);persist();
     if (focused) focusRow(index);
   }
   function focusRow(i) {
@@ -152,6 +183,7 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
     if (!selected()) return;
     interaction++;previousDecision={row:selected(),status:selected().status||"pending"};
     selected().status=selected().status===status?"pending":status;
+    if (pin?.index===current && !isPending(selected())) pin=null;
     draw();persist();
   }
   $("done").onclick=()=>decide("done");
@@ -169,11 +201,24 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
     if(previousDecision) actions.prepend(button("Undo status",()=>{
       if (before!==show || !previousDecision || !list.includes(previousDecision.row)) return close();
       previousDecision.row.status=previousDecision.status;
+      if (pin && !isPending(list[pin.index])) pin=null;
       previousDecision=null; draw();persist();close();
     }));
     const remaining=rows.reduce((t,r)=>t+(r.status==="pending"?r.seconds:0),0);
     body.append(el("strong",remaining/60+" planned minutes pending"));
     body.append(el("p","Local decisions only. Export labels, durations and statuses before replacing this plan."),actions);
+    const seconds=runTime();
+    if (seconds!==null) {
+      // Freeze both the read time and the target while the operator decides.
+      const i=locate(rows,seconds);
+      const target=rows[i], at=timestamp(seconds);
+      body.append(el("p",target ? "Scheduled at "+at+" · "+target.label+" · "+target.status :
+        "Planned end reached at this clock reading ("+at+")."));
+      if (target && i!==current) body.append(button("Select scheduled cue "+(i+1),()=>{
+        if (before===show) choose(i);
+        close();
+      },"jump"));
+    }
     for(const row of rows) {
       const jump=button(row.number+" · "+row.label+" · "+row.status,()=>{
         if (before===show) choose(row.number-1); close();
@@ -239,13 +284,15 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
         }
         try { for(const row of next) row.label=validLabel(row.label); }
         catch(e) { error.textContent=e.message;return; }
-        media.clear();list = next; previousDecision=null;
+        media.clear();pin=null;list = next; previousDecision=null;
         choose(0,true);
         close();
       },"primary"));
-    body.append(el("p","Set the title, scene and minutes for each segment. Next resets the clock. Cue sends the selected scene to Preview. The timer never changes OBS."),rows,error,line);
+    body.append(el("p","Set the title, scene and minutes for each segment. Changing rows resets the segment timer unless you return to a pin. Cue sends the selected scene to Preview. The timer never changes OBS."),rows,error,line);
   };
-  function update(next,enabled) {
+  function update(next,enabled,isObserved) {
+    const freshnessChanged=observed!==isObserved;
+    observed=isObserved;
     const moved=next?.program!==state?.program || next?.preview!==state?.preview;
     state=next;
     $("rundownButton").disabled=!state;
@@ -260,7 +307,9 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
     if (changed) {
       media.clear();persist();
       previousDecision=null;show=id;
-      const stored=restorePlan(saved(show));
+      const snapshot=saved(show);
+      const stored=restorePlan(snapshot);
+      pin=stored ? restorePin(snapshot.pin,stored.list,scope) : null;
       list=stored?.list || state.scenes.slice(0,256).map((s,i)=>({id:s.id,label:"Segment "+(i+1),seconds:300}));
       current=stored?.current||0;
       expand(stored?.expanded??true);
@@ -287,8 +336,8 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
         media.bind(list,data.sha256,data.lesson);
       }).catch(()=>toast("Reopen the bound lesson to use its controls."));
     }
-    if (changed || moved || JSON.stringify([...scenes])!==JSON.stringify([...catalog])) {
-      catalog=scenes;draw(true);
+    if (changed || moved || freshnessChanged || JSON.stringify([...scenes])!==JSON.stringify([...catalog])) {
+      catalog=scenes;draw(changed || moved);
     }
     updateWorkspace("workspace:"+id);
   }
