@@ -38,6 +38,10 @@ Each 75-second companion presents one specific task. At 00:20 the operator takes
 | [DAF ReviewStream 2026 · 08 · Broadcasts, books and visual storytelling](https://github.com/docxology/fourcast/releases/download/demos-2026.1-review-3/daf-08.mp4) | Find a moment in a talk | 2 | [daf-08](../src/fourcast/static/examples/daf-08.json) |
 | [DAF ReviewStream 2026 · 09 · Across fields, from geometry to biology](https://github.com/docxology/fourcast/releases/download/demos-2026.1-review-3/daf-09.mp4) | Build a repeatable illusion | 2 | [daf-09](../src/fourcast/static/examples/daf-09.json) |
 
+## Inspect your own takes
+
+Keep the two original recordings, the recipe and the cue times for each performance. [Build a FourCast Replay page](replay.md) to compare the desk with OBS Program, loop a handoff and jump between edits at the same recorded moment. The source recordings stay local.
+
 ## How the films were made
 
 The camera facing the operator records only the FourCast browser viewport. The audience view comes from an isolated instance of the OBS rendering engine, with Image Sources and a local Media Source. A local adapter connects FourCast Test to that engine. The desk shows periodic snapshots. The audience capture contains continuous frames from the native compositor. This exercise covers scene routing and local playback. It makes no claim about the OBS Studio desktop WebSocket transport, a live microphone, a streaming encoder or viewer delivery.
