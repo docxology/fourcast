@@ -32,19 +32,25 @@ def review(page, address):
     def aligned(ms):
         wait("""ms => ['desk','program'].every(id => {
             const el = document.getElementById(id).querySelector("video");
-            return el.readyState >= 2 && !el.seeking && Math.abs(el.currentTime * 1000 - ms) < 35;
+            return el.readyState >= 2 && !el.seeking && Math.abs(el.currentTime * 1000 - ms) < 10;
         })""", arg=ms, timeout=12000)
         expect(page.locator("#status")).to_be_hidden()
 
     for i, film in enumerate(films):
         if i:
             page.locator("#library").click()
-            page.locator("#contents .row").nth(i).click()
+            page.locator("#contents .edition").nth(i).click()
         expect(page.locator("h1")).to_have_text(film["title"])
         expect(page.locator("#events .row")).to_have_count(len(film["changes"]))
         expect(page.locator("#transcript .row")).to_have_count(len(film["cues"]))
         wait('() => document.querySelector("#edit video").readyState >= 2')
         for first, end, source in film["spans"]:
+            if source is None:
+                seek(first)
+                expect(page.locator("#edit video")).to_be_visible()
+                continue
+            seek(first)
+            page.locator('[data-view="compare"]').click()
             for position in {first, (end + first) // 2, max(first, end - 50)}:
                 seek(position)
                 aligned(source + position - first)
@@ -59,8 +65,17 @@ def review(page, address):
         expect(page.locator("#status")).to_be_hidden()
 
     page.locator("#library").click()
-    page.locator("#contents .row").first.click()
+    page.locator("#contents .edition").first.click()
     seek(0)
+    if films[0]["duration"] > 20200:
+        seek(19927)
+        wait('() => !document.querySelector("#edit video").seeking')
+        page.keyboard.press(",")
+        assert abs(float(page.locator("#seek").input_value()) - 19883) < 2
+        seek(19927)
+        page.keyboard.press(".")
+        assert abs(float(page.locator("#seek").input_value()) - 19950) < 2
+        seek(0)
     page.locator("#speed").select_option(label="1.5×")
     page.locator("#mute").click()
     page.locator("#play").click()
@@ -77,6 +92,9 @@ def review(page, address):
     page.locator("#search").fill("")
     page.locator("#notes").click()
     page.locator("textarea").fill("Review this handoff")
+    if len(films) > 1:
+        page.evaluate("film => location.hash = film", films[1]["id"])
+        expect(page.locator("h1")).to_have_text(films[1]["title"])
     page.locator(".primary").click()
     with page.expect_download() as download:
         page.locator(".actions button").last.click()
@@ -84,6 +102,9 @@ def review(page, address):
     assert data["notes"][0]["sha256"] == films[0]["digest"]
     assert data["notes"][0]["edit_ms"] == films[0]["cues"][0][0]
     page.keyboard.press("Escape")
+    if len(films) > 1:
+        page.locator("#library").click()
+        page.locator("#contents .edition").first.click()
     page.locator('[data-tab="chapters"]').click()
     expect(page.locator("#events .row")).to_have_count(len(films[0]["chapters"]))
     page.locator('[data-tab="cuts"]').click()

@@ -123,6 +123,40 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(film["lesson"], "lesson/lesson.mp4")
         self.assertEqual(film["peaks"], [])
 
+    def test_composite_edit_keeps_replays_and_drops_the_clock_for_cards(self):
+        project = dict(self.film, shot_map="shots.json")
+        del project["recipe"]
+        self.save(project)
+        verification = {"lesson_sha256": sha256(MP4).hexdigest()}
+        report = dict(self.report, verification=verification)
+        del report["lesson"], report["cuts"]
+        write_json(self.delivery / "report.json", report)
+        shots = [
+            dict(index=0, start=0, frames=17, source=1, kind="pair"),
+            dict(index=1, start=17, frames=28, source=1 + 17 / 30, kind="native-audio"),
+            dict(index=2, start=45, frames=24, source=.2, kind="lesson"),
+            dict(index=3, start=69, frames=15, source=0, kind="replay"),
+            dict(index=4, start=84, frames=15, source=0, kind="card"),
+        ]
+        edit = dict(fps=30, duration_ms=3300, anchors_ms=report["chapters"], shots=shots)
+        write_json(self.root / "shots.json", edit)
+        film, = replay.build(self.project)
+        self.assertEqual(film["spans"], [
+            [0, 1500, 1000], [1500, 2300, 2600], [2300, 2800, 0], [2800, 3300, None],
+        ])
+        self.assertEqual(film["changes"][-1], [2800, "card", 0, 0])
+        for key, bad in (("frames", 0), ("index", 1), ("source", .0005),
+                         ("kind", "unknown"), ("start", 2), ("source", True)):
+            write_json(self.root / "shots.json", dict(edit, shots=[dict(shots[0], **{key: bad}), *shots[1:]]))
+            self.cli("--check", error=True)
+        write_json(self.root / "shots.json", edit)
+        self.save(dict(self.film, shot_map="shots.json"))
+        self.cli("--check", error=True)
+        self.save(project)
+        verification["lesson_sha256"] = "0" * 64
+        write_json(self.delivery / "report.json", report)
+        self.cli("--check", error=True)
+
     def test_recorded_initial_preview_survives_a_rewind(self):
         self.save(dict(self.film, initial_preview=3))
         film, = replay.build(self.project)
