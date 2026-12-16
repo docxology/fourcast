@@ -1,6 +1,18 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {panels,layoutData,parseLayout,videoId,queueFrom,restorePlan,nextPending} from "../src/fourcast/static/panels.mjs";
+import {panels,renderLag,layoutData,parseLayout,videoId,queueFrom,restorePlan,nextPending} from "../src/fourcast/static/panels.mjs";
+
+test("back off on recent render misses, recover after ten seconds or a reset",()=>{
+  const sample=(ms,render)=>[ms,{render}];
+  const first=sample(0,320);
+  assert.equal(renderLag([]),false);
+  assert.equal(renderLag([first,sample(500,320)]),false);
+  assert.equal(renderLag([first,sample(1200,321),sample(2400,322)]),true);
+  assert.equal(renderLag([first,sample(1200,322),sample(11000,322)]),false);
+  assert.equal(renderLag([first,sample(500,null),sample(1200,324)]),false);
+  assert.equal(renderLag([first,sample(500,400),sample(1200,324)]),false);
+  assert.equal(renderLag([first,sample(500,0),sample(1200,2)]),true);
+});
 
 function random(seed) {
   return limit=>{

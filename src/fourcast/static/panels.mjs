@@ -1,5 +1,21 @@
 import {validLabel} from "./bundles.mjs";
 
+// Only a recent increase counts. OBS reports cumulative missed frames, and
+// the counter can reset when reconnecting or switching video settings.
+export function renderLag(samples) {
+  if (samples.length<2) return false;
+  const [end,{render:latest}]=samples.at(-1);
+  if (!Number.isSafeInteger(latest) || latest<0) return false;
+  let after=latest;
+  for (let i=samples.length-2;i>=0;i--) {
+    const [at,{render}]=samples[i];
+    if (end-at>10000 || !Number.isSafeInteger(render) || render<0 || render>after) break;
+    if (latest-render>=2) return true;
+    after=render;
+  }
+  return false;
+}
+
 // Pure data contracts. A layout file cannot change output, snapshot or shortcut permissions.
 export const panels = ["scenePanel","sourcePanel","mixerPanel"];
 export const presets = {

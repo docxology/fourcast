@@ -22,7 +22,7 @@ class Library(unittest.TestCase):
     def test_catalog_coverage_and_clock(self):
         entries = catalog()
         self.assertEqual([r["id"] for r in entries], list(EXAMPLES))
-        self.assertEqual(len(set(EXAMPLES)), 16)
+        self.assertEqual(len(set(EXAMPLES)), 17)
         keys, numbers = set(), set()
         for name in SERIES:
             plan = show_plan(name)
@@ -52,6 +52,7 @@ class Library(unittest.TestCase):
                 self.assertIn(b"00:00", archive.read(f"FourCast/{name}/run-sheet.txt"))
             self.assertFalse(any("binding" in path or ".." in path for path in archive.namelist()))
             self.assertIn("FourCast/synthobs/LICENSE-SynthOBS.txt",archive.namelist())
+            self.assertIn(b"--solar-reader", archive.read("FourCast/synthobs-current/CURRENT.md"))
         with self.assertRaises(ValueError):
             library_zip("../../show")
 

@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 
 from .console import Refused
+from .solar_status import wind_status
 from .kits import EXAMPLES, MEDIA, solar_kit, catalog, library_zip
 
 
@@ -26,7 +27,8 @@ class Server(ThreadingHTTPServer):
     # A cold browser can request the entire module graph at the same time.
     request_queue_size = 64
 
-    def __init__(self, console, port=0, *, launch=None):
+    def __init__(self, console, port=0, *, launch=None, solar=None):
+        self.solar = solar
         self.launch = launch
         self.console = console
         self.lock = threading.Lock()
@@ -141,6 +143,8 @@ class Handler(BaseHTTPRequestHandler):
                 result = console.state()
                 if advisory:
                     result["advisory"] = advisory
+                if self.server.solar is not None:
+                    result["solar"] = wind_status(self.server.solar)
                 result["hasLaunch"] = bool(self.server.launch)
                 now = time.monotonic()
                 tickets = self.server.tickets

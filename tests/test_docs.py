@@ -53,8 +53,11 @@ class GuideTests(unittest.TestCase):
         self.assertEqual(software["related_identifiers"][0]["relation"], "isDescribedBy")
         self.assertEqual(metadata["related_identifiers"][0]["identifier"], package["urls"]["Repository"])
         self.assertEqual((software["license"], metadata["license"]), ("mit", "cc-by-4.0"))
-        self.assertEqual(metadata["version"], software["version"])
-        self.assertEqual(metadata["version"], package["version"])
+        # Software patches can ship independently of an immutable paper record.
+        software_cff, paper_cff = cff.split("preferred-citation:")
+        self.assertEqual(software["version"], package["version"])
+        self.assertIn(f'\nversion: "{software["version"]}"\n', software_cff)
+        self.assertIn(f'\n  version: "{metadata["version"]}"\n', paper_cff)
         self.assertIn(metadata["title"], cff)
         self.assertIn(f'version: "{metadata["version"]}"', config)
         self.assertIn(f'doi: "{doi}"', cff.split("preferred-citation:")[1])

@@ -1,7 +1,7 @@
 import {lessonDeck} from "./media.mjs";
 import {tools} from "./tools.js";
 import {storage,saved} from "./session.js";
-import {panels} from "./panels.mjs";
+import {panels,renderLag} from "./panels.mjs";
 import {mixer} from "./mixer.js";
 import {editCrop} from "./crop.js";
 import {rundown} from "./rundown.js";
@@ -163,11 +163,29 @@ function clearFrame(which, message) {
   label.textContent = message;
   $(which).querySelector("button").disabled = true;
 }
+let windTimer;
+function paintWind() {
+  clearTimeout(windTimer);
+  const bar=$("solarStatus"), wind=state?.solar;
+  bar.hidden=!wind;
+  if (!wind) return;
+  // Count from request start so even a delayed reply cannot extend validity.
+  const remaining=Math.min(4500,wind.expiresIn*1000)-(performance.now()-seen);
+  const current=fresh() && wind.status==="current" && remaining>0;
+  const status=current?"current":fresh() && wind.status==="waiting"?"waiting":"hold";
+  bar.dataset.status=status;
+  const text=current ? wind.speed.toFixed(1)+" km/s  ·  Observed "+wind.observed.slice(11,16)+" UTC" :
+    status==="waiting" ? "Waiting for the first measurement" : "Check the reader and cue standby";
+  if ($("windLabel").textContent!==status.toUpperCase()) $("windLabel").textContent=status.toUpperCase();
+  if ($("windValue").textContent!==text) $("windValue").textContent=text;
+  if (current) windTimer=setTimeout(paintWind,Math.ceil(remaining));
+}
 function offline(reason) {
   if (state && $("dialog").dataset.local !== "true") close();
   if(state) deskTools.disconnect();
   cache.clear();
   state = null;
+  paintWind();
   healthSamples = [];
   rendered = {};
   revision++;
@@ -259,6 +277,7 @@ function receive(next,requested) {
   }
   state = next;
   seen = requested;
+  paintWind();
   const s = state;
   $("mode").textContent = {monitor:"Monitor only",test:"Offline test",control:"Control",rehearsal:"Rehearsal"}[s.mode];
   $("mode").className = s.mode;
@@ -281,7 +300,6 @@ function receive(next,requested) {
     title.textContent = title.title = names().get(s[which]) || "—";
     if (!s[which]) clearFrame(which,"Studio Mode off");
   }
-  $("framesInfo").textContent = prefs.frames ? "Scene snapshots · 2 s" : "Manual · refresh";
   $("identity").textContent = [s.version === "Simulation" ? "Simulated OBS" : "OBS " + s.version, s.collection, s.profile].join("  /  ");
   $("extra").textContent = "CPU " + fixed(s.health.cpu) + "%   ·   Render " + fixed(s.health.ms) + " ms   ·   Free " + fixed(s.health.disk/1024) + " GB";
   paintScenes();
@@ -289,6 +307,7 @@ function receive(next,requested) {
   audio.paint();
   healthSamples = healthSamples.filter(([time]) => seen - time < 60000);
   healthSamples.push([seen,s.health]);
+  frameLabel();
   paintHealth(s.health);
   controls();
   deskTools.changeContext();
@@ -309,10 +328,18 @@ async function poll() {
     if (version === revision) offline(error.status ? error.message : "Bridge unavailable. Relaunch FourCast.");
   } finally { polling = false; }
 }
-let capturing = false;
+function reducedSnapshots() {
+  return state?.mode!=="rehearsal" && renderLag(healthSamples);
+}
+function frameLabel() {
+  $("framesInfo").textContent = !prefs.frames ? "Manual · refresh" :
+    reducedSnapshots() ? "Render lag · 4 s" : "Scene snapshots · 2 s";
+}
+let capturing = false, lastCapture = -Infinity;
 async function refreshFrames(manual=false) {
   if (!state || document.hidden || busy || capturing || !(prefs.frames || manual)) return;
   capturing = true;
+  lastCapture = performance.now();
   const version = revision;
   try {
     for (const which of ["program","preview"]) {
@@ -361,7 +388,7 @@ const cache=new Map();
 let thumbnailBusy=false;
 setInterval(async()=>{
   if ((!state?.thumbnails?.length && state?.mode!=="rehearsal") || busy || capturing || thumbnailBusy || document.hidden ||
-      !prefs.frames || !prefs.scenePanel || state.lock) return;
+      !prefs.frames || !prefs.scenePanel || state.lock || reducedSnapshots()) return;
   const list=$("scenes");
   const tile=[...list.querySelectorAll(".tile[data-scene]")].find(t=>{
     const y=t.parentNode.getBoundingClientRect().top-list.getBoundingClientRect().top;
@@ -513,7 +540,7 @@ function layout() {
     if (!prefs.frames) cache.clear();
     paintScenes();
     if (!prefs.frames) for (const which of monitors) clearFrame(which,"Snapshots off");
-    $("framesInfo").textContent = prefs.frames ? "Scene snapshots · 2 s" : "Manual · refresh";
+    frameLabel();
     controls();
     refreshFrames();
   }
@@ -566,7 +593,12 @@ controls();
 if (!key) offline("Open FourCast from its local launcher.");
 poll();
 setInterval(poll,1200);
-setInterval(refreshFrames,2000);
+// Slow only periodic captures under load. New guards and explicit operator
+// refreshes still request both pictures immediately. Never extend image TTL.
+setInterval(()=>{
+  if (reducedSnapshots() && performance.now()-lastCapture<3500) return;
+  refreshFrames();
+},2000);
 setInterval(()=>{
   if(!state || document.hidden) return;
   let expired=false;
@@ -583,6 +615,7 @@ setInterval(()=>{
 document.addEventListener("visibilitychange",() => {
   if (document.hidden) {
     seen = -Infinity;
+    paintWind();
     audio.expire();
     revision++;
     if ($("dialog").open && $("dialog").dataset.local !== "true") close();

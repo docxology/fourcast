@@ -1,6 +1,6 @@
 """Reproduce the SynthOBS media in a new directory for offline visual review.
 
-Requires the optional SynthOBS 1.619.0 wheel, Playwright and Chromium.
+Requires the optional SynthOBS 1.619.2 wheel, Playwright and Chromium.
 """
 import argparse
 import json
@@ -16,7 +16,8 @@ from fourcast.kits import MEDIA, SOLAR
 def render(destination):
     if ASSETS.joinpath("replay.json").read_bytes() != (MEDIA / "measurements.json").read_bytes():
         raise ValueError("The selected SynthOBS recording differs from this kit.")
-    if set(VIEWS) != {"lower", *(Path(name).stem for name in SOLAR.values())}:
+    views = ("lower", *(Path(name).stem for name in SOLAR.values()))
+    if not set(views).issubset(VIEWS):
         raise ValueError("Check the scene list against the installed SynthOBS version.")
     destination.mkdir(parents=True, exist_ok=False)
     pages = destination / "pages"
@@ -28,7 +29,7 @@ def render(destination):
             page = browser.new_page(viewport={"width": 1920, "height": 1080}, offline=True)
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
-            for view in VIEWS:
+            for view in views:
                 page.goto((pages / (view + ".html")).as_uri())
                 expect(page.locator("main")).to_have_attribute(
                     "data-state", "standby" if view == "standby" else "replay"

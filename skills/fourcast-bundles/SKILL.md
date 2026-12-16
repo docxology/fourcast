@@ -7,6 +7,8 @@ description: Design, validate, fork or audit portable FourCast show bundles and 
 
 Use `fourcast --list-examples` or the MCP tool `list_examples`. Select a nearby format. `lightning`, `demo` and `workshop` occupy 5, 10 and 20 minutes. `daf-01` through `daf-09` each contain eighteen separate cues. `review` groups the same time budget into eight rows. `synthobs` includes offline replay media.
 
+For `synthobs-current`, follow the [current wind setup](../../src/fourcast/solar/CURRENT.md). Rehearsal uses labeled replay images. Start the optional SynthOBS reader only for a requested current-data session. In Offline test check the UTC stamp, standby, the repeated wind role and local credits. Never put credentials or actual binding files in the fork ZIP.
+
 ## Check adjacent cues
 
 Run `fourcast --example daf-01 --export-brief rehearsal.html` to print cue times and a check for each handoff. Use the read-only MCP tool `example_brief` for public plans. A repeated role is a prompt to check the actual mapping. Compare local assignments offline with `--bundle SHOW --bindings MAP --export-brief local.html`. The sheet can still reveal agenda titles. Keep it private.

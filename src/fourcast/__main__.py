@@ -1,5 +1,6 @@
 """Start FourCast with a local, per-launch browser session."""
 import argparse
+from contextlib import ExitStack
 import json
 import os
 from pathlib import Path
@@ -19,6 +20,8 @@ from .server import Server
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("rehearsal", "monitor", "test", "control"), default="rehearsal")
+    parser.add_argument("--solar-reader", action="store_true",
+                        help="Poll NOAA for synthobs-current or a paired local bundle in Monitor, Test or Control")
     parser.add_argument("--config", type=Path, help="Local authenticated OBS WebSocket JSON")
     parser.add_argument("--outputs", action="store_true", help="Enable confirmed output operations in control mode")
     parser.add_argument("--port", type=int, default=0, help="Loopback port (default: assigned automatically)")
@@ -44,6 +47,11 @@ def main():
     if args.at is not None and not args.check:
         parser.error("--at requires --check")
     offline = args.export_brief or args.list_examples or args.check or args.export_library or args.export_synthobs
+    paired = args.bundle is not None and args.bindings is not None
+    if args.solar_reader and (offline or args.doctor or args.mode == "rehearsal" or
+                              (args.example != "synthobs-current" and not paired) or args.port == 8766):
+        parser.error("Use --solar-reader with --example synthobs-current or --bundle and --bindings "
+                     "in a real OBS mode. Reserve 8766 for wind.")
     if (offline or args.doctor) and (args.mode != "rehearsal" or args.outputs or args.port or
                                      (offline and args.config)):
         parser.error("Run inspection and export commands separately from an operator session.")
@@ -115,7 +123,17 @@ def main():
     link = Rehearsal() if args.mode == "rehearsal" else Link(args.config)
     console = Console(link, mode=args.mode, outputs=args.outputs, binding=launch and launch["binding"], lesson=lesson)
     try:
-        with Server(console, args.port, launch=launch) as server:
+        with ExitStack() as stack:
+            server = stack.enter_context(Server(console, args.port, launch=launch))
+            if args.solar_reader:
+                try:
+                    from synthobs_stream import reader
+                    server.solar = stack.enter_context(reader(8766))
+                except ImportError:
+                    parser.error("Install SynthOBS 1.619.2 or newer in the FourCast environment.")
+                except OSError:
+                    parser.error("Cannot bind 127.0.0.1:8766. Check for a running reader.")
+                print("NOAA wind reader · http://127.0.0.1:8766/health.json")
             print(f"FourCast · {args.mode} · {server.origin} (use the window opened by this command)")
             print("Press Ctrl-C to close the bridge.")
             if not webbrowser.open(server.launch_url(), new=2):

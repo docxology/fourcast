@@ -24,7 +24,7 @@ Current SynthOBS source includes a script-free `closing.html` alongside its expo
 
 ## Optional current readings
 
-Use the stream tools from [SynthOBS](https://github.com/docxology/SynthOBS) version 1.619.0 or the corresponding source checkout. Run `synthobs-stream --live` on the OBS host. Add separate 1920 × 1080 Browser Sources at `http://127.0.0.1:8766/opening`, `/wind`, `/phase` and `/lower`. Keep the offline standby still. Wait for CURRENT, inspect UTC and check the picture in native Preview. HOLD preserves the last reading. WAITING means no reading has been accepted. Select standby if a timestamp stops moving. FourCast never starts the service or connects to NOAA.
+Use the stream tools from [SynthOBS](https://github.com/docxology/SynthOBS) version 1.619.2 or the corresponding source checkout. Run `synthobs-stream --live` on the OBS host. Add separate 1920 × 1080 Browser Sources at `http://127.0.0.1:8766/opening`, `/wind`, `/phase` and `/lower`. Keep the offline standby still. Wait for CURRENT, inspect UTC and check the picture in native Preview. HOLD preserves the last reading. WAITING means no reading has been accepted. Select standby if a timestamp stops moving. For a managed reader use the separate `synthobs-current` example and explicitly launch FourCast with `--mode test --example synthobs-current --solar-reader`. Do not run both readers together.
 
 ## Credit and reuse
 
