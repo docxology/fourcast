@@ -52,7 +52,8 @@ const fresh = () => performance.now()-seen <= 4500 && !document.hidden;
 // Retain only a human-readable observation. Never persist a replayable
 // request, ticket or guard. An interrupted reload can outlive the fetch.
 let review=saved(reviewKey);
-const writable = () => !!state && state.mode !== "monitor" && !state.lock && !review && !busy && fresh();
+const awaitingLesson = () => !!state?.media && $("lessonDeck").hidden;
+const writable = () => !!state && !awaitingLesson() && state.mode !== "monitor" && !state.lock && !review && !busy && fresh();
 const fixed = (n, d = 1) => Number.isFinite(n) ? n.toFixed(d) : "—";
 const clock = n => [Math.floor(n/3600000), Math.floor(n/60000)%60, Math.floor(n/1000)%60]
   .map(value => String(value).padStart(2,"0")).join(":");
@@ -263,8 +264,8 @@ function receive(next,requested) {
     $("mode").prepend(icon("lock"));
     $("mode").title="Real OBS controls. FourCast output commands are locked.";
   }
-  $("notice").hidden = !s.lock && !s.reconnecting && s.studio;
-  $("notice").textContent = s.lock || (s.reconnecting ? "Stream reconnecting · Check ingest in OBS" :
+  $("notice").hidden = !s.lock && !s.reconnecting && s.studio && !awaitingLesson();
+  $("notice").textContent = s.lock || (awaitingLesson()?"Waiting for the bound lesson. Use Bundles → Resume launch bundle if pending.":"") || (s.reconnecting ? "Stream reconnecting · Check ingest in OBS" :
     "Studio Mode is off. Enable it to cue scenes and use Preview.");
   $("studio").setAttribute("aria-checked",String(s.studio));
   for (const k of ["stream","record"]) {
