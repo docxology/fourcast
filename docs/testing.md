@@ -4,9 +4,9 @@ This audit exercises the local state machine, user interface, parsers and packag
 
 ## Library and connection regression checks
 
-The Python suite checks every episode, 126 distinct citation keys, ordered source numbers and all 16 example files. It round-trips deterministic ZIPs and checks existing destinations. Browser checks exercise search, a single-episode download, the minute-eight cue, a narrow dialog and retention of Program on load. The fault tests change the connection or Preview during capture, revoke a ticket across an observation gap, and exercise a refusal after a simulated cut.
+The Python suite checks every episode, 126 distinct citation keys, ordered source numbers and all 17 example files. It round-trips deterministic ZIPs and checks existing destinations. Browser checks exercise search, a single-episode download, the minute-eight cue, a narrow dialog and retention of Program on load. The fault tests change the connection or Preview during capture, revoke a ticket across an observation gap, and exercise a refusal after a simulated cut.
 
-Run [the installation check](../scripts/check_install.py) in the wheel environment. It uses an unrelated working directory, compares all 16 printed briefs with the ZIP and checks the packaged lookup at second zero. The Chrome test also pins a cue through a reload, navigates Q&A, returns to the paused countdown and tests an expired Preflight sample. These actions must emit zero requests to `/action`. Use `--mobile-screenshot mobile.png` for the narrow view and `--audio-screenshot sound.png` for the A/B comparison. The check exercises both holds, clear and close without an OBS write.
+Run [the installation check](../scripts/check_install.py) in the wheel environment. It uses an unrelated working directory, compares all 17 printed briefs with the ZIP and checks the packaged lookup at second zero. The Chrome test also pins a cue through a reload, navigates Q&A, returns to the paused countdown and tests an expired Preflight sample. These actions must emit zero requests to `/action`. Use `--mobile-screenshot mobile.png` for the narrow view and `--audio-screenshot sound.png` for the A/B comparison. The check exercises both holds, clear and close without an OBS write.
 
 The separate [MCP smoke test](mcp.md) requires the installed wheel and optional SDK. It opens two stdio sessions and never reads a real OBS configuration.
 
@@ -51,7 +51,7 @@ For a hardware check, use a dedicated collection and [the offline Test procedure
 
 ## SynthOBS acceptance
 
-Run the installed browser check with `--solar-screenshot rehearsal.png` for a capture of the wind and phase monitors. It verifies the downloaded kit byte for byte, six bindings, seven cues and takes, the interruption drill, persistent completion counts and loopback-only requests. The package tests also check transparency, media sizes, the measurement count and refusal to overwrite a ZIP. Use the [source guide](../src/fourcast/solar/README.md) to match the current-data service separately.
+Run the installed browser check with `--solar-screenshot rehearsal.png` for a capture of the wind and phase monitors. It verifies the downloaded kit byte for byte, six bindings, seven cues and takes, the interruption drill, persistent completion counts and loopback-only requests. The package tests also check transparency, media sizes, the measurement count and refusal to overwrite a ZIP. The current-data example also checks all seven Preview assignments, the fork ZIP, synthetic expiry and speed suppression without contacting NOAA. Use the [source guide](../src/fourcast/solar/README.md) to match the current-data service separately.
 
 To reproduce the five graphics, install the FourCast and SynthOBS wheels together in a test environment with Playwright and Chromium. Run `python scripts/render_synthobs.py new-folder` from the FourCast checkout. The script checks the exact packaged measurements, renders the five local SynthOBS pages offline at 1920 × 1080 and checks replay labels, plot size and final speed. Browser and font versions can affect pixels. Inspect generated graphics before updating the packaged files.
 

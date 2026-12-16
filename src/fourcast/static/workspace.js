@@ -393,6 +393,7 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
           fork.download=row.id+".zip";
           fork.setAttribute("aria-label","Fork "+row.title);
           const info=el("small",row.minutes+" min  ·  "+row.count+" segments  ·  "+row.roles.length+" roles");
+          if (row.id==="synthobs-current") info.textContent+=" · SynthOBS reader required for current data · Rehearsal uses replay";
           card.append(choose,info,fork);
           cards.append(card);
         }

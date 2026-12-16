@@ -9,4 +9,4 @@ Start with `lightning` for a five-minute talk or `daf-01` for an 80-minute revie
 
 The DAF ReviewStream series covers 126 catalog entries dated 2026 in the December 15 snapshot. A catalog record may represent a version or collection. Each episode includes its own sources.json with catalog numbers, citation keys and DOI metadata. Use these for fact-checking. Only the agenda is a FourCast import. Reconcile later additions before claiming full-year coverage.
 
-The SynthOBS folder contains the labeled replay artwork and host cues. Its own MIT license accompanies those assets. The bibliographic metadata identifies external works, whose full texts and rights are separate.
+For `synthobs-current`, read CURRENT.md for the reader, Browser Sources and local fallback. The SynthOBS folder contains the labeled replay artwork and host cues. Its own MIT license accompanies those assets. The bibliographic metadata identifies external works, whose full texts and rights are separate.

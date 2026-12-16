@@ -15,6 +15,7 @@ Choose **Bundles** to load a built-in plan or inspect a local JSON file.
 | [Guest interview](../src/fourcast/static/examples/interview.json) | Opening, two speakers, a presentation and questions. |
 | [Roundtable](../src/fourcast/static/examples/roundtable.json) | Repeated visits to a discussion with a holding break. |
 | [SynthOBS](../src/fourcast/static/examples/synthobs.json) | A seven-part, 18-minute solar-wind show with [audience graphics and host cues](../src/fourcast/solar/README.md). |
+| [Current solar wind](../src/fourcast/static/examples/synthobs-current.json) | [Managed SynthOBS reader](../src/fourcast/solar/CURRENT.md), rehearsal images and a timed return from local standby. |
 | [ReviewStream](../src/fourcast/static/examples/review.json) | An 80-minute annual review with twelve short reviews and two deep dives. |
 
 Inspect the agenda and assign each role to a scene. Rehearsal recognizes matching sample roles. Real shows require manual selection. Loading replaces the local rundown and resets the segment clock. It preserves any current run log and leaves OBS unchanged. A missing scene must be rebound before use.

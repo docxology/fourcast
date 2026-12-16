@@ -6,7 +6,8 @@ import {bind, chapters, portable, timestamp, validate} from "../src/fourcast/sta
 const load = name => JSON.parse(readFileSync(
   new URL("../src/fourcast/static/examples/"+name+".json", import.meta.url), "utf8"));
 const example = load("interview");
-const catalog = new Map(["Opening","Discussion","Slides","Holding","Closing","Solar title","Solar wind","Gateway","Solar standby"].map(s=>[s,s]));
+const catalog = new Map(["Opening","Discussion","Slides","Holding","Closing","Solar title","Solar wind","Gateway","Solar standby",
+  "NOAA · Solar title","NOAA · Current wind","NOAA · Gateway","NOAA · Discussion"].map(s=>[s,s]));
 
 for (const file of readdirSync(new URL("../src/fourcast/static/examples/",import.meta.url)).filter(f=>f.endsWith(".json"))) {
   const name=file.slice(0,-5);
@@ -16,7 +17,7 @@ for (const file of readdirSync(new URL("../src/fourcast/static/examples/",import
     const copy=portable(data.title,plan);
     const roles=new Map(copy.segments.map((s,i)=>[s.role,plan[i].id]));
     assert.deepEqual(bind(copy,roles,catalog),plan);
-    if (name==="synthobs") assert.equal(plan.reduce((n,row)=>n+row.seconds,0),1080);
+    if (name==="synthobs" || name==="synthobs-current") assert.equal(plan.reduce((n,row)=>n+row.seconds,0),1080);
     if (name==="review") assert.equal(plan.reduce((n,row)=>n+row.seconds,0),4800);
   });
 }

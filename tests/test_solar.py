@@ -18,6 +18,7 @@ from fourcast.kits import SOLAR, EXAMPLES, example_path, solar_kit
 from fourcast.launch import load_plan
 from fourcast.rehearsal import Rehearsal
 from fourcast.server import Server
+from fourcast.solar_status import wind_status
 
 
 class SolarShow(unittest.TestCase):
@@ -30,6 +31,76 @@ class SolarShow(unittest.TestCase):
                 self.assertIn(segment["role"], show.layers)
         with self.assertRaises(ValueError):
             example_path("other")
+
+    def test_reader_requires_explicit_operator_session(self):
+        with patch.object(cli, "Link") as link, patch.object(cli, "Server") as server:
+            for args in ([], ["--check"], ["--list-examples"], ["--doctor"],
+                         ["--mode", "test", "--example", "synthobs"],
+                         ["--mode", "test", "--port", "8766", "--example", "synthobs-current"],
+                         ["--example", "synthobs-current"]):
+                with patch("sys.argv", ["fourcast", "--solar-reader", *args]), redirect_stderr(StringIO()):
+                    with self.assertRaises(SystemExit):
+                        cli.main()
+            link.assert_not_called()
+            server.assert_not_called()
+
+    def test_reader_lifecycle_and_port_conflict(self):
+        from unittest.mock import MagicMock
+        adapter = MagicMock()
+        argv = ["fourcast", "--solar-reader", "--example", "synthobs-current", "--mode", "test"]
+        with (patch.dict("sys.modules", {"synthobs_stream": adapter}), patch("sys.argv", argv),
+              patch.object(cli, "Link") as link, patch.object(cli, "Server") as bridge,
+              patch.object(cli.webbrowser, "open") as browser):
+            cli.main()
+            adapter.reader.assert_called_once_with(8766)
+            desk = bridge.return_value.__enter__.return_value
+            self.assertIs(desk.solar, adapter.reader.return_value.__enter__.return_value)
+            desk.serve_forever.assert_called_once()
+            adapter.reader.return_value.__exit__.assert_called_once()
+            adapter.reader.side_effect = OSError()
+            with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+                cli.main()
+            browser.assert_called_once()
+            self.assertEqual(link.return_value.close.call_count, 2)
+
+    def test_paired_export_can_restart_reader(self):
+        from hashlib import sha256
+        from unittest.mock import MagicMock
+        with TemporaryDirectory() as tmp:
+            agenda, mapping = Path(tmp)/"show.json", Path(tmp)/"map.json"
+            agenda.write_text(json.dumps(dict(title="Wind", version=1, segments=[
+                dict(role="Shot 1", label="Wind", minutes=1)])))
+            mapping.write_text(json.dumps(dict(profile="Test", collection="Desk", scenes=["wind"],
+                                               sha256=sha256(agenda.read_bytes()).hexdigest())))
+            argv = ["fourcast", "--solar-reader", "--mode", "test",
+                    "--bundle", str(agenda), "--bindings", str(mapping)]
+            adapter = MagicMock()
+            with (patch.dict("sys.modules", {"synthobs_stream": adapter}), patch("sys.argv", argv),
+                  patch.object(cli, "Link"), patch.object(cli, "Server"), patch.object(cli.webbrowser, "open")):
+                cli.main()
+                agenda.write_text(agenda.read_text() + " ")
+                with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+                    cli.main()
+                adapter.reader.assert_called_once_with(8766)
+
+    def test_wind_card_limits_fields_and_expires(self):
+        from types import SimpleNamespace
+        from datetime import timedelta
+        def sample(**changes):
+            def snapshot(now, tick):
+                stamp = (now - timedelta(seconds=575)).isoformat()
+                state = dict(status="current", speed=402.7, observed=stamp, expiresIn=50, series=[123])
+                health = dict(state, reason="fresh")
+                state.update(changes)
+                return state, health
+            return SimpleNamespace(sample=SimpleNamespace(snapshot=snapshot))
+
+        current = wind_status(sample())
+        self.assertEqual(set(current), {"status", "speed", "observed", "expiresIn"})
+        self.assertEqual(current["expiresIn"], 25)
+        for reader in (None, sample(status="hold"), sample(speed=float("nan")), sample(speed=False),
+                       sample(expiresIn=0), sample(observed="2020-01-01"), sample(observed=None)):
+            self.assertEqual(wind_status(reader), {"status": "hold"})
 
     def test_kit_files_are_the_measured_show(self):
         with ZipFile(BytesIO(solar_kit())) as bundle:

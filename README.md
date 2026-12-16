@@ -37,7 +37,7 @@ Standard Python installations can also run `python -m pip install .` in a virtua
 
 A local bridge opens a tab in your default browser. Keep the terminal open. The default show uses generated artwork, simulated sound levels and in-memory outputs. It works without an OBS installation, a channel account or a streaming destination.
 
-1. Choose **Bundles** to search 16 shows by title, episode or scene role. Select a title to load it or **Fork ZIP** to edit a copy.
+1. Choose **Bundles** to search 17 shows by title, episode or scene role. Select a title to load it or **Fork ZIP** to edit a copy.
 2. Select a row in **Rundown** and press **Cue**. Check Preview, then try **Cut** or **Fade**.
 3. Start the local clock, mark a chapter and add a note. Export the log or chapter text.
 4. Press Control-C in the launcher terminal to close the bridge. Closing a browser tab alone leaves the bridge running.
@@ -72,7 +72,7 @@ The optional [stdio MCP server](docs/mcp.md) supports public example discovery, 
 
 ## FourCast in Action
 
-[Watch the operator walkthrough and full show](docs/in-action.md) or rehearse any of the sixteen examples with its own narrated video. Each lesson comes with captions, a transcript, a poster and an exact agenda match. The player runs locally. Download the lesson library first and run these commands from its root.
+[Watch the operator walkthrough and full show](docs/in-action.md) or rehearse any of the sixteen original examples with its own narrated video. Each lesson comes with captions, a transcript, a poster and an exact agenda match. The player runs locally. Download the lesson library first and run these commands from its root.
 
 ```sh
 fourcast --example synthobs --lesson-pack lessons/synthobs --check
@@ -93,6 +93,16 @@ The first command opens an 18-minute rehearsal. The second command writes the pu
 ![SynthOBS replay showing measured speed, model values and the previous hour of wind readings](src/fourcast/solar/wind.jpg)
 
 [Follow the host cues](src/fourcast/solar/README.md) · [View the agenda](src/fourcast/static/examples/synthobs.json) · [Use SynthOBS for current readings](https://github.com/docxology/SynthOBS)
+
+### Current NOAA observations
+
+The separate [current solar wind bundle](src/fourcast/solar/CURRENT.md) uses four dedicated Browser Sources, local standby and credits. With SynthOBS 1.619.2 installed in the same environment and OBS idle in Studio Mode, run
+
+```sh
+fourcast --mode test --example synthobs-current --solar-reader
+```
+
+This starts a single local reader for the graphics and the desk. Check speed and UTC before taking a scene. Test locks output commands. Run `fourcast --example synthobs-current` for a network-free rehearsal with clearly marked replay images. Download the show and setup guide with `fourcast --example synthobs-current --export-library Current.zip`.
 
 ## Customize the desk
 

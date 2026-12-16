@@ -522,7 +522,7 @@ def interruptions(browser, url):
 
 def solar_show(browser, url, screenshot=None):
     """The same assets feed the offline ZIP and simulated scene monitor."""
-    from fourcast.kits import solar_kit
+    from fourcast.kits import library_zip, solar_kit
 
     page = browser.new_page(
         viewport={"width": 1480, "height": 1060}, accept_downloads=True,
@@ -576,6 +576,48 @@ def solar_show(browser, url, screenshot=None):
     assert not errors and not external, (errors, external)
     page.close()
     print("PASS offline SynthOBS kit, seven cues and takes, standby, return and reload")
+
+    page = browser.new_page(accept_downloads=True)
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    page.on("request", lambda r: external.append(r.method)
+            if not r.url.startswith(("http://127.0.0.1:", "blob:", "data:")) else None)
+    page.goto(url)
+    locate = page.locator
+    expect(locate("#solarStatus")).to_be_hidden()
+    locate("#bundles").click()
+    page.get_by_label("Search examples").fill("synthobs-current")
+    with page.expect_download() as pending:
+        locate(".libraryRow a").click()
+    assert Path(pending.value.path()).read_bytes() == library_zip("synthobs-current")
+    locate(".libraryRow button").click()
+    expect(locate(".binding select")).to_have_count(6)
+    page.get_by_role("button", name="Load rundown").click()
+    for i, role in enumerate(["NOAA · Solar title", "NOAA · Current wind", "NOAA · Gateway",
+                              "NOAA · Discussion", "Solar standby", "NOAA · Current wind", "Closing"]):
+        locate(".cueRow").nth(i).click()
+        locate("#cueSegment").click()
+        expect(locate("#preview .sceneName")).to_have_text(role)
+        expect(locate("#preview img")).to_be_visible()
+    # Supply synthetic state once. Expiry must clear the speed even before another poll.
+    page.evaluate("""() => {
+      const request=window.fetch.bind(window);
+      let first=true;
+      window.fetch=async (path,options)=>{
+        const reply=await request(path,options);
+        if (path!=="/state" || !reply.ok) return reply;
+        if (!first) return new Promise(()=>{});
+        const data=await reply.json();
+        data.solar={status:"current", speed:402.7, observed:"2026-12-15T19:43:00Z", expiresIn:1.5};
+        first=false;
+        return new Response(JSON.stringify(data),{headers:{"Content-Type":"application/json"}});
+      };
+    }""")
+    expect(locate("#windValue")).to_contain_text("402.7 km/s")
+    expect(locate("#windLabel")).to_have_text("HOLD", timeout=3000)
+    expect(locate("#windValue")).not_to_contain_text("km/s")
+    assert not errors and not external, (errors, external)
+    page.close()
+    print("PASS current bundle fork, seven replay previews, UTC wind display and expiry")
 
 
 def library_show(browser, url, screenshot):

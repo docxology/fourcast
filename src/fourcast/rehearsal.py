@@ -14,6 +14,9 @@ from .kits import MEDIA, SOLAR
 
 TITLES = {"Opening": "FourCast", "Holding": "Stand by", "Discussion": "Discussion",
           "Slides": "Presentation", "Closing": "Thank you"}
+# Separate role names prevent replacing replay sources in real collections.
+CURRENT = {"NOAA · Solar title": "opening.jpg", "NOAA · Current wind": "wind.jpg",
+           "NOAA · Gateway": "phase.jpg", "NOAA · Discussion": "lower.png"}
 TRACKS = ("Microphone", "Guest audio", "Playback")
 SIZE = (1280, 720)
 
@@ -29,6 +32,15 @@ def font(size):
 
 @lru_cache(maxsize=22)
 def artwork(scene, layer):
+    if scene in CURRENT:
+        with Image.open(MEDIA / CURRENT[scene]) as graphic:
+            image = Image.new("RGBA", SIZE, "#101113")
+            image.alpha_composite(graphic.convert("RGBA").resize(SIZE, Image.Resampling.LANCZOS))
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((0, 0, SIZE[0], 44), fill="#101113")
+        draw.text((640, 22), "REHEARSAL   /   RECORDED SOLAR WIND", anchor="mm",
+                  font=font(22), fill="#ffb580")
+        return image
     if scene in SOLAR:
         with Image.open(MEDIA / SOLAR[scene]) as graphic:
             return graphic.convert("RGBA").resize(SIZE, Image.Resampling.LANCZOS)
@@ -91,7 +103,7 @@ class Rehearsal:
             for name in TITLES
         }
         # Image Sources match the four offline stills, including their replay labels.
-        for name in SOLAR:
+        for name in (*SOLAR, *CURRENT):
             self.layers[name] = [source_item(name, 1, name + " · SynthOBS", "image_source")]
 
     def reset(self):

@@ -10,7 +10,7 @@ from .launch import load_plan
 
 ROOT = Path(__file__).parent
 SERIES = tuple(f"daf-{n:02}" for n in range(1, 10))
-EXAMPLES = ("interview", "roundtable", "review", "synthobs", "lightning", "demo", "workshop", *SERIES)
+EXAMPLES = ("interview", "roundtable", "review", "synthobs", "lightning", "demo", "workshop", "synthobs-current", *SERIES)
 SOLAR = {
     "Solar title": "opening.jpg",
     "Solar wind": "wind.jpg",
@@ -78,6 +78,9 @@ def run_sheet(name):
         lines.append(f'{hour:02}:{minute:02}   {row["minutes"]:3} min  {row["role"]} / {row["label"]}')
     lines += ["", "Load the JSON in Bundles. Cue selects Preview. Check the picture before taking.",
               "Repeated roles may share a scene. Inspect the mapping and read each title."]
+    if name == "synthobs-current":
+        lines += ["Read CURRENT.md before connecting OBS. Rehearsal uses replay pictures.",
+                  "On HOLD or WAITING cue local standby. Verify UTC before returning."]
     if name in SERIES:
         lines += ["Match each catalog number to sources.json. Confirm versions and dates before presenting."]
     return "\n".join(lines) + "\n"
@@ -100,6 +103,8 @@ def library_zip(name=None):
             add(f"{key}/rehearsal.html", brief_page(handoffs(show_plan(key))))
             if key in SERIES:
                 add(f"{key}/sources.json", json.dumps(review_sources(key), ensure_ascii=False, indent=2))
+            if key == "synthobs-current":
+                add(f"{key}/CURRENT.md", (MEDIA / "CURRENT.md").read_bytes())
             if key == "synthobs":
                 with ZipFile(BytesIO(solar_kit())) as solar:
                     for item in solar.namelist():

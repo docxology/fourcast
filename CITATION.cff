@@ -2,9 +2,8 @@ cff-version: 1.2.0
 message: "Cite the paper for the experiments. Cite the repository revision for the software you ran."
 type: software
 title: FourCast
-version: "0.7.0"
+version: "0.7.1"
 date-released: 2026-12-16
-commit: "751ada8082453221d0820b5e5aef50e8cf41ef75"
 license: MIT
 repository-code: "https://github.com/docxology/fourcast"
 authors:
@@ -12,6 +11,7 @@ authors:
     given-names: Daniel Ari
     orcid: "https://orcid.org/0000-0001-6232-9096"
     affiliation: Active Inference Institute
+# Paper experiments used commit 751ada8082453221d0820b5e5aef50e8cf41ef75
 preferred-citation:
   type: report
   title: "FourCast — What a cut can tell us about a live stream"
