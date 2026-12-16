@@ -17,7 +17,7 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
     $("rundownButton").setAttribute("aria-expanded",String(open));
   }
   const updateWorkspace=workspace({$,el,button,dialog,close,toast,request,
-    getPlan:()=>({list,catalog,interaction,rehearsal:state?.mode==="rehearsal",connected:!!state,
+    getPlan:()=>({list,catalog,interaction,lockedLesson:!!state?.media,rehearsal:state?.mode==="rehearsal",connected:!!state,
       profile:state?.profile,collection:state?.collection,segment:selected()?.label}),
     setPlan:(rows,digest,lesson)=>{media.bind(rows,digest,lesson);replaceAudience();previousDecision=null;list=rows;expand(true);choose(0,true);$("agendaTab").click();}
   });
@@ -248,7 +248,9 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
   function update(next,enabled) {
     const moved=next?.program!==state?.program || next?.preview!==state?.preview;
     state=next;
-    $("rundownButton").disabled=$("plan").disabled=!state;
+    $("rundownButton").disabled=!state;
+    $("plan").disabled=!state || !!state.media;
+    $("plan").title=state?.media?"Relaunch to replace the bound lesson agenda.":"Edit rundown";
     canCue=enabled && state.studio;
     availability();
     if (!state) { if (moved) draw(); updateWorkspace(null);return; }
@@ -274,9 +276,14 @@ export function rundown({$,el,button,dialog,close,cue,toast,request,replaceAudie
       const original=list;
       request("launch").then(data=>{
         if(!data?.lesson || original!==list || !state || data.binding?.profile!==state.profile ||
-          data.binding.collection!==state.collection || data.binding.sha256!==data.sha256 ||
-          list.length!==data.bundle.segments.length || list.some((r,i)=>r.id!==data.binding.scenes[i] ||
-          r.label!==data.bundle.segments[i].label || r.seconds!==60*data.bundle.segments[i].minutes))return;
+          data.binding.collection!==state.collection || data.binding.sha256!==data.sha256)return;
+        if(list.length!==data.bundle.segments.length || list.some((r,i)=>r.id!==data.binding.scenes[i] ||
+          r.label!==data.bundle.segments[i].label || r.seconds!==60*data.bundle.segments[i].minutes)) {
+          storage.setItem("launchPending","1");
+          storage.removeItem("launchConsumed");
+          toast("Rundown differs. Use Bundles → Resume launch bundle before operating.");
+          return;
+        }
         media.bind(list,data.sha256,data.lesson);
       }).catch(()=>toast("Reopen the bound lesson to use its controls."));
     }

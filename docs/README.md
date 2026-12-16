@@ -4,6 +4,7 @@ If you are sitting at OBS, start with [the short run sheet](run-sheet.md). Keep 
 
 | What you need | Guide |
 | --- | --- |
+| Watch the films or use a prepared lesson | [FourCast in Action](in-action.md) · [Media workflow](lessons.md) |
 | Navigate by keyboard and recover a command | [Desk ergonomics](desk-ergonomics.md) |
 | Cite the study and repeat its three experiments | [Zenodo paper](https://doi.org/10.5281/zenodo.25259003) and [reproduction guide](manuscript/README.md) |
 | Fork one of nine DAF publication shows | [ReviewStream 2026](reviewstream.md) |

@@ -93,7 +93,7 @@ export function lessonDeck({$,el,button,dialog,close,toast,act,current,choose,wr
     $("lessonClock").textContent=clock(Math.max(0,pack.duration_ms-(live?ms:0)))+" / "+clock(pack.duration_ms);
     play.textContent=(video?!video.paused:phase==="PLAYING")?"Pause":"Play";
     play.disabled=!canPlay || (!video && !["PLAYING","PAUSED"].includes(phase));
-    $("lessonRestart").disabled=!canPlay;
+    $("lessonRestart").disabled=!canPlay || (!video && phase==="PLAYING" && ms<1000);
     $("lessonReturn").textContent=sameReturn()?"Return to scene":"Cue return";
     $("lessonReturn").title=sameReturn()?"End the lesson and reveal this same scene":"Cue the next row in Preview";
     $("lessonReturn").disabled=!live || !writable() || !rows[index()+1];
@@ -143,7 +143,7 @@ export function lessonDeck({$,el,button,dialog,close,toast,act,current,choose,wr
     try {
       const assets=current()?.mode==="rehearsal"?{}:null;
       if(assets) for(const k of ["poster.jpg","captions.vtt","lesson.mp4"]) assets[k]=await read(k);
-      if(serial===version) attach(m,assets);
+      if(serial===version && !pack) attach(m,assets);
     } catch {if(serial===version) toast("Lesson unavailable. Check the pack and relaunch.");}
   }
   function update(state,fresh) {
@@ -216,7 +216,7 @@ export function lessonDeck({$,el,button,dialog,close,toast,act,current,choose,wr
       input.disabled=true;note.textContent="Verifying lesson…";
       try {
         const {m,assets}=await readFiles(input.files,digest,rows);
-        if(version!==serial || !input.isConnected || !$("dialog").open || current()?.mode!=="rehearsal")return;
+        if(pack || version!==serial || !input.isConnected || !$("dialog").open || current()?.mode!=="rehearsal")return;
         attach(m,assets);close();toast("Lesson loaded. Select its row, cue and check Preview.");
       } catch(e) {note.textContent="Check all six files against the loaded agenda.";input.disabled=false;}
     };

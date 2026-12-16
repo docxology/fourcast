@@ -87,7 +87,9 @@ class Lesson:
             phase = media["mediaState"].removeprefix("OBS_MEDIA_STATE_")
             if phase not in ("NONE", "OPENING", "BUFFERING", "PLAYING", "PAUSED", "STOPPED", "ENDED"):
                 return info
-            cursor = media.get("mediaCursor") or 0
+            cursor = media.get("mediaCursor")
+            if cursor is None and phase in ("NONE", "OPENING", "STOPPED", "ENDED"):
+                cursor = 0
             length = media.get("mediaDuration") or 0
             if (type(cursor) is not int or type(length) is not int or cursor < 0
                     or (length and abs(length - self.manifest["duration_ms"]) > 150)):
@@ -142,6 +144,8 @@ class Lesson:
         if (console.mode != "test" or not media.get("active") or media["source"] != payload.get("source")
                 or not isinstance(operation, str) or media["phase"] not in valid.get(operation, ())):
             raise Refused("Recheck the dedicated lesson on Program.")
+        if operation == "RESTART" and media["phase"] == "PLAYING" and media["position"] < 1000:
+            raise Refused("Let the first second play before restarting.")
         # Status reads can span a context change. Recheck the output and bus guard.
         latest = self.observe(console, console.checked(payload))
         if not latest.get("active") or (latest["source"], latest["phase"]) != (media["source"], media["phase"]):

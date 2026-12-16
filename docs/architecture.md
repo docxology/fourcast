@@ -49,3 +49,9 @@ The tab store in `session.js` falls back to memory on storage failure. `panels.m
 | Collaboration | Design a limited, read-only companion view with separate authorization. | A viewer receives only approved fields and can never send operator commands. |
 
 These are design targets. Version 0.5 runs locally for one operator. It includes the bundled rehearsal, OBS controls, editable agenda, timer and exports described in the [operator guide](operations.md).
+
+## Lesson playback
+
+A lesson binds one manifest to the exact agenda digest and one segment index. Rehearsal uses tab-local Blob URLs from the file picker or an authenticated POST for three fixed assets. Each command-line asset is rehashed before delivery. No file route accepts a pathname. The browser revokes object URLs on replacement. Playback follows a confirmed rundown cue and take. Tab interruption invalidates the armed cue.
+
+Offline Test resolves a single enabled Media Source in an independently bound scene. The operator prepares its file in OBS. FourCast checks its local path against the verified pack, watches file identity and samples the media state. Moving cursor values stay outside the normal scene guard. A media command needs the existing guard, one-use ticket, active Program identity and matching input. The bridge checks the requested state after the write. The same recovery panel covers lost media acknowledgments and uncertain cuts. See the [operator procedure](lessons.md).
