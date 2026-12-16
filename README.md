@@ -149,6 +149,6 @@ Daniel Ari Friedman (2026). *FourCast — What a cut can tell us about a live st
 
 The [expanded manuscript](docs/manuscript/README.md) asks when a cut becomes a new event for a viewer. Follow the [source notes](docs/manuscript/sources.md) or run the [worked models](scripts/observables.py) to compare what a status code, a scene pair and a reported judgment establish. The [first edition](https://doi.org/10.5281/zenodo.25259003) remains available.
 
-[Source used for the paper](https://github.com/docxology/fourcast/tree/191828f0b345db2aaaabad5b68d345ea4838b262) · [All editions on Zenodo](https://doi.org/10.5281/zenodo.25259002) · [Publication metadata and PDF checksum](docs/manuscript/publication.json)
+[Source used for the paper](https://github.com/docxology/fourcast/tree/751ada8082453221d0820b5e5aef50e8cf41ef75) · [All editions on Zenodo](https://doi.org/10.5281/zenodo.25259002) · [Publication metadata and PDF checksum](docs/manuscript/publication.json)
 
 The [software](LICENSE) is licensed under MIT. The [paper](https://zenodo.org/records/25303666) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The DOI identifies the paper. For a reproducible software citation include the exact Git commit. The example catalog identifies external works and confers no rights to their full text.

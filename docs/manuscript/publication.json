@@ -12,8 +12,8 @@
   "sha256": "93c8718dd335a1078de31795aa234a24c50043fb24bb9b89ac360072baf8f066",
   "software": {
     "repository": "https://github.com/docxology/fourcast",
-    "revision": "191828f0b345db2aaaabad5b68d345ea4838b262",
-    "source": "https://github.com/docxology/fourcast/tree/191828f0b345db2aaaabad5b68d345ea4838b262",
+    "revision": "751ada8082453221d0820b5e5aef50e8cf41ef75",
+    "source": "https://github.com/docxology/fourcast/tree/751ada8082453221d0820b5e5aef50e8cf41ef75",
     "license": "MIT"
   },
   "previous_version": "10.5281/zenodo.25259003"
