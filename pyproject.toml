@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "fourcast"
-version = "0.6.0"
+version = "0.7.0"
 description = "A local-first workspace for rehearsing and operating OBS shows"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -22,7 +22,7 @@ fourcast-mcp = "fourcast.mcp_server:main"
 fourcast = "fourcast.__main__:main"
 
 [project.urls]
-Paper = "https://doi.org/10.5281/zenodo.25259003"
+Paper = "https://doi.org/10.5281/zenodo.25303666"
 Repository = "https://github.com/docxology/fourcast"
 Documentation = "https://github.com/docxology/fourcast/tree/main/docs"
 Issues = "https://github.com/docxology/fourcast/issues"
