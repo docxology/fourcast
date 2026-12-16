@@ -6,7 +6,7 @@ A cut can look perfectly timed in the finished film even when it took a minute t
 
 1. Open the generated HTML in a desktop browser that plays local H.264 and AAC. Keep the folder structure intact. Start with **Compare**. Use **Desk** or **Program** to enlarge either picture.
 2. Select a Preview row in **Scene changes**. Check what remained on Program. Select the following Program row and press **R** to loop two seconds before through three seconds after the change. Press **R** again to leave the loop.
-3. Choose **Edit** to see what the audience of the film saw. **Lesson** jumps to the insert if needed, plays the original pack picture and returns to Edit when the lesson ends. Audio and captions always follow the finished edit. Read any edition note under the transcript before interpreting differences.
+3. Choose **Edit** to see what the audience of the film saw. **Lesson** jumps to the insert if needed, plays the original pack picture and returns to Edit when the lesson ends. Audio and captions always follow the finished edit. After a jump, Replay briefly adjusts the speed of the silent feeds to catch up with the edit. Pause for a frame inspection. Read any edition note under the transcript before interpreting differences.
 4. Select **Chapters** for the narrative or **Edit cuts** for individual picture sources. A solid diamond marks a Program change. A hollow diamond means the edit jumped to a different source time. An **Edit join** row restores the incoming bus state without counting it as a take.
 5. Search the transcript, jump to a phrase and use **Notes** to record a decision. Export the notes before closing the tab. The JSON includes the film ID, video SHA-256, edit and source milliseconds, view and text. It can contain private material.
 
@@ -80,4 +80,4 @@ Provide `fps` (30), `duration_ms`, `anchors_ms` (chapter start and title objects
 
 ## Check browser playback
 
-With Playwright and Chromium installed, run `python scripts/check_replay.py replay.html` on a trusted local project. Set `CHROMIUM_PATH` to use an existing Chromium executable. The check runs offline, opens every edition, seeks through all source intervals, checks the lesson, transcript, download and transport, and measures five viewport widths. The generated page has no connection to the live FourCast desk.
+With Playwright and Chromium installed, run `python scripts/check_replay.py replay.html` on a trusted local project. Set `CHROMIUM_PATH` to use an existing Chromium executable. The check runs offline, opens every edition, seeks through all source intervals, plays through eligible jumps at double speed, checks the lesson, transcript, download and transport, and measures five viewport widths. The generated page has no connection to the live FourCast desk.

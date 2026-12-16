@@ -153,8 +153,16 @@ function sync() {
     const target = Math.max(0, (sourceAt(t) - (name === "lesson" ? film.lessonAt : 0)) / 1000 + subms);
     const drift = target - el.currentTime;
     const moving = running && !master.paused && !master.seeking;
-    if (jump || Math.abs(drift) > (moving ? 0.115 : 0.011)) el.currentTime = target;
-    if (el.playbackRate !== master.playbackRate) el.playbackRate = master.playbackRate;
+    // Seek once at a discontinuity. Catch up smoothly after decoder startup
+    // instead of repeatedly requesting a new keyframe while the master moves.
+    const distance = Math.abs(drift);
+    const reset = jump || (moving ? !el.seeking && distance > .35 : distance > .002);
+    if (reset) el.currentTime = target;
+    const rate = master.playbackRate;
+    const correction = !moving || reset || el.seeking || distance < .009 ? 0 :
+      Math.sign(drift) * Math.min(rate * .2, Math.round(distance * 300) / 50);
+    const speed = rate + correction;
+    if (Math.abs(el.playbackRate - speed) > .001) el.playbackRate = speed;
     if (!moving && !el.paused) el.pause();
     if (moving && el.paused && !el.ended) {
       const token = generation;
@@ -341,22 +349,26 @@ function highlight(container, at, follow) {
     }
   }
 }
+function setText(selector, text) {
+  const el = $(selector);
+  if (el.textContent !== text) el.textContent = text;
+}
 function paint(t, force = false) {
   if (!force && t === lastPaint) return;
   lastPaint = t;
   const match = matchTime(t);
   $("#match").hidden = !match;
   if (match) {
-    $("#match").textContent = match[0].duration < film.duration ? "To shorter edit" : "To longer edit";
+    setText("#match", match[0].duration < film.duration ? "To shorter edit" : "To longer edit");
     $("#match").title = "Match " + clock(match[1]) + " in " + match[0].title + " (T)";
   }
-  $("#time").textContent = clock(t);
-  $("#sourceTime").textContent = clock(sourceAt(t));
+  setText("#time", clock(t));
+  setText("#sourceTime", clock(sourceAt(t)));
   for (const button of all("[data-view]")) {
     const mode = button.dataset.view;
     if (mode !== "lesson") button.disabled = sourceAt(t) === null && mode !== "edit";
   }
-  $("#origin").textContent = tags[active(film.cuts, t)[1]] + " · " + clock(sourceAt(t));
+  setText("#origin", tags[active(film.cuts, t)[1]] + " · " + clock(sourceAt(t)));
   $("#playhead").style.left = pct(t);
   $("#seek").value = t;
   $("#seek").setAttribute("aria-valuetext", clock(t));
@@ -365,7 +377,7 @@ function paint(t, force = false) {
   const spoken = cue && t < cue[1];
   highlight($("#transcript"), spoken ? cue[0] : undefined, !$("#search").value);
   $("#caption").hidden = !(showCC && spoken);
-  $("#caption").textContent = spoken && showCC ? cue[2] : "";
+  setText("#caption", spoken && showCC ? cue[2] : "");
   for (const id of ["previewRail","programRail"]) {
     const el = byId(id);
     const current = [...el.children].findLast(part => Number(part.dataset.at) <= t);
