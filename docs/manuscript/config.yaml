@@ -1,7 +1,7 @@
 paper:
   title: "FourCast"
   version: "0.6.0"
-  subtitle: "Recovering from an uncertain cut in OBS Studio"
+  subtitle: "What a cut can tell us about a live stream"
   frontmatter:
     - "00_b_workflow.md"
     - "00_c_interfaces.md"
@@ -18,9 +18,9 @@ authors:
     corresponding: true
 
 publication:
-  release_status: "released"
-  doi: "10.5281/zenodo.25259003"
-  doi_status: "Zenodo · CC BY 4.0"
+  release_status: "draft"
+  draft_label: "Expanded draft · December 16, 2026"
+  # This identifier belongs only to the archived predecessor.
   concept_doi: "10.5281/zenodo.25259002"
   version_doi: "10.5281/zenodo.25259003"
   version_record: "https://zenodo.org/records/25259003"
@@ -36,6 +36,10 @@ keywords:
   - "rehearsal"
   - "operator interface"
   - "scene transitions"
+  - "media studies"
+  - "holographic free energy principle"
+  - "quantum cognition"
+  - "question order effects"
 
 manuscript_dir: "docs/manuscript"
 

@@ -16,6 +16,11 @@ import subprocess
 import tarfile
 import tempfile
 
+if __package__:
+    from .observables import examples as observation_examples
+else:
+    from observables import examples as observation_examples
+
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = "12312ca8697d00a375b902d3e7a8867c4e3e3781"
 PROJECT = "working/fourcast"
@@ -33,7 +38,15 @@ def add_author_details(body, author, publication):
         f'<p class="contact"><a href="mailto:{email}">{email}</a> · '
         f'<a href="https://orcid.org/{orcid}">ORCID {orcid}</a></p>'
     )
-    if publication and publication.get("doi"):
+    if publication and publication.get("release_status") == "draft":
+        original = html.escape(publication["version_doi"], quote=True)
+        label = html.escape(publication.get("draft_label", "Expanded draft"))
+        details += (
+            f'<p class="edition"><strong>{label}</strong><br>'
+            f'Earlier edition · <a href="https://doi.org/{original}">DOI {original}</a>'
+            ' · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>'
+        )
+    elif publication and publication.get("doi"):
         doi = html.escape(publication["doi"])
         status = html.escape(publication.get("doi_status", ""))
         details += (
@@ -43,11 +56,43 @@ def add_author_details(body, author, publication):
     return body.replace("</header>", details + "</header>", 1)
 
 
+def native_math(body):
+    """Batch-convert Pandoc MathJax spans to script-free MathML for offline use."""
+    token = re.compile(r'<span\s+class="math (inline|display)">(.*?)</span>', re.S)
+    expressions = []
+    for match in token.finditer(body):
+        tex = html.unescape(match[2]).strip()
+        start, end, delim = (r"\(", r"\)", "$") if match[1] == "inline" else (r"\[", r"\]", "$$")
+        if not (tex.startswith(start) and tex.endswith(end)) or "$" in tex:
+            raise ValueError("Unexpected equation markup")
+        expressions.append(delim + tex[2:-2].strip() + delim)
+    if not expressions:
+        return body
+    result = subprocess.run(
+        ["pandoc", "--sandbox", "-f", "markdown-raw_html-raw_tex", "-t", "html5",
+         "--mathml", "--wrap=none"],
+        input="\n\n".join(expressions), text=True, capture_output=True, check=True,
+    )
+    equations = re.findall(r"<math\b.*?</math>", result.stdout, re.S)
+    if len(equations) != len(expressions):
+        raise ValueError("Incomplete MathML conversion. Check manuscript equations.")
+    parts = iter(equations)
+
+    def equation(match):
+        math = next(parts)
+        if match[1] == "display":
+            return '<span class="equation" tabindex="0">' + math + "</span>"
+        return math
+
+    return token.sub(equation, body)
+
+
 def standalone(source, target, author, publication=None):
     """Embed the native figures and promote the contents to an independent rail."""
     body = source.read_text().split("<body>", 1)[1].split("</body>", 1)[0]
-    if "<script" in body or "<math " in body or 'class="math ' in body:
-        raise ValueError("Review standalone rendering before adding scripts or math.")
+    body = native_math(body)
+    if "<script" in body.lower() or 'class="math ' in body:
+        raise ValueError("Unexpected script or unconverted equation in the reader.")
     types = {".png": "image/png", ".svg": "image/svg+xml"}
     web = source.parent.resolve()
     roots = [web / "assets", web.parent / "figures"]
@@ -83,7 +128,7 @@ def standalone(source, target, author, publication=None):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>FourCast · Recovering from an uncertain cut in OBS Studio</title><style>"""
+<title>FourCast · What a cut can tell us about a live stream</title><style>"""
     target.write_text(
         header + css + "</style></head><body>" + body + "</body></html>",
         encoding="utf-8",
@@ -127,6 +172,7 @@ def worked_examples():
     return dict(
         trial_counts={key: len(json.loads((ROOT / "docs/manuscript" / (key + ".json")).read_text()))
                       for key in ("experiment", "recovery", "intervention")},
+        observations=observation_examples(),
         review_series=review_metrics(),
         solar_replay=wind_metrics(),
         admission=admission_metrics(),
@@ -269,6 +315,9 @@ def render(template, destination, python):
             ROOT / "scripts/check_browser.py",
             ROOT / "tests/test_recovery.py",
             ROOT / "tests/test_docs.py",
+            ROOT / "scripts/observables.py",
+            source / "sources.md",
+            ROOT / "tests/test_observables.py",
             ROOT / "tests/test_briefing.py",
             ROOT / "CITATION.cff",
             ROOT / ".zenodo.json",

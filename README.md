@@ -141,6 +141,8 @@ FourCast is an independent project. The first version provides a single-operator
 
 Daniel Ari Friedman (2026). *FourCast — Recovering from an uncertain cut in OBS Studio*. Zenodo. [10.5281/zenodo.25259003](https://doi.org/10.5281/zenodo.25259003).
 
+The [expanded manuscript](docs/manuscript/README.md) asks when a cut becomes a new event for a viewer. Follow the [source notes](docs/manuscript/sources.md) or run the [worked models](scripts/observables.py) to compare what a status code, a scene pair and a reported judgment establish. The original paper remains archived separately.
+
 [Source used for the paper](https://github.com/docxology/fourcast/tree/47e7f8ced9d94841f0abc1981cd793807c80de7f) · [All editions on Zenodo](https://doi.org/10.5281/zenodo.25259002) · [Publication metadata and PDF checksum](docs/manuscript/publication.json)
 
 The [software](LICENSE) is licensed under MIT. The [paper](https://zenodo.org/records/25259003) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The DOI identifies the paper. For a reproducible software citation include the exact Git commit. The example catalog identifies external works and confers no rights to their full text.

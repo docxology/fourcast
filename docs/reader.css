@@ -44,6 +44,9 @@ main h1 { padding-top: .8em; border-top: 1px solid var(--rule); margin: 1.7em 0 
 main h2 { font-size: 1.33rem; margin: 1.55em 0 .7em }
 .header-section-number, .toc-section-number { color: var(--link); margin-right: .27em; font-variant-numeric: tabular-nums }
 main { overflow-wrap: anywhere }
+.edition { font: .84rem/1.6 var(--sans); margin: .8em 0; color: var(--muted) }
+.equation { display: block; overflow-x: auto; max-width: 100%; padding: .65em 0 }
+.equation math { width: max-content; min-width: 100%; margin: auto }
 main p { max-width: 74ch; text-wrap: pretty }
 figure { margin: 1.8rem 0 }
 img { display: block; width: 100%; height: auto }
