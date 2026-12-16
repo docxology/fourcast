@@ -229,6 +229,12 @@ class ReplayTests(unittest.TestCase):
         with self.assertRaisesRegex(replay.InvalidReplay, "Lesson excerpt"):
             replay.build(self.project)
 
+    def test_webvtt_character_references_are_decoded_once_as_text(self):
+        self.media("captions.vtt", VTT.replace(b"Three", b"Collect &amp; compare &lt;3 &amp;lt;"))
+        film, = replay.build(self.project)
+        self.assertEqual(film["cues"][-1][-1], "Collect & compare <3 &lt;")
+        self.assertNotIn("compare <3", replay.render([film]))
+
     def test_matching_hash_cannot_make_invalid_cues_valid(self):
         for invalid in (
             b"NOT VTT\n", b"WEBVTT\n\n00:00.000 --> 00:00.100\nShort",
