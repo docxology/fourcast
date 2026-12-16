@@ -244,7 +244,7 @@ for (const name of ["edit", ...monitors]) {
   el.onclick = toggle;
   el.onerror = () => { if (el.error) failure(name); };
   el.onloadedmetadata = () => {
-    const end = Math.max(...film.spans.map(([a,b,s]) => s + b - a));
+    const end = Math.max(...film.spans.map(([a,b,s]) => s === null ? 0 : s + b - a));
     const required = name === "edit" ? film.duration : name === "lesson" ? film.lessonLength : end;
     const difference = el.duration * 1000 - required;
     if (!Number.isFinite(difference) || difference < -40 ||

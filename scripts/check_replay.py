@@ -61,6 +61,7 @@ def review(page, address):
             page.locator('[data-view="lesson"]').click()
             expect(page.locator("#lesson video")).to_be_visible()
             wait('() => document.querySelector("#lesson video").readyState >= 2')
+        seek(next(a for a, _, start in film["spans"] if start is not None))
         page.locator('[data-view="compare"]').click()
         expect(page.locator("#status")).to_be_hidden()
 
@@ -76,6 +77,9 @@ def review(page, address):
         page.keyboard.press(".")
         assert abs(float(page.locator("#seek").input_value()) - 19950) < 2
         seek(0)
+    start = next(a for a, _, source in films[0]["spans"] if source is not None)
+    seek(start)
+    page.locator('[data-view="compare"]').click()
     page.locator("#speed").select_option(label="1.5×")
     page.locator("#mute").click()
     page.locator("#play").click()
