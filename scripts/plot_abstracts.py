@@ -1,10 +1,15 @@
-"""Draw the three opening plates and the paper sequence in the manuscript. Requires only the standard library."""
+"""Draw opening plates, the paper sequence and the two formal comparisons. Requires only the standard library."""
 
 import argparse
 from html import escape
 import json
 from pathlib import Path
 from itertools import groupby
+
+if __package__:
+    from .observables import channel_table, design_cells, disagreement_checks
+else:
+    from observables import channel_table, design_cells, disagreement_checks
 
 
 MANUAL = Path(__file__).resolve().parents[1] / "docs" / "manuscript"
@@ -216,12 +221,77 @@ def boundaries(meta):
     return p.finish()
 
 
+def evidence(meta):
+    """Group the four design cells by progressively finer observations."""
+    cells = design_cells(json.loads((MANUAL / "intervention.json").read_text()))
+    cells.sort(key=lambda row: (row["fault"], row["timing"] != "before_read"))
+    channels = channel_table(cells)
+    plate = Plate(meta, 3, "What one read reveals", "Experiment 3   /   before retry", height=514)
+    for x, label in [(24, "Fault"), (212, "Cue"), (406, "Status"), (618, "Program"), (871, "Preview")]:
+        plate.text(x, 129, label, 26, TEXT, True)
+    for i, row in enumerate(cells):
+        y = 147 + 72*i
+        plate.box(0, y, 361, 67, PAPER)
+        plate.text(24, y+43, row["fault"].split("_")[0].title(), 26, INK, True)
+        plate.text(212, y+43, row["timing"].split("_")[0].title(), 26, TEXT)
+    for key, x, w, fields in [
+        ("status", 373, 149, ("status",)),
+        ("program", 534, 243, ("program",)),
+        ("pair", 789, 291, ("program", "preview")),
+    ]:
+        index = 0
+        for group, rows in groupby(cells, lambda row: tuple(row[k] for k in fields)):
+            members = list(rows)
+            y, h = 147 + 72*index, 72*len(members)-5
+            active = key == "pair" and members[0]["eligible"]
+            plate.box(x, y, w, h, TEAL if active else (INK if key == "status" else MINT if key == "program" else PAPER))
+            color = WHITE if active or key == "status" else INK
+            plate.text(x+w/2, y+h/2+10, str(group[-1]), 29, color, True, "middle")
+            index += len(members)
+        bits = channels[key]["information_bits"]
+        unit = "bit" if bits == 1 else "bits"
+        plate.text(x+w/2, 485, f"{bits:g} {unit}", 27, RED, True, "middle")
+    plate.text(24, 485, "Information to this point", 24, TEXT)
+    return plate.finish()
+
+
+def disagreement(meta):
+    """Plot the covariance interval and variance floor for the three worked examples."""
+    p = Plate(meta, 4, "Which reports can coexist?", "Synthetic judgments", height=526)
+    left, scale = 375, 660
+    p.text(30, 133, "First yes rates", 25, TEXT, True)
+    for i in range(5):
+        x = left + i*scale/4
+        p.line(x, 148, x, 417, LINE)
+        p.text(x, 132, f"{i/4:g}", 25, TEXT, False, "middle")
+    for i, case in enumerate(disagreement_checks()):
+        y = 193 + i*88
+        d = case["disagreement"]
+        p.text(30, y+8, f'A {case["a"]:.2f}     B {case["b"]:.2f}', 27, INK, True)
+        low, high = case["lower"], case["upper"]
+        p.line(left, y, left+scale, y, LINE, 2)
+        p.line(left+low*scale, y, left+high*scale, y, TEAL, 17)
+        floor = left + case["variance_floor"]*scale
+        p.line(floor, y-22, floor, y+22, INK, 4)
+        x = left + d*scale
+        p.items.append(f'<circle cx="{x}" cy="{y}" r="12" fill="{RED}" stroke="white" stroke-width="3"/>')
+        p.text(x, y-22, f"{d:.2f}", 24, RED, True, "middle")
+    p.line(0, 440, WIDTH, 440)
+    p.line(30, 483, 86, 483, TEAL, 16)
+    p.text(102, 491, "Covariance interval", 25, INK)
+    p.line(427, 463, 427, 502, INK, 4)
+    p.text(447, 491, "Variance floor", 25, INK)
+    p.items.append(f'<circle cx="748" cy="483" r="11" fill="{RED}"/>')
+    p.text(772, 491, "Disagreement", 25, INK)
+    return p.finish()
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--check", action="store_true", help="Detect stale diagrams without writing")
     args = cli.parse_args()
     registry = json.loads((FIGURES / "figure_registry.json").read_text())
-    for draw in (workflow, interfaces, recovery, boundaries):
+    for draw in (workflow, interfaces, recovery, boundaries, evidence, disagreement):
         entry = registry["fig:" + draw.__name__]
         path = FIGURES / entry["filename"]
         svg = draw(entry)

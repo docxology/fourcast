@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="514" viewBox="0 0 1080 514" role="img" aria-labelledby="title desc">
+<title id="title">Four competing cues grouped by status, Program, and the pair of scene names at the read.</title>
+<desc id="desc">Every first response is 503. Both dispatch failures leave Opening on Program, but only the late competing cue leaves Holding in Preview at the read. In both refresh failures Holding is on Program. The early cue leaves Slides in Preview and the late cue leaves Opening.
+
+Under equal weights the status, Program and pair distinguish one, two and four groups respectively. A check of present eligibility cannot guard against a later intervention.</desc>
+<rect x="0" y="0" width="1080" height="514" fill="#ffffff"/>
+<rect x="0" y="0" width="1080" height="80" fill="#15181e"/>
+<rect x="0" y="0" width="86" height="80" fill="#ac2d21"/>
+<text x="43" y="52" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="32" text-anchor="middle" fill="#ffffff">03</text>
+<text x="116" y="51" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="30" text-anchor="start" fill="#ffffff">What one read reveals</text>
+<text x="1054" y="50" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="24" text-anchor="end" fill="#e9e9ed">Experiment 3   /   before retry</text>
+<text x="24" y="129" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="start" fill="#424b55">Fault</text>
+<text x="212" y="129" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="start" fill="#424b55">Cue</text>
+<text x="406" y="129" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="start" fill="#424b55">Status</text>
+<text x="618" y="129" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="start" fill="#424b55">Program</text>
+<text x="871" y="129" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="start" fill="#424b55">Preview</text>
+<rect x="0" y="147" width="361" height="67" fill="#f1f3f3"/>
+<text x="24" y="190" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="start" fill="#15181e">Dispatch</text>
+<text x="212" y="190" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="26" text-anchor="start" fill="#424b55">Before</text>
+<rect x="0" y="219" width="361" height="67" fill="#f1f3f3"/>
+<text x="24" y="262" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="start" fill="#15181e">Dispatch</text>
+<text x="212" y="262" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="26" text-anchor="start" fill="#424b55">After</text>
+<rect x="0" y="291" width="361" height="67" fill="#f1f3f3"/>
+<text x="24" y="334" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="start" fill="#15181e">Refresh</text>
+<text x="212" y="334" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="26" text-anchor="start" fill="#424b55">Before</text>
+<rect x="0" y="363" width="361" height="67" fill="#f1f3f3"/>
+<text x="24" y="406" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="start" fill="#15181e">Refresh</text>
+<text x="212" y="406" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="26" text-anchor="start" fill="#424b55">After</text>
+<rect x="373" y="147" width="149" height="283" fill="#15181e"/>
+<text x="447.5" y="298.5" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="29" text-anchor="middle" fill="#ffffff">503</text>
+<text x="447.5" y="485" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="27" text-anchor="middle" fill="#ac2d21">0 bits</text>
+<rect x="534" y="147" width="243" height="139" fill="#ddf2ea"/>
+<text x="655.5" y="226.5" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="29" text-anchor="middle" fill="#15181e">Opening</text>
+<rect x="534" y="291" width="243" height="139" fill="#ddf2ea"/>
+<text x="655.5" y="370.5" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="29" text-anchor="middle" fill="#15181e">Holding</text>
+<text x="655.5" y="485" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="27" text-anchor="middle" fill="#ac2d21">1 bit</text>
+<rect x="789" y="147" width="291" height="67" fill="#f1f3f3"/>
+<text x="934.5" y="190.5" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="29" text-anchor="middle" fill="#15181e">Slides</text>
+<rect x="789" y="219" width="291" height="67" fill="#006855"/>
+<text x="934.5" y="262.5" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="29" text-anchor="middle" fill="#ffffff">Holding</text>
+<rect x="789" y="291" width="291" height="67" fill="#f1f3f3"/>
+<text x="934.5" y="334.5" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="29" text-anchor="middle" fill="#15181e">Slides</text>
+<rect x="789" y="363" width="291" height="67" fill="#f1f3f3"/>
+<text x="934.5" y="406.5" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="29" text-anchor="middle" fill="#15181e">Opening</text>
+<text x="934.5" y="485" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="27" text-anchor="middle" fill="#ac2d21">2 bits</text>
+<text x="24" y="485" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="24" text-anchor="start" fill="#424b55">Information to this point</text>
+</svg>

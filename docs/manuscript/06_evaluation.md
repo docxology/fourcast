@@ -1,6 +1,6 @@
 # A study design for interrupted producers
 
-An operator can correctly identify Slides, perform exactly one transition and still show the wrong paper. The experiments measure scene changes. To investigate the decision a person makes after an interruption, we propose a study in which the unit of observation is a scheduled change of topic. The study has yet to be conducted.
+An operator can correctly identify Slides, perform exactly one transition and still show the wrong paper. The experiments measure scene changes. The frozen-frame test isolates question order. Here the producer can act, so a new reading may reflect a changed picture as well as a changed judgment. To investigate the decision a person makes after an interruption, we propose a study in which the unit of observation is a scheduled change of topic. The study has yet to be conducted.
 
 ## Two competing predictions
 
@@ -46,6 +46,8 @@ Experiment 3 imposes a known order on an outside cue and a bridge read. In a rea
 ## Returning to the paper at minute eight
 
 In the six recovery trials, a refusal could leave the intended scene current and a successful command could put the wrong scene back. The producer’s first question after an ambiguous response should be whether the intended picture is already on Program. The next question is what a new transition would put there.
+
+The three proposed studies address different links in a chain. A producer could benefit from the persistent title in a timed rehearsal even if the order of two frozen-frame questions had no effect. A viewer could miss a carefully timed change or understand the argument while disagreeing with it. Keep the producer’s choice, the delivered sequence and the viewer’s account as separately scored records. Link them by the work and time interval only when the evidence supports that link.
 
 For the host introducing *Fourfold Vision*, a correct scene name answers neither question in full. Read the paper title in the frame. If Opening is queued, another Cut would remove the slides. The appropriate change is in the document, with a holding card first if the audience must be shielded from navigation. A claim about what viewers received still requires a check at a receiver.
 
