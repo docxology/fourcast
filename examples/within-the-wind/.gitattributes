@@ -1,0 +1,6 @@
+# Preserve the exact byte identities checked by the lesson manifest on all platforms.
+within-the-wind.json -text
+lessons/within-the-wind/* -text
+# The final blank cue separator is part of the caption files' reviewed digests.
+lessons/within-the-wind/captions.srt whitespace=-blank-at-eof
+lessons/within-the-wind/captions.vtt whitespace=-blank-at-eof

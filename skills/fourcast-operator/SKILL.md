@@ -36,4 +36,6 @@ The optional MCP service can inspect a plan or return a redacted observation. It
 
 Use the [lesson guide](../../docs/lessons.md). Pair the original agenda with the pack and run `fourcast --check --bundle SHOW --lesson-pack DIR`. A timestamp or scene name alone cannot identify a planned lesson. Check the exact row, poster, duration and target. In Rehearsal use Cue then Cut and verify the Playback fader locally. Browser meters remain simulated. On repeated scenes use Return to scene.
 
+For a full [Within the Wind screening](../../examples/within-the-wind), select row 2 of the supplied four-row agenda. The opening takes a minute. Use film time when following chapters and show time for the return to Discussion at 11:00. Listen for one mix, check CC, pause and resume, then cue the return and check for silence after the cut. Do not try to fit the full screening into the original three-minute Gateway slot.
+
 For an authorized offline Test, use a dedicated local Media Source in a unique bound scene. Verify playback, speaker activity and return on native Program. Do not retry a command with uncertain outcome. Keep credentials, bindings, local paths and raw logs private.

@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "bundle": "within-the-wind",
+  "title": "Within the Wind · Narrated edition",
+  "agenda_sha256": "16ea91e1d282327218e8d0449948915d5a6c5044b632d10e0fc65fcdbda22c87",
+  "segment": 2,
+  "duration_ms": 600000,
+  "chapters": [
+    {
+      "start_ms": 0,
+      "title": "A puzzle in two readings"
+    },
+    {
+      "start_ms": 30000,
+      "title": "The two monitors"
+    },
+    {
+      "start_ms": 60000,
+      "title": "The first cut"
+    },
+    {
+      "start_ms": 90000,
+      "title": "An hour of wind"
+    },
+    {
+      "start_ms": 120000,
+      "title": "Hearing the trace"
+    },
+    {
+      "start_ms": 150000,
+      "title": "The lesson in Preview"
+    },
+    {
+      "start_ms": 180000,
+      "title": "A film inside a film"
+    },
+    {
+      "start_ms": 210000,
+      "title": "One speed becomes an angle"
+    },
+    {
+      "start_ms": 240000,
+      "title": "A jump in the score"
+    },
+    {
+      "start_ms": 270000,
+      "title": "Folding the cosine"
+    },
+    {
+      "start_ms": 300000,
+      "title": "Why the score rises"
+    },
+    {
+      "start_ms": 330000,
+      "title": "Three clocks"
+    },
+    {
+      "start_ms": 360000,
+      "title": "What a hold means"
+    },
+    {
+      "start_ms": 390000,
+      "title": "A question for the host"
+    },
+    {
+      "start_ms": 420000,
+      "title": "When the feed pauses"
+    },
+    {
+      "start_ms": 450000,
+      "title": "Returning to wind"
+    },
+    {
+      "start_ms": 480000,
+      "title": "The picture looks back"
+    },
+    {
+      "start_ms": 510000,
+      "title": "Two instruments, one minute"
+    },
+    {
+      "start_ms": 540000,
+      "title": "A locked-screen test"
+    },
+    {
+      "start_ms": 570000,
+      "title": "The way out"
+    }
+  ],
+  "credits": [
+    "Film and score by Daniel Ari Friedman, 2026.",
+    "Synthetic English narration using Aiden in Qwen3-TTS.",
+    "NOAA Space Weather Prediction Center, one-minute solar wind observations, 15–16 December 2026.",
+    "SynthOBS 1.619.2 model, FourCast rehearsal, OBS Studio and a LectureCreate lesson."
+  ],
+  "rights": "Film, score and narration © 2026 Daniel Ari Friedman. Published for viewing and rehearsal. This example does not grant a separate license to redistribute the film. Software and third-party materials retain their own terms.",
+  "sha256": {
+    "lesson.mp4": "ea0cfcb7d7e05cc23a89ba20ecd26ba3963e75122b886a9eb66ac1cd895d2335",
+    "captions.srt": "b39d7a1a2989fe4d2f46eda290e3dc80fd3869b9b8cf4865eb7cf540f3f1bd99",
+    "captions.vtt": "41e1d12519b95c2adfeceec4f892e21bd22260a46619b99cd840f6b45b522072",
+    "poster.jpg": "2f249799294773966c4cb8e93940cff5ff267f8f18ec8976839a042e855f299b",
+    "transcript.txt": "58e1e8c7f40cf047cd19bfd7c1bf0b1b7c50293fb8c472b11873c521d8b641fc"
+  }
+}

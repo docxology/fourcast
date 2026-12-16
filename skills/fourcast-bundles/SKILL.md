@@ -23,6 +23,10 @@ Run `fourcast --example daf-01 --export-brief rehearsal.html` to print cue times
 
 For DAF shows, compare each Slides row with the episode's `sources.json` or `review_bibliography` results. A unique citation key identifies a catalog record. Review editorial eligibility separately. Preserve the cutoff date. For SynthOBS keep archived measurements, calculated model values and current telemetry distinct.
 
+## Fit a film to the rundown
+
+Use [Within the Wind](../../examples/within-the-wind) to practice pairing an external agenda with a finished film. Keep the screening agenda separate from the show depicted on screen. Verify that the film fits row 2, that the next row uses the intended return role and that all five byte digests match. A replacement edit needs fresh durations, chapter starts, captions, poster and digests. Changing the agenda also invalidates its binding. Do not share private authoring projects.
+
 ## Pair a portable lesson
 
 Preserve v1 agenda bytes. Keep a six-file lesson folder separate from the agenda and check its digest and one-based segment with `fourcast --check --bundle SHOW --lesson-pack DIR`. Include `--bindings MAP` to verify the dedicated lesson scene offline. Use the [lesson format](../../docs/lessons.md) and [example gallery](../../docs/in-action.md). Verify credits, permission for voice and images, subtitle timing, a single audible lesson and a clean return. Ship only reviewed assets. Keep OBS bindings and working captures out of every kit.
