@@ -157,6 +157,33 @@ class ReplayTests(unittest.TestCase):
         write_json(self.delivery / "report.json", report)
         self.cli("--check", error=True)
 
+    def test_last_lesson_frame_is_independent_of_output_rounding(self):
+        report = dict(self.report, verification={"lesson_sha256": sha256(MP4).hexdigest()})
+        lesson = dict(duration_ms=1200, sha256={"lesson.mp4": sha256(MP4).hexdigest()})
+        for frame in (1, 2, 3):
+            shots = [
+                dict(index=0, start=0, frames=frame, source=0, kind="card"),
+                dict(index=1, start=frame, frames=1, source=35 / 30, kind="lesson"),
+                dict(index=2, start=frame + 1, frames=98 - frame, source=0, kind="card"),
+            ]
+            edit = dict(fps=30, duration_ms=3300, anchors_ms=report["chapters"], shots=shots)
+            spans, _ = replay.shot_timeline(edit, report, lesson, 1000)
+            self.assertEqual(spans[1][2], 2167)
+            shots[1]["source"] = 1.2
+            with self.assertRaises(replay.InvalidReplay):
+                replay.shot_timeline(edit, report, lesson, 1000)
+
+    def test_exact_editor_input_digests_when_present(self):
+        inputs = {"recipe": sha256((self.root / "recipe.json").read_bytes()).hexdigest(),
+                  "lesson.json": sha256((self.root / "lesson/lesson.json").read_bytes()).hexdigest(),
+                  "lesson.mp4": sha256(MP4).hexdigest()}
+        report = self.delivery / "report.json"
+        write_json(report, dict(self.report, input_sha256=inputs))
+        self.cli("--check")
+        for key in inputs:
+            write_json(report, dict(self.report, input_sha256={**inputs, key: "0" * 64}))
+            self.assertIn("digest", self.cli("--check", error=True))
+
     def test_recorded_initial_preview_survives_a_rewind(self):
         self.save(dict(self.film, initial_preview=3))
         film, = replay.build(self.project)

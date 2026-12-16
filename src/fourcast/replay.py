@@ -142,10 +142,12 @@ def shot_timeline(edit, report, lesson, anchor):
         require(type(value) in (float, int) and 0 <= value <= MAX_MS / 1000
                 and math.isclose(value * 30, round(value * 30), abs_tol=1e-6))
         start = round(value * 1000)
+        source_end = round((round(value * 30) + frames) * 1000 / 30)
         if kind == "lesson":
-            require(start + end - first <= lesson["duration_ms"])
+            require(source_end <= lesson["duration_ms"])
             start += anchor
-        require(start + end - first <= MAX_MS)
+            source_end += anchor
+        require(kind == "card" or source_end <= MAX_MS)
         cuts.append([first, kind])
         if kind == "card":
             spans.append([first, end, None])
@@ -210,13 +212,21 @@ def film_data(root, spec, measure):
     require(("agenda" in spec) != ("example" in spec))
     require(re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,79}", spec["id"]))
     plan = load_plan(example_path(spec["example"]) if "example" in spec else local(root, spec["agenda"]))
-    lesson = load_lesson(local(root, spec["lesson"], True), plan).manifest
+    pack = local(root, spec["lesson"], True)
+    lesson = load_lesson(pack, plan).manifest
     delivery = local(root, spec["delivery"], True)
     report = document(delivery / "report.json")
     anchor = number(spec["lesson_at_ms"])
     require(("recipe" in spec) != ("shot_map" in spec))
     if "recipe" in spec:
-        recipe = document(local(root, spec["recipe"]))
+        path = local(root, spec["recipe"])
+        recipe = document(path)
+        if "input_sha256" in report:
+            hashes = report["input_sha256"]
+            require(isinstance(hashes, dict) and hashes.get("recipe") == sha256(read(path)).hexdigest()
+                    and hashes.get("lesson.json") == sha256(read(pack / "lesson.json")).hexdigest()
+                    and hashes.get("lesson.mp4") == lesson["sha256"]["lesson.mp4"],
+                    "Recipe or pack digest differs from the editor's input.")
         require(isinstance(report["lesson"], dict) and type(report["lesson"].get("segment")) is int)
         require(report["lesson"] == {key: lesson[key] for key in
                 ("bundle", "agenda_sha256", "segment", "credits", "rights")},
