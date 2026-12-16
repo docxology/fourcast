@@ -17,6 +17,7 @@ dependencies = ["Pillow>=11", "simple-websocket>=1.1"]
 mcp = ["mcp>=1.26,<2"]
 
 [project.scripts]
+fourcast-replay = "fourcast.replay:main"
 fourcast-mcp = "fourcast.mcp_server:main"
 fourcast = "fourcast.__main__:main"
 

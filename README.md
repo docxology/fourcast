@@ -44,6 +44,10 @@ When you supply a local map alongside a bundle, the sheet compares actual assign
 
 In the dashboard, use the arrow keys in **Rundown** to browse pending cues. Enter selects a row. If a command is unconfirmed, FourCast pauses writes in this tab. Check both pictures before acknowledging. [Keyboard and recovery guide](docs/desk-ergonomics.md)
 
+## Review a recorded show
+
+[FourCast Replay](docs/replay.md) synchronizes recordings of the desk and OBS Program with a finished DemoCreate film and its lesson. Compare the same moment in two edits, loop a handoff and export timestamped notes. Build the offline page with `fourcast-replay review.json --out replay.html`.
+
 ## Fork a show
 
 | Try this | What you get |

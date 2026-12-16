@@ -8,7 +8,9 @@ fi
 export PYTHONPATH="$PWD/src:$PWD"
 "$python_bin" -B -m unittest discover -s tests -v
 "$python_bin" -B -m fourcast --help >/dev/null
+"$python_bin" -B -m fourcast.replay --help >/dev/null
 if command -v node >/dev/null; then
+  node --check src/fourcast/replay_assets/player.js
   for module in src/fourcast/static/*.js; do
     node --input-type=module --check < "$module"
   done
