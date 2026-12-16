@@ -269,6 +269,7 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
     body.append(strip);
     const error=el("p","","warning");
     body.append(preview,error,button("Load rundown",()=>{
+      if (getPlan().lockedLesson) {error.textContent="Relaunch to replace a bound lesson agenda.";return;}
       if (before!==show || !getPlan().connected) {error.textContent="Reconnect to this show before loading.";return;}
       try {
         const roles=new Map([...selects].map(([r,select])=>[r,select.value]));
@@ -316,8 +317,10 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
         } catch(e) { if(active()) message.textContent="Launch bundle unavailable. Check the connection."; }
       }));
     }
+    if(getPlan().lockedLesson)body.append(el("p","This lesson is bound to the launch agenda. Relaunch to change shows."));
     let selection=0;
     async function load(source) {
+      if(getPlan().lockedLesson){message.textContent="Relaunch to replace a bound lesson agenda.";return;}
       const serial=++selection;
       message.textContent="";
       try {

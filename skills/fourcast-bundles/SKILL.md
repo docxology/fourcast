@@ -20,3 +20,7 @@ Run `fourcast --example daf-01 --export-brief rehearsal.html` to print cue times
 5. Export a new local map after any byte change. Never distribute bindings, collection exports, launch keys, raw logs, credentials or recordings with a public example.
 
 For DAF shows, compare each Slides row with the episode's `sources.json` or `review_bibliography` results. A unique citation key identifies a catalog record. Review editorial eligibility separately. Preserve the cutoff date. For SynthOBS keep archived measurements, calculated model values and current telemetry distinct.
+
+## Pair a portable lesson
+
+Preserve v1 agenda bytes. Keep a six-file lesson folder separate from the agenda and check its digest and one-based segment with `fourcast --check --bundle SHOW --lesson-pack DIR`. Use the [lesson format](../../docs/lessons.md) and [example gallery](../../docs/in-action.md). Verify credits, permission for voice and images, subtitle timing, a single audible lesson and a clean return. Ship only reviewed assets. Keep OBS bindings and working captures out of every kit.

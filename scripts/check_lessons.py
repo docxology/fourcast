@@ -57,7 +57,7 @@ def exercise(browser, name, path, picker=False):
             assert link.program == "Opening" and link.preview == plan[i]["role"]
             page.click("#cut")
             expect(movie).to_be_visible()
-            wait_movie("v.currentTime > .3")
+            wait_movie("v.currentTime > 1.1")
             page.click("#lessonPlay")
             expect(loc("#lessonStatus")).to_have_text("Paused")
             page.click("#lessonCC")
@@ -68,6 +68,7 @@ def exercise(browser, name, path, picker=False):
             page.get_by_role("button", name="Unmute Playback across all scenes", exact=True).click()
             wait_movie("!v.muted")
             page.click("#lessonRestart")
+            wait_movie("!v.paused && v.currentTime < 1")
             wait_movie("v.currentTime > .15")
             page.set_viewport_size({"width": 380, "height": 800})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

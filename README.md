@@ -60,6 +60,17 @@ Use `fourcast --list-examples` to see all formats. Run `fourcast --export-librar
 
 The optional [stdio MCP server](docs/mcp.md) supports public example discovery, timing, source lookup and inline validation. Run `uv run --extra mcp fourcast-mcp` from a checkout. A host can opt in to a redacted OBS check. Two portable skills cover [show preparation](skills/fourcast-bundles/SKILL.md) and [OBS operation](skills/fourcast-operator/SKILL.md).
 
+## FourCast in Action
+
+[Watch the operator walkthrough and full show](docs/in-action.md) or rehearse any of the sixteen examples with its own narrated video. Each lesson comes with captions, a transcript, a poster and an exact agenda match. The player runs locally. Download the lesson library first and run these commands from its root.
+
+```sh
+fourcast --example synthobs --lesson-pack lessons/synthobs --check
+fourcast --example synthobs --lesson-pack lessons/synthobs
+```
+
+Choose **Media → Select lesson**, cue the third row and check Preview. Cut to the lesson, then cue the return to Discussion. See [Play a lesson](docs/lessons.md) for local files, speaker checks, repeated scenes and native OBS setup.
+
 ## Host a solar-wind show with SynthOBS
 
 ```sh

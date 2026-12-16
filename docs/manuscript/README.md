@@ -12,6 +12,10 @@ A producer presses Cut and receives an error. Should the producer press it again
 
 For the matching checkout use [47e7f8ce](https://github.com/docxology/fourcast/tree/47e7f8ced9d94841f0abc1981cd793807c80de7f). The published build set `SOURCE_DATE_EPOCH` to that commit’s Unix timestamp. Use the version DOI when reporting results from this edition. To check a copy of the original PDF, compare `shasum -a 256 FourCast.pdf` with `sha256` in the publication record. A rebuild with other tools or fonts may render differently.
 
+## Companion rehearsal
+
+The [FourCast in Action films](../in-action.md) and [lesson exercise](../lessons.md) extend the operator materials after publication. Try the exercise alongside the section on same-scene handoffs. The dashboard in the films has a Media strip. The archived PDF and experiment results describe the earlier software revision identified above.
+
 ## Reading paths
 
 | Start here | Follow through |
