@@ -8,7 +8,7 @@
 \usepackage{geometry}
 \geometry{margin=0.78in,includefoot}
 \usepackage{listings}
-\usepackage{amsthm}
+\usepackage{amsmath,amsthm}
 \newtheorem{theorem}{Theorem}
 \newtheorem{remark}{Remark}
 \newtheorem{example}{Example}
@@ -26,10 +26,11 @@
 \definecolor{Signal}{HTML}{992A20}
 \AddToHook{env/titlepage/end}{%
   \par\centering\sffamily\small
+  \textbf{Expanded draft · December 16, 2026}\enspace Earlier edition · \href{https://doi.org/10.5281/zenodo.25259003}{doi.org/10.5281/zenodo.25259003}\par
   \textbf{SynthOBS in rehearsal}\enspace Solar wind on Program, Gateway in Preview\par
   \vspace{0.6em}\textcolor{Signal}{Working paper\enspace\textbullet\enspace \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\enspace\textbullet\enspace \href{https://github.com/docxology/fourcast}{github.com/docxology/fourcast}}\par}
 \usepackage{needspace}
-\AddToHook{cmd/subsection/before}{\Needspace{10\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{6\baselineskip}}
 \usepackage{caption}
 \captionsetup{font={small,sf},labelfont={bf,color=Signal},labelsep=period,justification=raggedright,singlelinecheck=false}
 \AtBeginDocument{\hypersetup{linkcolor=Signal,citecolor=Signal,urlcolor=Signal}}
@@ -37,7 +38,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\textcolor{Signal}{FourCast}}
-\fancyhead[R]{\small\sffamily Recovering from an uncertain cut}
+\fancyhead[R]{\small\sffamily Evidence in live production}
 \fancyfoot[R]{\small\sffamily\thepage}
 \setlength{\headheight}{15pt}
 \setlength{\emergencystretch}{2em}

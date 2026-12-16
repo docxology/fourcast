@@ -2,16 +2,17 @@
 
 ## Software, fixtures and commands
 
-Use a prepared FourCast 0.6.0 source tree with its runtime dependencies. The initial public revision [@fourcast] predates these experiments. The following commands start temporary loopback servers attached to the simulator. They require no OBS credentials.
+Use the source checkout for this expanded draft and its locked dependencies. The initial public revision [@fourcast] predates the experiments. The archived paper predates the observation model. Only the first three commands start temporary loopback servers attached to the simulator. None require OBS credentials.
 
 ~~~sh
 PYTHONPATH=src python -B scripts/probe_protocol.py
 PYTHONPATH=src:. python -B -m scripts.probe_recovery
 PYTHONPATH=src:. python -B -m scripts.probe_intervention
 python -B scripts/plot_abstracts.py --check
+python -B scripts/observables.py
 ~~~
 
-Compare the outputs to `experiment.json`, `recovery.json` and `intervention.json` in the manuscript directory, in that order. Their eight, six and eight records correspond to the three experiments. The final command checks the diagrams against the recovery trials and the public episode plans.
+Compare the outputs to `experiment.json`, `recovery.json` and `intervention.json` in the manuscript directory, in that order. Their eight, six and eight records correspond to the three experiments. The fourth command checks the diagrams against the trials and public episode plans. The last prints the observation groups, bits, nats, schedule counts, hypothetical chat interval and synthetic judgment tables. The reading order within each judgment row is yes–yes, yes–no, no–yes and no–no. Recompute from the four combinations before rounding.
 
 ## Follow one result through the code
 
@@ -31,7 +32,7 @@ Run `python scripts/plot_shows.py` in a source copy. The schedule plot uses the 
 
 ## Open materials and attribution
 
-The [FourCast repository](https://github.com/docxology/fourcast) contains the MIT-licensed software, the data for each comparison and the rendering instructions. The [Zenodo edition](https://doi.org/10.5281/zenodo.25259003) of this paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The [FourCast repository](https://github.com/docxology/fourcast) contains the MIT-licensed software, the data for each comparison and the rendering instructions. This expanded draft extends the December 15 paper with the media analysis, formal models and study proposals. The [earlier Zenodo edition](https://doi.org/10.5281/zenodo.25259003) of this paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Daniel Ari Friedman, Active Inference Institute, is the corresponding author. His [ORCID record](https://orcid.org/0000-0001-6232-9096) identifies the author. Send correspondence to daniel@activeinference.institute.
 
