@@ -14,7 +14,7 @@ def main():
     root = Path(fourcast.__file__).resolve().parent
     if root == Path(__file__).resolve().parents[1] / "src/fourcast":
         raise SystemExit("Install the wheel into a fresh environment and run python -I scripts/check_install.py.")
-    for module in ("desk.js", "handoff.mjs", "levels.mjs", "rundown.js", "index.html", "desk.css"):
+    for module in ("desk.js", "review.js", "handoff.mjs", "levels.mjs", "rundown.js", "index.html", "desk.css"):
         assert (root / "static" / module).stat().st_size
     with TemporaryDirectory() as tmp:
         def run(*args):
@@ -25,6 +25,7 @@ def main():
         run("--example", "review-2026", "--export-review", "presenter.html")
         deck = (Path(tmp) / "presenter.html").read_text(encoding="utf-8")
         assert "Light for a lost ant" in deck and 'src="/year.js"' not in deck
+        assert "/review-step" not in deck and "X-Review-Key" not in deck
         run("--export-library", "shows.zip")
         with ZipFile(Path(tmp) / "shows.zip") as archive:
             assert archive.testzip() is None

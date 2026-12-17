@@ -16,6 +16,7 @@ ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/year.css": ("year.css", "text/css"),
     "/year.js": ("year.js", "text/javascript"),
+    "/review.js": ("review.js", "text/javascript"),
     "/desk.css": ("desk.css", "text/css"),
     "/mark.svg": ("mark.svg", "image/svg+xml"),
     **{"/" + name: (name, "text/javascript") for name in
@@ -30,7 +31,8 @@ class Server(ThreadingHTTPServer):
     # A cold browser can request the entire module graph at the same time.
     request_queue_size = 64
 
-    def __init__(self, console, port=0, *, launch=None, solar=None):
+    def __init__(self, console, port=0, *, launch=None, solar=None, review=None):
+        self.review = review
         self.solar = solar
         self.launch = launch
         self.console = console
@@ -80,6 +82,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get("Host") != self.server.host:
             return self.reply(404, {})
+        if self.server.review and self.path == "/review-stage":
+            page = year.deck_html(year.edition()).replace("</html>", '<script src="/review.js"></script></html>')
+            return self.reply(200, page.encode(), "text/html; charset=utf-8")
         if self.path == "/review-2026":
             html = year.deck_html(year.edition())
             return self.reply(200, html.encode(), "text/html; charset=utf-8")
@@ -99,12 +104,38 @@ class Handler(BaseHTTPRequestHandler):
         name, mime = ASSETS[self.path]
         self.reply(200, (Path(__file__).parent / "static" / name).read_bytes(), mime)
 
+    def review_step(self, data):
+        s = self.server
+        if not s.lock.acquire(timeout=.4):
+            return self.reply(429, {"error": "Desk busy. Check the monitors."})
+        before = s.console.write_count
+        try:
+            if self.path == "/review-probe":
+                result = s.review.probe(s.console, data)
+            else:
+                s.tickets.clear()
+                result = s.review.present(s.console, data)
+        except Refused as exc:
+            if before == s.console.write_count:
+                return self.reply(409, {"error": str(exc)})
+            return self.reply(503, {"error": "Step unconfirmed. Inspect both pictures in OBS."})
+        except Exception:
+            s.tickets.clear()
+            s.review.pending = None
+            s.console.link.reset()
+            return self.reply(503, {"error": "Step unconfirmed. Check OBS and the artwork."})
+        finally:
+            s.lock.release()
+        self.reply(200, result)
+
     def do_POST(self):
+        stage = self.server.review and self.path in ("/review-probe", "/review-step")
+        key = self.server.review.key if stage else self.server.token
         if (self.headers.get("Host") != self.server.host
                 or self.headers.get("Origin") != self.server.origin
-                or not secrets.compare_digest(self.headers.get("X-Desk-Key", "").encode(), self.server.token.encode())):
+                or not secrets.compare_digest(self.headers.get("X-Review-Key" if stage else "X-Desk-Key", "").encode(), key.encode())):
             return self.reply(403, {"error": "Open the window from the local launcher."})
-        if self.path not in ("/state", "/meters", "/snapshot", "/action", "/launch", "/lesson"):
+        if not stage and self.path not in ("/state", "/meters", "/snapshot", "/action", "/launch", "/lesson"):
             return self.reply(404, {})
         try:
             length = int(self.headers.get("Content-Length", ""))
@@ -115,6 +146,8 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
         except (ValueError, RecursionError):
             return self.reply(400, {"error": "Invalid request."})
+        if stage:
+            return self.review_step(data)
         if self.path == "/launch":
             return self.reply(200, self.server.launch)
         console = self.server.console
@@ -152,6 +185,11 @@ class Handler(BaseHTTPRequestHandler):
                 if self.server.solar is not None:
                     result["solar"] = wind_status(self.server.solar)
                 result["hasLaunch"] = bool(self.server.launch)
+                if self.server.review:
+                    result["reviewKey"] = self.server.review.key
+                    last = self.server.review.last
+                    if last and not result["lock"] and result["program"] == self.server.review.scenes[last["cue"]-1]:
+                        result["lastCard"] = self.server.review.cards[last["i"]].get("number")
                 now = time.monotonic()
                 tickets = self.server.tickets
                 for key, (guard, at) in list(tickets.items()):

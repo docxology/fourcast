@@ -20,6 +20,12 @@
 </header>
 <main>
   <div class="panel">
+    <section id="obsLink" aria-label="Offline OBS link" hidden>
+      <div><strong id="obsState" role="status">Checking OBS</strong>
+        <div id="obsDetail">Offline test · Output controls locked</div></div>
+      <button id="obsSend" hidden>Send once</button>
+      <button id="obsFollow" aria-pressed="false" disabled>Link OBS</button>
+    </section>
     <div id="preview">
       <article class="slate">
         <canvas aria-hidden="true" width="1080" height="1080"></canvas>
@@ -43,7 +49,6 @@
       </div>
       <label title="Advance the deck and audience window at the planned times"><input type="checkbox" id="follow"> Follow clock</label>
     </div>
-    <button id="reveal" hidden>Reveal comparison</button>
     <div id="status" role="status"></div>
     <section id="notes" aria-label="Host notes">
       <div class="head"><h2 id="heading"></h2><span id="remaining"></span></div>
@@ -53,14 +58,39 @@
       <p id="bridge"></p>
       <div id="source"></div>
     </section>
-    <div class="help">This deck runs independently of OBS. Selecting a card changes the audience window immediately.
+    <div class="help"><span id="scope">This deck runs independently of OBS.</span> Selecting a card changes the audience window immediately.
       When paused, a selection moves the clock too. While running, it turns off Follow clock and keeps time.
-      Use ← and → to step and M to mark a work. Export your log before closing or refreshing.
+      Pin a card to return to it during discussion. Use J / K to step forward or back in the selected sequence. Shift + J marks and advances.
+      ← / → always include every card. M marks a work and R reveals a comparison.
+      Search filters the rundown only. Export your log before closing or refreshing.
       <a id="indexLink" target="_blank" rel="noopener noreferrer">December 16 catalog ↗</a></div>
   </div>
   <aside aria-label="Rundown">
+    <section class="stepper" aria-label="Paper navigation">
+      <div class="head"><h2>Paper desk</h2><output id="stepIndex"></output></div>
+      <div class="routes" role="group" aria-label="Step through">
+        <button id="papers" aria-pressed="true">Papers · 130</button>
+        <button id="works" aria-pressed="false">Works · 141</button>
+        <button id="show" aria-pressed="false">Show · 154</button>
+      </div>
+      <div class="steps">
+        <button id="back" title="Previous in this sequence (K)">Previous</button>
+        <button id="forward" title="Next in this sequence (J)">Next paper →</button>
+      </div>
+      <div id="upNext"></div>
+      <div class="bookmark">
+        <button id="pin" title="Save this place for a return jump" aria-pressed="false">Pin card</button>
+        <button id="returnPin" hidden></button>
+        <span id="shortcuts">K back · J next · R reveal</span>
+      </div>
+      <div class="actions">
+        <button id="finish" title="Mark the current work and advance (Shift + J)">Mark &amp; next</button>
+        <button id="reveal" title="Toggle comparison (R)" hidden>Reveal comparison</button>
+      </div>
+    </section>
     <div class="head"><h2>Rundown</h2><output id="count"></output></div>
-    <div class="filters"><input type="search" id="query" placeholder="Search papers, authors, numbers" aria-label="Search papers, authors, numbers">
+    <progress id="progress" aria-label="Reviewed works" value="0" max="141"></progress>
+    <div class="filters"><input type="search" id="query" placeholder="Title, author or #" aria-label="Search papers, authors, numbers">
       <select id="filter" aria-label="Chapter"><option value="">All chapters</option><option value="pending">Unreviewed works</option></select></div>
     <div id="rows"></div>
   </aside>
