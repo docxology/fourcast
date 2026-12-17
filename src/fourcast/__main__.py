@@ -32,6 +32,8 @@ def main():
                         help="Write the offline SynthOBS media kit and exit")
     source.add_argument("--bundle", type=Path, help="Load a local v1 agenda into the new tab")
     parser.add_argument("--bindings", type=Path, help="Use a local scene map paired to this bundle")
+    parser.add_argument("--review-art", type=Path, metavar="DIR",
+                        help="Enable bound ReviewStream paper switching in Offline test only")
     parser.add_argument("--lesson-pack", type=Path, metavar="DIR",
                         help="Verify a lesson against this agenda for --check, rehearsal or bound Test")
     operation = parser.add_mutually_exclusive_group()
@@ -51,6 +53,9 @@ def main():
         parser.error("--at requires --check")
     offline = args.export_review or args.export_brief or args.list_examples or args.check or args.export_library or args.export_synthobs
     paired = args.bundle is not None and args.bindings is not None
+    if args.review_art and (offline or args.doctor or args.mode != "test" or args.outputs
+                            or not args.bindings or args.solar_reader or args.lesson_pack):
+        parser.error("Use --review-art only with the bound ReviewStream agenda in --mode test.")
     if args.solar_reader and (offline or args.doctor or args.mode == "rehearsal" or
                               (args.example != "synthobs-current" and not paired) or args.port == 8766):
         parser.error("Use --solar-reader with --example synthobs-current or --bundle and --bindings "
@@ -135,11 +140,18 @@ def main():
         parser.error("--outputs requires --mode control")
     if not 0 <= args.port <= 65535:
         parser.error("Use a port from 0 to 65535")
+    review = None
+    if args.review_art:
+        from .review_obs import Review
+        try:
+            review = Review(launch, args.review_art)
+        except (ValueError, OSError, RecursionError):
+            parser.error("Check the exact ReviewStream binding and local artwork pack.")
     link = Rehearsal() if args.mode == "rehearsal" else Link(args.config)
     console = Console(link, mode=args.mode, outputs=args.outputs, binding=launch and launch["binding"], lesson=lesson)
     try:
         with ExitStack() as stack:
-            server = stack.enter_context(Server(console, args.port, launch=launch))
+            server = stack.enter_context(Server(console, args.port, launch=launch, review=review))
             if args.solar_reader:
                 try:
                     from synthobs_stream import reader

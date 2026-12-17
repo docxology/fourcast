@@ -1,5 +1,5 @@
 "use strict";
-// There is no connection to the switcher. This same program runs in a local HTML file.
+// The portable deck emits local picture events. Only the separate, bound Test page has a switcher.
 const $ = id => document.getElementById(id);
 const book = JSON.parse($("edition").textContent);
 const cards = book.cards;
@@ -124,7 +124,12 @@ $("reveal").onclick=()=>{
   $("reveal").textContent=figure.hidden?"Reveal comparison":"Hide comparison";
   $("reveal").setAttribute("aria-pressed",String(!figure.hidden));
   syncScreen();
+  pictureChanged();
 };
+
+function pictureChanged(){
+  document.dispatchEvent(new Event("review-picture"));
+}
 
 function syncScreen(){
   if(!screenWindow || screenWindow.closed)return;
@@ -172,6 +177,8 @@ function drawList(reveal=false){
   const focus=document.activeElement;
   const key=focus.dataset?.item;
   const index=key?[...pane.querySelectorAll(".mark")].indexOf(focus):-1;
+  $("progress").value=marks.size;
+  updateSteps();
   $("count").textContent=marks.size+" / "+works.length+" reviewed";
   let block=0;
   for(const [i,c] of cards.entries()){
@@ -230,6 +237,67 @@ function drawList(reveal=false){
   }
 }
 
+// Jump by catalog type without implying that skipped works have been reviewed.
+let route="papers", pinned=null;
+const sequences={
+  papers:cards.filter(c=>c.type==="Paper"),
+  works,
+  show:cards
+};
+function neighbor(direction){
+  const order=sequences[route];
+  return direction>0 ? order.find(c=>c.start>cards[current].start) :
+    [...order].reverse().find(c=>c.start<cards[current].start);
+}
+$("pin").onclick=()=>{
+  pinned=pinned===current?null:current;
+  updateSteps();
+};
+$("returnPin").onclick=()=>{
+  if(pinned===null)return;
+  $("query").value=$("filter").value="";
+  go(pinned);
+};
+function updateSteps(){
+  const pin=cards[pinned], here=pinned===current;
+  $("pin").textContent=here?"Unpin":pin?"Replace pin":"Pin card";
+  $("pin").setAttribute("aria-pressed",String(here));
+  $("returnPin").hidden=!pin||here;
+  $("shortcuts").hidden=!$("returnPin").hidden;
+  if(pin){
+    $("returnPin").textContent="Return to "+(pin.number?"#"+pin.number:clock(pin.start))+" · "+pin.short;
+    $("returnPin").title=$("returnPin").textContent;
+  }
+  const c=cards[current], next=neighbor(1), order=sequences[route], n=order.indexOf(c);
+  const noun={papers:"paper",works:"work",show:"card"}[route];
+  $("stepIndex").textContent=(n<0?"—":n+1)+" / "+order.length;
+  $("back").disabled=!neighbor(-1);
+  $("forward").disabled=!next;
+  $("forward").textContent="Next "+noun+" →";
+  $("finish").disabled=!c.number||(!next&&marks.has(c.number));
+  $("finish").textContent=marks.has(c.number)?(next?"Reviewed · Next →":"Reviewed ✓"):next?"Mark & next":"Mark reviewed";
+  $("upNext").textContent=next?"Up next   "+(next.number?"#"+next.number+" · ":"")+next.short:"End of sequence";
+  $("upNext").title=$("upNext").textContent;
+}
+function step(direction,reviewed=false){
+  const next=neighbor(direction), c=cards[current];
+  if(reviewed){
+    if(!c.number)return;
+    if(!marks.has(c.number))mark(c);
+  }
+  if(!next)return;
+  $("query").value=$("filter").value="";
+  go(cards.indexOf(next));
+}
+for(const name of Object.keys(sequences))$(name).onclick=()=>{
+  route=name;
+  for(const other of Object.keys(sequences))$(other).setAttribute("aria-pressed",String(name===other));
+  updateSteps();
+};
+$("back").onclick=()=>step(-1);
+$("forward").onclick=()=>step(1);
+$("finish").onclick=()=>step(1,true);
+
 function present(i,reveal=true){
   current=i;
   const c=cards[i];
@@ -252,6 +320,7 @@ function present(i,reveal=true){
   $("next").disabled=i===cards.length-1;
   for(const [idx,b] of [...$("ticks").children].entries())b.classList.toggle("now",idx+1===c.chapter);
   drawList(reveal);
+  pictureChanged();
 }
 
 function seek(t){
@@ -369,7 +438,11 @@ document.addEventListener("keydown",e=>{
      (e.key===" "&&e.target.matches("button,a")))return;
   const actions={ArrowRight:"next",ArrowLeft:"prev"," ":"play"};
   if(actions[e.key]){e.preventDefault();$(actions[e.key]).click();}
-  if(e.key.toLowerCase()==="m")mark(cards[current]);
+  const key=e.key.toLowerCase();
+  if(key==="m")mark(cards[current]);
+  if(key==="j")$(e.shiftKey?"finish":"forward").click();
+  if(key==="k")$("back").click();
+  if(key==="r"&&!$("reveal").hidden)$("reveal").click();
 });
 present(0,false);
 tick();

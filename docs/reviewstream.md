@@ -25,6 +25,32 @@ uv run --locked fourcast --example review-2026 --check --at 01:53:00
 
 The [moderator sheet](../src/fourcast/moderator.md) includes a pinned message, the two polls, nine prediction prompts and a correction procedure. It travels with the production ZIP as `moderator.md`.
 
+### Follow the presenter in offline OBS
+
+**Papers** steps through the 130 papers. **Works** includes the 11 companions. **Show** follows all 154 cards, including opening, chapter introductions, intermission and closing. Changing the sequence leaves the picture alone. The next title appears above **Pin card**. Pin a place before taking a question, then use **Return to** to bring it back. The pin lasts for the current tab.
+
+| Control | Result |
+| --- | --- |
+| J / K | Step forward / back in the selected sequence |
+| → / ← | Advance / reverse one timed card in the full show |
+| Shift + J | Mark the current work and advance. At the final work, just mark it |
+| M | Toggle the current review mark |
+| R | Reveal or hide the evidence on a spotlight |
+| Space | Start or pause the clock outside form controls |
+
+The standalone deck and **Open presenter deck** stay independent. For a bound offline rehearsal, render a trusted copy of the artwork on the operator machine and use a dedicated 1920×1080 collection. This requires a local Playwright Chromium installation or `CHROMIUM_PATH`. Choose a new directory.
+
+```sh
+uv run --with playwright python scripts/render_review.py review-art
+uv run --locked fourcast --mode test --example review-2026 --bindings review.fourcast-bindings.json --review-art review-art
+```
+
+1. Inspect the 163 PNGs and keep the generated manifest with them. Use a [private binding file](bundles.md) with 31 distinct scene UUIDs in [agenda order](../src/fourcast/static/examples/review-2026.json) and the exact bundle digest. Create one dedicated, visible Image source per scene named `Review card 01` through `Review card 31`. Use each initial PNG printed by the renderer, at native size from the top left. Keep other overlays outside the verification area. Never reuse these image inputs in another show.
+2. Select the bound profile and collection. Enable Studio Mode, select Cut or Fade of at most two seconds and check every output is idle in native OBS. Open **Paper desk** from the main toolbar. Opening a tab, searching, filtering and restoring marks issue no switch. **Send once** updates offline Program once. **Link OBS** sends the current card and follows future steps. **Pause link** leaves the current OBS picture in place while you browse.
+3. Wait for each confirmation. Within one scene the dedicated input switches files directly, including on Program. Between scenes the bridge checks the target artwork, cues Preview if needed, and triggers the current transition once. The presenter verifies the Program UUID and compares a 640×360 named scene sample, rows 16–319, against the rendered card. Other scalers or overlays can cause a hold. Check the actual Studio Program picture too. This sample cannot prove a separate Studio copy or a viewer feed.
+4. **Follow clock** advances every timed card even when the step buttons target papers only. Seek changes reach OBS on release. A hold stops automatic following. Keep the tab foregrounded during timed runs. Opening another desk, moving Preview, disconnecting, or changing an output can invalidate a pending step. Inspect both buses, the artwork and output state before **Check OBS**, then explicitly relink. There is no automatic retry. Reloading always starts unlinked.
+5. Rehearse #233 → #196 in the same scene, jump to #249, reveal and hide, then check both sides of intermission. Never capture the operator tab. **Pause link** has no effect on an independently captured audience window. Neither the review key nor Offline test grants output commands. Native OBS controls remain independent.
+
 ### Show clock
 
 The nine chapters run twelve minutes each. Use the first minute to pose a question, nine minutes for a survey, and two minutes for a spotlight. Each survey gives 14–16 works 33–39 seconds apiece. Read the hook, offer one example and leave the question visible. Save longer responses for discussion. Each spotlight is a separate work. The clock includes the break.
@@ -57,7 +83,7 @@ The nine chapters run twelve minutes each. Use the first minute to pose a questi
 
 ### Keep the operator in control
 
-**Every selection, seek or reveal changes the audience window immediately.** A shared capture can already be on Program. Search and filtering are safe for browsing. To inspect another slide privately, use a second copy of the presenter or the printed script. Verify which window is captured after reconnecting. Advancing the desk rundown does not advance the slides. The deck has no commands for OBS or YouTube.
+**Every selection, seek or reveal changes the audience window immediately.** A shared capture can already be on Program. Search and filtering are safe for browsing. To inspect another slide privately, use a second copy of the presenter or the printed script. Verify which window is captured after reconnecting. Advancing the desk rundown does not advance the slides. Only the explicitly linked Paper desk can change OBS directly. No presenter controls YouTube.
 
 If you fall behind, keep the clock running. Read the hook and reserve further examples for the spotlight. At the break there are **80 works** behind you and **61** ahead. If you missed one, keep it unmarked and use a question slot to return. At 01:55 check **Unreviewed works**. Avoid claiming complete coverage when the clock reaches the end.
 

@@ -50,6 +50,8 @@ The first command opens rehearsal. Go to **Bundles**, search `review-2026`, then
 
 Open **Audience window** and search for `#249` in the presenter. Select the hidden-king endgame, ask which move the viewer would play, then **Reveal comparison**. A card selection changes the audience picture immediately, including when its window is captured on Program. The deck clock is independent of the desk and OBS. See the [show clock and recovery drill](docs/reviewstream.md#show-clock).
 
+Use **J** and **K** to step through papers, companion works or the full timed show. In a bound Offline test, [Paper desk](docs/reviewstream.md#follow-the-presenter-in-offline-obs) can follow each selection in OBS, check scene artwork and stop on an unexpected change.
+
 ## Try an interrupted handoff
 
 Run `fourcast --example synthobs` from an installed checkout. Select cue 03, start its timer and choose **Pin cue**. Browse cue 04 or open Q&A. **Return to 03** restores the paused segment timer. Read the actual title before cueing. The pin, return and clock controls stay local.

@@ -100,6 +100,10 @@ const media=lessonDeck({$,el,button,dialog,close,toast,act,current:()=>state,
   }});
 const showPlan = rundown({media,$, el, button, dialog, close, toast, request, replaceAudience:()=>deskTools.newEpisode(), cue:(id,index) => act("cue", {scene:id},state?.guard,index)});
 const deskTools=tools({$,el,button,dialog,close,toast,plan:showPlan,prefs,layout,current:()=>state});
+$("paperDesk").onclick=()=>{
+  if (state?.reviewKey && !review && !busy && fresh() && !state.lock)
+    window.open("/review-stage#"+state.reviewKey,"_blank","noopener,noreferrer");
+};
 const capturedAt={preview:0,program:0};
 const isRecent=(time,age)=>performance.now()-time<age;
 const hasPicture=()=>state && frameGuard===state.guard && isRecent(capturedAt.preview,5500);
@@ -131,6 +135,7 @@ $("reviewChecked").onclick=()=>{
   toast("Review complete. No command repeated.");
 };
 function controls() {
+  $("paperDesk").disabled=!state?.reviewKey || !!review || !!busy || !fresh() || !!state.lock;
   const enabled = writable();
   showReview();
   showPlan.update(state,enabled,!!state && fresh() && !busy);
@@ -281,6 +286,10 @@ function receive(next,requested) {
   const s = state;
   $("mode").textContent = {monitor:"Monitor only",test:"Offline test",control:"Control",rehearsal:"Rehearsal"}[s.mode];
   $("mode").className = s.mode;
+  $("paperDesk").hidden = !s.reviewKey;
+  $("paperDesk").textContent = "Paper desk ↗";
+  $("paperDesk").title = s.lastCard ? "Last verified card #"+s.lastCard+" · Open offline presenter" :
+    "Open the offline ReviewStream presenter";
   if (s.mode==="test") {
     $("mode").prepend(icon("lock"));
     $("mode").title="Real OBS controls. FourCast output commands are locked.";
