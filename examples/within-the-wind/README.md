@@ -2,9 +2,9 @@
 
 **A FourCast × SynthOBS film by Daniel Ari Friedman** · 10 minutes · 16 December 2026
 
-[![Within the Wind, narrated edition](lessons/within-the-wind/poster.jpg)](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-Narrated.mp4)
+[![Watch Within the Wind on YouTube](lessons/within-the-wind/poster.jpg)](https://youtu.be/8RNEMBwJDHw)
 
-[Download the film](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-Narrated.mp4) · [Get the FourCast rehearsal kit](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-FourCast.zip) · [Listen to the audio edition](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-Audio.m4a) · [Read the descriptive transcript](Transcript.md)
+[Watch on YouTube](https://youtu.be/8RNEMBwJDHw) · [Download the film](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-Narrated.mp4) · [Get the FourCast rehearsal kit](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-FourCast.zip) · [Listen to the audio edition](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-Audio.m4a) · [Read the descriptive transcript](Transcript.md)
 
 In two minutes the solar wind slows from 396.6 to 395.5 km/s. On the other side of the screen, a dial climbs from 0.994 to 0.998. Which number did an instrument measure? Follow the reading through a switcher, an echo and a film playing inside its own program monitor.
 
@@ -36,13 +36,13 @@ Times below start with the film. Add a minute for the show clock if the screenin
 
 | Film time | What to try |
 | --- | --- |
-| 01:00 | Follow the title from Program back to Preview. Which image could a viewer see? |
-| 02:00 | Listen for four echoes. Each minute of observations occupies four bars at 96 BPM, or ten seconds. |
-| 03:30 | Divide 396.6 by 400 and multiply by 2.53942678188. Keep the fractional turn, convert to radians, then take the absolute cosine. |
-| 04:30 | Trace the folded cosine. As the angle approaches π the score rises, even though the speed fell. |
-| 06:00 | Compare a held reading with a first connection. Look for the observation time before treating a value as current. |
-| 08:00 | Count the nested monitors. Separate the recorded switch from the added editorial movement. |
-| 09:00 | Compare the local render tests. Duration and system load varied, and the session restarted. These trials cannot isolate a single cause. |
+| [01:00](https://youtu.be/8RNEMBwJDHw?t=60) | Follow the title from Program back to Preview. Which image could a viewer see? |
+| [02:00](https://youtu.be/8RNEMBwJDHw?t=120) | Listen for four echoes. Each minute of observations occupies four bars at 96 BPM, or ten seconds. |
+| [03:30](https://youtu.be/8RNEMBwJDHw?t=210) | Divide 396.6 by 400 and multiply by 2.53942678188. Keep the fractional turn, convert to radians, then take the absolute cosine. |
+| [04:30](https://youtu.be/8RNEMBwJDHw?t=270) | Trace the folded cosine. As the angle approaches π the score rises, even though the speed fell. |
+| [06:00](https://youtu.be/8RNEMBwJDHw?t=360) | Compare a held reading with a first connection. Look for the observation time before treating a value as current. |
+| [08:00](https://youtu.be/8RNEMBwJDHw?t=480) | Count the nested monitors. Separate the recorded switch from the added editorial movement. |
+| [09:00](https://youtu.be/8RNEMBwJDHw?t=540) | Compare the local render tests. Duration and system load varied, and the session restarted. These trials cannot isolate a single cause. |
 
 [All 20 chapters](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/chapters.txt) · [Frame gallery](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Filmstrip.jpg) · [WebVTT](lessons/within-the-wind/captions.vtt) · [SubRip](lessons/within-the-wind/captions.srt) · [Plain transcript with picture descriptions](lessons/within-the-wind/transcript.txt)
 
@@ -54,4 +54,4 @@ The desk footage revisits an offline rehearsal on 15 December. The music uses 61
 
 [Download checksums and media](https://github.com/docxology/fourcast/releases/tag/demos-2026.1-within-the-wind) · [Inspect the lesson manifest](lessons/within-the-wind/lesson.json) · [Fork the agenda](within-the-wind.json)
 
-The FourCast code and agenda use the [MIT license](https://github.com/docxology/fourcast/blob/main/LICENSE). Film and score © 2026 Daniel Ari Friedman. See the manifest for credits and media terms. Keep local scene bindings and captures out of a shared fork.
+The [YouTube edition](https://youtu.be/8RNEMBwJDHw) of *Within the Wind* is available under Creative Commons Attribution (CC BY). Credit Daniel Ari Friedman, link to the film and note any changes. The FourCast code and agenda use the [MIT license](https://github.com/docxology/fourcast/blob/main/LICENSE). Third-party materials retain their own terms. Keep local scene bindings and captures out of a shared fork.

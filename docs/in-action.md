@@ -6,9 +6,9 @@ How does a three-minute lesson fit into an eighteen-minute show? Follow the oper
 
 ## Within the Wind
 
-[Download the narrated film](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-Narrated.mp4) · [Rehearsal ZIP](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-FourCast.zip) · [Transcript and picture descriptions](../examples/within-the-wind/Transcript.md)
+[Watch on YouTube](https://youtu.be/8RNEMBwJDHw) · [Download the narrated film](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-Narrated.mp4) · [Rehearsal ZIP](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-FourCast.zip) · [Transcript and picture descriptions](../examples/within-the-wind/Transcript.md)
 
-Why does a score climb as the wind slows? At 03:30, calculate one phase angle. At 08:00, watch the desk appear inside its own Program monitor. Compare the original score with the isolated voice in a player that offers audio track selection. The [screening guide](../examples/within-the-wind) includes a separate fifteen-minute agenda. Use it for this ten-minute film. The handoff below is for the shorter Gateway lesson.
+Why does the SynthOBS lock score climb as the wind slows? [Calculate the phase angle at 03:30](https://youtu.be/8RNEMBwJDHw?t=210), then [watch the desk appear inside its own Program monitor at 08:00](https://youtu.be/8RNEMBwJDHw?t=480). Download the MP4 to compare the score and isolated narration in a player with audio track selection. The [screening guide](../examples/within-the-wind) includes a separate fifteen-minute agenda. Use it for this ten-minute film. The handoff below is for the shorter Gateway lesson.
 
 ## Try the handoff
 

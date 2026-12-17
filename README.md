@@ -72,7 +72,9 @@ The optional [stdio MCP server](docs/mcp.md) supports public example discovery, 
 
 ## FourCast in Action
 
-**[Within the Wind](examples/within-the-wind)** follows one solar wind reading into an echo, a phase dial and a film inside the Program monitor. [Download the ten-minute narrated film](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-Narrated.mp4) or [rehearse the screening](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-FourCast.zip) with captions, a four-row agenda and a timed return to Discussion.
+**[Watch Within the Wind on YouTube](https://youtu.be/8RNEMBwJDHw)** · 10 minutes · English captions · CC BY
+
+Why does the SynthOBS lock score rise as the solar wind slows? Follow a reading from the phase dial to a film playing inside its own Program monitor. [Open the screening guide](examples/within-the-wind), [download the narrated MP4](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-Narrated.mp4) or [rehearse the screening](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-FourCast.zip) with captions, a four-row agenda and a timed return to Discussion.
 
 [Watch the operator walkthrough and full show](docs/in-action.md) or rehearse any of the sixteen original examples with its own narrated video. Each lesson comes with captions, a transcript, a poster and an exact agenda match. The player runs locally. Download the lesson library first and run these commands from its root.
 

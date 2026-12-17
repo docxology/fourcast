@@ -6,7 +6,7 @@ Daniel Ari Friedman
 
 16 December 2026 · 10 minutes · Aiden, synthetic narrator
 
-[Watch the film](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-Narrated.mp4) · [English captions](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/English.vtt)
+[Watch on YouTube](https://youtu.be/8RNEMBwJDHw) · [Download the film](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/Within-the-Wind-Narrated.mp4) · [English captions](https://github.com/docxology/fourcast/releases/download/demos-2026.1-within-the-wind/English.vtt)
 
 The timestamps below refer to the start of each chapter. The second paragraph describes the picture.
 
