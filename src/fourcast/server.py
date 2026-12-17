@@ -104,9 +104,13 @@ class Handler(BaseHTTPRequestHandler):
         name, mime = ASSETS[self.path]
         self.reply(200, (Path(__file__).parent / "static" / name).read_bytes(), mime)
 
+    def acquire_console(self):
+        # Both switching surfaces share the same bounded admission window.
+        return self.server.lock.acquire(timeout=.55)
+
     def review_step(self, data):
         s = self.server
-        if not s.lock.acquire(timeout=.4):
+        if not self.acquire_console():
             return self.reply(429, {"error": "Desk busy. Check the monitors."})
         before = s.console.write_count
         try:
@@ -165,7 +169,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, console.link.meters())
         # Never queue a delayed operator action while a transition or a slow
         # screenshot is pending. Clients must refresh after any conflict.
-        if not self.server.lock.acquire(timeout=.55):
+        if not self.acquire_console():
             return self.reply(429, {"error": "OBS is busy. Recheck the monitors."})
         writes_before = console.write_count
         try:
