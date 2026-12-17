@@ -531,6 +531,7 @@ h2 { height:40px; background:linear-gradient(#1c1d20,#141516); }
 .libraryRow:hover,.libraryRow:focus-within {background:#232528}
 .libraryRow button {font-size:14px;display:block;white-space:normal;text-align:left;border:none;padding:3px 1px;line-height:1.3;height:auto;background:transparent;color:#f6f6f7}
 .libraryRow small {grid-column:1;color:#b6b8c0;font-size:12px}
+.libraryRow a.reviewDeck {grid-column:1/-1;grid-row:3;justify-self:start;color:#ffb39f;font-size:14px}
 .libraryRow a {grid-column:2;grid-row:1/3;font-size:12px;padding:10px 2px}
 .showLibrary a {color:#ffbcab;text-underline-offset:3px}
 .durationStrip {display:flex;gap:1px;height:12px;border-radius:3px;background:#141414;overflow:hidden}

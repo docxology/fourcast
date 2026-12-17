@@ -7,10 +7,11 @@ from zipfile import ZipFile, ZipInfo
 
 from .briefing import brief_page, handoffs
 from .launch import load_plan
+from . import year
 
 ROOT = Path(__file__).parent
 SERIES = tuple(f"daf-{n:02}" for n in range(1, 10))
-EXAMPLES = ("interview", "roundtable", "review", "synthobs", "lightning", "demo", "workshop", "synthobs-current", *SERIES)
+EXAMPLES = ("interview", "roundtable", "review", "synthobs", "lightning", "demo", "workshop", "synthobs-current", year.SHOW, *SERIES)
 SOLAR = {
     "Solar title": "opening.jpg",
     "Solar wind": "wind.jpg",
@@ -57,11 +58,13 @@ def catalog():
     for name in EXAMPLES:
         plan = show_plan(name)
         del plan["segments"]
-        entries.append(dict(id=name, group="DAF ReviewStream 2026" if name in SERIES else "Shows", **plan))
+        entries.append(dict(id=name, group="DAF ReviewStream 2026" if name in SERIES or name == year.SHOW else "Shows", **plan))
     return entries
 
 
 def review_sources(name):
+    if name == year.SHOW:
+        return year.bibliography(year.edition())
     if name not in SERIES:
         raise ValueError("Choose a ReviewStream episode")
     data = json.loads((ROOT / "reviewstream.json").read_bytes())
@@ -81,6 +84,9 @@ def run_sheet(name):
     if name == "synthobs-current":
         lines += ["Read CURRENT.md before connecting OBS. Rehearsal uses replay pictures.",
                   "On HOLD or WAITING cue local standby. Verify UTC before returning."]
+    if name == year.SHOW:
+        lines += ["Open host.html for timed paper cues. Keep host notes off the captured display.",
+                  "The separate audience view is available from Bundles or --export-review."]
     if name in SERIES:
         lines += ["Match each catalog number to sources.json. Confirm versions and dates before presenting."]
     return "\n".join(lines) + "\n"
@@ -101,6 +107,14 @@ def library_zip(name=None):
             add(f"{key}/{key}.json", example_path(key).read_bytes())
             add(f"{key}/run-sheet.txt", run_sheet(key))
             add(f"{key}/rehearsal.html", brief_page(handoffs(show_plan(key))))
+            if key == year.SHOW:
+                book = year.edition()
+                add(f"{key}/host.html", year.reader(book))
+                add(f"{key}/moderator.md", (ROOT / "moderator.md").read_bytes())
+                add(f"{key}/reading-list.html", year.reading_list(book))
+                add(f"{key}/stream-title.txt", year.TITLE + "\n")
+                add(f"{key}/stream-description.txt", year.description(book))
+                add(f"{key}/sources.json", json.dumps(year.bibliography(book), ensure_ascii=False, indent=2))
             if key in SERIES:
                 add(f"{key}/sources.json", json.dumps(review_sources(key), ensure_ascii=False, indent=2))
             if key == "synthobs-current":

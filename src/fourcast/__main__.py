@@ -15,6 +15,7 @@ from .kits import EXAMPLES, catalog, example_path, library_zip, solar_kit, timel
 from .launch import load_plan
 from .rehearsal import Rehearsal
 from .server import Server
+from . import year
 
 
 def main():
@@ -35,6 +36,8 @@ def main():
                         help="Verify a lesson against this agenda for --check, rehearsal or bound Test")
     operation = parser.add_mutually_exclusive_group()
     operation.add_argument("--list-examples", action="store_true", help="Print the packaged catalog as JSON")
+    operation.add_argument("--export-review", metavar="NEW_HTML", type=Path,
+                           help="Write the standalone 2026 presenter and audience deck without OBS")
     operation.add_argument("--export-brief", metavar="NEW_HTML", type=Path,
                            help="Write a printable rehearsal sheet without connecting to OBS")
     operation.add_argument("--check", action="store_true", help="Validate and time an agenda without OBS")
@@ -46,7 +49,7 @@ def main():
     args = parser.parse_args()
     if args.at is not None and not args.check:
         parser.error("--at requires --check")
-    offline = args.export_brief or args.list_examples or args.check or args.export_library or args.export_synthobs
+    offline = args.export_review or args.export_brief or args.list_examples or args.check or args.export_library or args.export_synthobs
     paired = args.bundle is not None and args.bindings is not None
     if args.solar_reader and (offline or args.doctor or args.mode == "rehearsal" or
                               (args.example != "synthobs-current" and not paired) or args.port == 8766):
@@ -55,7 +58,7 @@ def main():
     if (offline or args.doctor) and (args.mode != "rehearsal" or args.outputs or args.port or
                                      (offline and args.config)):
         parser.error("Run inspection and export commands separately from an operator session.")
-    if args.export_synthobs and (args.list_examples or args.export_library or args.export_brief or args.check or args.doctor):
+    if args.export_synthobs and (args.export_review or args.list_examples or args.export_library or args.export_brief or args.check or args.doctor):
         parser.error("Choose a single operation.")
     if args.lesson_pack and ((offline and not args.check) or args.doctor or args.mode not in ("rehearsal", "test")):
         parser.error("Use a lesson pack with --check, Rehearsal or Offline test.")
@@ -89,6 +92,16 @@ def main():
             launch["lesson"] = lesson.manifest
         except (ValueError, OSError, RecursionError):
             parser.error("Check the lesson files, exact agenda, segment and dedicated OBS scene binding.")
+    if args.export_review:
+        if (args.example != year.SHOW or args.bindings or args.export_review.suffix.lower() != ".html"):
+            parser.error("Use --example review-2026 and a new .html file for --export-review.")
+        html = year.deck_html(year.edition(), offline=True)
+        try:
+            with args.export_review.open("x", encoding="utf-8") as out:
+                out.write(html)
+        except OSError:
+            parser.error("Choose a new, writable review HTML file.")
+        return
     if args.export_brief:
         if not launch or args.export_brief.suffix.lower() != ".html":
             parser.error("Choose --example or --bundle and a new .html file for --export-brief.")
@@ -104,6 +117,8 @@ def main():
         if launch is None:
             parser.error("Choose --example or --bundle for --check.")
         report = inspect_plan(timeline(launch["bundle"]), launch["binding"], args.at)
+        if args.at is not None and launch["sha256"] == load_plan(year.AGENDA)["sha256"]:
+            report["position"]["reviewCard"] = year.locate(year.edition(), args.at)
         if lesson:
             report["lesson"] = lesson.manifest
         print(json.dumps(report, ensure_ascii=False, indent=2))

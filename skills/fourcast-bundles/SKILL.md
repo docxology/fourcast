@@ -21,7 +21,9 @@ Run `fourcast --example daf-01 --export-brief rehearsal.html` to print cue times
 4. Open `fourcast --bundle SHOW` in simulation. Map any custom roles to synthetic scenes. Verify first, last and adjacent break cues. For repeated roles, describe which slide the presenter must advance. Keep device setup separate.
 5. Export a new local map after any byte change. Never distribute bindings, collection exports, launch keys, raw logs, credentials or recordings with a public example.
 
-For DAF shows, compare each Slides row with the episode's `sources.json` or `review_bibliography` results. A unique citation key identifies a catalog record. Review editorial eligibility separately. Preserve the cutoff date. For SynthOBS keep archived measurements, calculated model values and current telemetry distinct.
+For a single 120-minute annual show choose `review-2026`. Use the [show clock](../../docs/reviewstream.md) and check all 141 source keys against the December 16 edition. Reconcile a fresh public catalog with `uv run --locked python scripts/check_review_year.py /path/to/works.json`. Preserve the distinction between catalog entries and reviewed papers. The desk has 31 cues. A survey cue spans multiple works. At 01:53:00 the exact agenda must identify #265. Use `--export-review presenter.html` with that example for the interactive deck and `--export-library show.zip` separately for the handouts. Keep host notes out of capture. Rehearse a comparison reveal, a missed work, the break, log recovery and the two-hour stop.
+
+For the earlier nine DAF episodes, compare each Slides row with the episode's `sources.json` or `review_bibliography` results. A unique citation key identifies a catalog record. Review editorial eligibility separately. Preserve the cutoff date. For SynthOBS keep archived measurements, calculated model values and current telemetry distinct.
 
 ## Fit a film to the rundown
 

@@ -7,12 +7,15 @@ import time
 from pathlib import Path
 
 from .console import Refused
+from . import year
 from .solar_status import wind_status
 from .kits import EXAMPLES, MEDIA, solar_kit, catalog, library_zip
 
 
 ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
+    "/year.css": ("year.css", "text/css"),
+    "/year.js": ("year.js", "text/javascript"),
     "/desk.css": ("desk.css", "text/css"),
     "/mark.svg": ("mark.svg", "image/svg+xml"),
     **{"/" + name: (name, "text/javascript") for name in
@@ -77,6 +80,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get("Host") != self.server.host:
             return self.reply(404, {})
+        if self.path == "/review-2026":
+            html = year.deck_html(year.edition())
+            return self.reply(200, html.encode(), "text/html; charset=utf-8")
         if self.path == "/catalog.json":
             return self.reply(200, catalog())
         if self.path == "/kits/library.zip":

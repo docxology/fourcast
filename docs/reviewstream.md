@@ -1,5 +1,82 @@
 # DAF ReviewStream 2026
 
+## One two-hour broadcast
+
+When two witnesses agree, how many independent observations do we have? Start with an ant that has lost its way in a Blake poem. End with two identical error messages on a switcher that can mean different things. Ask the audience to vote twice, once before the first chapter and again at the close.
+
+**Choose `review-2026` for the complete single show.** The [agenda](../src/fourcast/static/examples/review-2026.json) has 31 cues. The [December 16 edition](../src/fourcast/year.json) supplies 154 cards. Each work has its own introduction, audience question, credits and source link. The [nine longer episodes](#nine-forkable-agendas) below preserve the earlier December 15 reading list and timings. The separate `review` example is a general-purpose template.
+
+![The offline presenter with a separate audience window, coverage count and host notes](review-2026.png)
+
+### Get to the first card
+
+Run any one of these commands in a checkout after `uv sync --locked`. The default mode uses a simulated switcher. Exports require new filenames.
+
+```sh
+uv run --locked fourcast --example review-2026
+uv run --locked fourcast --example review-2026 --export-review presenter.html
+uv run --locked fourcast --example review-2026 --export-library production.zip
+uv run --locked fourcast --example review-2026 --check --at 01:53:00
+```
+
+- **At the desk**, choose **Bundles**, search `review-2026` and click **Open presenter deck**. Loading the title separately changes the desk rundown. The deck always contains the packaged edition, even if you edit the rundown.
+- **Without the desk**, open `presenter.html` in a desktop browser. It includes its own scripts, typography rules and drawings. Source links require internet access when opened.
+- **For the producer**, open `FourCast/review-2026/` in the extracted ZIP. Print `host.html` for spoken prompts or `rehearsal.html` for switcher checks. `reading-list.html` is the audience handout. `stream-title.txt` and `stream-description.txt` are draft copy with planned timestamps. Only `review-2026.json` imports as a v1 agenda. The interactive deck is a separate export.
+
+The [moderator sheet](../src/fourcast/moderator.md) includes a pinned message, the two polls, nine prediction prompts and a correction procedure. It travels with the production ZIP as `moderator.md`.
+
+### Show clock
+
+The nine chapters run twelve minutes each. Use the first minute to pose a question, nine minutes for a survey, and two minutes for a spotlight. Each survey gives 14–16 works 33–39 seconds apiece. Read the hook, offer one example and leave the question visible. Save longer responses for discussion. Each spotlight is a separate work. The clock includes the break.
+
+| Start | Chapter or handoff | Works | Spotlight start and comparison |
+| --- | --- | ---: | --- |
+| 00:00 | Opening poll | — | Two witnesses who read one report |
+| 00:03 | The eye and the hive | 16 | 00:13 · #179 · What counts as an archived work? |
+| 00:15 | Attention in motion | 16 | 00:25 · #113 · What did Lean prove? |
+| 00:27 | Games of incomplete information | 15 | 00:37 · #249 · Where is the hidden king? |
+| 00:39 | The path back to a claim | 17 | 00:49 · #247 · Can you locate a deleted sentence? |
+| 00:51 | Agents that can stop | 16 | 01:01 · #206 · Which proposal goes on hold? |
+| 01:03 | Intermission | — | Hold for four minutes. Export marks and check the return. |
+| 01:07 | Who gets a vote? | 15 | 01:17 · #180 · Who selected the judges? |
+| 01:19 | Promises with a clock | 16 | 01:29 · #256 · Which drill met the recovery target? |
+| 01:31 | When representations change | 15 | 01:41 · #241 · What changes with the lattice rule? |
+| 01:43 | The stream looks back | 15 | 01:53 · #265 · Did the cut happen? |
+| 01:55 | Discussion | — | One question from each half and a sourced correction |
+| 01:58 | Closing poll | — | Compare votes. Credit collaborators. End at **02:00**. |
+
+### Rehearse the audience view
+
+1. Select **Audience window**. Allow the pop-up for this page if needed. Capture only the picture titled **FourCast · Audience · ReviewStream 2026**. In OBS, check its 16∶9 framing, the smallest source credit and the absence of notes and browser controls. The simulated desk cannot verify your physical capture.
+2. Search for `#233`. Select **Light for a lost ant**. The paused clock should jump to 00:04:00. Check both windows. Mark the work using the circle or **M**. Change to **Unreviewed works** and confirm that it disappears from that list. Clear the search and select **All chapters**.
+3. Select #249. Invite a prediction about the hidden king before clicking **Reveal comparison**. Confirm both conditions, denominators and the restriction on the opponent. Hide the comparison or move to another card. **Focus notes** makes room for the script on a small monitor.
+4. Start the clock. When running, selecting a card or using **←** / **→** keeps elapsed time and turns off **Follow clock**. The slider always seeks. The readout shows early starts or overruns. When paused, a card selection seeks to that card’s planned start. **Follow clock** immediately selects the scheduled card, then advances slides as the clock runs. It starts off.
+5. Jump to the final minute. Confirm the clock stops at 02:00:00. The last picture stays up. Starting again at the end rewinds the deck. Check and stop actual outputs separately. Use a fresh tab for the show so rehearsal marks stay separate.
+
+![Audience view after the hidden king prediction, showing 2 versus 19 checkmates across two sets of 30 trials](review-spotlight.png)
+
+### Keep the operator in control
+
+**Every selection, seek or reveal changes the audience window immediately.** A shared capture can already be on Program. Search and filtering are safe for browsing. To inspect another slide privately, use a second copy of the presenter or the printed script. Verify which window is captured after reconnecting. Advancing the desk rundown does not advance the slides. The deck has no commands for OBS or YouTube.
+
+If you fall behind, keep the clock running. Read the hook and reserve further examples for the spotlight. At the break there are **80 works** behind you and **61** ahead. If you missed one, keep it unmarked and use a question slot to return. At 01:55 check **Unreviewed works**. Avoid claiming complete coverage when the clock reaches the end.
+
+**Export log** at intermission and before closing or refreshing. Marks live in the tab. **Restore marks** merges checked items from a matching log without changing the picture or clock. Check the actual elapsed time before resuming. The exported mark time follows the deck clock, including seeks. Verify chapters against a recording before posting. If the audience window fails, hold a verified standby picture, reopen it and confirm capture and sound before returning.
+
+### Audit the year
+
+The [pinned catalog](https://github.com/docxology/docxology/blob/b469c5f552b21b2ae46273b66446196f9d2e4959/data/works.json) was generated December 16, 2026 at 22:41:56 UTC. Its 2026 rows comprise **130 Paper, 5 Book, 3 Report, 2 Series and 1 Course**. Of 141 records, 137 supply a DOI and four use another source. The Paper label includes software deposits, preprints and related editions. The count measures catalog records. Peer review and independence require separate checks. Rights in linked works remain with their holders.
+
+Before presenting, compare a fresh local copy of the [public catalog](https://danielarifriedman.com/data/works.json) with this edition. Run the following from a checkout.
+
+```sh
+uv run --locked python scripts/check_review_year.py /path/to/works.json
+```
+
+The [checker](../scripts/check_review_year.py) exits nonzero for added, missing, duplicate or changed 2026 records. A different file hash alone can reflect a new export time or another year. Review late changes against the sources. Update the edition, title, counts, handout, timing, spotlight comparisons and tests together. If an agenda changes, recompute its SHA-256 after reconciling the cards. Only the exact packaged agenda bytes receive `position.reviewCard` from `--check --at`. For an ordinary fork, revise the speaker materials separately.
+
+## Longer episodes from December 15
+
 The first episode asks how attention shifts between insects, a Blake print and a model of perception. The rest of the series moves through learning, games, research tools and public communication. Start with **Bundles**, search `daf-`, then select an episode or click **Fork ZIP** to edit your own copy. To take everything, use **Download library**.
 
 ![Run times of eight public agendas with boundaries drawn to scale](manuscript/figures/shows.svg)

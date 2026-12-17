@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>ReviewStream 2026 · FourCast</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/year.css">
+<header>
+  <svg viewBox="0 0 44 40" width="40" height="37" aria-hidden="true">
+    <path d="M22 2 2 37H42Z M22 2V25L2 37 M22 25L42 37" stroke="#ff4c32" fill="none" stroke-width="1.6"/>
+  </svg>
+  <h1>FourCast <span>/</span> ReviewStream 2026</h1>
+  <button id="compact" aria-pressed="false">Focus notes</button>
+  <input hidden type="file" accept=".json" id="coverage" aria-label="Coverage log">
+  <button id="restore">Restore marks</button>
+  <button id="export">Export log</button>
+  <button id="audience">Audience window ↗</button>
+</header>
+<main>
+  <div class="panel">
+    <div id="preview">
+      <article class="slate">
+        <canvas aria-hidden="true" width="1080" height="1080"></canvas>
+        <div id="figure" hidden></div>
+        <div class="folio"></div>
+        <div class="headline"></div>
+        <div class="byline"></div>
+        <div class="foot"></div>
+      </article>
+    </div>
+    <div class="track">
+      <input type="range" min="0" max="7200" value="0" id="seek" aria-label="Show position">
+      <div id="ticks"></div>
+    </div>
+    <div class="controls">
+      <div><output id="elapsed">00:00:00</output> <span>/ 02:00:00</span></div>
+      <div class="transport">
+        <button aria-label="Previous card" title="Previous card (←)" id="prev">◀◀</button>
+        <button aria-label="Start clock" title="Start or pause clock (Space)" id="play">▶</button>
+        <button aria-label="Next card" title="Next card (→)" id="next">▶▶</button>
+      </div>
+      <label title="Advance the deck and audience window at the planned times"><input type="checkbox" id="follow"> Follow clock</label>
+    </div>
+    <button id="reveal" hidden>Reveal comparison</button>
+    <div id="status" role="status"></div>
+    <section id="notes" aria-label="Host notes">
+      <div class="head"><h2 id="heading"></h2><span id="remaining"></span></div>
+      <div id="speech"></div>
+      <h3>Ask the audience</h3>
+      <p id="question"></p>
+      <p id="bridge"></p>
+      <div id="source"></div>
+    </section>
+    <div class="help">This deck runs independently of OBS. Selecting a card changes the audience window immediately.
+      When paused, a selection moves the clock too. While running, it turns off Follow clock and keeps time.
+      Use ← and → to step and M to mark a work. Export your log before closing or refreshing.
+      <a id="indexLink" target="_blank" rel="noopener noreferrer">December 16 catalog ↗</a></div>
+  </div>
+  <aside aria-label="Rundown">
+    <div class="head"><h2>Rundown</h2><output id="count"></output></div>
+    <div class="filters"><input type="search" id="query" placeholder="Search papers, authors, numbers" aria-label="Search papers, authors, numbers">
+      <select id="filter" aria-label="Chapter"><option value="">All chapters</option><option value="pending">Unreviewed works</option></select></div>
+    <div id="rows"></div>
+  </aside>
+</main>
+<script type="application/json" id="edition"><!--EDITION--></script>
+<script src="/year.js"></script>
+</html>

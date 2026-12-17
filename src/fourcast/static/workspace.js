@@ -395,6 +395,14 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
           const info=el("small",row.minutes+" min  ·  "+row.count+" segments  ·  "+row.roles.length+" roles");
           if (row.id==="synthobs-current") info.textContent+=" · SynthOBS reader required for current data · Rehearsal uses replay";
           card.append(choose,info,fork);
+          if (row.id==="review-2026") {
+            const deck=el("a","Open presenter deck ↗","reviewDeck");
+            deck.href="/review-2026";
+            deck.target="_blank";
+            deck.rel="noopener noreferrer";
+            info.textContent+=" · 130 papers + 11 companions";
+            card.append(deck);
+          }
           cards.append(card);
         }
         if (!rows.length) cards.append(el("p","Try a title, a scene role or an episode number."));

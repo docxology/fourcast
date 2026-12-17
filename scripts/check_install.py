@@ -21,7 +21,10 @@ def main():
             return subprocess.check_output([sys.executable, "-IB", "-m", "fourcast", *args], cwd=tmp)
 
         catalog = json.loads(run("--list-examples"))
-        assert len({show["id"] for show in catalog}) == len(catalog) == 17
+        assert len({show["id"] for show in catalog}) == len(catalog) == 18
+        run("--example", "review-2026", "--export-review", "presenter.html")
+        deck = (Path(tmp) / "presenter.html").read_text(encoding="utf-8")
+        assert "Light for a lost ant" in deck and 'src="/year.js"' not in deck
         run("--export-library", "shows.zip")
         with ZipFile(Path(tmp) / "shows.zip") as archive:
             assert archive.testzip() is None
@@ -34,7 +37,7 @@ def main():
                 run("--example", key, "--export-brief", key + ".html")
                 assert (Path(tmp) / (key + ".html")).read_text(encoding="utf-8") == archive.read(
                     f"FourCast/{key}/rehearsal.html").decode()
-    print("PASS installed wheel, 17 offline schedules, briefs, and library ZIP")
+    print("PASS installed wheel, 18 offline schedules, briefs, and library ZIP")
 
 
 if __name__ == "__main__":

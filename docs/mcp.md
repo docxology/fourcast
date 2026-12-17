@@ -24,11 +24,14 @@ The offline flag assumes installation already populated the cache. For a wheel i
 | `list_examples` | `{}` | Public IDs, titles, durations, counts and roles |
 | `example_plan` | `{"example":"daf-01"}` | Eighteen cues with minute offsets and repeated roles |
 | `example_brief` | `{"example":"daf-01"}` | Cue-by-cue checks, planned start and end minutes, twelve repeated roles. Local bindings stay private. |
+| `review_bibliography` | `{"example":"review-2026"}` | 141 timed works in [show order](reviewstream.md), with credits, original links and audience prompts |
 | `review_bibliography` | `{"example":"daf-01"}` | Fourteen source records, snapshot time and original catalog link |
 | `check_agenda` | `{"agenda":{"version":1,"title":"Welcome","segments":[{"role":"Opening","label":"Start","minutes":1}]},"elapsed_seconds":45}` | Normalized timing, adjacent role repeats and 15 seconds left in cue 1 |
 | `obs_status` | `{}` | Optional redacted switcher observations, available only with `--obs` |
 
 For example, ask which paper follows catalog item 233, what minute it starts, and whether the scene changes. The first episode moves to item 196 at minute eight. Both rows use Slides. The tool can identify the intended change. The presenter must still advance the deck.
+
+For `review-2026`, `example_plan` reports whole minutes for the 31 desk cues. `review_bibliography` gives each work its own `start` and exclusive `end` in elapsed seconds and its one-based `cue`. The intervals between works include introductions, discussion and the break. Use `fourcast --example review-2026 --check --at 01:53:00` to see a single card. The public records cannot tell you what actually aired.
 
 ## Allow a local observation
 

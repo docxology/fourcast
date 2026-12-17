@@ -1,0 +1,2431 @@
+{
+  "source": "https://github.com/docxology/docxology/blob/b469c5f552b21b2ae46273b66446196f9d2e4959/data/works.json",
+  "snapshot": "2026-12-16T22:41:56Z",
+  "source_sha256": "7c479db0f2f2d421701adfc6dc9b9ed5e4a4338d0f2ab7576d95f3f705e2f983",
+  "agenda_sha256": "a16724d2ff1d1f0da572b21f4a62263b00a9e51021d06a46d21a731391c75439",
+  "chapters": [
+    {
+      "title": "The eye and the hive",
+      "question": "How do two observers name the same thing?",
+      "hook": "Start with a small insect on a Blake print. Ask what the engraver put there, what the viewer supplies and how two copies might differ. Carry that distinction into colony observations.",
+      "demo": "Start with a single engraving. Ask for the image, the transcription and a record of which copy was photographed. Remove the transcription. It is still represented in the catalog. Ask the audience whether it still answers the original research question.",
+      "bridge": "Ask for a show of hands before revealing the last number. Use the difference between 69 and 45 to introduce the next chapter on attention.",
+      "figure": [
+        "Blake archive",
+        "104 target works",
+        [
+          "Some material",
+          69,
+          104
+        ],
+        [
+          "All required evidence",
+          45,
+          104
+        ],
+        "Which materials does your question require?"
+      ],
+      "works": [
+        {
+          "number": 233,
+          "citation_key": "Friedman2026BlakeanEntomologySmallLives233",
+          "type": "Paper",
+          "title": "Blakean Entomology: Small Lives, Uncertain Bodies, and the Work of Attention",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.23900582",
+          "url": "https://doi.org/10.5281/zenodo.23900582",
+          "page": "https://danielarifriedman.com/papers/2026_BlakeanEntomology/",
+          "short": "Light for a lost ant",
+          "hook": "An ant has lost her family in Blake’s poem. A glow-worm offers light and a beetle makes a sound she can follow, but the poem leaves her arrival home unwritten.",
+          "question": "How does the ending change if we picture the ant reaching home?"
+        },
+        {
+          "number": 196,
+          "citation_key": "Friedman2026FourfoldVisionWilliamBlake196",
+          "type": "Paper",
+          "title": "Fourfold Vision: William Blake, Buckminster Fuller, and the Geometry of Omnirational Seeing",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21388456",
+          "url": "https://doi.org/10.5281/zenodo.21388456",
+          "page": "https://danielarifriedman.com/papers/2026_FourfoldVision/",
+          "short": "Four faces, one camera",
+          "hook": "Turn a solid tetrahedron slowly in your hand. An outside camera can see at most three faces at once, giving us a geometric way to explore Blake’s fourfold vision across successive views.",
+          "question": "Which second view would reveal what your first photograph missed?"
+        },
+        {
+          "number": 7,
+          "citation_key": "Friedman2026DoorsPerceptionAreThreshold007",
+          "type": "Paper",
+          "title": "The Doors of Perception are the Threshold of Prediction: Active Inference and William Blake's Theory of Seeing",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.18600040",
+          "url": "https://doi.org/10.5281/zenodo.18600040",
+          "page": "https://danielarifriedman.com/papers/2026_DoorsOfPerception/",
+          "short": "Blake’s doors of perception",
+          "hook": "One observer sees a golden coin in the sun, Blake a heavenly host. This reading of Blake asks how much weight the mind gives its expectations when interpreting a sight.",
+          "question": "What detail might make either observer reconsider the first impression?"
+        },
+        {
+          "number": 3,
+          "citation_key": "Friedman2026BeforePragmatismHadName003",
+          "type": "Paper",
+          "title": "Before Pragmatism Had a Name: Blake's \"America A Prophecy\" Anticipates American Anticipatory Epistemology",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.18807970",
+          "url": "https://doi.org/10.5281/zenodo.18807970",
+          "page": "https://danielarifriedman.com/papers/2026_BeforePragmatism/",
+          "short": "Orc’s fire and the sting of doubt",
+          "hook": "Blake gives the rebel Orc a revolutionary fire. The essay pairs it with the quieter irritation of doubt that Charles Sanders Peirce thought could start an inquiry.",
+          "question": "Where does the analogy between political revolt and intellectual doubt break down?"
+        },
+        {
+          "number": 4,
+          "citation_key": "Friedman2026GoldenCompassLunarFlux004",
+          "type": "Paper",
+          "title": "The Golden Compass and the Lunar Flux: William Blake, Bimetallic Meta-stability, and the Architecture of Value",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.19335195",
+          "url": "https://doi.org/10.5281/zenodo.19335195",
+          "page": "https://danielarifriedman.com/papers/2026_Bimetalism/",
+          "short": "Blake at the Mint",
+          "hook": "In 1717 Newton helped fix the exchange between gold and silver. This essay reads the rigidity of that monetary arrangement through Blake’s image of a mind asleep to changing evidence.",
+          "question": "What could the circulation of silver reveal that the official ratio missed?"
+        },
+        {
+          "number": 115,
+          "citation_key": "Friedman2026ArchitectureFalseGodsWilliam115",
+          "type": "Paper",
+          "title": "The Architecture of False Gods: William Blake, Professor Jiang, and the Active Inference Corrective to Single Vision",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20144983",
+          "url": "https://doi.org/10.5281/zenodo.20144983",
+          "page": "https://danielarifriedman.com/papers/2026_BlakeJiang/",
+          "short": "When a machine expects agreement",
+          "hook": "Imagine a system that keeps discarding unusual examples. This essay brings Blake into a conversation with Jiang Xueqin about how an AI system can end up reinforcing the expectations built into it.",
+          "question": "What unusual example would you keep in the training set, and why?"
+        },
+        {
+          "number": 234,
+          "citation_key": "Friedman2026StatesChangeBlakeanFederalism234",
+          "type": "Paper",
+          "title": "States Change: Blakean Federalism and composition without capture",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.23900616",
+          "url": "https://doi.org/10.5281/zenodo.23900616",
+          "page": "https://danielarifriedman.com/papers/2026_StatesChange/",
+          "short": "Who gets to speak for a federation?",
+          "hook": "In Blake, a person can outlast the state they occupy. Five fictional political conflicts put that distinction to work by asking who can revise the rules of a federation.",
+          "question": "How could a community challenge a decision made in its name?"
+        },
+        {
+          "number": 109,
+          "citation_key": "Friedman2026EntoLinguisticsLanguageAmbiguity109",
+          "type": "Paper",
+          "title": "Ento-Linguistics: Language, Ambiguity, and Scientific Communication in Entomology",
+          "authors": [
+            "Friedman, Daniel Ari",
+            "Chambers, Tucker Cahill"
+          ],
+          "doi": "10.5281/zenodo.19574117",
+          "url": "https://doi.org/10.5281/zenodo.19574117",
+          "page": "https://danielarifriedman.com/papers/2026_EntoLinguistics/",
+          "short": "What does a worker do?",
+          "hook": "An entomologist might use the word “worker” for a caste or for an insect performing a task. A study of 7,599 abstracts maps where scientific vocabularies overlap.",
+          "question": "Which word would you pick to describe a worker currently doing nothing?"
+        },
+        {
+          "number": 126,
+          "citation_key": "Friedman2026WhenDoBugsSee126",
+          "type": "Paper",
+          "title": "When do bugs see (infra)red?",
+          "authors": [
+            "Chambers, Tucker",
+            "Friedman, Daniel A."
+          ],
+          "doi": "10.5281/zenodo.20450880",
+          "url": "https://doi.org/10.5281/zenodo.20450880",
+          "page": "https://danielarifriedman.com/papers/2026_WhenDoBugs/",
+          "short": "Can insects sense infrared cues?",
+          "hook": "Models of insect antennae suggest wavelengths worth testing. One proposed experiment changes the infrared spectrum while holding the heat load steady to see whether the insect responds differently.",
+          "question": "How would you rule out a response to temperature alone?"
+        },
+        {
+          "number": 183,
+          "citation_key": "Friedman2026EntomologicalLawFieldMap183",
+          "type": "Paper",
+          "title": "Entomological Law: A Field Map of Insects as Evidence, Threat, Property, Product, Patient, and Weapon",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21137276",
+          "url": "https://doi.org/10.5281/zenodo.21137276",
+          "page": "https://danielarifriedman.com/papers/2026_EntomologicalLaw/",
+          "short": "Who owns a swarm?",
+          "hook": "A fly can supply forensic evidence and a swarm of bees can prompt an ownership dispute. This field guide organizes legal cases by eight roles an insect might play.",
+          "question": "How would a beekeeper and a conservationist describe the same swarm?"
+        },
+        {
+          "number": 191,
+          "citation_key": "Friedman2026IllegalStatesMostlyUnrepresentable191",
+          "type": "Paper",
+          "title": "Illegal States, Mostly Unrepresentable",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21298885",
+          "url": "https://doi.org/10.5281/zenodo.21298885",
+          "page": "https://danielarifriedman.com/papers/2026_IllegalStatesMostly/",
+          "short": "The trail that held a colony together",
+          "hook": "Each simulated robot ant has a private database. In one colony experiment, switching off pheromone deposits brought agreement among the ants down to chance level.",
+          "question": "What information could the ants still share once the trail disappeared?"
+        },
+        {
+          "number": 258,
+          "citation_key": "Friedman2026EntomologyTechnologyEntoTechQuantitative258",
+          "type": "Report",
+          "title": "Entomology Technology (EntoTech): A Quantitative Cross-Sector Analysis and Business-Diligence Framework",
+          "authors": [
+            "Friedman, Daniel Ari",
+            "Chambers, Tucker",
+            "Dietz, Joel"
+          ],
+          "doi": "10.5281/zenodo.25130682",
+          "url": "https://doi.org/10.5281/zenodo.25130682",
+          "page": "https://danielarifriedman.com/papers/2026_EntoTech/",
+          "short": "How big is insect technology?",
+          "hook": "This report models twelve sectors, from silk to insect feed. Putting a ceiling on the potential market brings the combined 2035 projection down by nearly sixteen billion dollars.",
+          "question": "Which growth assumption would you revisit if the price of insect feed fell?"
+        },
+        {
+          "number": 125,
+          "citation_key": "Friedman2026BeeStackEvidenceTypedScaffold125",
+          "type": "Paper",
+          "title": "BeeStack: An Evidence-Typed Scaffold for Whole-Colony Honeybee Simulation",
+          "authors": [
+            "Friedman, Daniel Ari",
+            "Chambers, Tucker Cahill"
+          ],
+          "doi": "10.5281/zenodo.20420556",
+          "url": "https://doi.org/10.5281/zenodo.20420556",
+          "page": "https://danielarifriedman.com/papers/2026_BeeStack/",
+          "short": "Building a bee colony in layers",
+          "hook": "BeeStack connects five layers from an individual bee’s body to the colony’s surroundings. Every module passed its own checks while the team still listed eleven gaps in the model.",
+          "question": "Which observation from a real hive would put two layers to the test together?"
+        },
+        {
+          "number": 268,
+          "citation_key": "Friedman2026GNNDomainAnts268",
+          "type": "Paper",
+          "title": "Contact reliability and adaptive allocation in simulated ant colonies",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25247914",
+          "url": "https://doi.org/10.5281/zenodo.25247914",
+          "page": "https://danielarifriedman.com/papers/2026_GNNDomainAnts/",
+          "short": "When an ant trail goes stale",
+          "hook": "Block a path in a simulated colony and it can pay to send workers to inspect the route. That advantage shrinks when old trails fade faster.",
+          "question": "How would you decide when to send another scout?"
+        },
+        {
+          "number": 270,
+          "citation_key": "Friedman2026GNNDomainBees270",
+          "type": "Paper",
+          "title": "Social evidence in honeybee nest choice and adaptive foraging",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25247831",
+          "url": "https://doi.org/10.5281/zenodo.25247831",
+          "page": "https://danielarifriedman.com/papers/2026_GNNDomainBees/",
+          "short": "How many bees actually looked?",
+          "hook": "Several recruitment signals can trace back to a single nest inspection. In the simulation, counting distinct visits helped the colony reach a timely quorum at the better site.",
+          "question": "What could a bee use to tell an independent inspection from a repeated report?"
+        },
+        {
+          "number": 179,
+          "citation_key": "Friedman2026MappingWilliamBlakeS179",
+          "type": "Paper",
+          "title": "Mapping William Blake's Works: Evidence ledgers, source provenance, text-image diagnostics, and rights-bounded release controls",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21047573",
+          "url": "https://doi.org/10.5281/zenodo.21047573",
+          "page": "https://danielarifriedman.com/papers/2026_MappingWilliamBlake/",
+          "short": "How much Blake is in the archive?",
+          "hook": "The archive project found material for 69 of its 104 target works. Ask for every specified piece of evidence, and the count falls to 45.",
+          "question": "What would you need alongside a scan to trust a reading of that copy?"
+        }
+      ]
+    },
+    {
+      "title": "Attention in motion",
+      "question": "What evidence tells you that attention shifted?",
+      "hook": "Invite viewers to follow one breath, then notice the moment they remember the instruction. A self-report has a time, a model has a state and a proof has assumptions. Listen for the transitions.",
+      "demo": "Write three checks side by side. Does the code compile? Does the theorem state what the writer intended? Does a measurement support the biological interpretation? Give the audience a minute to find an example that passes only the first.",
+      "bridge": "Take one of those three tests away. Let chat decide which claims would survive. Move to games where the hidden state has explicit rules.",
+      "figure": [
+        "Lean audit",
+        "168 topics",
+        [
+          "Directly formalized",
+          149,
+          168
+        ],
+        "A theorem, an intended claim and a biological measurement are three different checks."
+      ],
+      "works": [
+        {
+          "number": 225,
+          "citation_key": "Friedman2026ActiveInferenceSyntheticOverview225",
+          "type": "Paper",
+          "title": "Active Inference -- A Synthetic Overview",
+          "authors": [
+            "Friedman, Daniel Ari",
+            "Alexandra Mikhailova"
+          ],
+          "doi": "10.5281/zenodo.23321280",
+          "url": "https://doi.org/10.5281/zenodo.23321280",
+          "page": "https://danielarifriedman.com/papers/2026_ActiveInferenceSynthetic/",
+          "short": "Learning to choose a measurement",
+          "hook": "An agent can prefer one action because it pays well and another because it teaches something. This introduction puts a price on looking again and separates those reasons for choosing.",
+          "question": "When would you spend your last move gathering information?"
+        },
+        {
+          "number": 227,
+          "citation_key": "Friedman2026ActiveInferenceAsMeta227",
+          "type": "Paper",
+          "title": "Active Inference as a Meta-Pragmatic Framework: Executable Models, Evidence, and the Discipline of Revision",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.23397452",
+          "url": "https://doi.org/10.5281/zenodo.23397452",
+          "page": "https://danielarifriedman.com/papers/2026_ActiveInferenceAs/",
+          "short": "When exact inference goes wrong",
+          "hook": "In a simulated sensor task, reliable labels help the model classify what it sees. Misleading labels can leave the very same calculation confidently pointing the wrong way.",
+          "question": "What would persuade you to question the label before questioning the sensor?"
+        },
+        {
+          "number": 110,
+          "citation_key": "Friedman2026LivingMetaAnalysisArchitecture110",
+          "type": "Paper",
+          "title": "A Living Meta-Analysis Architecture for Active Inference: Assertion Extraction, Nanopublications, and Hypothesis Scoring",
+          "authors": [
+            "Friedman, Daniel Ari",
+            "Dietz, Joel"
+          ],
+          "doi": "10.5281/zenodo.19461933",
+          "url": "https://doi.org/10.5281/zenodo.19461933",
+          "page": "https://danielarifriedman.com/papers/2026_ActInfMetaAnalysis/",
+          "short": "Inside a living literature review",
+          "hook": "Three research databases produced 819 distinct papers for this review. The team used their abstracts to extract claims and ask which hypotheses about active inference the literature actually addresses.",
+          "question": "What caveat in a paper might disappear when only its abstract gets counted?"
+        },
+        {
+          "number": 112,
+          "citation_key": "Friedman2026CognitiveDiagramsReviewingCategorical112",
+          "type": "Paper",
+          "title": "Cognitive Diagrams: Reviewing Categorical Accounts of Linguistic Case",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.19695259",
+          "url": "https://doi.org/10.5281/zenodo.19695259",
+          "page": "https://danielarifriedman.com/papers/2026_CognitiveCaseDiagrams/",
+          "short": "Who chased whom?",
+          "hook": "Swap Alice and Bob in the sentence “Alice chases Bob” and the pursuer becomes the pursued. The paper builds diagrams to show how grammatical roles preserve that distinction.",
+          "question": "How would you draw both sentences so the reversal is impossible to miss?"
+        },
+        {
+          "number": 168,
+          "citation_key": "Friedman2026GeneralizedNotationNotationGNN168",
+          "type": "Paper",
+          "title": "Generalized_Notation_Notation (GNN)",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.7803313",
+          "url": "https://doi.org/10.5281/zenodo.7803313",
+          "page": "https://danielarifriedman.com/papers/2026_GeneralizedNotationNotationGNN/",
+          "short": "Did the object move or the sensor drift?",
+          "hook": "Two starting positions can produce the same reading if the sensor has a hidden bias. In a noiseless oscillator model written in GNN, a second reading separates them.",
+          "question": "How would you pick the time for that second reading?"
+        },
+        {
+          "number": 124,
+          "citation_key": "Friedman2026ActiveInferenceMultiTrack124",
+          "type": "Paper",
+          "title": "Active Inference Multi-Track Exemplar",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20417021",
+          "url": "https://doi.org/10.5281/zenodo.20417021",
+          "page": "https://danielarifriedman.com/papers/2026_ActiveInferenceMulti/",
+          "short": "A maze with a paper trail",
+          "hook": "Follow a number from a simulated T-maze into a research article. The author deliberately introduces errors in 25 control tests to check whether the publishing system catches broken connections.",
+          "question": "Which error could survive a correct calculation and still mislead a reader?"
+        },
+        {
+          "number": 111,
+          "citation_key": "Friedman2026DynamicAttentionalAgentsFocused111",
+          "type": "Paper",
+          "title": "Dynamic Attentional Agents in Focused Attention Meditation: Hierarchical Computational Modeling of Expert-Novice Differences",
+          "authors": [
+            "Kavi, Prakash Chandra",
+            "Friedman, Daniel Ari",
+            "Patow, Gustavo"
+          ],
+          "doi": "10.1007/978-3-032-16955-6_11",
+          "url": "https://doi.org/10.1007/978-3-032-16955-6_11",
+          "page": "https://danielarifriedman.com/papers/2026_FocusedAttentionMeditation/",
+          "short": "A thought interrupts the breath",
+          "hook": "A model of meditation gives passing thoughts a role in a three-level attention system. The simulated expert returns to the breath faster than the simulated novice after a distraction.",
+          "question": "How could you measure the moment someone returns to the breath?"
+        },
+        {
+          "number": 175,
+          "citation_key": "Friedman2026RealizingEmptinessOperationalSurrogates175",
+          "type": "Paper",
+          "title": "Realizing Emptiness: Operational Surrogates for No-Self-Evidence, QRF Opacification, and Bayesian Model Reduction",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20834846",
+          "url": "https://doi.org/10.5281/zenodo.20834846",
+          "page": "https://danielarifriedman.com/papers/2026_RealizingEmptiness/",
+          "short": "Many boundaries in one signal",
+          "hook": "Take a stream of bits arriving on six channels and divide those channels three different ways. The exercise asks how much a useful boundary tells us about what really exists.",
+          "question": "What observation could favor one division over the others?"
+        },
+        {
+          "number": 229,
+          "citation_key": "Friedman2026ThanksNothingGratitudeModel229",
+          "type": "Paper",
+          "title": "Thanks for Nothing: Gratitude, Model Revisability, and the Practice of Realizing Emptiness",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.23402516",
+          "url": "https://doi.org/10.5281/zenodo.23402516",
+          "page": "https://danielarifriedman.com/papers/2026_ThanksNothing/",
+          "short": "Gratitude for what never happened",
+          "hook": "There’s a difference between knowing a feared event never happened and having no record of it. A model of gratitude separates the value of an avoided harm from the evidence available.",
+          "question": "How would you distinguish a peaceful day from a missing diary entry?"
+        },
+        {
+          "number": 260,
+          "citation_key": "Friedman2026RecognizingMindWanderingComputational260",
+          "type": "Paper",
+          "title": "Recognizing Mind Wandering: A Computational Phenomenology of Focused-Attention Meditation",
+          "authors": [
+            "Kavi, Prakash Chandra",
+            "Friedman, Daniel Ari",
+            "Patow, Gustavo"
+          ],
+          "doi": "10.48550/arXiv.2607.14833",
+          "url": "https://doi.org/10.48550/arXiv.2607.14833",
+          "page": "https://danielarifriedman.com/papers/2026_RecognizingMindWandering/",
+          "short": "Catching the mind in motion",
+          "hook": "Your thoughts wander, you notice, then you come back to the breath. The model tracks those moments separately and finds stretches of simulated mind wandering that pass without fresh recognition.",
+          "question": "Which moment could a meditator report most precisely, and why?"
+        },
+        {
+          "number": 199,
+          "citation_key": "Friedman2026ActiveInferencePowerSuite199",
+          "type": "Paper",
+          "title": "Active Inference Power Suite: Conditional Statistical Power under Controlled Generative Settings",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21695160",
+          "url": "https://doi.org/10.5281/zenodo.21695160",
+          "page": "https://danielarifriedman.com/papers/2026_ActiveInferencePower/",
+          "short": "The cost of one more look",
+          "hook": "A simulated investigator can buy a clearer reading after a promising signal or stop early. Repeated simulations estimate how often it detects a real effect.",
+          "question": "How would a smaller budget change your stopping rule?"
+        },
+        {
+          "number": 242,
+          "citation_key": "Friedman2026RecoveringClassicalEvolutionaryEcology242",
+          "type": "Book",
+          "title": "Recovering Classical Evolutionary Ecology from Generative Models: Selection, Drift, and Coarse-Graining under Active Inference",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24522521",
+          "url": "https://doi.org/10.5281/zenodo.24522521",
+          "page": "https://danielarifriedman.com/papers/2026_EvolutionaryEcology/",
+          "short": "What survives across generations?",
+          "hook": "An organism acts on clues during its lifetime. This book adds a separate rule for reproduction and finds a case where the actions favored by active inference diverge from those maximizing population growth.",
+          "question": "Which environmental change might reverse the reproductive payoff of a useful habit?"
+        },
+        {
+          "number": 243,
+          "citation_key": "Friedman2026StepByStepActiveInference243",
+          "type": "Course",
+          "title": "Step-by-Step Active Inference: A modular course in Generalized Notation Notation",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24664984",
+          "url": "https://doi.org/10.5281/zenodo.24664984",
+          "page": "https://danielarifriedman.com/papers/2026_StepByStepActiveInference/",
+          "short": "Two causes and a single clue",
+          "hook": "This course starts with one observation and two possible causes. You can follow the calculations from that first puzzle all the way to a model that learns when rewards reverse.",
+          "question": "What would convince you that the reward rule had changed?"
+        },
+        {
+          "number": 263,
+          "citation_key": "Friedman2026ActiveInferenceSkills263",
+          "type": "Paper",
+          "title": "Active Inference Skills",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25216383",
+          "url": "https://doi.org/10.5281/zenodo.25216383",
+          "page": "https://danielarifriedman.com/papers/2026_ActiveInferenceSkills/",
+          "short": "Two success rates for the same mazes",
+          "hook": "Give every maze equal weight and the example yields 65 percent success. Count every trial equally and it rises to 75 percent because some mazes were played more often.",
+          "question": "Which average would you report to someone designing a new maze?"
+        },
+        {
+          "number": 267,
+          "citation_key": "Friedman2026GNNBenchmarks267",
+          "type": "Paper",
+          "title": "Independent checks for generative models under changing observation laws",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25247819",
+          "url": "https://doi.org/10.5281/zenodo.25247819",
+          "page": "https://danielarifriedman.com/papers/2026_GNNBenchmarks/",
+          "short": "A warning label that goes stale",
+          "hook": "A flag warns that a second report might copy the first. When errors and omissions changed in this experiment, trusting the old calibration became worse on average than ignoring the flag.",
+          "question": "How would you detect declining reliability in the warning system itself?"
+        },
+        {
+          "number": 113,
+          "citation_key": "Friedman2026TowardsLean4Formalization113",
+          "type": "Paper",
+          "title": "Towards Lean 4 Formalization of the Free Energy Principle: AI-Driven Theorem Sketching and Verification for Active Inference and Bayesian Mechanics",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.19699233",
+          "url": "https://doi.org/10.5281/zenodo.19699233",
+          "page": "https://danielarifriedman.com/papers/2026_FEPLean/",
+          "short": "What did Lean actually prove?",
+          "hook": "The author classified 149 of 168 topics as directly formalized in Lean after narrowing the claims. Moving from those formal statements to a living organism still takes empirical work.",
+          "question": "What assumption would you test before applying a theorem to an animal?"
+        }
+      ]
+    },
+    {
+      "title": "Games of incomplete information",
+      "question": "When is information worth giving up a move?",
+      "hook": "Ask viewers to picture a chessboard whose opponent is hidden. A legal move might reveal a position, win material, or do both. Carry that question through cards, language models and observers.",
+      "demo": "Imagine a board where one probe tells you which half contains the opposing king. Spend a turn on that probe, or chase the most likely square now? Ask for a vote. The experiment concerns a restricted Kriegspiel endgame against a seeded uniform policy.",
+      "bridge": "Change the opponent to one who anticipates the probe. Ask which comparison needs to be run again. That question takes us from games to experiments.",
+      "figure": [
+        "Hidden king",
+        "Checkmates in 30 trials per condition",
+        [
+          "No information incentive",
+          2,
+          30
+        ],
+        [
+          "With information incentive",
+          19,
+          30
+        ],
+        "Restricted endgame against a random defender"
+      ],
+      "works": [
+        {
+          "number": 119,
+          "citation_key": "Friedman2026PolicyEntanglementActiveInference119",
+          "type": "Paper",
+          "title": "Policy Entanglement in Active Inference: A Coupling-Parameter Deformation Framework for Multi-Stream Policy Posterior Distributions, Machine-Checked and Simulated with a Typed Float Boundary",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20418904",
+          "url": "https://doi.org/10.5281/zenodo.20418904",
+          "page": "https://danielarifriedman.com/papers/2026_PolicyEntanglementActive/",
+          "short": "How much does coordination cost?",
+          "hook": "Imagine choosing where to look and where to reach at the same time. A model lets those choices depend on each other and makes the information cost of that dependence explicit.",
+          "question": "When would choosing each movement separately work just as well?"
+        },
+        {
+          "number": 171,
+          "citation_key": "Friedman2026PolicyDistillationAsActive171",
+          "type": "Paper",
+          "title": "On-Policy Distillation as Active Inference in Finite Variational Models",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20747834",
+          "url": "https://doi.org/10.5281/zenodo.20747834",
+          "page": "https://danielarifriedman.com/papers/2026_PolicyDistillationAs/",
+          "short": "Learning from a teacher one token at a time",
+          "hook": "A student model generates its own sequence and compares its predictions with a teacher’s at each step. In this finite setting, the paper derives a precise connection between that training signal and variational free energy.",
+          "question": "What mistake might a student never encounter by following only the teacher’s choices?"
+        },
+        {
+          "number": 210,
+          "citation_key": "Friedman2026RobustBeliefSharingFederated210",
+          "type": "Paper",
+          "title": "Robust Belief Sharing in Federated Active Inference: A Recovery-Tested Generalized-Variational Framework for Categorical Contamination-Aware Consensus",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21864003",
+          "url": "https://doi.org/10.5281/zenodo.21864003",
+          "page": "https://danielarifriedman.com/papers/2026_RobustBeliefSharing/",
+          "short": "Sharing beliefs under pressure",
+          "hook": "One participant in a network grows ever more confident in the wrong answer. The study tracks how much influence that participant retains as the server combines everyone’s beliefs.",
+          "question": "How would you distinguish a faulty report from an early warning?"
+        },
+        {
+          "number": 231,
+          "citation_key": "Friedman2026ActiveInferenceLanguageModel231",
+          "type": "Paper",
+          "title": "Active Inference Language Model: A Fully Explicit Discrete Language System and a Gate-Audit Method",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.22409418",
+          "url": "https://doi.org/10.5281/zenodo.22409418",
+          "page": "https://danielarifriedman.com/papers/2026_ActiveInferenceLanguage/",
+          "short": "From letters to a whole document",
+          "hook": "This language model connects six levels, from letters to position in a document. On a set of 22 English documents, switching off links between levels made its combined error score worse.",
+          "question": "Which connection would you switch off first to understand a reading error?"
+        },
+        {
+          "number": 232,
+          "citation_key": "Friedman2026GNNBasedActiveInference232",
+          "type": "Paper",
+          "title": "GNN-based active inference for Battleship",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.23670187",
+          "url": "https://doi.org/10.5281/zenodo.23670187",
+          "page": "https://danielarifriedman.com/papers/2026_GNNBasedActive/",
+          "short": "Battleship and the value of a miss",
+          "hook": "A miss in Battleship can eliminate whole fleets from consideration. Starting with a finite sample of possible layouts, the model weighs the next shot’s likely payoff against what it could reveal.",
+          "question": "Where would you fire to rule out the most layouts?"
+        },
+        {
+          "number": 250,
+          "citation_key": "Friedman2026ActiveInferenceAtCard250",
+          "type": "Paper",
+          "title": "Active Inference at the Card Table",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24837981",
+          "url": "https://doi.org/10.5281/zenodo.24837981",
+          "page": "https://danielarifriedman.com/papers/2026_ActiveCardference/",
+          "short": "What does a bet reveal?",
+          "hook": "Replay a hand of Kuhn poker from a single seat. The same opponent’s bet goes through two different ways of updating a forecast, each limited to what that player can see.",
+          "question": "What could you infer from a bet without seeing the bettor’s card?"
+        },
+        {
+          "number": 230,
+          "citation_key": "Friedman2026ObserversWhoReadTheir230",
+          "type": "Paper",
+          "title": "Observers Who Read Their Universe into Existence: Finite Consensus and the Reconstruction of Standard Physics",
+          "authors": [
+            "Mueller, Bernhard",
+            "Poneder, Mario",
+            "Osika, Alexander",
+            "Xue, Kai",
+            "Cassie, Ben",
+            "Nguyen, Peter",
+            "Kim, Jinwook",
+            "Matscheko, David",
+            "Friedman, Daniel Ari",
+            "Hill, Jonathan",
+            "Glynn, William T.",
+            "Visser, Maarten Antonie",
+            "Anirudha, Kale Arnav",
+            "de La Fournière, Brieuc"
+          ],
+          "doi": "",
+          "url": "https://philpapers.org/rec/MUEFOC",
+          "page": "https://danielarifriedman.com/papers/2026_ObserversReadUniverse/",
+          "short": "Building a world from shared records",
+          "hook": "In revision 2061 of Observer Patch Holography, observers compare records and repair disagreements. The authors ask what further evidence could connect the rules they recover to the physics of our universe.",
+          "question": "What measurement would distinguish two worlds whose observers reach the same agreement?"
+        },
+        {
+          "number": 235,
+          "citation_key": "Friedman2026ObserversAreAllYou235",
+          "type": "Paper",
+          "title": "Observers are all you need",
+          "authors": [
+            "Mueller, Bernhard",
+            "Poneder, Mario",
+            "Osika, Alexander",
+            "Xue, Kai",
+            "Cassie, Ben",
+            "Nguyen, Peter",
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.18288113",
+          "url": "https://doi.org/10.5281/zenodo.18288113",
+          "page": "https://danielarifriedman.com/papers/2026_ObserversAllYouNeed/",
+          "short": "How close is close enough?",
+          "hook": "Observer Patch Holography compares a calculation with the inverse of the fine-structure constant. One result comes close, yet the gap still exceeds the reported measurement uncertainty.",
+          "question": "What would you check before calling the small numerical gap a physical discovery?"
+        },
+        {
+          "number": 238,
+          "citation_key": "Friedman2026OPHFEPSynergeticsExecutable238",
+          "type": "Paper",
+          "title": "Observers, Blankets, and Screens: Executable Correspondences, Obstructions, and Complementarities across Observer Patch Holography, the Free Energy Principle, and Fuller's Synergetics",
+          "authors": [
+            "Friedman, Daniel Ari",
+            "Mueller, Bernhard"
+          ],
+          "doi": "10.5281/zenodo.25072948",
+          "url": "https://doi.org/10.5281/zenodo.25072948",
+          "page": "https://danielarifriedman.com/papers/2026_OPHFEP_Synergetics/",
+          "short": "Two readers on the same network",
+          "hook": "Two readers try to distinguish equally likely quantum preparations in a model. The best reader measuring in the link basis errs half the time, while a joint phase measurement halves that error.",
+          "question": "What could a measurement of relative phase reveal that a link count misses?"
+        },
+        {
+          "number": 228,
+          "citation_key": "Friedman2026ActiveAssemblyTheoryPractice228",
+          "type": "Paper",
+          "title": "Active Assembly Theory and Practice",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.23484107",
+          "url": "https://doi.org/10.5281/zenodo.23484107",
+          "page": "https://danielarifriedman.com/papers/2026_ActiveAssemblyTheory/",
+          "short": "Reading a program as it runs",
+          "hook": "Before seeing a program trace, a simulated observer chooses how to inspect it. In one small example, watching execution helps distinguish an accumulator from a sequence of bitwise operations.",
+          "question": "What could remain ambiguous even after you see the program run?"
+        },
+        {
+          "number": 253,
+          "citation_key": "Friedman2026PersistenceLinkageModel253",
+          "type": "Paper",
+          "title": "Persistence-linkage model: code and results",
+          "authors": [
+            "Macrine, Sheila L.",
+            "Friedman, Daniel A."
+          ],
+          "doi": "10.5281/zenodo.24688362",
+          "url": "https://doi.org/10.5281/zenodo.24688362",
+          "page": "https://danielarifriedman.com/papers/2026_PersistenceLinkageModel/",
+          "short": "Survival in a hundred simulated steps",
+          "hook": "This code release accompanies a manuscript in preparation. In one simulated setting, agents whose preferences tracked their own survival lasted nearly 97 steps on average out of a possible hundred.",
+          "question": "How might a longer trial change what those survival times tell us?"
+        },
+        {
+          "number": 226,
+          "citation_key": "Friedman2026AntropyNativeMultidimensionalEntropy226",
+          "type": "Paper",
+          "title": "antropy: native multidimensional entropy and configurable complexity analysis",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.23306200",
+          "url": "https://doi.org/10.5281/zenodo.23306200",
+          "page": "https://danielarifriedman.com/papers/2026_Antropy/",
+          "short": "What gets lost when you flatten an image?",
+          "hook": "Lay the rows of an image end to end and its neighborhoods change. The entropy comparison shows why the number of features in each local pattern matters too.",
+          "question": "Which pixels become misleading neighbors when you reach the end of a row?"
+        },
+        {
+          "number": 257,
+          "citation_key": "Friedman2026ActiveComputeference257",
+          "type": "Paper",
+          "title": "Active Computeference: Bayesian Generative Models of the Computer Stack",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25071358",
+          "url": "https://doi.org/10.5281/zenodo.25071358",
+          "page": "https://danielarifriedman.com/papers/2026_ActiveComputeference/",
+          "short": "What exactly finished?",
+          "hook": "A storage device reports success, but which operation finished? Thirty models across the computer stack spell out how an interface event becomes evidence and which trials count toward the result.",
+          "question": "What would you check before telling someone their file was safely stored?"
+        },
+        {
+          "number": 273,
+          "citation_key": "Friedman2026GNNDomainMusic273",
+          "type": "Paper",
+          "title": "Timing and tonal inference in changing musical ensembles",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25247866",
+          "url": "https://doi.org/10.5281/zenodo.25247866",
+          "page": "https://danielarifriedman.com/papers/2026_GNNDomainMusic/",
+          "short": "A beat arrives late",
+          "hook": "A beat cue arrives late and a tune changes key without warning. In separate models, timing predictions improved when listeners accounted for delay, and key judgments improved when older notes carried less weight.",
+          "question": "After a surprise key change, how quickly should a listener discount earlier notes?"
+        },
+        {
+          "number": 249,
+          "citation_key": "Friedman2026ChessAsGenerativeModels249",
+          "type": "Paper",
+          "title": "Chess as Generative Models",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24837995",
+          "url": "https://doi.org/10.5281/zenodo.24837995",
+          "page": "https://danielarifriedman.com/papers/2026_ActiveChessference/",
+          "short": "Chess with a hidden king",
+          "hook": "In one chess endgame with a hidden king and a random defender, valuing information changed the outcome. The agent delivered nineteen checkmates in thirty trials, up from two without that incentive.",
+          "question": "What move could reveal a king’s position without delivering check?"
+        }
+      ]
+    },
+    {
+      "title": "The path back to a claim",
+      "question": "Can a reader find exactly what you found?",
+      "hook": "Picture a paper you bookmarked in January. The file changed in March. By December a collaborator needs to replay the original analysis. Name one thing you would preserve besides the link.",
+      "demo": "Choose a sentence from a paper. Imagine the next edition deletes it. Have one viewer record a page number and a second record the edition, location and search scope. Walk through how each would explain an unsuccessful search a year later.",
+      "bridge": "Invite a viewer to describe the difference between a failed search and verified absence. Next we give that search to an agent.",
+      "figure": [
+        "Citation drill",
+        "One sentence, two editions",
+        [
+          "Edition A",
+          "Found on page 12"
+        ],
+        [
+          "Edition B",
+          "No match in the search"
+        ],
+        "Example only. What did the second reader check?"
+      ],
+      "works": [
+        {
+          "number": 1,
+          "citation_key": "Friedman2026TemplateApproachReproducibleGenerative001",
+          "type": "Paper",
+          "title": "A template/ approach to Reproducible Generative Research: Architecture and Ergonomics from Configuration through Publication",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.16903351",
+          "url": "https://doi.org/10.5281/zenodo.16903351",
+          "page": "https://danielarifriedman.com/papers/2026_ReproducibleResearch/",
+          "short": "Building a paper from a clean start",
+          "hook": "Imagine inheriting the source files for a paper five years from now. On one Apple computer, the same pipeline built three example projects and ran their tests in roughly two minutes.",
+          "question": "What would you need to keep besides the PDF to try that yourself?"
+        },
+        {
+          "number": 123,
+          "citation_key": "Friedman2026TemplateApproachReproducibleGenerative123",
+          "type": "Paper",
+          "title": "A template/ approach to Reproducible Generative Research",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20419007",
+          "url": "https://doi.org/10.5281/zenodo.20419007",
+          "page": "https://danielarifriedman.com/papers/2026_TemplateApproachReproducible/",
+          "short": "A paper that measures its own build",
+          "hook": "Here the research tool writes part of its own description. The software inspects the repository and supplies measurements to the very paper that explains how the software works.",
+          "question": "Which number in a paper would you most like to trace back to code?"
+        },
+        {
+          "number": 120,
+          "citation_key": "Friedman2026BoundedAutoResearchTinyReproducible120",
+          "type": "Paper",
+          "title": "Bounded AutoResearch for a Tiny Reproducible Machine-Learning Task",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20417016",
+          "url": "https://doi.org/10.5281/zenodo.20417016",
+          "page": "https://danielarifriedman.com/papers/2026_BoundedAutoResearchTiny/",
+          "short": "Four tries to improve a classifier",
+          "hook": "An automated search tried four ways to recognize handwritten digits and raised test accuracy from 82.6 to 89.4 percent. On resampled data, the winner kept first place about three times in four.",
+          "question": "How much would you bet on the same winner next time?"
+        },
+        {
+          "number": 121,
+          "citation_key": "Friedman2026ConvergenceAnalysisGradientDescent121",
+          "type": "Paper",
+          "title": "Convergence Analysis of Gradient Descent Optimization",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20417136",
+          "url": "https://doi.org/10.5281/zenodo.20417136",
+          "page": "https://danielarifriedman.com/papers/2026_ConvergenceAnalysisGradient/",
+          "short": "The step that lands exactly on target",
+          "hook": "On a deliberately simple bowl-shaped surface, a step size of one takes the optimizer straight to the bottom. At two, it bounces between opposite sides indefinitely.",
+          "question": "What happens to that perfect step when the bowl gets steeper in one direction?"
+        },
+        {
+          "number": 181,
+          "citation_key": "Friedman2026ExploratoryDataAnalysisReproducible181",
+          "type": "Paper",
+          "title": "Exploratory Data Analysis: A Reproducible Notebook Template",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21086292",
+          "url": "https://doi.org/10.5281/zenodo.21086292",
+          "page": "https://danielarifriedman.com/papers/2026_ExploratoryDataAnalysis/",
+          "short": "The four rows that disappeared",
+          "hook": "Before this notebook ranks correlations, it drops four incomplete rows from a synthetic dataset. One shared function makes that decision in the interactive notebook, the automated analysis and the paper.",
+          "question": "Who might disappear from real data if we used the same rule?"
+        },
+        {
+          "number": 182,
+          "citation_key": "Friedman2026DomainLanguageSpecifyingControlled182",
+          "type": "Paper",
+          "title": "A Domain Language for Specifying Controlled Methods",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21086548",
+          "url": "https://doi.org/10.5281/zenodo.21086548",
+          "page": "https://danielarifriedman.com/papers/2026_DomainLanguageSpecifying/",
+          "short": "When two valid steps are ready at once",
+          "hook": "A method can specify which steps depend on others and still leave two steps ready at once. This planner needs an explicit tie-breaker to reproduce the same sequence every time.",
+          "question": "When could reversing two apparently independent steps change a measurement?"
+        },
+        {
+          "number": 154,
+          "citation_key": "Friedman2026TemplateTextbook154",
+          "type": "Book",
+          "title": "The Template Textbook",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20533125",
+          "url": "https://doi.org/10.5281/zenodo.20533125",
+          "page": "https://danielarifriedman.com/papers/2026_TemplateTextbook/",
+          "short": "Three dots and a near-perfect fit",
+          "hook": "Inside this twelve-chapter textbook scaffold, a line fits three averages almost perfectly. The worked example gives students an excellent reason to hesitate before extending that line beyond the observations.",
+          "question": "What would you ask to see underneath those three averages?"
+        },
+        {
+          "number": 187,
+          "citation_key": "Friedman2026ReproducibleLiteratureSynthesisInfrastructure187",
+          "type": "Paper",
+          "title": "Reproducible Literature Synthesis with infrastructure/search and infrastructure/reference",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21298894",
+          "url": "https://doi.org/10.5281/zenodo.21298894",
+          "page": "https://danielarifriedman.com/papers/2026_ReproducibleLiteratureSynthesis/",
+          "short": "Will the same search find the same papers?",
+          "hook": "A search against a fixed local collection returned six distinct papers. Rerunning it reproduced the files apart from cache timestamps, a result that a changing online index makes harder to guarantee.",
+          "question": "How would you let a reader rerun last year's search and also find new work?"
+        },
+        {
+          "number": 188,
+          "citation_key": "Friedman2026RegisteredReportTemplatePreregistration188",
+          "type": "Paper",
+          "title": "Registered Report Template: Preregistration, Deviations, and Claim Boundaries",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21298892",
+          "url": "https://doi.org/10.5281/zenodo.21298892",
+          "page": "https://danielarifriedman.com/papers/2026_RegisteredReportTemplate/",
+          "short": "A prediction with a paper trail",
+          "hook": "This registered report builds an effect into synthetic data, then documents two departures from its plan. A reader can still identify exactly which outcome the author committed to testing in advance.",
+          "question": "Which change would turn that original test into an exploratory one?"
+        },
+        {
+          "number": 192,
+          "citation_key": "Friedman2026DataDescriptorTemplateSchema192",
+          "type": "Paper",
+          "title": "Data Descriptor Template: Schema, Provenance, and Release Readiness",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21298883",
+          "url": "https://doi.org/10.5281/zenodo.21298883",
+          "page": "https://danielarifriedman.com/papers/2026_DataDescriptorTemplate/",
+          "short": "A release checklist that catches mistakes",
+          "hook": "Two sample data files agree with their declared row counts and digital fingerprints. The author then deliberately introduces mistakes so readers can see which checks raise warnings and which flag errors.",
+          "question": "What could go wrong even if every file matches its fingerprint?"
+        },
+        {
+          "number": 176,
+          "citation_key": "Friedman2026LivingMetaAnalysisModafinil176",
+          "type": "Paper",
+          "title": "A Living Meta-Analysis of the Modafinil Literature",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20931964",
+          "url": "https://doi.org/10.5281/zenodo.20931964",
+          "page": "https://danielarifriedman.com/papers/2026_LivingMetaAnalysis/",
+          "short": "The missing search engine",
+          "hook": "A survey collected 2,302 records about modafinil, yet one search service contributed zero because it limited requests. That missing source matters when interpreting the resulting map of research topics.",
+          "question": "Which part of a literature map is most vulnerable to a missing index?"
+        },
+        {
+          "number": 177,
+          "citation_key": "Friedman2026RefinementGoldMetallurgicalAnalogy177",
+          "type": "Paper",
+          "title": "Refinement of Gold: A Metallurgical Analogy for Scientific Manuscript Composition",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20931955",
+          "url": "https://doi.org/10.5281/zenodo.20931955",
+          "page": "https://danielarifriedman.com/papers/2026_RefinementGold/",
+          "short": "How many karats is a manuscript?",
+          "hook": "This paper borrows the vocabulary of gold refining to describe a manuscript passing through local checks. A higher purity reading tells us which checks it passed. Independent judgments of quality remain an open test.",
+          "question": "Who would you invite to judge the same drafts independently?"
+        },
+        {
+          "number": 261,
+          "citation_key": "Friedman2026ReproducibleMultiPhaseLiterature261",
+          "type": "Paper",
+          "title": "A Reproducible Multi-Phase Literature-Review Pipeline for Exoplanet Atmospheres",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "",
+          "url": "https://github.com/docxology/template_advanced_literature_review/releases/tag/v0.1.0",
+          "page": "https://danielarifriedman.com/papers/2026_ExoplanetReviewPipeline/",
+          "short": "Searching for water on paper",
+          "hook": "In a synthetic library of 46 exoplanet records, five groups of search terms narrowed the set to 29. Count the matches for water and you learn something about how the search was designed.",
+          "question": "How would you investigate the abundance of water in the atmospheres themselves?"
+        },
+        {
+          "number": 266,
+          "citation_key": "Friedman2026GNNResearch266",
+          "type": "Paper",
+          "title": "What a reproducible experiment can establish about independent evidence",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25247793",
+          "url": "https://doi.org/10.5281/zenodo.25247793",
+          "page": "https://danielarifriedman.com/papers/2026_GNNResearch/",
+          "short": "Two answers, one hidden input",
+          "hook": "Two calculations can agree because they quietly share an input. In simulated research histories, tracing visible links corrected 17 decisions. Every remaining error involved a connection the reviewer couldn't see.",
+          "question": "Which shared input would be hardest to spot in two published papers?"
+        },
+        {
+          "number": 272,
+          "citation_key": "Friedman2026GNNDomainCausalDiscovery272",
+          "type": "Paper",
+          "title": "Experimental identification under incomplete compliance and confounding",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25247922",
+          "url": "https://doi.org/10.5281/zenodo.25247922",
+          "page": "https://danielarifriedman.com/papers/2026_GNNDomainCausalDiscovery/",
+          "short": "Who actually received the treatment?",
+          "hook": "In one simulation, a random invitation helped estimate a treatment effect when other factors influenced the outcome. Removing that influence swung the advantage toward comparing people by the treatment they received.",
+          "question": "Why might people who accept an invitation differ from those who decline?"
+        },
+        {
+          "number": 275,
+          "citation_key": "Friedman2026GNNDomainReplicationDesign275",
+          "type": "Paper",
+          "title": "Replication design under cohort overlap and selective disclosure",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25247846",
+          "url": "https://doi.org/10.5281/zenodo.25247846",
+          "page": "https://danielarifriedman.com/papers/2026_GNNDomainReplicationDesign/",
+          "short": "When the missing results start coming in",
+          "hook": "In a simulated replication study, allowing for unreported negative results helped when sites rarely shared them. As reporting improved, keeping the old assumption actually reversed the advantage.",
+          "question": "How would you notice that a correction for missing results had grown stale?"
+        },
+        {
+          "number": 247,
+          "citation_key": "Friedman2026FOLIOExactCitationTraceable247",
+          "type": "Paper",
+          "title": "FOLIO for Exact Citation and Traceable Review",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24803914",
+          "url": "https://doi.org/10.5281/zenodo.24803914",
+          "page": "https://danielarifriedman.com/papers/2026_FOLIO/",
+          "short": "Can you cite a missing sentence?",
+          "hook": "A reviewer looks for a quotation and finds it missing. FOLIO can preserve that finding against a specific document version and let another reader repeat the check later.",
+          "question": "How would a revised edition affect your confidence in the earlier review?"
+        }
+      ]
+    },
+    {
+      "title": "Agents that can stop",
+      "question": "What should a failed action change next time?",
+      "hook": "Give two agents the same assignment. One sees the previous failure report. The other starts from a clean slate. Ask how to tell whether the first agent actually used its additional evidence.",
+      "demo": "In a paired Codomyrmex replay, a reported failure moves the proposal on the same target from 0.875 and execute to 0.725 and hold. An unrelated target stays put. Show the two cases side by side in words.",
+      "bridge": "Ask which control would catch an agent that stops everything after any error. Read one question aloud, then take four minutes off. Return to how groups decide whom to trust.",
+      "figure": [
+        "Agent replay",
+        "One failure, two targets",
+        [
+          "Before",
+          "0.875  /  Execute"
+        ],
+        [
+          "Same target",
+          "0.725  /  Hold"
+        ],
+        [
+          "Other target",
+          "Unchanged"
+        ],
+        "What would a blanket stop have missed?"
+      ],
+      "works": [
+        {
+          "number": 127,
+          "citation_key": "Friedman2026SelfImprovementAgentHarness127",
+          "type": "Paper",
+          "title": "Self-Improvement Agent Harness: A Deterministic SIA Exemplar",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20453879",
+          "url": "https://doi.org/10.5281/zenodo.20453879",
+          "page": "https://danielarifriedman.com/papers/2026_SelfImprovementAgent/",
+          "short": "Five right answers out of six",
+          "hook": "Replay three generations of a small classification exercise. The score rises from three correct answers to five, and with just six test cases you can trace the improvement loop by hand.",
+          "question": "What fresh challenge would convince you the agent could transfer that improvement?"
+        },
+        {
+          "number": 151,
+          "citation_key": "Friedman2026DeterministicTestbedSelfOrganizing151",
+          "type": "Paper",
+          "title": "A Deterministic Testbed for Self-Organizing Agent-Team Coordination",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20533669",
+          "url": "https://doi.org/10.5281/zenodo.20533669",
+          "page": "https://danielarifriedman.com/papers/2026_DeterministicTestbedSelf/",
+          "short": "The value of a list of dead ends",
+          "hook": "A simulated research team kept a list of failed search directions. With that list, the search stopped after 36 experiments instead of 60 and reached the same answer without revisiting a single dead end.",
+          "question": "When is a dead end worth another visit?"
+        },
+        {
+          "number": 152,
+          "citation_key": "Friedman2026RecoveringLLMPersonaAccuracies152",
+          "type": "Paper",
+          "title": "Recovering LLM-Persona Accuracies from Unlabeled Votes",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20498699",
+          "url": "https://doi.org/10.5281/zenodo.20498699",
+          "page": "https://danielarifriedman.com/papers/2026_RecoveringLLMPersona/",
+          "short": "Scoring judges without an answer key",
+          "hook": "Three simulated traders vote on 64 market scenarios. Their voting patterns alone put the pessimist's accuracy on bullish cases at 59 percent in one trial. The answer key gave 57 percent.",
+          "question": "What happens if all the judges share the same blind spot?"
+        },
+        {
+          "number": 169,
+          "citation_key": "Friedman2026COGANTDeterministicCodebaseGNN169",
+          "type": "Paper",
+          "title": "COGANT: Deterministic Codebase-to-GNN Translation",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20705350",
+          "url": "https://doi.org/10.5281/zenodo.20705350",
+          "page": "https://danielarifriedman.com/papers/2026_COGANT/",
+          "short": "What survives a translation into a model?",
+          "hook": "COGANT translates software into models. All 25 examples in one test kept the roles assigned to their parts, yet only one preserved the exact pattern of connections through the round trip.",
+          "question": "Which relationships would a translator have to preserve before you'd trust the model?"
+        },
+        {
+          "number": 170,
+          "citation_key": "Friedman2026AGEINTAgenticIntelligence170",
+          "type": "Paper",
+          "title": "AGEINT: Agentic Intelligence",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20732274",
+          "url": "https://doi.org/10.5281/zenodo.20732274",
+          "page": "https://danielarifriedman.com/papers/2026_AGEINT/",
+          "short": "Who gets to reuse an agent's work?",
+          "hook": "In an AGEINT classroom exercise, the difficult question comes after the agent has produced an answer. Students must account for its sources, who authorized its use and when to revisit it.",
+          "question": "What would make you withdraw a previously approved answer?"
+        },
+        {
+          "number": 178,
+          "citation_key": "Friedman2026AlphaCOGANTRecursiveCorporateSelf178",
+          "type": "Paper",
+          "title": "AlphaCOGANT: Recursive Corporate Self-Improvement as Active Inference",
+          "authors": [
+            "Friedman, Daniel Ari",
+            "Tucker Cahill Chambers"
+          ],
+          "doi": "10.5281/zenodo.20976824",
+          "url": "https://doi.org/10.5281/zenodo.20976824",
+          "page": "https://danielarifriedman.com/papers/2026_AlphaCOGANT/",
+          "short": "When a promising estimate loses its lead",
+          "hook": "AlphaCOGANT asks whether a company's gains can keep ahead of their own decay. A promising case in the simplified model failed the improvement test after resampling accounted for uncertainty.",
+          "question": "How much uncertainty would you tolerate before committing to another cycle?"
+        },
+        {
+          "number": 207,
+          "citation_key": "Friedman2026THALIATypedHarnessAnalytical207",
+          "type": "Paper",
+          "title": "THALIA: Typed Harness with Analytical Lexical-Integrated Architecture",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21763244",
+          "url": "https://doi.org/10.5281/zenodo.21763244",
+          "page": "https://danielarifriedman.com/papers/2026_THALIA/",
+          "short": "The answer made it into the shortlist",
+          "hook": "THALIA breaks question answering into visible stages. In a 40-question test, ranking found the relevant material every time, yet the inspection stage retained it only 60 percent of the time.",
+          "question": "Where would you look first if the final answer omitted a crucial fact?"
+        },
+        {
+          "number": 208,
+          "citation_key": "Friedman2026PROJECTBONDSpecialAgent208",
+          "type": "Paper",
+          "title": "PROJECT BOND — The Special-Agent Operations Compendium",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21843592",
+          "url": "https://doi.org/10.5281/zenodo.21843592",
+          "page": "https://danielarifriedman.com/papers/2026_PROJECTBONDSpecial/",
+          "short": "A six-step mission interrupted",
+          "hook": "Project Bond links three film-inspired scenarios into a six-step software exercise. With fixed inputs, an interrupted mission resumed at a checkpoint and produced exactly the same report as a fresh run, byte for byte.",
+          "question": "What would you have to save to resume a mission with changing inputs?"
+        },
+        {
+          "number": 211,
+          "citation_key": "Friedman2026ActiveSkillferenceValidatedPrerequisite211",
+          "type": "Paper",
+          "title": "Active Skillference: A Validated Prerequisite Graph, Computational Claim Registry, and SkillTree Delivery Contract",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21865643",
+          "url": "https://doi.org/10.5281/zenodo.21865643",
+          "page": "https://danielarifriedman.com/papers/2026_ActiveSkillference/",
+          "short": "What has to come before this lesson?",
+          "hook": "Active Skillference draws 1,199 prerequisite connections among 630 skills. That turns a debate about teaching order into a map where a student or instructor can challenge one particular connection.",
+          "question": "How would you test whether a supposed prerequisite actually helps learners?"
+        },
+        {
+          "number": 216,
+          "citation_key": "Friedman2026SkillarumConditionallyReproducibleWebsite216",
+          "type": "Paper",
+          "title": "Skillarum: Conditionally Reproducible Website-to-Agent-Skill Compilation",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.22663906",
+          "url": "https://doi.org/10.5281/zenodo.22663906",
+          "page": "https://danielarifriedman.com/papers/2026_Skillarum/",
+          "short": "From web page to reusable instructions",
+          "hook": "Skillarum turns selected web pages into instructions for software agents. It records which provider did the work and when another took over, giving reviewers a way to investigate why two builds differ.",
+          "question": "What would you compare to see whether the instructions preserved the page's meaning?"
+        },
+        {
+          "number": 217,
+          "citation_key": "Friedman2026FractiSkillsOnePortableAgent217",
+          "type": "Paper",
+          "title": "FractiSkills: One Portable Agent Skill per Page",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.22712650",
+          "url": "https://doi.org/10.5281/zenodo.22712650",
+          "page": "https://danielarifriedman.com/papers/2026_FractiSkills/",
+          "short": "The pages the sitemap missed",
+          "hook": "The FractiSkills collection contains 405 pages. A sitemap alone would have missed 360 of them, including two entire sections that the software discovered by following links.",
+          "question": "Whose work could disappear if a site map defined the whole collection?"
+        },
+        {
+          "number": 185,
+          "citation_key": "Friedman2026AutopoieticProjectGeneration185",
+          "type": "Paper",
+          "title": "Autopoietic Project Generation",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21227869",
+          "url": "https://doi.org/10.5281/zenodo.21227869",
+          "page": "https://danielarifriedman.com/papers/2026_AutopoieticProjectGeneration/",
+          "short": "Two different recipes, identical projects",
+          "hook": "This generator offers 360 combinations on paper, yet only 45 affect the builds in the demonstration. Changing a reserved setting can change a recipe's fingerprint while leaving every output file identical.",
+          "question": "Would you count distinct recipes or distinct outputs when describing the collection?"
+        },
+        {
+          "number": 219,
+          "citation_key": "Friedman2026JevPracticeComposablePython219",
+          "type": "Paper",
+          "title": "daf-jev: Modular Decision Models, Orchestration, and Reproducible Evaluation",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.22816187",
+          "url": "https://doi.org/10.5281/zenodo.22816187",
+          "page": "https://danielarifriedman.com/papers/2026_JevPractice/",
+          "short": "One request or a queue of questions?",
+          "hook": "In the widest batch tested by daf-jev, asking questions separately used more than four times as many tokens as asking them together. The paper measures the trade in both time and token use.",
+          "question": "Which questions might influence each other if they shared a single request?"
+        },
+        {
+          "number": 264,
+          "citation_key": "Friedman2026InferenceCooperativeOpenRouterPrice264",
+          "type": "Report",
+          "title": "Inference Cooperative and OpenRouter: Price and Performance Analysis of the Same Open-Weight Models on Green, Enclave, and Marketplace Routes",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25219739",
+          "url": "https://doi.org/10.5281/zenodo.25219739",
+          "page": "https://danielarifriedman.com/papers/2026_InferenceCooperative/",
+          "short": "Same model, different route",
+          "hook": "A December comparison sent 2,002 requests through 22 routes. OpenRouter cost less per call overall in all eleven direct comparisons, while the lead on task scores was much less consistent.",
+          "question": "How would you weigh price against a score that changes from round to round?"
+        },
+        {
+          "number": 274,
+          "citation_key": "Friedman2026GNNDomainProofRepair274",
+          "type": "Paper",
+          "title": "Stale diagnostics and dependency-aware maintenance of Lean proofs",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25247850",
+          "url": "https://doi.org/10.5281/zenodo.25247850",
+          "page": "https://danielarifriedman.com/papers/2026_GNNDomainProofRepair/",
+          "short": "Yesterday's warning in today's proof",
+          "hook": "An error message from a previous proof can send a repair tool looking for the wrong name. A Lean simulation found that checking whether the warning still applied improved repairs under a limited budget.",
+          "question": "Which detail would tell you a cached warning had expired?"
+        },
+        {
+          "number": 206,
+          "citation_key": "Friedman2026CodomyrmexArtificialEcologyAgentic206",
+          "type": "Paper",
+          "title": "Codomyrmex: An Artificial Ecology for Agentic Software Development",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21750800",
+          "url": "https://doi.org/10.5281/zenodo.21750800",
+          "page": "https://danielarifriedman.com/papers/2026_Codomyrmex/",
+          "short": "One failure changes the next decision",
+          "hook": "In a Codomyrmex replay, an agent gets permission to proceed. After a reported failure, the same proposal goes on hold while a proposal about an unrelated target stays unchanged.",
+          "question": "Which other decisions should inherit the warning from that first failure?"
+        }
+      ]
+    },
+    {
+      "title": "Who gets a vote?",
+      "question": "Can a bigger panel repeat the same mistake?",
+      "hook": "Reopen the poll with two possible panels. One chooses people independently. One recruits through a single network. Ask viewers what they would want to know before counting the votes.",
+      "demo": "In the simulated comparison, a rule selecting for competence first produced recovery error of 0.037. The other three rules clustered near 0.147 to 0.148. Ask what happens if the competence scores themselves carry a shared bias.",
+      "bridge": "Make room for a counterexample. Who was missing from the panel, and where would an objection be recorded? Use that record to introduce stewardship.",
+      "figure": [
+        "Choosing judges",
+        "Recovery error in simulation",
+        [
+          "Competence first",
+          "0.037"
+        ],
+        [
+          "Other three rules",
+          "0.147 – 0.148"
+        ],
+        "The ranking reversed in a small language model trial."
+      ],
+      "works": [
+        {
+          "number": 5,
+          "citation_key": "Friedman2026CognitiveIntegrityFrameworkFormal005",
+          "type": "Paper",
+          "title": "Cognitive Integrity Framework: Formal Foundations (Part 1 of 3: Theoretical Foundations)",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.18364118",
+          "url": "https://doi.org/10.5281/zenodo.18364118",
+          "page": "https://danielarifriedman.com/papers/2026_CognitiveIntegrity/",
+          "short": "How far can trust travel?",
+          "hook": "One agent trusts a second, and the second delegates to a third. The first Cognitive Integrity paper asks what safeguards still hold along that chain, given explicit assumptions about the agents and their adversaries.",
+          "question": "Where would you draw the line on delegated trust?"
+        },
+        {
+          "number": 213,
+          "citation_key": "Friedman2026CognitiveIntegrityFrameworkComputational213",
+          "type": "Paper",
+          "title": "Cognitive Integrity Framework: Computational Validation and Empirical Analysis (Part 2 of 3: Implementation, Empirical Analysis, and Adversarial Evaluation)",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.22134545",
+          "url": "https://doi.org/10.5281/zenodo.22134545",
+          "page": "https://danielarifriedman.com/papers/2026_CognitiveIntegrityFramework/",
+          "short": "Take one safeguard away",
+          "hook": "In the second study, the author removed safeguards one at a time. Taking away the check for rules that must always hold cut the detection rate by 65 percentage points in one test.",
+          "question": "What failure might slip through even with every safeguard in place?"
+        },
+        {
+          "number": 214,
+          "citation_key": "Friedman2026CognitiveIntegrityFrameworkPractical214",
+          "type": "Paper",
+          "title": "Cognitive Integrity Framework: Practical Applications and Deployment Guide (Part 3: Practitioner Guidance and Cross-Domain CIF-AD-OODA Applications)",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.22134547",
+          "url": "https://doi.org/10.5281/zenodo.22134547",
+          "page": "https://danielarifriedman.com/papers/2026_CognitiveIntegrityFramework2/",
+          "short": "A second route for verification",
+          "hook": "The third installment applies the same five safeguards across ten fields. One proposal separates the channel that delivers a claim from the channel used to verify it.",
+          "question": "When might two apparently separate channels rely on the same source?"
+        },
+        {
+          "number": 195,
+          "citation_key": "Friedman2026ActiveFractalRabbitSyntheticBenchmark195",
+          "type": "Paper",
+          "title": "Active FractalRabbit: A Synthetic Benchmark for Belief Filtering Under Sparse Waypoint Observations",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21330636",
+          "url": "https://doi.org/10.5281/zenodo.21330636",
+          "page": "https://danielarifriedman.com/papers/2026_ActiveFractalRabbit/",
+          "short": "Where did the moving target go?",
+          "hook": "A model tracks a moving target from sporadic reports in a synthetic puzzle. Withholding location information cut the average probability it assigned to the correct cell from nearly 100 percent to seven percent.",
+          "question": "Which clue would you give the tracker back first?"
+        },
+        {
+          "number": 173,
+          "citation_key": "Friedman2026CaliforniaPublicRecordsTechnical173",
+          "type": "Paper",
+          "title": "California Public Records: A Technical and Legal Reference for the Post-AB 473 Era",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20789899",
+          "url": "https://doi.org/10.5281/zenodo.20789899",
+          "page": "https://danielarifriedman.com/papers/2026_CaliforniaPublicRecords/",
+          "short": "Four citations left out of the map",
+          "hook": "A reference project maps California public records across seventeen portals. The author left out four statutory references from an earlier document after finding attribution problems or gaps in verification.",
+          "question": "How should a public guide show readers which leads remain unresolved?"
+        },
+        {
+          "number": 174,
+          "citation_key": "Friedman2026CogSecSkillsMultiharnessAgenticSkills174",
+          "type": "Paper",
+          "title": "CogSecSkills: Multiharness Agentic Skills for Cognitive Security",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21513316",
+          "url": "https://doi.org/10.5281/zenodo.21513316",
+          "page": "https://danielarifriedman.com/papers/2026_CogSecSkills/",
+          "short": "What does a passing skill check show?",
+          "hook": "CogSecSkills pairs each of a hundred agent skills with a worked example. Those examples illustrate the response a reviewer should expect, leaving open how a running model would handle the same situation.",
+          "question": "Which example would you try with a live model first?"
+        },
+        {
+          "number": 218,
+          "citation_key": "Friedman2026AgenticSecurityOperatingSystems218",
+          "type": "Paper",
+          "title": "Agentic Security and Operating Systems: A Deep Review and Prospectus of OpSec, Cognitive Security, and Agentic Cyber Security",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.22754351",
+          "url": "https://doi.org/10.5281/zenodo.22754351",
+          "page": "https://danielarifriedman.com/papers/2026_AgenticSecurityOperating/",
+          "short": "The power in a permission",
+          "hook": "A review of agent incidents asks what authority the software already had when something went wrong. The author proposes checking each tool request in a separate layer outside the agent.",
+          "question": "Which permissions should expire as soon as a task ends?"
+        },
+        {
+          "number": 116,
+          "citation_key": "Friedman2026CrescentCityLivingWaves116",
+          "type": "Paper",
+          "title": "Crescent City in Living Waves: Space, Time, People, and Minds on the Southern Cascadian Coast",
+          "authors": [
+            "Friedman, Daniel"
+          ],
+          "doi": "10.5281/zenodo.20286170",
+          "url": "https://doi.org/10.5281/zenodo.20286170",
+          "page": "https://danielarifriedman.com/papers/2026_CrescentCity/",
+          "short": "A coastal town across generations",
+          "hook": "Follow Crescent City from the destruction of the 1964 tsunami through changes in work along the coast. This account places the crab fishery alongside schools, the hospital and a prison in the town's economic history.",
+          "question": "Whose recollections would change the way you draw that history on a map?"
+        },
+        {
+          "number": 189,
+          "citation_key": "Friedman2026RedactedReportTemplateDisclosure189",
+          "type": "Paper",
+          "title": "Redacted Report Template: Disclosure Control and Release Audit",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21298890",
+          "url": "https://doi.org/10.5281/zenodo.21298890",
+          "page": "https://danielarifriedman.com/papers/2026_RedactedReportTemplate/",
+          "short": "Four ways to hide the same words",
+          "hook": "Four visual treatments for redaction produced equivalent results in the release checks on an invented report. The audit still flagged traces for human attention even though the sample passed.",
+          "question": "What would you inspect beyond the visible black bars?"
+        },
+        {
+          "number": 209,
+          "citation_key": "Friedman2026DigiPPPiPDigitalPartnerPen209",
+          "type": "Paper",
+          "title": "DigiPPPiP: Digital Partner Pen Play in Parallel",
+          "authors": [
+            "Shrivastava, Siddhant",
+            "Goh, Evelyn C.",
+            "Alexandra Mikhailova",
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21815704",
+          "url": "https://doi.org/10.5281/zenodo.21815704",
+          "page": "https://danielarifriedman.com/papers/2026_DigiPPPiP/",
+          "short": "A drawing with two authors",
+          "hook": "Picture two people drawing on the same surface. DigiPPPiP asks how each partner can recognize the other's marks, respond in time and have a say over whether the drawing survives.",
+          "question": "How could you distinguish a response to a partner from a reaction to a shared cue?"
+        },
+        {
+          "number": 215,
+          "citation_key": "Friedman2026ForensicAuditMillenniumLeanClay215",
+          "type": "Report",
+          "title": "Forensic Audit of the MillenniumLean Clay-Proof Package (AIX Global)",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.22243472",
+          "url": "https://doi.org/10.5281/zenodo.22243472",
+          "page": "https://danielarifriedman.com/papers/2026_MillenniumAudit/",
+          "short": "A proof of which statement?",
+          "hook": "What does a proof checker actually certify? An audit of a Lean proof package containing eleven files examines whether the mathematical statements the software accepted captured the problems the package claimed to solve.",
+          "question": "What part of a theorem would you compare with the original wording first?"
+        },
+        {
+          "number": 194,
+          "citation_key": "Friedman2026PriorCognitiveArt194",
+          "type": "Paper",
+          "title": "Prior Cognitive Art",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21316510",
+          "url": "https://doi.org/10.5281/zenodo.21316510",
+          "page": "https://danielarifriedman.com/papers/2026_PriorCognitiveArt/",
+          "short": "Before the first expectation",
+          "hook": "Where does an organism's first expectation come from? This essay turns to the conditions for staying alive, developing in a particular environment and depending on others for regulation.",
+          "question": "What might an animal's habitat settle before it has a chance to learn?"
+        },
+        {
+          "number": 224,
+          "citation_key": "Friedman2026CoordinatingFieldCaseEcosystem224",
+          "type": "Paper",
+          "title": "Coordinating the Field: The Case for Ecosystem-Level Technology Roadmapping and Community Working Groups in Active Inference",
+          "authors": [
+            "Ober, Edward",
+            "Maren, Alianna",
+            "Friston, Karl J.",
+            "Hurtado, Ana Magdalena",
+            "Pashea, Andrew",
+            "Friedman, Daniel",
+            "Sabine, Alexander",
+            "Safron, Adam"
+          ],
+          "doi": "10.5281/zenodo.23066903",
+          "url": "https://doi.org/10.5281/zenodo.23066903",
+          "page": "https://danielarifriedman.com/papers/2026_CoordinatingField/",
+          "short": "A shared test for a scattered field",
+          "hook": "Imagine two teams building models of active inference independently. This roadmap proposes giving both teams the same problems, fixing the software versions and agreeing in advance how closely the answers should match.",
+          "question": "Which problem would make a useful first comparison across teams?"
+        },
+        {
+          "number": 271,
+          "citation_key": "Friedman2026GNNDomainCaseLaw271",
+          "type": "Paper",
+          "title": "Retrieval and temporal validity in a synthetic case-law archive",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25247935",
+          "url": "https://doi.org/10.5281/zenodo.25247935",
+          "page": "https://danielarifriedman.com/papers/2026_GNNDomainCaseLaw/",
+          "short": "Which rule applied on that date?",
+          "hook": "In a simulated legal archive, a rule can take effect before its update reaches a reader. Clearing reporting delays reversed which strategy worked best for identifying the applicable rule when some updates remained hidden.",
+          "question": "What date would you need alongside the date a rule took effect?"
+        },
+        {
+          "number": 180,
+          "citation_key": "Friedman2026SortitionUpstreamNTQR180",
+          "type": "Paper",
+          "title": "Sortition Upstream of NTQR: How Panel Formation and Size Shape Ground-Truth-Free Evaluation",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21083779",
+          "url": "https://doi.org/10.5281/zenodo.21083779",
+          "page": "https://danielarifriedman.com/papers/2026_SortitionUpstreamNTQR/",
+          "short": "Choosing the judges changes the verdict",
+          "hook": "A rule that picked judges by competence worked best in a simulation and worst in a small trial with a language model. Adding more seats made little difference in the simulation.",
+          "question": "What would you want to know about the mistakes these judges share?"
+        }
+      ]
+    },
+    {
+      "title": "Promises with a clock",
+      "question": "When can a team say that it has recovered?",
+      "hook": "Think of a promise made in a meeting. Write down who can test it, when the promise expires and what would count as a miss. Follow those fields from a personal commitment to public infrastructure.",
+      "demo": "Draw a horizontal line at thirty minutes and put the two attempts on opposite sides. Add a second axis for how much data was lost. A team could restore quickly and still return a database that was too old. Ask for a test of each axis.",
+      "bridge": "Ask for one sentence that describes both trials accurately. Then change the unit of comparison from time to shape.",
+      "figure": [
+        "Iron Line",
+        "Simulated recovery · 30 min target",
+        [
+          "First drill",
+          40,
+          45,
+          "40 min"
+        ],
+        [
+          "Second drill",
+          20,
+          45,
+          "20 min"
+        ],
+        "What if the restored data is already out of date?"
+      ],
+      "works": [
+        {
+          "number": 200,
+          "citation_key": "Friedman2026WitnessRegisterCoRegistration200",
+          "type": "Paper",
+          "title": "The Witness Register: Co-Registration Without Aggregation",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24069487",
+          "url": "https://doi.org/10.5281/zenodo.24069487",
+          "page": "https://danielarifriedman.com/papers/2026_WitnessRegister/",
+          "short": "When two reports disagree",
+          "hook": "Imagine two conflicting reports on the same desk. The Witness Register keeps both readings intact and records who drew the connection between them, leaving that connection open to challenge.",
+          "question": "Which disagreement would disappear if you averaged the reports?"
+        },
+        {
+          "number": 201,
+          "citation_key": "Friedman2026LineSetHoldingInstruments201",
+          "type": "Paper",
+          "title": "The Line Set: The Collected Volume",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24069474",
+          "url": "https://doi.org/10.5281/zenodo.24069474",
+          "page": "https://danielarifriedman.com/papers/2026_LineSet/",
+          "short": "Eight instruments share a vocabulary",
+          "hook": "The Line Set opens its collection with a search for naming collisions across eight instruments. Even if the names are distinct, two instruments could still be doing the same job.",
+          "question": "How would you test whether two measures ask the same question?"
+        },
+        {
+          "number": 202,
+          "citation_key": "Friedman2026WhiteLineTypedLedger202",
+          "type": "Paper",
+          "title": "White Line: A Typed Ledger for the Edge of the Claim",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24069433",
+          "url": "https://doi.org/10.5281/zenodo.24069433",
+          "page": "https://danielarifriedman.com/papers/2026_WhiteLine/",
+          "short": "The blank space in White Line",
+          "hook": "An unanswered question and a deliberate refusal can leave identical blank spaces on a form. White Line records those cases separately and leaves the reason for an absence open.",
+          "question": "How should a future reader recognize a boundary someone deliberately set?"
+        },
+        {
+          "number": 203,
+          "citation_key": "Friedman2026PersonalRedLinesDevelopment203",
+          "type": "Paper",
+          "title": "Personal Red Lines for Development",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24069255",
+          "url": "https://doi.org/10.5281/zenodo.24069255",
+          "page": "https://danielarifriedman.com/papers/2026_PersonalRedLines/",
+          "short": "When a red line stops a review",
+          "hook": "Start with a proposal that passes a personal review for work with dual uses. In 45 test cases, weakening just one part of the supporting evidence cost the proposal its passing status.",
+          "question": "Which piece of evidence in your own review could expire first?"
+        },
+        {
+          "number": 204,
+          "citation_key": "Friedman2026GoldenLineTowardWhat204",
+          "type": "Paper",
+          "title": "Golden Line: Toward What Matters",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24069423",
+          "url": "https://doi.org/10.5281/zenodo.24069423",
+          "page": "https://danielarifriedman.com/papers/2026_GoldenLine/",
+          "short": "When Golden Line changes direction",
+          "hook": "Picture a project with every sign of progress checked off. Under Golden Line’s rules, one recorded warning can still change the reading to drifting, even with that perfect checklist.",
+          "question": "What warning would outweigh a year of visible progress?"
+        },
+        {
+          "number": 205,
+          "citation_key": "Friedman2026BlackLineStrongWork205",
+          "type": "Paper",
+          "title": "Black Line: Strong Work in Public",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24069414",
+          "url": "https://doi.org/10.5281/zenodo.24069414",
+          "page": "https://danielarifriedman.com/papers/2026_BlackLine/",
+          "short": "Black Line and the empty evidence folder",
+          "hook": "A Black Line test case declared all 22 evidence labels and earned an aligned result with an empty evidence folder. The trick exposes exactly what the software checks.",
+          "question": "Which claim would you trace back to an actual artifact first?"
+        },
+        {
+          "number": 220,
+          "citation_key": "Friedman2026GreenLineCapacityUnder220",
+          "type": "Paper",
+          "title": "Green Line: a capacity-under-development instrument",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24069456",
+          "url": "https://doi.org/10.5281/zenodo.24069456",
+          "page": "https://danielarifriedman.com/papers/2026_GreenLine/",
+          "short": "Green Line and the unfinished skill",
+          "hook": "Try adding a claim of expert certification to Green Line’s practice log. In the worked example, the program sets that claim aside and leaves the learner’s progress reading unchanged.",
+          "question": "What could a learner record after a difficult practice session?"
+        },
+        {
+          "number": 221,
+          "citation_key": "Friedman2026BlueLineStewardshipInstrument221",
+          "type": "Paper",
+          "title": "The Blue Line: A Stewardship Instrument for Maintained Commitments",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24069450",
+          "url": "https://doi.org/10.5281/zenodo.24069450",
+          "page": "https://danielarifriedman.com/papers/2026_BlueLine/",
+          "short": "Who still tends the Blue Line?",
+          "hook": "A maintenance report can look remarkably tidy when it covers nothing. Blue Line treats an empty list of matching commitments as outside its scope and tells the reviewer why.",
+          "question": "How would you spot a promise that quietly fell off the list?"
+        },
+        {
+          "number": 222,
+          "citation_key": "Friedman2026VioletLineConsentLedger222",
+          "type": "Paper",
+          "title": "Violet Line: Reviewing Records of Affected-Party Consent",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.22833487",
+          "url": "https://doi.org/10.5281/zenodo.22833487",
+          "page": "https://danielarifriedman.com/papers/2026_VioletLine/",
+          "short": "Violet Line and a withdrawal tomorrow",
+          "hook": "Violet Line sets aside a withdrawal dated October 20 when reviewing a consent file as of October 19. The people involved still decide what they permit.",
+          "question": "What would you revisit before using that file on October 21?"
+        },
+        {
+          "number": 223,
+          "citation_key": "Friedman2026SilverLineMemorySuccession223",
+          "type": "Paper",
+          "title": "The Silver Line: A Memory-and-Succession Instrument",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24069438",
+          "url": "https://doi.org/10.5281/zenodo.24069438",
+          "page": "https://danielarifriedman.com/papers/2026_SilverLine/",
+          "short": "What Silver Line lets go",
+          "hook": "Think about handing a lab archive to its next keeper. Silver Line gives the outgoing steward a way to record which materials can lapse on purpose and which still need a custodian.",
+          "question": "Which part of an archive would you deliberately let go, and why?"
+        },
+        {
+          "number": 255,
+          "citation_key": "Friedman2026ReadingDeclaredResourceUse255",
+          "type": "Paper",
+          "title": "Reading Declared Resource Use and Commitments with Copper Line",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25069690",
+          "url": "https://doi.org/10.5281/zenodo.25069690",
+          "page": "https://danielarifriedman.com/papers/2026_ReadingDeclaredResource/",
+          "short": "Copper Line counts the last hour",
+          "hook": "You have eight person-hours, with two already spent and five more promised. In Copper Line’s example, widening that promise to five to seven hours leaves you anywhere from an hour spare to an hour short.",
+          "question": "Which promise would you clarify before accepting another task?"
+        },
+        {
+          "number": 259,
+          "citation_key": "Friedman2026AgenticEnergyInformationLedger259",
+          "type": "Paper",
+          "title": "An Agentic Energy and Information Ledger",
+          "authors": [
+            "Friedman, Daniel"
+          ],
+          "doi": "10.5281/zenodo.25024885",
+          "url": "https://doi.org/10.5281/zenodo.25024885",
+          "page": "https://danielarifriedman.com/papers/2026_AgenticEnergyInformation/",
+          "short": "The energy cost of keeping a ledger",
+          "hook": "The author used the creation of the energy ledger as its first example. Across 213 model requests, the central estimate was 326 watt-hours, with a wide range depending on the energy assumed per token.",
+          "question": "What direct measurement would narrow that range most?"
+        },
+        {
+          "number": 190,
+          "citation_key": "Friedman2026PoolsRulesToolsTemplate190",
+          "type": "Paper",
+          "title": "Pools, Rules, and Tools: A Template-Integrated Resource Architecture",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21298888",
+          "url": "https://doi.org/10.5281/zenodo.21298888",
+          "page": "https://danielarifriedman.com/papers/2026_PoolsRulesTools/",
+          "short": "One bibliography, many projects",
+          "hook": "Imagine three research projects reaching for the same bibliography. Pools, Rules, and Tools gives each a common way to find it and flag a malformed resource when the pipeline starts.",
+          "question": "Which shared resource would interrupt the most projects if it disappeared?"
+        },
+        {
+          "number": 276,
+          "citation_key": "Friedman2026GNNDomainSupplyChains276",
+          "type": "Paper",
+          "title": "The value of demand reports and substitution in inventory control",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25247895",
+          "url": "https://doi.org/10.5281/zenodo.25247895",
+          "page": "https://danielarifriedman.com/papers/2026_GNNDomainSupplyChains/",
+          "short": "When waiting for a forecast pays",
+          "hook": "A simulated shop could buy a demand report early or wait. In one setting, waiting lost more often than it won, yet the average saving was slightly positive.",
+          "question": "What size of occasional win could make that trade worthwhile?"
+        },
+        {
+          "number": 277,
+          "citation_key": "Friedman2026GNNDomainTransit277",
+          "type": "Paper",
+          "title": "Transfer protection and headway regulation in stochastic transit networks",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25247928",
+          "url": "https://doi.org/10.5281/zenodo.25247928",
+          "page": "https://danielarifriedman.com/papers/2026_GNNDomainTransit/",
+          "short": "Evenly spaced buses, longer journeys",
+          "hook": "Evenly spaced buses look good on a dispatch screen. In a simulated corridor, holding buses to regularize departures added an estimated 1,618 seconds of travel time across passengers per episode under stress.",
+          "question": "Whose time would you count before changing the timetable?"
+        },
+        {
+          "number": 256,
+          "citation_key": "Friedman2026IronLineComparingRecorded256",
+          "type": "Paper",
+          "title": "The Iron Line: Comparing Recorded Recovery Exercises with Declared Targets",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25069692",
+          "url": "https://doi.org/10.5281/zenodo.25069692",
+          "page": "https://danielarifriedman.com/papers/2026_IronLine/",
+          "short": "Two recovery drills on the Iron Line",
+          "hook": "With thirty minutes to restore service, a team takes forty minutes in one simulated drill and twenty in the next. Iron Line keeps the earlier miss visible alongside the later success.",
+          "question": "What would an average of thirty minutes hide from the next shift?"
+        }
+      ]
+    },
+    {
+      "title": "When representations change",
+      "question": "What stays the same when the picture changes?",
+      "hook": "Start with a flat map. Ask which distances a viewer is entitled to compare. Look for a similar choice when a map becomes a model, an image becomes a number or an observation enters a sample.",
+      "demo": "The project compared two calculations on 245 tetrahedra. The 120 built from lattice moves had whole-number volumes. Among the 120 built from arbitrary integer quadrays, 73 had fractional volumes.",
+      "bridge": "Ask which condition disappeared in the second set. Turn the same question on the frame you are watching. What does a camera leave out?",
+      "figure": [
+        "Geometry drill",
+        "Fractional volumes in two samples",
+        [
+          "Lattice moves",
+          0,
+          120
+        ],
+        [
+          "Arbitrary integer quadrays",
+          73,
+          120
+        ],
+        "What condition changed between the samples?"
+      ],
+      "works": [
+        {
+          "number": 197,
+          "citation_key": "Friedman2026DuckRabbitTypedMultimodalIllusion197",
+          "type": "Paper",
+          "title": "DuckRabbit: Typed Multimodal Illusion Generator",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21419693",
+          "url": "https://doi.org/10.5281/zenodo.21419693",
+          "page": "https://danielarifriedman.com/papers/2026_DuckRabbit/",
+          "short": "Can you repeat an illusion?",
+          "hook": "Give DuckRabbit the same illusion, parameters and random seed twice, and the software tests whether the two outputs match. How two people experience the illusion remains an open experimental question.",
+          "question": "What would you hold constant when comparing two viewers’ reports?"
+        },
+        {
+          "number": 240,
+          "citation_key": "Friedman2026PyCIProExactGeometry240",
+          "type": "Paper",
+          "title": "py-CIPro: Exact geometry of complete-intersection Calabi–Yau threefolds",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24352379",
+          "url": "https://doi.org/10.5281/zenodo.24352379",
+          "page": "https://danielarifriedman.com/papers/2026_PyCIPro/",
+          "short": "An odd number tells two geometries apart",
+          "hook": "Two Calabi–Yau geometries share several familiar fingerprints. In one, every index from the ambient line bundles is even, while in the other, py-CIPro finds a five.",
+          "question": "Which extra measurement would you try when two objects look identical under your usual tests?"
+        },
+        {
+          "number": 246,
+          "citation_key": "Friedman2026RenderingH3CellsMercator246",
+          "type": "Paper",
+          "title": "Rendering H3 Cells on Mercator and Dymaxion Maps",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24796566",
+          "url": "https://doi.org/10.5281/zenodo.24796566",
+          "page": "https://danielarifriedman.com/papers/2026_H3Dymaxion/",
+          "short": "The map with thousands of missing cells",
+          "hook": "Look at a window across the 180-degree meridian. In one test, 101 sampled grid cells had centers inside that window, yet the reference set contained 3,497.",
+          "question": "How could you tell whether a gap came from sampling or from the map projection?"
+        },
+        {
+          "number": 236,
+          "citation_key": "Friedman2026RikishiReproducibleOperationAnalysis236",
+          "type": "Paper",
+          "title": "Rikishi: Reproducible operation and analysis of the Suggested Upper Merged Ontology",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.23987670",
+          "url": "https://doi.org/10.5281/zenodo.23987670",
+          "page": "https://danielarifriedman.com/papers/2026_Rikishi/",
+          "short": "Rikishi checks one belief update",
+          "hook": "Rikishi puts a logical description of a model beside a numerical test. In examples with two, three and eight states, exact arithmetic supplies a reference for checking how beliefs change after an observation.",
+          "question": "Which assumption in the calculation would you want written out as a rule?"
+        },
+        {
+          "number": 251,
+          "citation_key": "Friedman2026SEMWEFTSemanticEmbeddingMaps251",
+          "type": "Paper",
+          "title": "SEMWEFT: Semantic Embedding Maps With Explicit Fiber Terms",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24910333",
+          "url": "https://doi.org/10.5281/zenodo.24910333",
+          "page": "https://danielarifriedman.com/papers/2026_SEMWEFT/",
+          "short": "How a language model reads “bank”",
+          "hook": "A two-dimensional chart of a language model’s internal states identified the intended sense of “bank” in all sixteen test cases. Asked for a related word later, the model picked the target only nine times.",
+          "question": "What could the chart be leaving out about the eventual answer?"
+        },
+        {
+          "number": 117,
+          "citation_key": "Friedman2026IntroductionBiologyGenerativeApproach117",
+          "type": "Book",
+          "title": "Introduction to Biology: A Generative Approach",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20286477",
+          "url": "https://doi.org/10.5281/zenodo.20286477",
+          "page": "https://danielarifriedman.com/papers/2026_BiologyTextbook/",
+          "short": "Forty-four ways into biology",
+          "hook": "This biology textbook pairs each of its 44 chapters with a lab and thirty questions. A reader can follow the same theme, such as information, from a single cell to an ecosystem.",
+          "question": "What would count as information at each of those scales?"
+        },
+        {
+          "number": 122,
+          "citation_key": "Friedman2026EditorialQualityAtScale122",
+          "type": "Paper",
+          "title": "Editorial Quality at Scale: A Reproducible Prose-Review Pipeline",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20417104",
+          "url": "https://doi.org/10.5281/zenodo.20417104",
+          "page": "https://danielarifriedman.com/papers/2026_EditorialQualityAt/",
+          "short": "What a readability score misses",
+          "hook": "The editorial pipeline walked through eight files and 1,731 words. It put the sample manuscript near grade sixteen on one readability scale, then gave editors an outline and flags to investigate.",
+          "question": "Which technical sentence would you keep even if it raised the reading level?"
+        },
+        {
+          "number": 172,
+          "citation_key": "Friedman2026TemplateMadlibDeterministicToken172",
+          "type": "Paper",
+          "title": "Template Madlib: Deterministic Token Injection for Conditional IMRAD Manuscripts",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20786638",
+          "url": "https://doi.org/10.5281/zenodo.20786638",
+          "page": "https://danielarifriedman.com/papers/2026_TemplateMadlib/",
+          "short": "A research paper plays Mad Libs",
+          "hook": "Set the seed to 431 and the manuscript generator makes forty traceable word choices across eleven sections. You can follow a word on the finished page back to the rule that selected it.",
+          "question": "Where would a different word change the scientific claim?"
+        },
+        {
+          "number": 248,
+          "citation_key": "Friedman2026PortableRecordReferencesCallSigner248",
+          "type": "Paper",
+          "title": "Portable Record References with CallSigner",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24908939",
+          "url": "https://doi.org/10.5281/zenodo.24908939",
+          "page": "https://danielarifriedman.com/papers/2026_CallSigner/",
+          "short": "Reading a CallSigner code offline",
+          "hook": "A short CallSigner code can pass its transcription check before you know which record it names. A specific copy of the project registry supplies the missing connection, even offline.",
+          "question": "What would you bring along so someone else could resolve the code years later?"
+        },
+        {
+          "number": 262,
+          "citation_key": "Friedman2026LeanScriptureFiveLayer262",
+          "type": "Paper",
+          "title": "Lean Scripture: A Five-Layer, Axiom-Audited Lean 4 Formalization of Scriptural and Philosophical-Logical Traditions",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25168404",
+          "url": "https://doi.org/10.5281/zenodo.25168404",
+          "page": "https://danielarifriedman.com/papers/2026_LeanScripture/",
+          "short": "How many witnesses share one voice?",
+          "hook": "When several accounts trace back to a single narrator, how much corroboration do they offer? In Lean Scripture’s model, if every path shares that intermediary, at most one independent chain remains.",
+          "question": "Where else might several apparently separate sources share a single witness?"
+        },
+        {
+          "number": 244,
+          "citation_key": "Friedman2026FrontierStudio244",
+          "type": "Paper",
+          "title": "Frontier Studio",
+          "authors": [
+            "Friedman, Daniel Ari",
+            "Mendez, Pru"
+          ],
+          "doi": "10.5281/zenodo.24690125",
+          "url": "https://doi.org/10.5281/zenodo.24690125",
+          "page": "https://danielarifriedman.com/papers/2026_FrontierStudio/",
+          "short": "The cost of revealing a world",
+          "hook": "Frontier Studio draws three views of a single simulated world. In the reported performance tests, every view stayed within its frame budget on fully explored scenes and exceeded it on partly explored scenes.",
+          "question": "What extra work might a renderer face at the edge of explored territory?"
+        },
+        {
+          "number": 245,
+          "citation_key": "Friedman2026FrontierHandbook245",
+          "type": "Book",
+          "title": "The Frontier Handbook",
+          "authors": [
+            "Friedman, Daniel Ari",
+            "Mendez, Pru"
+          ],
+          "doi": "10.5281/zenodo.24690127",
+          "url": "https://doi.org/10.5281/zenodo.24690127",
+          "page": "https://danielarifriedman.com/papers/2026_FrontierHandbook/",
+          "short": "The moment color enters the game",
+          "hook": "In the Frontier Handbook, players watch a place emerge from gray mist until a single color appears at the third stage. Switch views and the world keeps its progress.",
+          "question": "Which place would you revisit after the rest of the colors appear?"
+        },
+        {
+          "number": 252,
+          "citation_key": "Friedman2026FieldShifterDirectedResearchTransfer252",
+          "type": "Paper",
+          "title": "FieldShifter: Directed research transfer across 31 fields",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24878254",
+          "url": "https://doi.org/10.5281/zenodo.24878254",
+          "page": "https://danielarifriedman.com/papers/2026_FieldShifter/",
+          "short": "A method takes a trip across fields",
+          "hook": "FieldShifter asked a language model to carry research methods between 31 fields. The result includes 961 grant drafts and a proposed blind comparison to test whether borrowing a method improves a proposal’s testability.",
+          "question": "Which pair of fields would give that experiment its toughest test?"
+        },
+        {
+          "number": 269,
+          "citation_key": "Friedman2026GNNDomainAstronomy269",
+          "type": "Paper",
+          "title": "Transient follow-up and population inference under selective observation",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25247907",
+          "url": "https://doi.org/10.5281/zenodo.25247907",
+          "page": "https://danielarifriedman.com/papers/2026_GNNDomainAstronomy/",
+          "short": "The faint events a telescope misses",
+          "hook": "In a simulated sky survey, faint events were less likely to get a spectrum. Giving rare follow-ups extra weight improved estimates of class frequency in both held-out settings, but hurt performance during development.",
+          "question": "Which unseen events could still escape a correction based on follow-up rates?"
+        },
+        {
+          "number": 241,
+          "citation_key": "Friedman2026CascadianSynergeticsSynergeticGeometry241",
+          "type": "Paper",
+          "title": "Cascadian Synergetics: Synergetic Geometry, Shown and Checked, in Two Browser Games",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24508082",
+          "url": "https://doi.org/10.5281/zenodo.24508082",
+          "page": "https://danielarifriedman.com/papers/2026_CascadianSynergetics/",
+          "short": "Geometry in a redwood grove",
+          "hook": "Two games set in a redwood grove let players explore Fuller’s geometry. Stretch an imaginary skin around the corners of a folding shape and its enclosed volume initially grows from 20 to 20.44 tetrahedral units.",
+          "question": "What would you predict if you measured the folded surface’s interior instead?"
+        }
+      ]
+    },
+    {
+      "title": "The stream looks back",
+      "question": "How would you prove the picture actually changed?",
+      "hook": "Bring the opening question back to the desk itself. A voice, a file, a score and a dashboard each preserve something different. Invite viewers to notice the next change of title.",
+      "demo": "Name the previous card and this card. Both can use the same Slides scene. Across the nine earlier agendas the role stayed constant at 108 of 126 work starts. The FourCast study also shows why retrying an unconfirmed cut can reverse a successful change.",
+      "bridge": "Ask the audience to name one visible detail proving a change. Hold the current slide until you have checked the actual Program picture. Bring two viewer questions into the discussion.",
+      "figure": [
+        "FourCast rehearsal",
+        "Same error, different pictures",
+        [
+          "Cut never happened",
+          "A   →   A"
+        ],
+        [
+          "Cut succeeded",
+          "A   →   B"
+        ],
+        [
+          "A second cut after success",
+          "B   →   A"
+        ],
+        "Look at Program before deciding whether to retry."
+      ],
+      "works": [
+        {
+          "number": 2,
+          "citation_key": "Friedman2026ActiveInferenceJournal500002",
+          "type": "Series",
+          "title": "Active Inference Journal — 500+ videos on Active Inference with transcripts",
+          "authors": [],
+          "doi": "",
+          "url": "https://video.activeinference.institute/",
+          "page": "https://danielarifriedman.com/papers/2026_ActiveInferenceJournal/",
+          "short": "Inside the Active Inference Journal",
+          "hook": "An interview, a textbook cohort and a live model demonstration all sit in the Active Inference Journal. The archive gives each episode a page and flags whether a transcript is available.",
+          "question": "Where would you start if you wanted to see an idea challenged live?"
+        },
+        {
+          "number": 6,
+          "citation_key": "Friedman2026PersonalYouTube200Livestreams006",
+          "type": "Series",
+          "title": "Personal YouTube — 200+ livestreams: drawings, Synergetics, paper discussions",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "",
+          "url": "https://www.youtube.com/@danielarifriedman/playlists",
+          "page": "https://danielarifriedman.com/papers/2026_PersonalYouTube/",
+          "short": "A pen, an ant and a livestream",
+          "hook": "This personal video archive moves from pen drawings to ant footage and software demonstrations. A long livestream lets you follow the decisions that become hard to see in the finished picture.",
+          "question": "What part of your own process would you leave in the recording?"
+        },
+        {
+          "number": 150,
+          "citation_key": "Friedman2026MusicNeverStoppedGrateful150",
+          "type": "Paper",
+          "title": "The Music Never Stopped: A Grateful Data Compendium with a Category-Theoretic Interpretation",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20482025",
+          "url": "https://doi.org/10.5281/zenodo.20482025",
+          "page": "https://danielarifriedman.com/papers/2026_MusicNeverStopped/",
+          "short": "The Grateful Dead’s missing setlists",
+          "hook": "Of the 3,341 show records in the Grateful Dead compendium, 282 have empty setlists in the source database. Those blanks matter when counting performances of a song.",
+          "question": "Which recordings might help fill in the missing nights?"
+        },
+        {
+          "number": 153,
+          "citation_key": "Friedman2026TriplicateDataDrivenLarge153",
+          "type": "Paper",
+          "title": "The Triplicate: A Data-Driven Large-Format Newspaper Layout Engine",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20533675",
+          "url": "https://doi.org/10.5281/zenodo.20533675",
+          "page": "https://danielarifriedman.com/papers/2026_Triplicate/",
+          "short": "Laying out The Triplicate",
+          "hook": "A headline can stretch across several newspaper columns. The Triplicate places headlines and boxes first, then starts the flowing text below them, building a twelve-page edition from structured copy.",
+          "question": "Where would you make room if a late story doubled in length?"
+        },
+        {
+          "number": 165,
+          "citation_key": "Friedman2026ITraceVerificationFirstWebcam165",
+          "type": "Paper",
+          "title": "iTrace: verification-first webcam eye-movement analysis (corrected manuscript)",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20614908",
+          "url": "https://doi.org/10.5281/zenodo.20614908",
+          "page": "https://danielarifriedman.com/papers/2026_ITrace/",
+          "short": "Tracking the flick of an eye",
+          "hook": "Add about one pixel of random noise to the facial landmarks in iTrace’s simulation. The F1 score for detecting rapid eye movements falls below 0.8 while gaze direction stays comparatively steady.",
+          "question": "When would missing a quick glance change your interpretation of a recording?"
+        },
+        {
+          "number": 166,
+          "citation_key": "Friedman2026DemoCreateDeclarativeAudioVisual166",
+          "type": "Paper",
+          "title": "DemoCreate: Declarative Audio-Visual Demo Generation for Software",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20693216",
+          "url": "https://doi.org/10.5281/zenodo.20693216",
+          "page": "https://danielarifriedman.com/papers/2026_DemoCreate/",
+          "short": "DemoCreate demonstrates itself",
+          "hook": "DemoCreate pairs a sequence of screen actions with short passages of narration. One demonstration turns the tool on itself, explaining the package in a little over two minutes.",
+          "question": "Which action would you want to see at the exact moment the narrator names it?"
+        },
+        {
+          "number": 198,
+          "citation_key": "Friedman2026SynthOBSFractiSynthGoldenRatio198",
+          "type": "Paper",
+          "title": "SynthOBS & FractiSynth: A Golden-Ratio OBS Broadcast Console and Native Transducer",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21418782",
+          "url": "https://doi.org/10.5281/zenodo.21418782",
+          "page": "https://danielarifriedman.com/papers/2026_SynthOBSFractiSynth/",
+          "short": "Two numbers inside SynthOBS",
+          "hook": "The golden ratio helps set the screen layout and the bend in the audio limiter’s response. FractiSynth uses a second constant when turning solar wind speed into a phase angle.",
+          "question": "How would you test whether a different layout helped a producer?"
+        },
+        {
+          "number": 167,
+          "citation_key": "Friedman2026ENTOENcryptedTypedOmnitrack167",
+          "type": "Paper",
+          "title": "ENTO: an ENcrypted, Typed, Omnitrack container format for multimodal research data",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.20396328",
+          "url": "https://doi.org/10.5281/zenodo.20396328",
+          "page": "https://danielarifriedman.com/papers/2026_ENTO/",
+          "short": "What an encrypted archive still reveals",
+          "hook": "An ENTO file can carry a time series and a spectrogram as separately encrypted tracks. Even its sealed export gives an observer a clue about size through the padding it uses.",
+          "question": "What could someone infer just from comparing the sizes of two archives?"
+        },
+        {
+          "number": 184,
+          "citation_key": "Friedman2026ShapeBetweenFullPage184",
+          "type": "Paper",
+          "title": "The Shape Between: A Full-Page Illustrated Storybook Template",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21176000",
+          "url": "https://doi.org/10.5281/zenodo.21176000",
+          "page": "https://danielarifriedman.com/papers/2026_ShapeBetween/",
+          "short": "Tessa and Ciro find room",
+          "hook": "Tessa is a tetrahedron raised by cubes, and Ciro is a cube raised by tetrahedra. Their illustrated story turns geometry into a question of belonging as a tetrahedron braces a hollow cube.",
+          "question": "What could the two families learn from the shadows their shapes cast?"
+        },
+        {
+          "number": 186,
+          "citation_key": "Friedman2026TemplatePitchDeckReproducible186",
+          "type": "Paper",
+          "title": "template_pitch_deck: Reproducible, Validated Pitch-Deck Generation",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21281509",
+          "url": "https://doi.org/10.5281/zenodo.21281509",
+          "page": "https://danielarifriedman.com/papers/2026_TemplatePitchDeck/",
+          "short": "Six pitch decks from one source",
+          "hook": "A research group needs three lengths of the same talk in two formats. The pitch deck generator opens the finished PDF and PowerPoint files again to check that the text and slide counts match.",
+          "question": "Which number on your slides would you want checked against the source each time?"
+        },
+        {
+          "number": 237,
+          "citation_key": "Friedman20262026ActiveInferenceSymposium237",
+          "type": "Book",
+          "title": "2026 Active Inference Symposium — Presenter Program",
+          "authors": [
+            "Active Inference Institute",
+            "Bradly Alicea",
+            "Dan Corva, Kevin Backhouse",
+            "Hongju Pae",
+            "Karl Friston",
+            "Alison Gopnik",
+            "Bianca Avanzo",
+            "Ed Ober",
+            "John Boik, Glen EP Ropella",
+            "Luca Possati",
+            "Majid D. Beni",
+            "Mike Levin",
+            "Montijn van Loo",
+            "Ryan Smith",
+            "Sergio Rubin",
+            "Takuya Isomura",
+            "Ted J. Vrioni",
+            "Ahmad Nazzal",
+            "Alexander Sabine",
+            "Andrew Pashea",
+            "Anna Pereira",
+            "Avel Guénin—Carlut",
+            "Bo Lee",
+            "Bruce Tisler",
+            "Cleber Gomes",
+            "Colin Turfus",
+            "Daniel Dragolich",
+            "Daniel Friedman",
+            "Diaconescu Adrian-Stelian",
+            "Harshil Shah, Andrew Pashea",
+            "Harshil Shah, Satyaki Maitra",
+            "Holly Grimm, John H. Clippinger, Daniel Ari Friedman",
+            "Hyojun Choi",
+            "Jean-François Cloutier",
+            "Lancelot Da Costa",
+            "Matthew Brown",
+            "Michael Lennon",
+            "Michael Walker",
+            "Nick Hay, Adam Safron",
+            "Patricia Craja",
+            "Paulo Santiago",
+            "Rajkaushik Borgohain",
+            "Robert Worden",
+            "Sheena Yap Chan",
+            "Stell",
+            "Steph Macurdy",
+            "Tao Gong",
+            "Tiga Kailimai",
+            "Tran Hoang Linh",
+            "Viraj Deshwal",
+            "Vitalii Shapovalov",
+            "Vitória de Souza",
+            "Xin Sun"
+          ],
+          "doi": "10.5281/zenodo.23986504",
+          "url": "https://doi.org/10.5281/zenodo.23986504",
+          "page": "https://danielarifriedman.com/papers/2026_SymposiumPresenterProgram/",
+          "short": "The symposium’s three open spaces",
+          "hook": "The November 1 symposium program listed 57 contributions and 54 abstracts. The editors kept three spaces visibly pending, so readers could see where the program was still taking shape.",
+          "question": "What should a reader be able to reconstruct after a conference schedule changes?"
+        },
+        {
+          "number": 239,
+          "citation_key": "Friedman2026CrossTalkPage239",
+          "type": "Paper",
+          "title": "CrossTalk on the Page",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.24297223",
+          "url": "https://doi.org/10.5281/zenodo.24297223",
+          "page": "https://danielarifriedman.com/papers/2026_CrossTalk_on_the_Page/",
+          "short": "Recovering the pages of CrossTalk",
+          "hook": "The CrossTalk study covers 9,660 pages from 281 issues of the software engineering journal. Making 2,539 of those pages searchable took character recognition or transcription.",
+          "question": "Which features of a printed page disappear when you search only its text?"
+        },
+        {
+          "number": 254,
+          "citation_key": "Friedman2026LocalFirstVisualArchive254",
+          "type": "Paper",
+          "title": "A Local-First Visual Archive of Pen-and-Ink Science Art: Metadata, High-Resolution Renditions, and On-Device Embedding Analysis",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25024929",
+          "url": "https://doi.org/10.5281/zenodo.25024929",
+          "page": "https://danielarifriedman.com/papers/2026_LocalFirstVisual/",
+          "short": "Finding neighbors among 943 drawings",
+          "hook": "A local gallery brings together 943 pen-and-ink works spanning 2009 to 2026. Pick a drawing and compare its companions in the artist’s collection with neighbors a computer finds by visual similarity.",
+          "question": "Which two drawings might look alike while telling very different stories?"
+        },
+        {
+          "number": 212,
+          "citation_key": "Friedman2026DocxplusIntelligentDocumentContainer212",
+          "type": "Paper",
+          "title": "docxplus — the Intelligent Document Container",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.21983948",
+          "url": "https://doi.org/10.5281/zenodo.21983948",
+          "page": "https://danielarifriedman.com/papers/2026_DocxplusIntelligentDocument/",
+          "short": "An entire project inside a document",
+          "hook": "An ordinary word processing file can carry a whole project. In a docxplus trial, a collection of fourteen files in nine directories survived the trip through both Word and OpenDocument formats.",
+          "question": "What would you need to know before sharing a document that carries extra files?"
+        },
+        {
+          "number": 265,
+          "citation_key": "Friedman2026FourCastRecoveringFromUncertain265",
+          "type": "Paper",
+          "title": "FourCast — What a cut can tell us about a live stream",
+          "authors": [
+            "Friedman, Daniel Ari"
+          ],
+          "doi": "10.5281/zenodo.25259002",
+          "url": "https://doi.org/10.5281/zenodo.25259002",
+          "page": "https://danielarifriedman.com/papers/2026_FourCast/",
+          "short": "FourCast and the cut that happened twice",
+          "hook": "In a simulated broadcast, the switcher returned the same error before a cut and after a successful one. Retrying the successful cut put the previous picture back on screen.",
+          "question": "What would you check on the Program monitor before pressing Cut again?"
+        }
+      ]
+    }
+  ]
+}

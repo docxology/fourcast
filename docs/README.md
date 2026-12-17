@@ -8,7 +8,7 @@ If you are sitting at OBS, start with [the short run sheet](run-sheet.md). Keep 
 | Compare a recording with the edit and lesson | [Offline review in FourCast Replay](replay.md) |
 | Navigate by keyboard and recover a command | [Desk ergonomics](desk-ergonomics.md) |
 | Cite the study and repeat its three experiments | [Zenodo paper](https://doi.org/10.5281/zenodo.25303666) and [reproduction guide](manuscript/README.md) |
-| Fork one of nine DAF publication shows | [ReviewStream 2026](reviewstream.md) |
+| Run the two-hour review or fork one of nine longer episodes | [ReviewStream 2026](reviewstream.md) |
 | Connect a read-only assistant | [MCP setup and verification](mcp.md) |
 | Follow an operator or authoring skill | [Operator](../skills/fourcast-operator/SKILL.md) and [bundle author](../skills/fourcast-bundles/SKILL.md) |
 | Compare cue counts and wind samples | [Quantitative examples](manuscript/02_shows.md) |

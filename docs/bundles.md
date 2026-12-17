@@ -11,7 +11,8 @@ Choose **Bundles** to load a built-in plan or inspect a local JSON file.
 | [Lightning talk](../src/fourcast/static/examples/lightning.json) | Five minutes. Opening, result and one takeaway. |
 | [Product demo](../src/fourcast/static/examples/demo.json) | Ten minutes. Demonstration, objection and next step. |
 | [Hands-on workshop](../src/fourcast/static/examples/workshop.json) | Twenty minutes including a five-minute independent exercise. |
-| [DAF ReviewStream 2026](reviewstream.md) | Nine 80-minute agendas with individual citation keys and topic marks. |
+| [A year in 130 papers](reviewstream.md) | `review-2026` runs 120 minutes. Open the presenter from Bundles for a clean audience window and 141 timed works. |
+| [DAF ReviewStream episodes](reviewstream.md#nine-forkable-agendas) | `daf-01` through `daf-09` preserve nine 80-minute agendas from December 15. |
 | [Guest interview](../src/fourcast/static/examples/interview.json) | Opening, two speakers, a presentation and questions. |
 | [Roundtable](../src/fourcast/static/examples/roundtable.json) | Repeated visits to a discussion with a holding break. |
 | [SynthOBS](../src/fourcast/static/examples/synthobs.json) | A seven-part, 18-minute solar-wind show with [audience graphics and host cues](../src/fourcast/solar/README.md). |
@@ -19,6 +20,8 @@ Choose **Bundles** to load a built-in plan or inspect a local JSON file.
 | [ReviewStream](../src/fourcast/static/examples/review.json) | An 80-minute annual review with twelve short reviews and two deep dives. |
 
 Inspect the agenda and assign each role to a scene. Rehearsal recognizes matching sample roles. Real shows require manual selection. Loading replaces the local rundown and resets the segment clock. It preserves any current run log and leaves OBS unchanged. A missing scene must be rebound before use.
+
+For `review-2026`, **Fork ZIP** includes host and audience reading copies, source records and draft stream copy. The interactive presenter is available separately via `fourcast --example review-2026 --export-review presenter.html`. Its cards belong to the December 16 edition. Editing an agenda leaves the deck untouched.
 
 ## Author a plan
 

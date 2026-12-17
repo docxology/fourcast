@@ -620,6 +620,73 @@ def solar_show(browser, url, screenshot=None):
     print("PASS current bundle fork, seven replay previews, UTC wind display and expiry")
 
 
+def review_deck(page, search):
+    """Use only the public show pages. Catch writes from both popups as well."""
+    search.fill("review-2026")
+    expect(page.locator(".libraryRow")).to_have_count(1)
+    calls, errors = [], []
+
+    def watch(request):
+        if request.url.endswith("/action"):
+            calls.append(request.url)
+
+    page.context.on("request", watch)
+    with page.expect_popup() as opened:
+        page.get_by_role("link", name="Open presenter deck ↗").click()
+    deck = opened.value
+    deck.set_default_timeout(6500)
+    deck.on("pageerror", lambda exc: errors.append(str(exc)))
+    find = deck.locator
+    expect(find("#count")).to_have_text("0 / 141 reviewed")
+    assert "#" not in deck.url and deck.evaluate("!window.opener")
+    with deck.expect_popup() as popup:
+        find("#audience").click()
+    audience = popup.value
+    expect(audience.locator(".slate")).to_have_css("position", "relative")
+    expect(audience.locator("#notes, #edition, button")).to_have_count(0)
+    find("#query").fill("#265")
+    find(".jump").click()
+    expect(find("#elapsed")).to_have_text("01:53:00")
+    expect(audience.locator(".headline")).to_contain_text("FourCast")
+    expect(audience.locator("#figure")).to_be_hidden()
+    find("#reveal").click()
+    expect(audience.locator("#figure")).to_be_visible()
+    expect(audience.locator("#figure")).to_contain_text("Cut succeeded")
+    find(".mark").click()
+    expect(find(".mark")).to_be_focused()
+    expect(find("#count")).to_have_text("1 / 141 reviewed")
+    with deck.expect_download() as pending:
+        find("#export").click()
+    path = Path(pending.value.path())
+    log = json.loads(path.read_bytes())
+    assert [w["number"] for w in log["works"] if w["reviewed"]] == [265]
+    find(".mark").click()
+    find("#coverage").set_input_files(str(path))
+    expect(find("#count")).to_have_text("1 / 141 reviewed")
+    find("#coverage").set_input_files({"name":"bad.json", "mimeType":"application/json", "buffer":b"{}"})
+    expect(find("#status")).to_contain_text("No marks changed")
+    find("#play").click()
+    find("#play").press("ArrowRight")
+    expect(audience.locator(".headline")).to_contain_text("Two questions")
+    expect(find("#elapsed")).not_to_have_text("01:55:00")
+    find("#play").click()
+    find("#follow").check()
+    expect(audience.locator(".headline")).to_contain_text("FourCast")
+    find("#seek").fill("7199")
+    find("#play").click()
+    expect(find("#remaining")).to_have_text("End of show")
+    expect(find("#elapsed")).to_have_text("02:00:00")
+    expect(find("#play")).to_have_attribute("aria-label", "Start clock")
+    expect(audience.locator(".headline")).to_contain_text("What changed")
+    deck.set_viewport_size({"width":390, "height":820})
+    assert deck.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    audience.close()
+    deck.close()
+    page.context.remove_listener("request", watch)
+    assert not calls and not errors, (calls, errors)
+    print("PASS ReviewStream presenter, clean audience, evidence, log recovery and two-hour boundary")
+
+
 def library_show(browser, url, screenshot):
     from fourcast.kits import library_zip
     page = browser.new_page(viewport={"width": 1360, "height": 960},accept_downloads=True)
@@ -631,6 +698,7 @@ def library_show(browser, url, screenshot):
     page.locator("#bundles").click()
     original_program = page.locator("#program .sceneName").inner_text()
     search = page.get_by_label("Search examples")
+    review_deck(page, search)
     search.fill("daf-")
     expect(page.locator(".libraryRow")).to_have_count(9)
     if screenshot:
