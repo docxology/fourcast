@@ -35,7 +35,7 @@ def build_server(*, obs=False, config=None):
 
     @server.tool(annotations=hints)
     def review_bibliography(example: str) -> dict[str, object]:
-        """Look up public catalog records for a DAF ReviewStream episode, daf-01 through daf-09."""
+        """Look up public catalog records for review-2026 (timed 2026 edition) or daf-01 through daf-09."""
         return review_sources(example)
 
     @server.tool(annotations=hints)

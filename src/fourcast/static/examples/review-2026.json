@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "title": "DAF ReviewStream 2026 · A year in 130 papers",
+  "segments": [
+    {
+      "role": "Opening",
+      "label": "A year in 130 papers · Opening poll",
+      "minutes": 3
+    },
+    {
+      "role": "Slides",
+      "label": "01 · The eye and the hive",
+      "minutes": 1
+    },
+    {
+      "role": "Slides",
+      "label": "01 · Survey · 15 works",
+      "minutes": 9
+    },
+    {
+      "role": "Slides",
+      "label": "01 · Spotlight · #179 · How much Blake is in the archive?",
+      "minutes": 2
+    },
+    {
+      "role": "Slides",
+      "label": "02 · Attention in motion",
+      "minutes": 1
+    },
+    {
+      "role": "Slides",
+      "label": "02 · Survey · 15 works",
+      "minutes": 9
+    },
+    {
+      "role": "Slides",
+      "label": "02 · Spotlight · #113 · What did Lean actually prove?",
+      "minutes": 2
+    },
+    {
+      "role": "Slides",
+      "label": "03 · Games of incomplete information",
+      "minutes": 1
+    },
+    {
+      "role": "Slides",
+      "label": "03 · Survey · 14 works",
+      "minutes": 9
+    },
+    {
+      "role": "Slides",
+      "label": "03 · Spotlight · #249 · Chess with a hidden king",
+      "minutes": 2
+    },
+    {
+      "role": "Slides",
+      "label": "04 · The path back to a claim",
+      "minutes": 1
+    },
+    {
+      "role": "Slides",
+      "label": "04 · Survey · 16 works",
+      "minutes": 9
+    },
+    {
+      "role": "Slides",
+      "label": "04 · Spotlight · #247 · Can you cite a missing sentence?",
+      "minutes": 2
+    },
+    {
+      "role": "Slides",
+      "label": "05 · Agents that can stop",
+      "minutes": 1
+    },
+    {
+      "role": "Slides",
+      "label": "05 · Survey · 15 works",
+      "minutes": 9
+    },
+    {
+      "role": "Slides",
+      "label": "05 · Spotlight · #206 · One failure changes the next decision",
+      "minutes": 2
+    },
+    {
+      "role": "Holding",
+      "label": "Intermission · Return at 01:07:00",
+      "minutes": 4
+    },
+    {
+      "role": "Slides",
+      "label": "06 · Who gets a vote?",
+      "minutes": 1
+    },
+    {
+      "role": "Slides",
+      "label": "06 · Survey · 14 works",
+      "minutes": 9
+    },
+    {
+      "role": "Slides",
+      "label": "06 · Spotlight · #180 · Choosing the judges changes the verdict",
+      "minutes": 2
+    },
+    {
+      "role": "Slides",
+      "label": "07 · Promises with a clock",
+      "minutes": 1
+    },
+    {
+      "role": "Slides",
+      "label": "07 · Survey · 15 works",
+      "minutes": 9
+    },
+    {
+      "role": "Slides",
+      "label": "07 · Spotlight · #256 · Two recovery drills on the Iron Line",
+      "minutes": 2
+    },
+    {
+      "role": "Slides",
+      "label": "08 · When representations change",
+      "minutes": 1
+    },
+    {
+      "role": "Slides",
+      "label": "08 · Survey · 14 works",
+      "minutes": 9
+    },
+    {
+      "role": "Slides",
+      "label": "08 · Spotlight · #241 · Geometry in a redwood grove",
+      "minutes": 2
+    },
+    {
+      "role": "Slides",
+      "label": "09 · The stream looks back",
+      "minutes": 1
+    },
+    {
+      "role": "Slides",
+      "label": "09 · Survey · 14 works",
+      "minutes": 9
+    },
+    {
+      "role": "Slides",
+      "label": "09 · Spotlight · #265 · FourCast and the cut that happened twice",
+      "minutes": 2
+    },
+    {
+      "role": "Discussion",
+      "label": "Two questions · One correction",
+      "minutes": 3
+    },
+    {
+      "role": "Closing",
+      "label": "What changed your mind?",
+      "minutes": 2
+    }
+  ]
+}

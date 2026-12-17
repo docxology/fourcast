@@ -22,7 +22,7 @@ class Library(unittest.TestCase):
     def test_catalog_coverage_and_clock(self):
         entries = catalog()
         self.assertEqual([r["id"] for r in entries], list(EXAMPLES))
-        self.assertEqual(len(set(EXAMPLES)), 17)
+        self.assertEqual(len(set(EXAMPLES)), 18)
         keys, numbers = set(), set()
         for name in SERIES:
             plan = show_plan(name)

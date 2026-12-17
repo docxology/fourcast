@@ -10,12 +10,6 @@ The name plays on *forecast*. The tetrahedron mark nods to William Blake's fourf
 
 [Operator library](docs/README.md) · [ReviewStream 2026](docs/reviewstream.md) · [MCP](docs/mcp.md) · [Run sheet](docs/run-sheet.md) · [Field guide and rendering](docs/manuscript/README.md)
 
-## Try an interrupted handoff
-
-Run `fourcast --example synthobs` from an installed checkout. Select cue 03, start its timer and choose **Pin cue**. Browse cue 04 or open Q&A. **Return to 03** restores the paused segment timer. Read the actual title before cueing. The pin, return and clock controls stay local.
-
-For a paper change inside the same scene, run `fourcast --check --example daf-01 --at 00:08:00`. The report identifies cue 03, the remaining time and the repeated Slides role. See the [operator exercise](docs/desk-ergonomics.md) and [research on reminders and timing](docs/manuscript/README.md).
-
 ## Start a rehearsal
 
 Use Python 3.11 or newer. With [uv](https://docs.astral.sh/uv/), run this directly from the repository.
@@ -37,12 +31,30 @@ Standard Python installations can also run `python -m pip install .` in a virtua
 
 A local bridge opens a tab in your default browser. Keep the terminal open. The default show uses generated artwork, simulated sound levels and in-memory outputs. It works without an OBS installation, a channel account or a streaming destination.
 
-1. Choose **Bundles** to search 17 shows by title, episode or scene role. Select a title to load it or **Fork ZIP** to edit a copy.
+1. Choose **Bundles** to search 18 shows by title, episode or scene role. Select a title to load it or **Fork ZIP** to edit a copy.
 2. Select a row in **Rundown** and press **Cue**. Check Preview, then try **Cut** or **Fade**.
 3. Start the local clock, mark a chapter and add a note. Export the log or chapter text.
 4. Press Control-C in the launcher terminal to close the bridge. Closing a browser tab alone leaves the bridge running.
 
-## Rehearse a difficult handoff
+## Rehearse the two-hour ReviewStream
+
+**[A year in 130 papers](docs/reviewstream.md)** pairs a 31-cue rundown with a separate presenter and audience view. The December 16 edition covers 130 catalogued papers and 11 companion works. Nine two-minute spotlights let you ask for a prediction before showing the comparison.
+
+```sh
+uv run --locked fourcast --example review-2026
+uv run --locked fourcast --example review-2026 --export-review presenter.html
+uv run --locked fourcast --example review-2026 --export-library production.zip
+```
+
+The first command opens rehearsal. Go to **Bundles**, search `review-2026`, then **Open presenter deck**. The second writes a standalone page that works without the desk. The third packages the agenda, printable host script, reading list, source records and draft stream copy. Each export needs a new path.
+
+Open **Audience window** and search for `#249` in the presenter. Select the hidden-king endgame, ask which move the viewer would play, then **Reveal comparison**. A card selection changes the audience picture immediately, including when its window is captured on Program. The deck clock is independent of the desk and OBS. See the [show clock and recovery drill](docs/reviewstream.md#show-clock).
+
+## Try an interrupted handoff
+
+Run `fourcast --example synthobs` from an installed checkout. Select cue 03, start its timer and choose **Pin cue**. Browse cue 04 or open Q&A. **Return to 03** restores the paused segment timer. Read the actual title before cueing. The pin, return and clock controls stay local.
+
+For a paper change inside the same scene, run `fourcast --check --example daf-01 --at 00:08:00`. The report identifies cue 03, the remaining time and the repeated Slides role. See the [operator exercise](docs/desk-ergonomics.md) and [research on reminders and timing](docs/manuscript/README.md).
 
 Run `fourcast --example daf-01 --export-brief rehearsal.html` and open the new file in a browser. Print it or check off the cues offline. At minute eight the title changes while the Slides role stays the same. Read the title inside the picture before taking another scene. Every exported show ZIP includes its own `rehearsal.html`.
 
@@ -61,6 +73,7 @@ In the dashboard, use the arrow keys in **Rundown** to browse pending cues. Ente
 | `fourcast --example lightning` | A five-minute talk with three cues |
 | `fourcast --example demo` | A ten-minute walkthrough with a question break |
 | `fourcast --example workshop` | A twenty-minute lesson with a timed exercise |
+| `fourcast --example review-2026` | A two-hour [annual broadcast with individual cards](docs/reviewstream.md) |
 | `fourcast --example daf-01` | The first of [nine DAF ReviewStream 2026 episodes](docs/reviewstream.md) |
 | `fourcast --example synthobs` | A solar-wind replay with an interruption drill |
 
