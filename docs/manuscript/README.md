@@ -82,7 +82,7 @@ Run `python scripts/plot_shows.py` from the repository root. Compare the two gen
 
 ## Build the paper
 
-Use a trusted checkout containing the [pinned template revision](https://github.com/docxology/template/tree/12312ca8697d00a375b902d3e7a8867c4e3e3781). Prepare its Python environment and native toolchain following the [template instructions](https://github.com/docxology/template/blob/12312ca8697d00a375b902d3e7a8867c4e3e3781/README.md). The verified setup includes Python 3.14, Pandoc, pandoc-crossref, XeLaTeX, BibTeX, Poppler and SVG conversion support. FourCast runtime dependencies alone do not include these tools.
+Use a trusted checkout containing the [pinned template revision](https://github.com/docxology/template/tree/12312ca8697d00a375b902d3e7a8867c4e3e3781). Prepare its Python environment and native toolchain following the [template instructions](https://github.com/docxology/template/blob/12312ca8697d00a375b902d3e7a8867c4e3e3781/README.md). The verified setup includes Python 3.14, Pandoc, pandoc-crossref, XeLaTeX, BibTeX, Poppler and SVG conversion support. From the pinned Template checkout, install its locked rendering extra with `uv sync --locked --no-dev --extra rendering --no-install-project`. The extra provides PDFPlumber for PDF page-bounds validation of vector diagrams. FourCast runtime dependencies alone do not include these tools.
 
 ```sh
 python3 scripts/render_docs.py --template ../template --dest build/manual
