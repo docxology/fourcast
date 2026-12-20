@@ -3,7 +3,7 @@
 The [HTTP handler](../../src/fourcast/server.py) binds the browser desk to the
 launcher-provided origin. Reads of packaged assets use a fixed allowlist.
 Desk and presentation POST requests require the launch origin and their
-respective session key. POST requests accept a JSON object of at most 8,192 bytes.
+respective session key. POST requests require a JSON object, `Content-Type: application/json`, and a positive `Content-Length` of at most 8,192 bytes. Invalid request bodies return 400.
 
 | Route | Purpose |
 | --- | --- |
