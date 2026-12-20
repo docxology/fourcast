@@ -25,5 +25,5 @@ describes the PDF, site and standalone HTML outputs.
 Within the application, [console.py](../../src/fourcast/console.py) owns desk
 state and accepts guarded commands. [obs.py](../../src/fourcast/obs.py) and
 [rehearsal.py](../../src/fourcast/rehearsal.py) provide the real and simulated
-switcher adapters. The browser and build tools share the packaged example
-catalog through [kits.py](../../src/fourcast/kits.py).
+switcher adapters. [kits.py](../../src/fourcast/kits.py) supplies the packaged example catalog to
+browser downloads, CLI choices, ZIP exports, and the MCP service.

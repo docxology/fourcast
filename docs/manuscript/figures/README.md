@@ -6,6 +6,7 @@ covers the rehearsal screenshots and graphical abstracts. The
 [schedule and telemetry guide](../README.md#reproduce-the-schedule-and-telemetry-figures)
 covers the generated show timeline and wind series.
 
-Use [the paper builder](../../../scripts/render_docs.py) to stage this directory
-and the desk rehearsal image into the pinned Template project. It emits the
-figures alongside the rendered files.
+[The paper builder](../../../scripts/render_docs.py) stages the SVGs, figure
+registry, cover, and review image from this folder. It also stages the [desk
+rehearsal image](../../fourcast.png). The pinned Template build emits the
+figures alongside the rendered package.
