@@ -11,7 +11,11 @@ from . import institute_review, year
 
 ROOT = Path(__file__).parent
 SERIES = tuple(f"daf-{n:02}" for n in range(1, 10))
-EXAMPLES = ("interview", "roundtable", "review", "synthobs", "lightning", "demo", "workshop", "synthobs-current", year.SHOW, *SERIES, institute_review.SHOW)
+INSTITUTE_SCREENING = "aii-screening"
+EXAMPLES = (
+    "interview", "roundtable", "review", "synthobs", "lightning", "demo", "workshop",
+    "synthobs-current", year.SHOW, *SERIES, institute_review.SHOW, INSTITUTE_SCREENING,
+)
 SOLAR = {
     "Solar title": "opening.jpg",
     "Solar wind": "wind.jpg",
@@ -61,9 +65,10 @@ def catalog():
         group = "Shows"
         if name in SERIES or name == year.SHOW:
             group = "DAF ReviewStream 2026"
-        elif name == institute_review.SHOW:
+        elif name in (institute_review.SHOW, INSTITUTE_SCREENING):
             group = institute_review.GROUP
-            plan["recordings"] = len(institute_review.edition()["recordings"])
+            if name == institute_review.SHOW:
+                plan["recordings"] = len(institute_review.edition()["recordings"])
         entries.append(dict(id=name, group=group, **plan))
     return entries
 
@@ -96,6 +101,10 @@ def run_sheet(name):
     if name == institute_review.SHOW:
         lines += ["Open host-guide.html for representative recordings and prompts.",
                   "Use the clean cue slates for OBS. Share watch-list.html with viewers."]
+    if name == INSTITUTE_SCREENING:
+        lines += ["Open lecture-guide.html for the module scripts and their sources.",
+                  "Planned slots round to whole minutes. Review the actual film chapter timings.",
+                  "Load one verified module at a time in Media, or stage each film in its own OBS scene."]
     if name in SERIES:
         lines += ["Match each catalog number to sources.json. Confirm versions and dates before presenting."]
     return "\n".join(lines) + "\n"
@@ -106,6 +115,16 @@ def institute_kit():
     """Serve identical public companion assets from the bundle and the desk."""
     files = institute_review.kit_files(show_plan(institute_review.SHOW))
     files["README.md"] = (ROOT / "institute-2026.md").read_bytes()
+    return files
+
+
+@lru_cache(maxsize=1)
+def institute_lecture_kit():
+    """Return source and cue material for the narrated edition."""
+    from . import institute_lecture
+
+    files = dict(institute_lecture.kit_files())
+    files[f"{INSTITUTE_SCREENING}.json"] = example_path(INSTITUTE_SCREENING).read_bytes()
     return files
 
 
@@ -132,9 +151,17 @@ def library_zip(name=None):
                 add(f"{key}/stream-title.txt", year.TITLE + "\n")
                 add(f"{key}/stream-description.txt", year.description(book))
                 add(f"{key}/sources.json", json.dumps(year.bibliography(book), ensure_ascii=False, indent=2))
-            if key == institute_review.SHOW:
-                for filename, content in institute_kit().items():
-                    add(f"{key}/{filename}", content)
+            if key in (institute_review.SHOW, INSTITUTE_SCREENING):
+                common = institute_kit()
+                companion = institute_lecture_kit()
+                if key == INSTITUTE_SCREENING:
+                    common = {filename: common[filename] for filename in
+                              ("README.md", "watch-list.html", "recordings.json", "cue-slates.html",
+                               "host-guide.html")}
+                    common[f"{institute_review.SHOW}.json"] = example_path(institute_review.SHOW).read_bytes()
+                for filename, content in {**common, **companion}.items():
+                    if filename != f"{key}.json":
+                        add(f"{key}/{filename}", content)
             if key in SERIES:
                 add(f"{key}/sources.json", json.dumps(review_sources(key), ensure_ascii=False, indent=2))
             if key == "synthobs-current":

@@ -403,18 +403,23 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
             info.textContent+=" · 130 papers + 11 companions";
             card.append(deck);
           }
-          if (row.id==="aii-2026") {
+          if (row.id==="aii-2026" || row.id==="aii-screening") {
             const links=el("div","","reviewDeck");
-            const watch=el("a","Watch list ↗");
-            const host=el("a","Host guide ↗");
-            watch.href="/aii-2026/watch-list.html";
-            host.href="/aii-2026/host-guide.html";
-            for (const link of [watch,host]) {
+            const companions=[
+              ["Watch list ↗","/aii-2026/watch-list.html"],
+              ["Lecture edition ↗","/aii-2026/lecture-guide.html"],
+            ];
+            if (row.id==="aii-2026") {
+              companions.splice(1,0,["Host guide ↗","/aii-2026/host-guide.html"]);
+              info.textContent+=" · "+row.recordings+" public recordings";
+            }
+            for (const [label,href] of companions) {
+              const link=el("a",label);
+              link.href=href;
               link.target="_blank";
               link.rel="noopener noreferrer";
+              links.append(link);
             }
-            links.append(watch,host);
-            info.textContent+=" · "+row.recordings+" public recordings";
             card.append(links);
           }
           cards.append(card);

@@ -741,6 +741,19 @@ def institute_show(browser, url, screenshot=None):
     if screenshot:
         host.screenshot(path=screenshot)
     host.close()
+    with page.expect_popup() as pending:
+        page.get_by_role("link", name="Lecture edition ↗").click()
+    lecture_tab = pending.value
+    expect(lecture_tab.locator("main .cue")).to_have_count(9)
+    expect(lecture_tab.get_by_role("link", name="LectureCreate source")).to_be_visible()
+    lecture_tab.close()
+    page.get_by_label("Search examples").fill("aii-screening")
+    expect(page.locator(".libraryRow")).to_have_count(1)
+    expect(page.locator(".libraryRow")).to_contain_text("45 min")
+    with page.expect_download() as download:
+        page.locator(".libraryRow a[download]").click()
+    assert Path(download.value.path()).read_bytes() == library_zip("aii-screening")
+    page.get_by_label("Search examples").fill("aii-2026")
     page.locator(".libraryRow button").click()
     page.get_by_role("button", name="Load rundown").click()
     expect(page.locator("#agenda .cueRow")).to_have_count(13)

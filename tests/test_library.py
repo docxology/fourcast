@@ -22,7 +22,7 @@ class Library(unittest.TestCase):
     def test_catalog_coverage_and_clock(self):
         entries = catalog()
         self.assertEqual([r["id"] for r in entries], list(EXAMPLES))
-        self.assertEqual(len(set(EXAMPLES)), 19)
+        self.assertEqual(len(set(EXAMPLES)), 20)
         keys, numbers = set(), set()
         for name in SERIES:
             plan = show_plan(name)
@@ -71,6 +71,40 @@ class Library(unittest.TestCase):
                 self.assertNotIn("<script", html)
                 self.assertNotIn("superhuman.com", html)
             self.assertEqual(len(archive.read(root + "chapters.txt").splitlines()), 13)
+
+    def test_narrated_institute_edition_matches_the_portable_agenda(self):
+        from hashlib import sha256
+        from fourcast.institute_lecture import modules
+
+        agenda = example_path("aii-screening").read_bytes()
+        plan = show_plan("aii-screening")
+        self.assertEqual((plan["count"], plan["minutes"]), (9, 45))
+        content = modules()
+        self.assertEqual(sum(len(m["cards"]) for m in content), 54)
+        with (ZipFile(BytesIO(library_zip("aii-2026"))) as live,
+              ZipFile(BytesIO(library_zip("aii-screening"))) as screening):
+            old, new = "FourCast/aii-2026/", "FourCast/aii-screening/"
+            for name in ("lecture-guide.html", "lecture.json", "modules.json", "lecture-timing.json",
+                         "aii-screening.json", "watch-list.html"):
+                data = screening.read(new + name)
+                self.assertEqual(live.read(old + name), data)
+                self.assertNotIn(b"/Volumes", data)
+                self.assertNotIn(b"/Users", data)
+                self.assertNotIn(b"superhuman.com", data)
+            self.assertEqual(screening.read(new + "aii-screening.json"), agenda)
+            timing = json.loads(screening.read(new + "lecture-timing.json"))
+            self.assertEqual(timing["agenda_sha256"], sha256(agenda).hexdigest())
+            self.assertTrue(30 * 60000 <= timing["duration_ms"] <= 60 * 60000)
+            self.assertEqual([m["id"] for m in timing["modules"]], [m["id"] for m in content])
+            recordings = json.loads(screening.read(new + "recordings.json"))
+            available = {r["id"] for r in recordings["recordings"]}
+            for module, measured, cue in zip(content, timing["modules"], plan["segments"], strict=True):
+                self.assertEqual(module["title"], cue["label"])
+                self.assertLessEqual(measured["duration_ms"], cue["minutes"] * 60000)
+                self.assertTrue(all(set(card["sources"]) <= available for card in module["cards"]))
+            project = json.loads(screening.read(new + "lecture.json"))
+            self.assertEqual(project["schema_version"], "1.0")
+            self.assertEqual(len(project["sections"]), 9)
 
     def test_fork_archive_is_public_and_reproducible(self):
         data = library_zip()

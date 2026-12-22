@@ -1,0 +1,60 @@
+{
+  "duration_ms": 2096733,
+  "agenda_sha256": "475ea3cf77238adeb787f3aaeec64f54ce8d0b5b8aa5a6cafb04a5fd27e2b073",
+  "modules": [
+    {
+      "id": "opening",
+      "title": "A year in recorded Active Inference",
+      "start_ms": 0,
+      "duration_ms": 227500
+    },
+    {
+      "id": "neuro",
+      "title": "What would a circuit have to explain?",
+      "start_ms": 227500,
+      "duration_ms": 226400
+    },
+    {
+      "id": "models",
+      "title": "From a generative model to a check",
+      "start_ms": 453900,
+      "duration_ms": 237100
+    },
+    {
+      "id": "guest",
+      "title": "GuestStream and the questions that travel",
+      "start_ms": 691000,
+      "duration_ms": 239867
+    },
+    {
+      "id": "fundamentals",
+      "title": "A year in the Fundamentals cohort",
+      "start_ms": 930867,
+      "duration_ms": 231267
+    },
+    {
+      "id": "community",
+      "title": "The tools that keep the archive usable",
+      "start_ms": 1162133,
+      "duration_ms": 232467
+    },
+    {
+      "id": "symposium",
+      "title": "The sixth Applied Active Inference Symposium",
+      "start_ms": 1394600,
+      "duration_ms": 240333
+    },
+    {
+      "id": "field-test",
+      "title": "Build a tiny model",
+      "start_ms": 1634933,
+      "duration_ms": 238867
+    },
+    {
+      "id": "roundtables",
+      "title": "Four roundtables and a watch plan",
+      "start_ms": 1873800,
+      "duration_ms": 222933
+    }
+  ]
+}

@@ -21,7 +21,7 @@ async def check(args):
             assert args[-1] not in str(report)
         assert {t.name for t in tools} == expected
         entries = await client.call_tool("list_examples", {})
-        assert len(entries.structuredContent["examples"]) == 19
+        assert len(entries.structuredContent["examples"]) == 20
         year = await client.call_tool("review_bibliography", {"example":"review-2026"})
         assert len(year.structuredContent["entries"]) == 141
         plan = await client.call_tool("example_plan", {"example":"daf-01"})

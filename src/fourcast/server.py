@@ -9,7 +9,10 @@ from pathlib import Path
 from .console import Refused
 from . import year
 from .solar_status import wind_status
-from .kits import EXAMPLES, MEDIA, solar_kit, catalog, institute_kit, library_zip
+from .kits import (
+    EXAMPLES, INSTITUTE_SCREENING, MEDIA, catalog, institute_kit, institute_lecture_kit,
+    library_zip, solar_kit,
+)
 
 
 ASSETS = {
@@ -24,6 +27,13 @@ ASSETS = {
         "session.js", "media.mjs", "panels.mjs", "logbook.mjs", "handoff.mjs", "levels.mjs", "tools.js")},
     **{f"/examples/{name}.json": (f"examples/{name}.json", "application/json")
        for name in EXAMPLES},
+}
+
+INSTITUTE_LECTURE_ASSETS = {
+    "/aii-2026/lecture-guide.html": "text/html; charset=utf-8",
+    "/aii-2026/lecture.json": "application/json",
+    "/aii-2026/modules.json": "application/json",
+    f"/aii-2026/{INSTITUTE_SCREENING}.json": "application/json",
 }
 
 
@@ -91,6 +101,12 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in ("/aii-2026/watch-list.html", "/aii-2026/host-guide.html", "/aii-2026/cue-slates.html"):
             name = self.path.rsplit("/", 1)[1]
             return self.reply(200, institute_kit()[name].encode(), "text/html; charset=utf-8")
+        if self.path in INSTITUTE_LECTURE_ASSETS:
+            name = self.path.rsplit("/", 1)[1]
+            content = institute_lecture_kit()[name]
+            if isinstance(content, str):
+                content = content.encode()
+            return self.reply(200, content, INSTITUTE_LECTURE_ASSETS[self.path])
         if self.path == "/catalog.json":
             return self.reply(200, catalog())
         if self.path == "/kits/library.zip":

@@ -1,0 +1,766 @@
+[
+  {
+    "id": "opening",
+    "title": "A year in recorded Active Inference",
+    "subtitle": "The 2026 archive and a method for watching",
+    "cards": [
+      {
+        "title": "A year of recorded inquiry",
+        "lines": [
+          "166 public recordings",
+          "11 series in the register",
+          "One useful question per session"
+        ],
+        "sources": [
+          "jhIzOXA1ZFg"
+        ],
+        "narration": "A year can look like a long list of uploads. It starts to become useful when we can trace a question from one recording to the next. What was proposed? What did someone actually do? And what would we need to see before believing the proposed explanation? This review uses the Active Inference Institute's twenty twenty-six recordings register. It brings together one hundred and sixty-six public recordings across eleven series. We will visit selected entries, pose questions you can take back to the originals, and end with a small exercise you can repeat."
+      },
+      {
+        "title": "What the index counts",
+        "lines": [
+          "January 13 through December 16",
+          "Main channel + Theoretical Neurobiology",
+          "Dates follow the register"
+        ],
+        "sources": [
+          "DB6QSYw9XBY",
+          "DOfn7ORFwno"
+        ],
+        "narration": "The dates in the watch list follow the Institute's register, which records or assigns a date to each session. That can differ from the date someone uploaded a file. The earliest included entry is a Theoretical Neurobiology Group recording in January. The most recent dated entry discusses the ethics of repair in December. The two channels make the collection wider than the Institute's main channel alone. Treat the dates as a way to find the entries, and compare them with the video page before citing a publication or an event. The watch list preserves every included recording by its video identity."
+      },
+      {
+        "title": "Formats have different jobs",
+        "lines": [
+          "65 Fundamentals sessions",
+          "44 symposium recordings",
+          "57 recordings across nine other series"
+        ],
+        "sources": [
+          "7UbCTp7BAUQ",
+          "-v4IaFY9MZI"
+        ],
+        "narration": "The most numerous series in the register are Fundamentals and the Applied Active Inference Symposium. Fundamentals contributes sixty-five entries. The symposium contributes forty-four, including long event replays and separately listed talks. Fifty-seven entries are distributed across the other nine series. Those counts describe archive records. They cannot measure the importance of a question, the number of different speakers, or how often an audience watched the result. A textbook session can spend an hour on a difficulty that a short presentation only names. That difference in format gives us a choice about where to begin."
+      },
+      {
+        "title": "Three questions for any recording",
+        "lines": [
+          "What is being claimed?",
+          "What was observed or computed?",
+          "Where could the claim fail?"
+        ],
+        "sources": [
+          "0AelTHwJcSo",
+          "q6Z-4aXO36U"
+        ],
+        "narration": "Here is a simple reading technique. Write a sentence beginning, the speaker proposes. Underneath, write a sentence beginning, the speaker shows. If the second sentence is hard to fill in, you have found a useful place to revisit. A mathematical consequence, a simulation trace, and a measured neural response each belong to a different kind of evidence. You can learn from each one while keeping its scope clear. The same exercise works for a worked example in a course. First reproduce the example as given, then ask which assumption you can change without losing the result."
+      },
+      {
+        "title": "Follow an active sensing example",
+        "lines": [
+          "Choose an observation",
+          "Update a belief",
+          "Choose the next action"
+        ],
+        "sources": [
+          "GAmQEsobfPw",
+          "q6Z-4aXO36U"
+        ],
+        "narration": "Imagine a person deciding whether to take an umbrella. They can look through the window, check a forecast, or leave immediately. Looking has a small cost in time and can change their confidence about the weather. That is our illustrative example, separate from the recordings. It gives three handles for the rest of the review: what can be observed, what the observer expects, and how an action changes the options. Active inference models differ in how they make those handles precise. Keep the example nearby when a recording introduces a likelihood, a policy, or the value of information."
+      },
+      {
+        "title": "Choose your route",
+        "lines": [
+          "Start with a question",
+          "Save an original recording",
+          "Keep a comparison to test"
+        ],
+        "sources": [
+          "jhIzOXA1ZFg",
+          "7UbCTp7BAUQ"
+        ],
+        "narration": "You can start with the models if you want a worked structure, with Fundamentals if you want a learning sequence, or with the symposium if you want to see the range of applications. Every module provides references you can follow on its own. For a review group, try assigning one person to find an example and another to look for a limitation. Ask both to name the moment in the original recording that supports their reading. The best outcome is a sharper question and a useful new comparison, with a path back to the work that prompted it."
+      }
+    ]
+  },
+  {
+    "id": "neuro",
+    "title": "What would a circuit have to explain?",
+    "subtitle": "Theoretical Neurobiology Group · from model to mechanism",
+    "cards": [
+      {
+        "title": "One decision, three explanations",
+        "lines": [
+          "A task specifies what matters",
+          "A mechanism specifies what changes",
+          "Evidence separates candidate causes"
+        ],
+        "sources": [
+          "NyLFA8folLw",
+          "0AelTHwJcSo"
+        ],
+        "narration": "Picture a cyclist approaching a corner on a wet road. She can slow down, turn wider, or combine the two. We can describe the same turn in several ways. A task account says which outcomes matter. A computational account says how available behaviors are weighted as conditions change. A neural account asks where signals could interact to produce that adjustment. Finally, an experiment asks what observation would distinguish this account from another. The recordings in this chapter invite us to move between these questions while remembering which kind of answer each can give."
+      },
+      {
+        "title": "Compose a response from familiar skills",
+        "lines": [
+          "Reuse existing behaviors",
+          "Let context change their weight",
+          "Ask what sets the gate"
+        ],
+        "sources": [
+          "NyLFA8folLw"
+        ],
+        "narration": "The session on neural policy composition asks what makes familiar behaviors combine differently from one situation to another. In the work discussed by the group, Francesca Rossi and colleagues connect a task objective to a rule for weighting behaviors. They derive dynamics that converge under the model's conditions and show how a recurrent circuit could implement those dynamics. Think about walking across a crowded room. Moving toward a door and keeping space from other people can both shape the next step. The interesting variable is how much influence each behavior has at each point along the route."
+      },
+      {
+        "title": "A mechanism makes a prediction",
+        "lines": [
+          "What inputs reach the circuit?",
+          "What calculation is proposed?",
+          "Which dynamics would distinguish it?"
+        ],
+        "sources": [
+          "NyLFA8folLw",
+          "0AelTHwJcSo"
+        ],
+        "narration": "Here is a simple test to design on paper. Imagine that a shifting sound changes the weight you give a visual cue. One model predicts an immediate shift. Another predicts a slower change that lingers when the sound ends. Both models might explain the same average choice rate. Their timing predictions differ, and that difference gives us a sharper measurement than the final choice alone. This example is our own. Use it as a viewing question for the gate model and the cortical lecture. Where do the recordings turn a computational description into something a measurement could challenge?"
+      },
+      {
+        "title": "When cortical evidence challenges a model",
+        "lines": [
+          "Record the circuit response",
+          "Change predictions and sensory input",
+          "Check where the account breaks"
+        ],
+        "sources": [
+          "0AelTHwJcSo"
+        ],
+        "narration": "Georg Keller's June talk is a good place to hear what this discipline sounds like in practice. The public description says he presents evidence about circuit elements that could support predictive processing in cortex and then explains why he thinks the model is incorrect. Listen for the switch from showing a result to testing an explanation. When a neuron responds unexpectedly, ask which variables were controlled. Did sensory input change? Did a prediction change? Did the animal move? Those comparisons decide which parts of the proposed account the observation actually bears on."
+      },
+      {
+        "title": "A dream changes the evidential question",
+        "lines": [
+          "Separate experience from report",
+          "Ask what each measurement can reach",
+          "Write down a competing explanation"
+        ],
+        "sources": [
+          "K46rkvbvAcE"
+        ],
+        "narration": "The November recording titled In the Theater of Dreams lets us carry the method to another problem. Imagine waking from a vivid dream and writing down what you remember. That notebook is an observation made after waking. It tells us something about the report you can give, and raises further questions about the experience itself, memory, and sleep. If you watch the recording, keep a three column note. List what a speaker proposes, what someone could observe, and what else might explain the observation. That practice lets a provocative idea generate an explicit research question."
+      },
+      {
+        "title": "Carry one test to the next recording",
+        "lines": [
+          "Name the proposed mechanism",
+          "Identify the strongest comparison",
+          "Keep one alternative in view"
+        ],
+        "sources": [
+          "NyLFA8folLw",
+          "0AelTHwJcSo",
+          "K46rkvbvAcE"
+        ],
+        "narration": "The archive offers several entry points into theoretical neurobiology. Start with policy composition if you want to follow a model from an objective to a possible circuit. Start with Keller if you want to hear evidence and objections considered together. Start with the dream discussion if you want to think about what different kinds of observation can establish. Across all three, try ending your notes with a sentence about what you would measure next. You may discover that the most helpful connection between two recordings is a shared test of competing explanations."
+      }
+    ]
+  },
+  {
+    "id": "models",
+    "title": "From a generative model to a check",
+    "subtitle": "ModelStreams · specify, run, inspect and compare",
+    "cards": [
+      {
+        "title": "Where did the uncertainty go?",
+        "lines": [
+          "State · the condition we infer",
+          "Observation · the signal we receive",
+          "Action · a chance to change the next signal"
+        ],
+        "sources": [
+          "q6Z-4aXO36U",
+          "dBAx-VDVcPQ"
+        ],
+        "narration": "Imagine entering a stairwell at dusk. From the doorway, a bright patch could be a light that is already on, or a reflection from outside. You can step closer to look, wait to see whether it moves, or reach for the switch. This gives us a small generative model. We specify possible states, what each state is likely to make visible, and how each choice affects what happens next. The point of writing these assumptions down is that another person can change one of them and see whether the same policy still makes sense."
+      },
+      {
+        "title": "Put two objectives side by side",
+        "lines": [
+          "Specify the same model and observations",
+          "Compare the criterion each policy uses",
+          "Look for cases where choices diverge"
+        ],
+        "sources": [
+          "q6Z-4aXO36U"
+        ],
+        "narration": "Patrick Kenny's January ModelStream looks at active inference in discrete state spaces. A discrete model uses a list of possible states, like light on or light off. Kenny's formulation frames the optimization as constrained divergence minimization. In his treatment of perception, the criterion recovers variational free energy. For action, his criterion differs from an expected free energy functional through an entropy regularizer. The practical viewing question is simple. If two criteria receive the same model and observations, can you find a situation where they choose differently? That gives you something to compare beyond the names of the objectives."
+      },
+      {
+        "title": "One model, many trials",
+        "lines": [
+          "Keep observation assumptions explicit",
+          "Run comparable trials in batches",
+          "Record versions and random seeds"
+        ],
+        "sources": [
+          "dBAx-VDVcPQ"
+        ],
+        "narration": "The April session on pymdp examines the move to a JAX first Python package. The release supports batched and differentiable workflows. To picture what batching buys us, consider running the stairwell example many times. Let half the trials use a reliable visual clue and half a misleading reflection. The code can handle groups of trials together while making the comparison visible in the inputs. When you share the result, record the package version, the model settings and seeds. Someone else should be able to recreate your comparison and decide whether a different explanation fits."
+      },
+      {
+        "title": "Check a specified property",
+        "lines": [
+          "Choose a bounded question",
+          "Derive the stochastic structure",
+          "State the assumptions of the check"
+        ],
+        "sources": [
+          "-q8XqVxQqXQ"
+        ],
+        "narration": "The June recording with James McClure and Gethin Norman adds probabilistic model checking. Suppose we wanted to ask how often our example agent reaches the landing within five decisions. We would have to specify the possible transitions and what counts as reaching the landing. The work discussed in the recording describes checking properties of stochastic structures prepared with external tools and analyzed in PRISM. The scope matters. A proposition about a model has the strength of its assumptions about that model. To apply a conclusion to an actual stairwell, we would also need evidence about its modeling assumptions."
+      },
+      {
+        "title": "Weight the signal by its precision",
+        "lines": [
+          "A prediction error has a size",
+          "Precision expresses uncertainty",
+          "Compare under changing conditions"
+        ],
+        "sources": [
+          "gcLQx0nAww0"
+        ],
+        "narration": "Another ModelStream, in November, takes a different approach to predictive coding. Aleksandrs Baskakovs and colleagues use hierarchical Gaussian filters to bring estimates of precision into local updates. Here precision expresses confidence through uncertainty. Imagine finding that the stairwell reflection is unreliable on mornings when traffic passes the window. You would have a reason to give that signal less weight. The preprint reports comparisons on Fashion MNIST under conditions that include online learning and changes in the data. Use those conditions to frame your reading. Which differences are measured, and which would need a new test?"
+      },
+      {
+        "title": "Leave a model someone else can rerun",
+        "lines": [
+          "Write the model and decision rule",
+          "Show one informative failure",
+          "Link the precise source"
+        ],
+        "sources": [
+          "q6Z-4aXO36U",
+          "dBAx-VDVcPQ",
+          "-q8XqVxQqXQ",
+          "gcLQx0nAww0"
+        ],
+        "narration": "There are four different contributions here. An account of what an objective asks an agent to do. A software release that makes trials easier to run together. A procedure for checking an explicit property of a stochastic model. And a method that changes how learning weighs errors. To make your own comparison, pick one of these contributions and give it a small runnable example. Keep the initial assumptions visible. Include a case where the result changes if a cue becomes less reliable. Then point your reader to the recording and the accompanying research."
+      }
+    ]
+  },
+  {
+    "id": "guest",
+    "title": "GuestStream and the questions that travel",
+    "subtitle": "Research conversations on complexity, agency, and repair",
+    "cards": [
+      {
+        "title": "Enter through a question",
+        "lines": [
+          "A guest conversation opens a line of inquiry",
+          "Write down the claim you want to check",
+          "Keep the recording and the cited work together"
+        ],
+        "narration": "The GuestStream archive gives us several ways into active inference. A January conversation starts from distributed information and computation in quantum systems. A July conversation puts integrative complexity in the foreground. The December episode on repair invites questions about ethics. Those subjects call for very different kinds of evidence. Pick a recording whose title raises a question you can write down in one sentence. While watching, note where the speaker sets the problem up and where they offer a reason to accept an answer. If they cite a paper, leave room to read it separately.",
+        "sources": [
+          "jm70DuWHUI0",
+          "IOuJgpK9M_A",
+          "DOfn7ORFwno"
+        ]
+      },
+      {
+        "title": "Simple decision, complex account",
+        "lines": [
+          "An exercise inspired by integrative complexity",
+          "Name the perspectives in play",
+          "Describe how a decision relates them"
+        ],
+        "narration": "The July GuestStream on integrative complexity offers a reason to examine how people represent a problem. For a simple exercise, imagine two plans for a town library. One offers longer evening hours. The other opens a room for classes. Someone might list safety, access, and staffing as separate considerations. Connecting those considerations takes another step. An evening class, for instance, changes which staff are available and who can attend. Use the example to listen more carefully to the recording. Where does the discussion distinguish the complexity of an account, the reasoning that produced it, and the conditions shaping that reasoning?",
+        "sources": [
+          "IOuJgpK9M_A"
+        ]
+      },
+      {
+        "title": "Agent, body, and runtime",
+        "lines": [
+          "One recording asks about physical agents at test time",
+          "Tradeoff Look again or act sooner",
+          "Track how a proposal can be evaluated"
+        ],
+        "narration": "Another July GuestStream asks whether active inference supplies a test time scaling law for physical agents. Here is a way to orient yourself before that discussion. A wheeled robot may get a better look around a corner by acting, and it still has a clock to mind. Those two features suggest distinct evaluation measures. Did another observation improve the decision? How long did it take? Which resources did the robot use? In the recording, locate the setting in which the scaling idea is proposed. Make a note of what varies during the task and what is held fixed for comparison.",
+        "sources": [
+          "vjtYYbO9jCY"
+        ]
+      },
+      {
+        "title": "Reading a clinical discussion",
+        "lines": [
+          "GuestStream recording on dysautonomia",
+          "Distinguish reported experience and proposed models",
+          "Look for the evidence cited"
+        ],
+        "narration": "The December episode on dysautonomia reexamines cognitive and affective symptoms through an active inference lens. Listen for three elements. First, what people report experiencing. Second, how the speaker represents those experiences in a model. Third, what evidence the speaker offers for that representation. An example of experience can orient the viewer, and a mechanism needs its own test. This distinction makes a recording easier to revisit and discuss without turning it into individual health guidance. If you share a takeaway, specify whether it concerns an observation, a proposed explanation, or an open research question.",
+        "sources": [
+          "lO4ULV9Z65w"
+        ]
+      },
+      {
+        "title": "Repair as a question",
+        "lines": [
+          "Keep a provisional idea open to revision",
+          "Ask who gets to define the problem",
+          "Trace a proposed account back to the conversation"
+        ],
+        "narration": "The ethics of repair provides one of the archive's December entry points. Suppose a public meeting adopts a new way to gather feedback. People who attend say the process is easier. There is still a question about the people who cannot attend, and the meaning of improvement may depend on their experience too. This is a prompt to bring to the recording. When a proposal sounds plausible, ask who can identify a problem, who can change the process, and how the people affected can judge the outcome. Mark one moment in the recording that changes your answer.",
+        "sources": [
+          "DOfn7ORFwno"
+        ]
+      },
+      {
+        "title": "Build a paired viewing list",
+        "lines": [
+          "Pair two episodes around one question",
+          "Record a claim and any supporting source",
+          "Invite a specific comparison"
+        ],
+        "narration": "To turn a year of guest conversations into a reading practice, pair two recordings and write down the question connecting them. For instance, start with the July episode titled Who Judges the Judges, then listen to the December conversation on repair. You could ask how each discussion handles the problem of deciding what counts as a good outcome. After each recording, save a time reference and a sentence describing the evidence or argument you heard. Revisit the pair once you have checked the relevant source. A good comparison can stay useful even if the two episodes approach the question through different traditions.",
+        "sources": [
+          "t2TgSuYH-K8",
+          "DOfn7ORFwno"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fundamentals",
+    "title": "A year in the Fundamentals cohort",
+    "subtitle": "From textbook reading to runnable examples",
+    "cards": [
+      {
+        "title": "Join the reading sequence",
+        "lines": [
+          "Textbook Group follows Sanjeev Namjoshi’s Fundamentals",
+          "April onboarding establishes a starting point",
+          "Pick a chapter and an example to try"
+        ],
+        "narration": "The Institute's Textbook Group worked through Sanjeev Namjoshi's Fundamentals of Active Inference in a first cohort for the book in twenty twenty six. The archive begins the sequence with April onboarding and extends through December sessions on robotics. You can use the recordings as a pathway. First locate a chapter that matches your interest. Then identify which of its videos offers the context you need. Open the book or its companion materials beside the recording. At the end of a session, write down an idea you can explain to a newcomer and one step you would try on your own.",
+        "sources": [
+          "7UbCTp7BAUQ",
+          "QPohWDAGuKo"
+        ]
+      },
+      {
+        "title": "Make an inference you can check",
+        "lines": [
+          "A small exercise for Chapter One",
+          "Track the hidden state and the observation",
+          "Predict what would change your belief"
+        ],
+        "narration": "Try a compact exercise before the early chapter recordings. A sealed envelope contains a card that is either blue or green. A light leaks through a slot, but the color reading is imperfect. Decide how much the first observation should shift your beliefs. Then suppose the light source becomes much more reliable. How would that affect a second update? While reading the opening material, keep track of the assumptions you supplied to answer those questions. A model with a hidden state and a noisy observation gives you a way to make those assumptions explicit and change them one at a time.",
+        "sources": [
+          "eZX2_UARjaY",
+          "7XrONg4dBrI"
+        ]
+      },
+      {
+        "title": "Repeat a chapter with purpose",
+        "lines": [
+          "Chapter Seven spans four recorded sessions",
+          "First pass follow the example",
+          "Second pass try a small variation"
+        ],
+        "narration": "Chapter Seven appears in four sessions from late July into early August. That span is a useful reminder of how to work through a difficult chapter. Choose an example to follow on a first pass. On your next pass, use a different observation, initial assumption, or parameter. Before checking the result, predict how the example should respond. If your prediction differs from what happens, look for the assumption you left unchanged without realizing it. The date and session number help you resume the chapter without losing the thread. Keep a question beside the result so you know what to investigate next.",
+        "sources": [
+          "CBMDGH5JQzQ",
+          "WdurCCUQ708",
+          "6XjeJMWqCx0",
+          "BvCPqNNUfNU"
+        ]
+      },
+      {
+        "title": "From a figure to runnable code",
+        "lines": [
+          "Use the Coding and Agents session as an entry point",
+          "Run a reference example first",
+          "Change a single parameter and save the result"
+        ],
+        "narration": "The July Coding and Agents session and the public companion repository give you a way to work alongside the textbook. Set a modest first goal. Reproduce an example and record the version of the source you used. Then make a small change with a clear expected effect. That experiment is easier to interpret when you keep an unchanged run for comparison. If a figure looks surprising, ask whether the equation, the plotting choices, or your input is responsible. A short run log with the setting, your expectation, and the result can make a later discussion much more concrete.",
+        "sources": [
+          "V46B4Xy1PeQ",
+          "qwjwbiJ1LLw",
+          "tmqPfDfQ5-s"
+        ]
+      },
+      {
+        "title": "When an agent acts in the world",
+        "lines": [
+          "Late cohort sessions reach robotics",
+          "List what can be sensed, changed, and delayed",
+          "Write a failure case before adding complexity"
+        ],
+        "narration": "The late November and December cohort recordings reach the chapter on active inference robotics. Before watching them, imagine a tabletop robot trying to reach a marker. Its camera sometimes loses sight of the marker, and a wheel command takes time to have an effect. An exercise for the viewer is to separate an uncertain measurement from a delayed action. Either can make the robot look like it is failing to follow the same plan. Write a failure case for each, then consider which observation might distinguish them. Bring that example as you read the robotics chapter or revisit the session.",
+        "sources": [
+          "S3Q7CV77c_E",
+          "QPohWDAGuKo"
+        ]
+      },
+      {
+        "title": "Make your own study route",
+        "lines": [
+          "Start with onboarding or a chapter review",
+          "Pair a recording with an executable example",
+          "Share a question another learner can reproduce"
+        ],
+        "narration": "Three recordings can be enough to build a study route through the year. Start with onboarding for the vocabulary or use the Part One review to refresh Chapters One through Five. Next, select a recorded technical session and pair it with an example you can execute. Finally, pick a later session that makes you question an assumption in the example. Try writing that question for a learner who has never joined the cohort. Include the source, the setup, and the observation that puzzled you. The strongest contribution might be a small reproducible case that makes the next session easier to enter.",
+        "sources": [
+          "7UbCTp7BAUQ",
+          "FnYCaCkah4U",
+          "V46B4Xy1PeQ",
+          "QPohWDAGuKo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "community",
+    "title": "The tools that keep the archive usable",
+    "subtitle": "Open courses, research templates, and spatial applications",
+    "cards": [
+      {
+        "title": "Follow a public thread",
+        "lines": [
+          "Start from a recording that speaks to your goal",
+          "Save the source and date",
+          "Locate a companion resource you can reuse"
+        ],
+        "narration": "The Institute's tooling recordings offer a practical route through the archive. In February, an Active InferAnt Stream introduces courses for all. Another February recording presents a local interface for Institute videos. Then a March stream describes a template for reproducible generative research. These are different entry points into the same kind of task. Choose an idea you want to carry into a class, a discussion, or a project. Save the recording that introduced it. Look for a companion resource with a public source, clear terms of use, and enough context for someone else to follow what you did.",
+        "sources": [
+          "GngvdY7-w10",
+          "8-wpEkwG8ck",
+          "YvnvWzHTQu8"
+        ]
+      },
+      {
+        "title": "An archive needs an address",
+        "lines": [
+          "The local interface offers several ways to browse",
+          "A title helps people discover a recording",
+          "A time reference helps them find a passage"
+        ],
+        "narration": "The February Journal Utilities recording presents a local interface with options for downloading, listening, viewing, and chatting about Institute videos. For this review, take away a small habit that works across these modes. Write down the original video and the position where a statement is made. If a transcript or a chat interface leads you there, open the recording and verify the passage before quoting it. Save the title as people will recognize it and record the source link independently. A teammate can then inspect the original context, even if they use a different interface.",
+        "sources": [
+          "8-wpEkwG8ck"
+        ]
+      },
+      {
+        "title": "Turn access into an activity",
+        "lines": [
+          "Start from a learner’s question",
+          "Offer one exercise and a way to check it",
+          "Keep attribution visible when adapting material"
+        ],
+        "narration": "A course resource becomes easier to use when a newcomer knows what to do first. The February Active InferAnt Stream on courses for all is a useful starting point for that question. Imagine adapting a short example for a local study group. Lead with a problem that learners can state in their own words. Give them an observable result to compare and show where the exercise came from. Before distributing the material, read the license and preserve the attribution it asks for. After the session, note where someone got stuck, then use that observation to improve the next version.",
+        "sources": [
+          "GngvdY7-w10"
+        ]
+      },
+      {
+        "title": "Reproduce the handoff",
+        "lines": [
+          "The March stream reviews a research template",
+          "Preserve inputs, configuration, and output",
+          "Try the steps from a fresh workspace"
+        ],
+        "narration": "The March stream on reproducible generative research describes a template that spans configuration through publication. A practical way to assess any such setup is to rehearse a handoff. Give a colleague the inputs, the version of the method, and the smallest useful output to compare. Ask them to attempt the workflow from a fresh workspace. A disagreement could lead you to check an undocumented dependency, a data conversion, or a choice made between steps. Use the recording to look for parts of the workflow that make these choices inspectable. The goal is to make the experiment possible to revisit.",
+        "sources": [
+          "YvnvWzHTQu8"
+        ]
+      },
+      {
+        "title": "Specify the map and the model",
+        "lines": [
+          "GEO-INFER supplies two October case studies",
+          "Check spatial units and observation boundaries",
+          "Ask what decisions the representation supports"
+        ],
+        "narration": "The October GEO INFER recordings approach spatial questions through Cascadia and California. Before viewing them, consider the difference between a map meant for orientation and a spatial model meant to inform a decision. Two maps may look similar while summarizing observations at different scales. If a result groups data by neighborhood, changing the boundary can change which patterns are visible. Make a note of the map's units and where they come from. Then ask what must stay fixed when comparing two places. That question is useful whether the model is expressed graphically, in code, or through a typed notation.",
+        "sources": [
+          "ULPPTRUvmg4",
+          "5mywSKGWDWQ"
+        ]
+      },
+      {
+        "title": "Close the loop with a contribution",
+        "lines": [
+          "Leave a reproducible note or a precise correction",
+          "Link to the public source",
+          "Make the next visit easier for someone else"
+        ],
+        "narration": "A useful contribution to the archive can start very small. Review one recording and identify a term that deserves a cross reference. Offer a time reference where a topic begins. Or take a public exercise and report the conditions under which you could reproduce its result. The Institute's year end trailer is a broad orientation, and the project recordings give you more specific places to start. Pick an entry that connects to work you already care about. When you share the result, include enough evidence for another person to check it and improve the note after you.",
+        "sources": [
+          "vptnYVgUvUs",
+          "8-wpEkwG8ck",
+          "YvnvWzHTQu8"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "symposium",
+    "title": "The sixth Applied Active Inference Symposium",
+    "subtitle": "Compare applications across two recorded days",
+    "cards": [
+      {
+        "title": "One event, several ways in",
+        "lines": [
+          "November 12–13, 2026, UTC",
+          "Day replays and standalone talks",
+          "Use the program to locate a contribution"
+        ],
+        "sources": [
+          "-v4IaFY9MZI",
+          "ccze9ay8D0o"
+        ],
+        "narration": "The sixth Applied Active Inference Symposium took place on November twelfth and thirteenth. The 2026 register contains two long day replays as well as separately indexed videos. They are different ways into the same event. Pick a long replay for the context of a sequence of talks. Pick a standalone recording when you want to discuss one distinct presentation. Forty-four register entries therefore count recordings, including the trailer. Some cover overlapping material. When sharing a contribution, use the original program to confirm its title and presenter, then link the recording that makes it easiest for someone else to find."
+      },
+      {
+        "title": "A maze made of words",
+        "lines": [
+          "Choose an interpretation",
+          "Request a contextual hint",
+          "Compare what changes after feedback"
+        ],
+        "sources": [
+          "GAmQEsobfPw"
+        ],
+        "narration": "Ahmad Nazzal's presentation takes us into a lexical T maze. In the associated proof of concept, an agent can commit to one of two readings of an ambiguous word, or obtain a contextual hint before deciding. In the simplest illustration, two readings start equally plausible. A fully informative deterministic hint resolves that ambiguity in the model. Think of a word such as bank in a sentence. A few extra words may make a financial setting more likely than a riverside setting. Our example helps show the logic of seeking context. A toy model invites separate experiments on people and language use."
+      },
+      {
+        "title": "Ask where the notation earns its keep",
+        "lines": [
+          "Represent the model explicitly",
+          "Trace variables across tools",
+          "Inspect what a translation preserves"
+        ],
+        "sources": [
+          "sK37fIWrbDk"
+        ],
+        "narration": "The Generalized Notation Notation session provides a place to ask what happens after a model has been drawn. A diagram can communicate the main dependencies. A structured representation can make you specify which quantities are observed, which are latent, and which choices are available. One exercise is to choose a two-state sensing problem and try to describe it to a colleague using only a diagram. Then add a short table with the likelihoods. Ask which assumptions each representation exposes. For claims about a particular tool or translation, open the recording and check the demonstrated workflow and version."
+      },
+      {
+        "title": "Follow the world modeling sequence",
+        "lines": [
+          "Introduction",
+          "Special issue overview",
+          "Accessible live coding"
+        ],
+        "sources": [
+          "JrX_OHtTZY0",
+          "QeieXrXjOj8",
+          "1lk1Iz_Ph6g"
+        ],
+        "narration": "Bradly Alicea's three indexed world modeling sessions give a useful sequence: an introduction, an overview of the special issue, and a live-coding session about accessibility. Try watching the first and the last as a pair. Before the coding begins, write down what you expect an example to represent, and how you would tell whether an intervention made a difference. When a software example appears, see which of those expectations you can turn into an actual test. A demonstration can help you learn an interface even when it leaves your broader scientific question open."
+      },
+      {
+        "title": "Compare use cases on the same terms",
+        "lines": [
+          "What does the system observe?",
+          "Which action changes its situation?",
+          "How is success judged?"
+        ],
+        "sources": [
+          "7UsyyvoPwug",
+          "2JV08bgyJjg"
+        ],
+        "narration": "A symposium lets us compare cases that would rarely appear in the same program. Put the robotics dexterity recording beside the working-group discussion about coordinating a field. These are different kinds of activity, and we should expect different observations and success criteria. What would count as a completed action in the first case? What would count as useful coordination in the second? Use the same three questions for both, then let the answers be different. A shared vocabulary is useful when it makes the differences easier to see and helps each group explain what its evidence can support."
+      },
+      {
+        "title": "Build a two-recording discussion",
+        "lines": [
+          "Pick one mechanism",
+          "Pair it with one application",
+          "Bring a question that could be answered"
+        ],
+        "sources": [
+          "orvfgAs-NVI",
+          "GAmQEsobfPw"
+        ],
+        "narration": "Start with Andrew Pashea's tutorial and pair it with the lexical T maze talk, or choose another pairing from the watch list. Give each person one observation to bring from their recording. During the discussion, avoid covering every slide. Focus on a single choice. Where does information enter the model, and when would getting additional information change the action? If the two recordings use different terms, make a small translation table. Mark any row where agreement is uncertain. You now have a shared artifact that can guide the next reading and highlight what remains to be checked."
+      }
+    ]
+  },
+  {
+    "id": "field-test",
+    "title": "Build a tiny model",
+    "subtitle": "An audience exercise in inference, choice and testing",
+    "cards": [
+      {
+        "title": "A Route With a Noisy Hint",
+        "lines": [
+          "Hidden state · reward on left or right",
+          "Action · look, go left, or go right",
+          "Observation · a hint pointing left or right"
+        ],
+        "narration": "Try one small design exercise before leaving the review. Imagine an explorer at a fork. Only one route ends at a reward. The explorer can take either route immediately, or spend a move looking at a sign that sometimes points the wrong way. On paper, put the hidden state, the observation and the action in three columns. The location of the reward is the state. The direction of the arrow is the observation. Looking and choosing a route are actions. The symposium talk on a lexical maze and the introductory ModelStream are points of departure. This version is our own invented example.",
+        "sources": [
+          "GAmQEsobfPw",
+          "q6Z-4aXO36U"
+        ]
+      },
+      {
+        "title": "Give the Sign a Likelihood",
+        "lines": [
+          "Prior · both routes equally likely",
+          "A correct arrow appears 4 times in 5",
+          "A left arrow moves belief to 80% left"
+        ],
+        "narration": "Begin with equal odds for left and right. Assume the sign points correctly four times out of five, whichever side holds the reward. If we see a left arrow, compare two ways it could have appeared. A left reward can produce a correct arrow. A right reward can produce a mistaken arrow. With equal prior odds, those possibilities have weights of four and one. After normalizing, we assign eighty percent to the left route. What happens if the sign is as reliable as a coin flip? The observation then contributes no information, and the original fifty-fifty belief survives. Write down your answer before the reveal.",
+        "sources": [
+          "q6Z-4aXO36U"
+        ]
+      },
+      {
+        "title": "Decide Whether to Look",
+        "lines": [
+          "Choose now · success probability 0.50",
+          "Look, then follow · success probability 0.80",
+          "The useful information must justify its cost"
+        ],
+        "narration": "The inference problem just answered, where is the reward after an observation? The decision problem asks whether to obtain that observation at all. Use a deliberately simple score. A correct choice yields one unit, an incorrect choice yields zero, and a look costs two tenths of a unit. Choosing immediately gives an expected score of one half. Looking and following the hint gives eight tenths before cost, or six tenths after it. Now imagine that looking costs four tenths. Which option wins? This is a worked reward comparison for our invented maze. Computing expected free energy would require a separate model and objective.",
+        "sources": [
+          "q6Z-4aXO36U",
+          "dBAx-VDVcPQ"
+        ]
+      },
+      {
+        "title": "Write a Table Others Can Test",
+        "lines": [
+          "Record the prior and observation table",
+          "Specify what changes after each action",
+          "Add two tests before writing the policy"
+        ],
+        "narration": "Turn your sketch into a model someone else can implement. Use rows for the two reward locations and columns for the two sign observations. Every row must sum to one. State explicitly that a look leaves the reward location fixed and returns a hint, while going left or right ends the trial. Then add two checks. If the likelihood rows are identical, the belief should stay the same. If a left sign is certain only when the reward is left, the posterior should concentrate on left. The coding session, the software release discussion, and the notation talk offer three next steps for making the sketch inspectable.",
+        "sources": [
+          "V46B4Xy1PeQ",
+          "dBAx-VDVcPQ",
+          "sK37fIWrbDk"
+        ]
+      },
+      {
+        "title": "Find a Test That Can Fail",
+        "lines": [
+          "Hold the map fixed",
+          "Change cue accuracy or inspection cost",
+          "Compare prediction with behavior"
+        ],
+        "narration": "Think of one observation that could prove your explanation incomplete. An explorer might keep inspecting even when our simple calculation favors choosing immediately. Perhaps the actual cost of looking is lower than we assumed. Perhaps making a wrong choice carries extra loss. Or the explorer may have learned that the reward changes between visits. Change only one of those assumptions at a time, then say which action or count would separate your new model from the old one. The robotics session is a reason to ask how observations, actions and their costs are actually measured when we move beyond paper.",
+        "sources": [
+          "QPohWDAGuKo",
+          "V46B4Xy1PeQ"
+        ]
+      },
+      {
+        "title": "Send One Reproducible Example",
+        "lines": [
+          "Share one model and one predicted result",
+          "Name an assumption and a possible failure",
+          "Point readers to the recording that helped"
+        ],
+        "narration": "For the audience exercise, write one short note in four parts. Describe the setting. Give the hint likelihood and the inspection cost. State which action your explorer should take. Then name a measurement that would make you change your mind. A concrete reply might say that with the same prior and the same cost, weaker hints should produce fewer looks in this particular model. It is a proposed test, and our example supplies no measured evidence about people or robots. Pick one related recording from the public watch list and explain how it helped you formulate a better question.",
+        "sources": [
+          "GAmQEsobfPw",
+          "q6Z-4aXO36U",
+          "QPohWDAGuKo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "roundtables",
+    "title": "Four roundtables and a watch plan",
+    "subtitle": "Turn a retrospective into the next conversation",
+    "cards": [
+      {
+        "title": "Four stops across the calendar",
+        "lines": [
+          "March 27 · Q1",
+          "June 29 · Q2",
+          "September 30 and December 4 · Q3 and Q4"
+        ],
+        "sources": [
+          "_HkuQ0HhikQ",
+          "nmu_ZVvv_-A",
+          "WrixYErQot0",
+          "jhIzOXA1ZFg"
+        ],
+        "narration": "The register lists four quarterly roundtables across the year. These conversations give us four chances to ask what participants wanted to discuss at the time. Start with March and December if you want a quick comparison. Add June and September to see where a topic first appears or changes shape. While watching, separate recurring community questions from the scientific claims made in the conversation. The list tells us where the sessions occur in the calendar. You and your group can build the comparison by collecting quotations with timestamps or by writing careful paraphrases with links."
+      },
+      {
+        "title": "Compare decisions rather than volume",
+        "lines": [
+          "Identify an open question",
+          "Write the next decision",
+          "Return at the following quarter"
+        ],
+        "sources": [
+          "_HkuQ0HhikQ",
+          "WrixYErQot0",
+          "jhIzOXA1ZFg"
+        ],
+        "narration": "Suppose the first roundtable raises a question about making material easier to find. Our proposed exercise is to state that question as a decision: which recording should a new learner watch first, and how will they know why it was chosen? At each later roundtable, look for new evidence that could improve your recommendation. Perhaps a textbook session makes one idea clearer, or a model demonstration supplies a runnable example. Keep the claim modest. A change in your recommendation is a fact about your reading process. It can point you back to an Institute decision that you then verify directly."
+      },
+      {
+        "title": "Three ways to start in 2027",
+        "lines": [
+          "Learn a concept in Fundamentals",
+          "Inspect a model in a ModelStream",
+          "Find an application in the symposium"
+        ],
+        "sources": [
+          "7UbCTp7BAUQ",
+          "q6Z-4aXO36U",
+          "ccze9ay8D0o"
+        ],
+        "narration": "For a newcomer, start with the Fundamentals onboarding session and keep one question in mind while you watch. For a builder, start with a model that makes its state and observation choices explicit. Try to change one number and predict what the result should do. For a reader with an application in mind, search the symposium topics and select a contribution with enough detail to illustrate an assumption. These are possible pathways through the catalog, and you can combine them. The goal is to leave with one thing you could explain or demonstrate to someone else."
+      },
+      {
+        "title": "Make a public reading note",
+        "lines": [
+          "Record the title and moment",
+          "State what was shown",
+          "Write one uncertainty in plain language"
+        ],
+        "sources": [
+          "jhIzOXA1ZFg",
+          "0AelTHwJcSo"
+        ],
+        "narration": "Make a reading note with four short parts. Give the recording title and a timestamp. Describe what you saw or heard. State what conclusion you think it supports. Finally, write one uncertainty that would matter to the conclusion. For a technical result, the uncertainty might be an assumption about the model. For a program or community update, it might be whether the idea was proposed, agreed, or already carried out. The note becomes useful to someone else because the next person knows where to look and what aspect to challenge. This is also a good way to send a correction."
+      },
+      {
+        "title": "A discussion format you can repeat",
+        "lines": [
+          "Five minutes of orientation",
+          "One comparison from two recordings",
+          "One follow-up with an owner"
+        ],
+        "sources": [
+          "nmu_ZVvv_-A",
+          "jhIzOXA1ZFg"
+        ],
+        "narration": "Here is a short session you can run with colleagues. Spend the opening minutes explaining why you paired the recordings. Ask two participants to bring one observation each. Put the observations side by side and give the group a few minutes to work out where they agree. Leave the unresolved question on screen while the group chooses the smallest follow-up. Someone might find a paper, examine a parameter, or invite a different perspective. Record the choice in shared notes and thank the people who found the evidence. Next time, start by checking what was learned."
+      },
+      {
+        "title": "Carry a question forward",
+        "lines": [
+          "Pick a recording",
+          "Try a comparison",
+          "Share a source and a question"
+        ],
+        "sources": [
+          "jhIzOXA1ZFg"
+        ],
+        "narration": "An annual review becomes useful when it changes what we watch and what we ask next. Choose a recording from the list that you would recommend to someone who is new to the field. Write one sentence explaining where to start in that recording. Then choose a contrasting recording and describe why the two belong together. You now have a small, shareable route through a much bigger archive. Thanks to the presenters, participants, volunteer teams, and viewers who made these conversations possible. The watch list and the modular lesson scripts are available with the FourCast bundle."
+      }
+    ]
+  }
+]

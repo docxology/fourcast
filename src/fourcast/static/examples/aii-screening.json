@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "title": "AII 2026 ReviewStream · Narrated Screening",
+  "segments": [
+    {
+      "role": "Slides",
+      "label": "A year in recorded Active Inference",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "What would a circuit have to explain?",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "From a generative model to a check",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "GuestStream and the questions that travel",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "A year in the Fundamentals cohort",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "The tools that keep the archive usable",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "The sixth Applied Active Inference Symposium",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "Build a tiny model",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "Four roundtables and a watch plan",
+      "minutes": 5
+    }
+  ]
+}

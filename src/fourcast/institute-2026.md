@@ -2,7 +2,36 @@
 
 This two-hour FourCast example reviews 166 public recordings across 11 series from the Institute's 2026 calendar. It makes room for guided comparisons, a five-minute break and audience discussion. The watch list includes all 166 entries. The proposed show uses representative recordings for discussion.
 
-## Rehearse the show
+## Screen the narrated edition
+
+Choose **Bundles** and search for **aii-screening**. Open **Lecture edition** to read the module outline and sources. Use **Fork ZIP** to save the editable lecture and screening agenda. The narrated film runs 34 minutes and 57 seconds. The screening agenda reserves 45 minutes, including time for discussion. Use the separate `aii-2026` agenda for the two-hour hosted review. See the [local production recipe](https://github.com/docxology/fourcast/tree/main/examples/aii-2026) to rebuild a module.
+
+```sh
+fourcast --example aii-screening
+fourcast --example aii-screening --export-library aii-screening.zip
+```
+
+| File | Use |
+| --- | --- |
+| `aii-screening.json` | The playback rundown. Each module has a whole-minute slot. |
+| `lecture-guide.html` | Read or print the screening guide, including the recording references. |
+| `lecture.json` | Edit the LectureCreate script and visual cues. |
+| `modules.json` | Edit the modules independently and see which recordings support each card. |
+
+The narrated edition uses a stock local neural voice and original visual cards. The public ZIP carries the editable source, screening instructions and the archive index. Rendered films and captioned lesson packs are produced separately. To revise a module, edit its source cards, render its narration and visual timeline, then inspect the caption timing at the new pace. The screening agenda uses whole minutes. Use the mastered chapter timings for the assembled film.
+
+### Load a rendered module
+
+Use the six files from the module's verified lesson pack with its exact screening agenda. The browser holds one verified lesson at a time.
+
+1. Launch a simulation with `fourcast --example aii-screening`. Choose **Media** and select the module's six lesson files. FourCast checks the agenda, segment and file hashes locally.
+2. Cue the module, inspect its poster in Preview and take it in the simulator. Try **CC**, pause and resume. For the next module, unload the current lesson and select the new pack.
+3. In a dedicated OBS collection, set up one scene and one local Media Source per module. Turn off looping, enable restart on activation and assign each cue to its own scene. Verify that the scene returns to silence on exit.
+4. For the bound offline playback controls, use a matching local scene map and one module pack at launch. Follow the [native lesson workflow](https://github.com/docxology/fourcast/blob/main/docs/lessons.md#test-a-dedicated-obs-media-source). The native collection can still hold every module as a separate scene.
+
+When reordering a film or moving a pack to another cue, rebind its manifest to the new agenda bytes and segment before verification. Review sound, captions, and Preview and Program pictures offline.
+
+## Rehearse the two-hour show
 
 ```sh
 fourcast --example aii-2026
