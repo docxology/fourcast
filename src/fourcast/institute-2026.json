@@ -1,0 +1,1626 @@
+{
+  "observed_utc": "2026-12-22T04:06:53+00:00",
+  "register_rows": 167,
+  "scheduled_excluded": 1,
+  "listings": [
+    "https://www.youtube.com/@ActiveInference/streams",
+    "https://www.youtube.com/@ActiveInference/videos",
+    "https://www.youtube.com/@theoreticalneurobiology/videos"
+  ],
+  "recordings": [
+    {
+      "date": "2026-01-13",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "A Theory of the Mechanics of Information",
+      "id": "DB6QSYw9XBY",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-01-15",
+      "series": "ModelStream",
+      "episode": "#019.1",
+      "title": "Active Inference in Discrete State Spaces from First Principles",
+      "id": "q6Z-4aXO36U",
+      "channel": "@ActiveInference",
+      "cue": 3
+    },
+    {
+      "date": "2026-01-26",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Neural Policy Composition from Free Energy Minimization",
+      "id": "NyLFA8folLw",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-01-29",
+      "series": "GuestStream",
+      "episode": "#126.1",
+      "title": "Distributed Information and Computation in Generic Quantum Systems",
+      "id": "jm70DuWHUI0",
+      "channel": "@ActiveInference",
+      "cue": 4
+    },
+    {
+      "date": "2026-01-30",
+      "series": "ModelStream",
+      "episode": "#020.1",
+      "title": "Learning extreme models with the Coupled Free Energy",
+      "id": "CFqMSSJ1X5g",
+      "channel": "@ActiveInference",
+      "cue": 3
+    },
+    {
+      "date": "2026-02-12",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Let there be information",
+      "id": "-h7lhDfCZ0M",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-02-14",
+      "series": "Active InferAnt Stream",
+      "episode": "#017.1",
+      "title": "\"Of Course I Can\" Active Inference Courses for All",
+      "id": "GngvdY7-w10",
+      "channel": "@ActiveInference",
+      "cue": 8
+    },
+    {
+      "date": "2026-02-18",
+      "series": "Active Inference Journal",
+      "episode": "2026-02-18",
+      "title": "Local Interface (Download, Listen, View, Chat) for Institute Videos (Journal Utilities v0.1.0)",
+      "id": "8-wpEkwG8ck",
+      "channel": "@ActiveInference",
+      "cue": 8
+    },
+    {
+      "date": "2026-02-18",
+      "series": "Talks",
+      "episode": "2026-02-18",
+      "title": "Hongju Pae: \"Alignment from Development: Growing Coherence from Within\"",
+      "id": "jFqT_ZR0Z8w",
+      "channel": "@ActiveInference",
+      "cue": 4
+    },
+    {
+      "date": "2026-02-25",
+      "series": "GuestStream",
+      "episode": "#015.4",
+      "title": "A Strange Loop Solution to the Hard Problem of Consciousness",
+      "id": "dTcuDE6nUpg",
+      "channel": "@ActiveInference",
+      "cue": 4
+    },
+    {
+      "date": "2026-02-28",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Justice for all",
+      "id": "OLTa68pHzzU",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-03-02",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "How do temporal and content-based predictions shape visual processing?",
+      "id": "rcRhRftZzLY",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-03-05",
+      "series": "ModelStream",
+      "episode": "#021.1",
+      "title": "Distributional Active Inference",
+      "id": "2NB7hTsp_F0",
+      "channel": "@ActiveInference",
+      "cue": 3
+    },
+    {
+      "date": "2026-03-22",
+      "series": "Active InferAnt Stream",
+      "episode": "#018.1",
+      "title": "A template/ approach to Reproducible Generative Research: Architecture and Ergonomics from Configuration through Publication",
+      "id": "YvnvWzHTQu8",
+      "channel": "@ActiveInference",
+      "cue": 8
+    },
+    {
+      "date": "2026-03-26",
+      "series": "GuestStream",
+      "episode": "#127.1",
+      "title": "On biological and artificial consciousness: A case for biological computationalism",
+      "id": "yFaRYAvix_Q",
+      "channel": "@ActiveInference",
+      "cue": 4
+    },
+    {
+      "date": "2026-03-27",
+      "series": "Roundtable",
+      "episode": "2026.1",
+      "title": "2026 Quarterly Roundtable #1",
+      "id": "_HkuQ0HhikQ",
+      "channel": "@ActiveInference",
+      "cue": 11
+    },
+    {
+      "date": "2026-03-31",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Observer Theory",
+      "id": "ywUOcxA5dEk",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-03-31",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Predictive Activity in Language Processing",
+      "id": "zK4cN_G1HjY",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-04-07",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Precision-Weighted Arbitration Between Interoception And Exteroception",
+      "id": "SaP5a79HDfY",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-04-07",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Tangential Action Spaces and Active Inference",
+      "id": "sqSsa8relXU",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-04-09",
+      "series": "ModelStream",
+      "episode": "#007.3",
+      "title": "pymdp 1.0.0",
+      "id": "dBAx-VDVcPQ",
+      "channel": "@ActiveInference",
+      "cue": 3
+    },
+    {
+      "date": "2026-04-14",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Active Attentional Inference for Multi-Attribute Choice Under Uncertainty",
+      "id": "2FbgOGMvN-Q",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-04-15",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "The Geometry of Discovery: Locating Scientific Structure Beyond LLMs and Knowledge Graphs",
+      "id": "A_zwenDkIm0",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-04-21",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Onboarding & Introduction (Session 1)",
+      "id": "7UbCTp7BAUQ",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-04-21",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Individually-Centric Cognition via Hierarchical Active Inference",
+      "id": "ty-3E_lLPco",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-04-24",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Onboarding & Introduction (Session 3)",
+      "id": "fc-GmNt3sNg",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-04-28",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 1 and Appendix A (Session 4)",
+      "id": "eZX2_UARjaY",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-04-30",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 1 and Appendix A (Session 5)",
+      "id": "dU2AEEsBLw4",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-05-01",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 1 and Appendix A (Session 6)",
+      "id": "7XrONg4dBrI",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-05-05",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 2 (Session 7)",
+      "id": "K9X0WsKx-mQ",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-05-08",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 2 (Session 8)",
+      "id": "j3zcAdQkZd4",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-05-10",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Fundamentals of Active Inference - Open Source code available",
+      "id": "qwjwbiJ1LLw",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-05-12",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 2 (Session 9)",
+      "id": "ZRtkCaC9GPQ",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-05-14",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "The Self as a Dynamic Model: Psychiatry, Prediction, and the Fragility of Mind",
+      "id": "SB_91lqFtPc",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-05-15",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 2 (Session 10)",
+      "id": "b1TeT_3VpjU",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-05-19",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 3 (Session 11)",
+      "id": "usPw16z06to",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-05-20",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Excitatory-inhibitory resonance in cognition stabilizes synaptic traces in memory",
+      "id": "YIOP376M0QQ",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-05-22",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 3 (Session 12)",
+      "id": "GMqkygROLO4",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-05-26",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 3 (Session 13)",
+      "id": "C9BBt5DmZuU",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-05-26",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "From Dysconnection to Intervention: A Pallidal Bottleneck for Precision Routing in Schizophrenia?",
+      "id": "dzulMgkXvRc",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-05-29",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 3 (Session 14)",
+      "id": "srW4pJDbxgU",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-06-01",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Fundamentals of Active Inference - Open Source code available up through Chapter 10",
+      "id": "tmqPfDfQ5-s",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-06-01",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Hierarchical Active Inference for Abstract Task Learning and Spatial Navigation",
+      "id": "qrwhUZe-mxE",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-06-02",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 4 (Session 15)",
+      "id": "5FOF6Lx_5lE",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-06-03",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Cortical circuits for predictive processing",
+      "id": "0AelTHwJcSo",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-06-05",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 4 (Session 16)",
+      "id": "uWovMDhfINU",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-06-08",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "A Novel Perspective Through the Lens of the FEP (sleep bruxism)",
+      "id": "OwEn_a4dIek",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-06-09",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 4 (Session 17)",
+      "id": "UQGvfgp0bq4",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-06-10",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "A machine that learns from its own experience",
+      "id": "-Lc9s5lfXtU",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-06-12",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 4 (Session 18)",
+      "id": "rU9VHq_zRYY",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-06-12",
+      "series": "ModelStream",
+      "episode": "#022.1",
+      "title": "Online Generalised Predictive Coding",
+      "id": "0pKxmZg5qXA",
+      "channel": "@ActiveInference",
+      "cue": 3
+    },
+    {
+      "date": "2026-06-16",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 4 (Session 19)",
+      "id": "U09k-58lO6I",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-06-18",
+      "series": "ModelStream",
+      "episode": "#023.1",
+      "title": "Formal Verification of Discrete Active Inference Systems in PRISM",
+      "id": "-q8XqVxQqXQ",
+      "channel": "@ActiveInference",
+      "cue": 3
+    },
+    {
+      "date": "2026-06-19",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 5 (Session 20)",
+      "id": "j9RaN7bkEFs",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-06-21",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Interactive Inference: A Simplified Active Inference Account of Interaction",
+      "id": "8zXRIkOYqxo",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-06-23",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 5 (Session 21)",
+      "id": "AwYVTQDHkt8",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-06-26",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 5 (Session 22)",
+      "id": "lMROkmtaUWo",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-06-28",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Information as Maximum-Calibre Deviations in Kinetic Ising Models",
+      "id": "zwQmPZDhXBM",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-06-29",
+      "series": "Roundtable",
+      "episode": "2026.2",
+      "title": "2026 Quarterly Roundtable #2",
+      "id": "nmu_ZVvv_-A",
+      "channel": "@ActiveInference",
+      "cue": 11
+    },
+    {
+      "date": "2026-06-30",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Part 1 review (Session 23)",
+      "id": "MjeQeWeyYhE",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-06-30",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Quantifying Phase Transitions in Human Development and Psychopathology",
+      "id": "_3_4L7UbREI",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-07-02",
+      "series": "GuestStream",
+      "episode": "#067.2",
+      "title": "Who Judges the Judges?",
+      "id": "t2TgSuYH-K8",
+      "channel": "@ActiveInference",
+      "cue": 4
+    },
+    {
+      "date": "2026-07-03",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Part 1 review (Session 24)",
+      "id": "FtGnkRJwk6U",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-07-07",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Coding + Agents (Session 25)",
+      "id": "V46B4Xy1PeQ",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-07-10",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Part 1 review (Session 26)",
+      "id": "FnYCaCkah4U",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-07-14",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 6 (Session 27)",
+      "id": "SBCl8DeaJYU",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-07-14",
+      "series": "GuestStream",
+      "episode": "#128.1",
+      "title": "Active Inference as the Test-Time Scaling Law for Physical AI Agents",
+      "id": "vjtYYbO9jCY",
+      "channel": "@ActiveInference",
+      "cue": 4
+    },
+    {
+      "date": "2026-07-14",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Quantitative Promise Theory: Intentionality and Inference in Autonomous Agents",
+      "id": "pXD8rwMZXc4",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-07-17",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 6 (Session 28)",
+      "id": "0ooXvnoxWto",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-07-17",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Active Inference as the Test-Time Scaling Law for Physical AI Agents",
+      "id": "8KCtHf0ewts",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-07-21",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 6 (Session 29)",
+      "id": "vV6F0dyB45s",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-07-24",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 6 (Session 30)",
+      "id": "PDI5oqODc2s",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-07-27",
+      "series": "GuestStream",
+      "episode": "#129.1",
+      "title": "TRIAD & ITCE Launch: The Thermodynamics of Ethics",
+      "id": "mXCOz4OOpho",
+      "channel": "@ActiveInference",
+      "cue": 4
+    },
+    {
+      "date": "2026-07-28",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 7 (Session 31)",
+      "id": "CBMDGH5JQzQ",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-07-29",
+      "series": "GuestStream",
+      "episode": "#130.1",
+      "title": "Understanding Integrative Complexity Through Active Inference",
+      "id": "IOuJgpK9M_A",
+      "channel": "@ActiveInference",
+      "cue": 4
+    },
+    {
+      "date": "2026-07-29",
+      "series": "ModelStream",
+      "episode": "#024.1",
+      "title": "Active Circuit Discovery: A Multi-Action POMDP Agent for Causal Feature Identification in Transformer Attribution Graphs",
+      "id": "U9Z0TIeq1Fc",
+      "channel": "@ActiveInference",
+      "cue": 3
+    },
+    {
+      "date": "2026-07-31",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 7 (Session 32)",
+      "id": "WdurCCUQ708",
+      "channel": "@ActiveInference",
+      "cue": 5
+    },
+    {
+      "date": "2026-08-04",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 7 (Session 33)",
+      "id": "6XjeJMWqCx0",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-08-07",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 7 (Session 34)",
+      "id": "BvCPqNNUfNU",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-08-11",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 8 (Session 35)",
+      "id": "1B8L0Fq8NYY",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-08-14",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 8 (Session 36)",
+      "id": "RaT71q68sOc",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-08-18",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 8 (Session 37)",
+      "id": "oOd1XOpuNw8",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-08-21",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 8 (Session 38)",
+      "id": "WaH-PjeLs9I",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-08-25",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 9 (Session 39)",
+      "id": "jDXo1J9kIwY",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-08-28",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 9 (Session 40)",
+      "id": "jnOck__J8vk",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-09-01",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 9 (Session 41)",
+      "id": "sXyUfpGHXNI",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-09-04",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 9 (Session 42)",
+      "id": "40oviQkOjbc",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-09-08",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 9 (Session 43)",
+      "id": "GdnjIgX0ZN8",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-09-11",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 9 (Session 44)",
+      "id": "teVT0s-rFbo",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-09-11",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "Radical Surprise: Sufficiency Conditions for Framework Reconfiguration in Active Inference—The Constitutive Role of Time",
+      "id": "2YRvKxmV4VE",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-09-15",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 10 (Session 45)",
+      "id": "MJ30RKyTyMw",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-09-18",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 10 (Session 46)",
+      "id": "i5iMnVG17QU",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-09-21",
+      "series": "ModelStream",
+      "episode": "#025.1",
+      "title": "IWAI 2026 Introduction to Active Inference",
+      "id": "qqW975To1rk",
+      "channel": "@ActiveInference",
+      "cue": 3
+    },
+    {
+      "date": "2026-09-22",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 10 (Session 47)",
+      "id": "GQYh03SoJ88",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-09-25",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 10 (Session 48)",
+      "id": "DVJKXtCx2Wo",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-09-29",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 10 (Session 49)",
+      "id": "xnS3NFee7JY",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-09-30",
+      "series": "Roundtable",
+      "episode": "2026.3",
+      "title": "2026 Quarterly Roundtable #3",
+      "id": "WrixYErQot0",
+      "channel": "@ActiveInference",
+      "cue": 11
+    },
+    {
+      "date": "2026-10-02",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 10 (Session 50)",
+      "id": "9cK0D8BnhOM",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-10-02",
+      "series": "GuestStream",
+      "episode": "#131.1",
+      "title": "Causal Architecture Dynamics Prior to Arrival of Self-replicators in a Model of Catalytic Networks Relevant to Origin-of-Life",
+      "id": "onxrJkX5xrY",
+      "channel": "@ActiveInference",
+      "cue": 4
+    },
+    {
+      "date": "2026-10-06",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 10 (Session 51)",
+      "id": "4zc0Eh23LmI",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-10-09",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 10 (Session 52)",
+      "id": "w4ecs7Tjvy0",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-10-13",
+      "series": "GEO-INFER",
+      "episode": "2026-10-13",
+      "title": "Homeward: Typed Geospatial Active Inference in Cascadia | GEO-INFER, GNN & Lean 4",
+      "id": "ULPPTRUvmg4",
+      "channel": "@ActiveInference",
+      "cue": 8
+    },
+    {
+      "date": "2026-10-16",
+      "series": "GuestStream",
+      "episode": "#132.1",
+      "title": "Root Frequency Theory: A Multiscale Framework for Measuring Coherence Through Active Inference",
+      "id": "d2BFJx7dWTQ",
+      "channel": "@ActiveInference",
+      "cue": 4
+    },
+    {
+      "date": "2026-10-20",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 11 (Session 53)",
+      "id": "itSNjf60uE4",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-10-20",
+      "series": "GEO-INFER",
+      "episode": "2026-10-20",
+      "title": "Active Inference Across California: Graphical Models & Geospatial Decisions",
+      "id": "5mywSKGWDWQ",
+      "channel": "@ActiveInference",
+      "cue": 8
+    },
+    {
+      "date": "2026-10-23",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 11 (Session 54)",
+      "id": "mEbZob3ywZQ",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-10-27",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 11 (Session 55)",
+      "id": "xbd_kuOpyb8",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-10-30",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 11 (Session 56)",
+      "id": "UlXrenlPPfk",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-11-03",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 12 (Session 57)",
+      "id": "HY7ZNhTOAhg",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-11-05",
+      "series": "ModelStream",
+      "episode": "#026.1",
+      "title": "Closed-form predictive coding via hierarchical Gaussian filters",
+      "id": "gcLQx0nAww0",
+      "channel": "@ActiveInference",
+      "cue": 3
+    },
+    {
+      "date": "2026-11-06",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 12 (Session 58)",
+      "id": "hMXUVEJOHAU",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-11-08",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 trailer",
+      "title": "6th Applied Active Inference Symposium | November 12–13, 2026",
+      "id": "7hxWcEat7Z0",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 04",
+      "title": "Ahmad Nazzal: “A Lexical T‑Maze for Active Inference”",
+      "id": "GAmQEsobfPw",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 05",
+      "title": "Bo Lee: “Maladaptive Daydreaming as a Precision Trap”",
+      "id": "77fFadTmVVk",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 06",
+      "title": "Antonio Lucas-Alba & Héctor M. Manrique: “Traffic Signs, Situated Cognition and Active Inference”",
+      "id": "yAPXw_deP40",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 07",
+      "title": "Avel Guénin—Carlut: “A precis of two principles - Towards a relational perspective on the FEP”",
+      "id": "-nNlGS_SIIE",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 08",
+      "title": "Alexander Sabine: “FEP and Active Inference through the lens of Winnicott’s Potential Space”",
+      "id": "bjsMPDY0gtk",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 09",
+      "title": "Adrian-Stelian & Sebastian Diaconescu: “Stimming as a Temporary Homeostatic Buffer in Autism”",
+      "id": "IF0gCvMtTG8",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 10",
+      "title": "Bradly Alicea: “The Benefits of Circuit Convolution”",
+      "id": "sAdgs6Treso",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 11",
+      "title": "Daniel Friedman: “GNN in 2026: Generalized Notation Notation for Applied Active Inference”",
+      "id": "sK37fIWrbDk",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 12",
+      "title": "Colin Turfus & Don Trubshaw: “Realms of cognitive engagement in Active Inference”",
+      "id": "mR_IaGtp-yE",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 13",
+      "title": "Bruce Tisler: “The Minimal Necessary Basis for Primitive State-of-Affairs Inquiry”",
+      "id": "vfstBuu2jiY",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 16",
+      "title": "Hyojun Choi: “Adaptive Prosociality Through Allostatic Regulation in Social Dynamics”",
+      "id": "DeXWDskwACc",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 17",
+      "title": "Harshil Shah & Satyaki Maitra: “VAMAI: Active Inference for Training-Free UAV Navigation”",
+      "id": "zlR3Q06OTZs",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 19",
+      "title": "Clippinger, Grimm & Friedman: “Coupling energy-system models: Active Inference in NEST”",
+      "id": "-cwh4KYriMY",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 20",
+      "title": "Jean-François Cloutier: “Who knows”",
+      "id": "gkZvEtPYDPY",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 21",
+      "title": "Luca Possati: “Active inference and design”",
+      "id": "ZfvC56Cw7Fk",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 23",
+      "title": "Michael Walker & Héctor M. Manrique: “Active Inference, Information, Human Evolution”",
+      "id": "Hef9pmb-BQM",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 24",
+      "title": "Matthew Brown: “Unlocking Robotic Dexterity”",
+      "id": "7UsyyvoPwug",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 35",
+      "title": "Lancelot Da Costa: “Toward Active World Modeling”",
+      "id": "iqVwJY4vNhA",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 36",
+      "title": "Vitória de Souza: “Modelling Language Comprehension with Embodied Active Inference”",
+      "id": "yo77gGo-RBw",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 39",
+      "title": "Patricia Craja: “Percepia: Perceptual Phenotyping from Conversation”",
+      "id": "D-dVUOhL-Zg",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 40",
+      "title": "Anna Pereira: “A First Principle Perspective for AI Safety”",
+      "id": "qh1B0fCxYgY",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-11",
+      "series": "Theoretical Neurobiology Group",
+      "episode": "",
+      "title": "In the Theater of Dreams",
+      "id": "K46rkvbvAcE",
+      "channel": "@theoreticalneurobiology",
+      "cue": 2
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 part 1",
+      "title": "6th Applied Active Inference Symposium (Day 1, Nov 12, 2026) ~ LIVE",
+      "id": "-v4IaFY9MZI",
+      "channel": "@ActiveInference",
+      "cue": 9
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 14",
+      "title": "Bradly Alicea: “World Models, Part I: Introduction to World Modeling”",
+      "id": "JrX_OHtTZY0",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 15",
+      "title": "Bradly Alicea: “World Models, Part II: Overview of the World Models Special Issue”",
+      "id": "QeieXrXjOj8",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 18",
+      "title": "Daniel Dragolich: “NUMEN: Bare metal inference”",
+      "id": "FOcdRjuQ41c",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 22",
+      "title": "Montijn van Loo: “Solving the Relevance Problem: A General Relevance Criterion in Active Inference”",
+      "id": "KUBYfui6WHo",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 25",
+      "title": "Montijn van Loo: “The Mark of the Moral and the Shared Author Hypothesis”",
+      "id": "2p9E5gNoujo",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 26",
+      "title": "Viraj Deshwal: “A derived self”",
+      "id": "wvBGRMZD7gQ",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 27",
+      "title": "Tran Hoang Linh: “Dynamic Action-Space Adaptation via Contrastive Transition Adaptation”",
+      "id": "y4Bs0kARrYI",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 28",
+      "title": "Tiga Kailimai: “What becomes available next?”",
+      "id": "AkJMRQEFvWM",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 29",
+      "title": "Tao Gong & Hangjun Chu: “What bounds the surprisal? Zones of Bounded Surprisal”",
+      "id": "ahu8b3fZGU8",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 30",
+      "title": "Stell: “Where the Theories Stop: What Free Energy and Integrated Information Actually Buy You”",
+      "id": "D-YLe3F9d7w",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 31",
+      "title": "Sheena Yap Chan: “When Agency Stalls: The Human Readiness Gap”",
+      "id": "Krkrh21a0aU",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 32",
+      "title": "Harshil Shah & Andrew Pashea: “Partner-Specific Affective Precision in Social Active Inference”",
+      "id": "6dEU_PLd84U",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 33",
+      "title": "Robert Worden: “Language, Self and the Shadow Audience”",
+      "id": "M_NSiRfU1io",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 34",
+      "title": "Xin Sun: “From Lived Experience to Mathematical Mapping”",
+      "id": "1K7yg7M385s",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 37",
+      "title": "Andrew Pashea: “Active Inference Tutorial: Perspectives, Correlates, and Future Directions”",
+      "id": "orvfgAs-NVI",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 38",
+      "title": "Paulo Santiago: “Congruent Interaction Geometry”",
+      "id": "9rWvuoAWD0Y",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 41",
+      "title": "Jesse Parent & Avery Lim: “From Minimal Model Systems to World Models”",
+      "id": "nlfqPQBA01M",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 42",
+      "title": "Michael Lennon: “Seeing the System Together: Active Inference for Networks That Learn Together”",
+      "id": "vdL25LCA2Ag",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-12",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 43",
+      "title": "Active Inference Working Groups: “Coordinating the Field”",
+      "id": "2JV08bgyJjg",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-13",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 part 2",
+      "title": "6th Applied Active Inference Symposium (Day 2, Nov 13, 2026) ~ LIVE",
+      "id": "ccze9ay8D0o",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-14",
+      "series": "Applied Active Inference Symposium",
+      "episode": "2026 talk 44",
+      "title": "Bradly Alicea: “World Models, Part III: Making World Models Accessible” (Live Coding)",
+      "id": "1lk1Iz_Ph6g",
+      "channel": "@ActiveInference",
+      "cue": 10
+    },
+    {
+      "date": "2026-11-17",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 12 (Session 59)",
+      "id": "ftb9hHJRmq4",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-11-20",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Chapter 12 (Session 60)",
+      "id": "1G7slv0_97o",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-11-24",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Ch. 13: Active Inference Robotics (Session 61)",
+      "id": "S3Q7CV77c_E",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-11-27",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Ch. 13: Active Inference Robotics (Session 62)",
+      "id": "FR5AZKEILSM",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-12-01",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Ch. 13: Active Inference Robotics (Session 63)",
+      "id": "NCl2_2m76ng",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-12-04",
+      "series": "Announcements",
+      "episode": "2026-12-04",
+      "title": "Welcome to the Active Inference Institute (2026 channel trailer)",
+      "id": "vptnYVgUvUs",
+      "channel": "@ActiveInference",
+      "cue": 8
+    },
+    {
+      "date": "2026-12-04",
+      "series": "Fundamentals",
+      "episode": "",
+      "title": "Ch. 13: Active Inference Robotics (Session 64)",
+      "id": "QPohWDAGuKo",
+      "channel": "@ActiveInference",
+      "cue": 6
+    },
+    {
+      "date": "2026-12-04",
+      "series": "Roundtable",
+      "episode": "2026.4",
+      "title": "2026 Quarterly Roundtable #4",
+      "id": "jhIzOXA1ZFg",
+      "channel": "@ActiveInference",
+      "cue": 11
+    },
+    {
+      "date": "2026-12-15",
+      "series": "GuestStream",
+      "episode": "#136.1",
+      "title": "Cognitive-affective symptoms in dysautonomia re-examined through the lens of Active Inference",
+      "id": "lO4ULV9Z65w",
+      "channel": "@ActiveInference",
+      "cue": 4
+    },
+    {
+      "date": "2026-12-16",
+      "series": "GuestStream",
+      "episode": "#135.1",
+      "title": "Active Inference and the Ethics of Repair",
+      "id": "DOfn7ORFwno",
+      "channel": "@ActiveInference",
+      "cue": 4
+    }
+  ],
+  "cues": [
+    {
+      "goal": "Set the scope and open with a poll",
+      "highlights": [],
+      "prompt": "What did you come for this year: a model, a course, a research conversation or a community?",
+      "host": "Show the series counts. Ask everyone to name a recording or a concept they want to revisit."
+    },
+    {
+      "goal": "Trace a question across scales",
+      "highlights": [
+        "NyLFA8folLw",
+        "0AelTHwJcSo",
+        "K46rkvbvAcE"
+      ],
+      "prompt": "What evidence would connect a circuit-level account to a prediction about behavior?",
+      "host": "Introduce the Theoretical Neurobiology Group as a separate channel in the Institute register. Connect the language of neural policies to the recordings on cortical circuits and dreams."
+    },
+    {
+      "goal": "Compare what each model makes explicit",
+      "highlights": [
+        "q6Z-4aXO36U",
+        "dBAx-VDVcPQ",
+        "-q8XqVxQqXQ",
+        "gcLQx0nAww0"
+      ],
+      "prompt": "Which part of the model would you implement first, and what observation would make you revise it?",
+      "host": "Use the discrete-state-space session as a baseline. Compare the affordances of a software release, a verification method and a predictive coding formulation."
+    },
+    {
+      "goal": "Keep hypotheses, evidence and applications distinct",
+      "highlights": [
+        "IOuJgpK9M_A",
+        "lO4ULV9Z65w",
+        "DOfn7ORFwno"
+      ],
+      "prompt": "What does each conversation leave open for a reader to test or challenge?",
+      "host": "Use the recordings to introduce questions about complexity, lived experience and ethics. Identify the speaker's claim and invite a source-based correction. Keep clinical discussion at the level of the recording."
+    },
+    {
+      "goal": "Give newcomers a pathway into the textbook group",
+      "highlights": [
+        "7UbCTp7BAUQ",
+        "V46B4Xy1PeQ",
+        "WdurCCUQ708"
+      ],
+      "prompt": "What helped you move from the vocabulary to doing something with the model?",
+      "host": "Take the audience from the opening session through a coding discussion to chapter 7. Use the catalog to show the intervening sessions."
+    },
+    {
+      "goal": "Follow the progression toward application",
+      "highlights": [
+        "6XjeJMWqCx0",
+        "xnS3NFee7JY",
+        "QPohWDAGuKo"
+      ],
+      "prompt": "Which earlier assumption would you revisit when building an agent that acts in the physical world?",
+      "host": "Compare the early chapter 7 discussion with the later textbook recording and the robotics sessions. Point to the index for the complete course sequence in this snapshot."
+    },
+    {
+      "goal": "Collect questions and prepare the second half",
+      "highlights": [],
+      "prompt": "Which pair of recordings should we compare after the break?",
+      "host": "Keep the holding slate up. Check the return scene, captions if used, and the planned playback audio route."
+    },
+    {
+      "goal": "Follow a resource from discussion to reuse",
+      "highlights": [
+        "GngvdY7-w10",
+        "8-wpEkwG8ck",
+        "ULPPTRUvmg4"
+      ],
+      "prompt": "What would make an Institute resource easier for a newcomer to reuse?",
+      "host": "Connect courses, reproducible research, the video archive and geospatial models. Show a public landing page or a cue slate while discussing concrete ways to get involved."
+    },
+    {
+      "goal": "Start with the public program and trace one comparison",
+      "highlights": [
+        "-v4IaFY9MZI",
+        "GAmQEsobfPw",
+        "sK37fIWrbDk",
+        "iqVwJY4vNhA"
+      ],
+      "prompt": "What is the smallest example you could use to compare two of these applied methods?",
+      "host": "Orient viewers to the two-day event. Distinguish the Day 1 replay, the trailer and the separately indexed talks."
+    },
+    {
+      "goal": "Compare implementation and coordination",
+      "highlights": [
+        "ccze9ay8D0o",
+        "orvfgAs-NVI",
+        "2JV08bgyJjg",
+        "1lk1Iz_Ph6g"
+      ],
+      "prompt": "Which application would tell us whether a method transfers across settings?",
+      "host": "Connect the second event replay to its related tutorials, coordination and live coding. Group by the register's posting date, with the final standalone talk here."
+    },
+    {
+      "goal": "Put the year’s changes in context",
+      "highlights": [
+        "_HkuQ0HhikQ",
+        "nmu_ZVvv_-A",
+        "WrixYErQot0",
+        "jhIzOXA1ZFg"
+      ],
+      "prompt": "What became clearer from the first roundtable to the fourth?",
+      "host": "Give each quarter a short recap. Use the December roundtable as the Institute’s own retrospective and distinguish it from this review."
+    },
+    {
+      "goal": "Answer questions and make a cross-series connection",
+      "highlights": [],
+      "prompt": "Name two recordings from different blocks and a question that connects them.",
+      "host": "Take two audience questions and one correction. Ask for a video title or link before discussing a claim. Use any remaining time for a recording skipped during a block."
+    },
+    {
+      "goal": "Share the catalog and close",
+      "highlights": [],
+      "prompt": "Which recording will you recommend to someone arriving in 2027?",
+      "host": "Share the archive link and thank presenters, volunteers and viewers. Point newcomers to the Institute’s public resource page."
+    }
+  ]
+}

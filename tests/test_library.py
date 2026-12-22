@@ -22,7 +22,7 @@ class Library(unittest.TestCase):
     def test_catalog_coverage_and_clock(self):
         entries = catalog()
         self.assertEqual([r["id"] for r in entries], list(EXAMPLES))
-        self.assertEqual(len(set(EXAMPLES)), 18)
+        self.assertEqual(len(set(EXAMPLES)), 19)
         keys, numbers = set(), set()
         for name in SERIES:
             plan = show_plan(name)
@@ -38,6 +38,39 @@ class Library(unittest.TestCase):
                 numbers.add(work["number"])
         self.assertEqual(len(keys), 126)
         self.assertEqual(len(numbers), 126)
+
+    def test_institute_review_snapshot_and_fork(self):
+        from collections import Counter
+        from datetime import date
+        import re
+
+        name = "aii-2026"
+        root = f"FourCast/{name}/"
+        plan = show_plan(name)
+        self.assertEqual((plan["count"], plan["minutes"]), (13, 120))
+        self.assertEqual(plan["segments"][6]["role"], "Holding")
+        self.assertEqual(plan["segments"][8]["startMinute"], 73)
+        with ZipFile(BytesIO(library_zip(name))) as archive:
+            book = json.loads(archive.read(root + "recordings.json"))
+            entries = book["recordings"]
+            self.assertEqual(len(entries), 166)
+            self.assertEqual(len({row["id"] for row in entries}), len(entries))
+            self.assertEqual(len({row["series"] for row in entries}), 11)
+            self.assertEqual(Counter(row["cue"] for row in entries),
+                             {2:26, 3:9, 4:12, 5:33, 6:32, 8:6, 9:23, 10:21, 11:4})
+            self.assertTrue(all(date.fromisoformat(row["date"]).year == 2026 for row in entries))
+            self.assertTrue(all(set(row) == {"id","title","date","cue","series","episode","channel"}
+                                and re.fullmatch(r"[A-Za-z0-9_-]{11}", row["id"]) for row in entries))
+            for number, cue in enumerate(book["cues"], 1):
+                self.assertLessEqual(set(cue["highlights"]), {row["id"] for row in entries if row["cue"] == number})
+            watch = archive.read(root + "watch-list.html").decode()
+            self.assertEqual(re.findall(r"https://www.youtube.com/watch\?v=([A-Za-z0-9_-]{11})", watch),
+                             [row["id"] for n in range(1, 14) for row in entries if row["cue"] == n])
+            for companion in ("watch-list.html", "cue-slates.html", "host-guide.html"):
+                html = archive.read(root + companion).decode()
+                self.assertNotIn("<script", html)
+                self.assertNotIn("superhuman.com", html)
+            self.assertEqual(len(archive.read(root + "chapters.txt").splitlines()), 13)
 
     def test_fork_archive_is_public_and_reproducible(self):
         data = library_zip()

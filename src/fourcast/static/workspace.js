@@ -403,6 +403,20 @@ export function workspace({$, el, button, dialog, close, toast, getPlan, setPlan
             info.textContent+=" · 130 papers + 11 companions";
             card.append(deck);
           }
+          if (row.id==="aii-2026") {
+            const links=el("div","","reviewDeck");
+            const watch=el("a","Watch list ↗");
+            const host=el("a","Host guide ↗");
+            watch.href="/aii-2026/watch-list.html";
+            host.href="/aii-2026/host-guide.html";
+            for (const link of [watch,host]) {
+              link.target="_blank";
+              link.rel="noopener noreferrer";
+            }
+            links.append(watch,host);
+            info.textContent+=" · "+row.recordings+" public recordings";
+            card.append(links);
+          }
           cards.append(card);
         }
         if (!rows.length) cards.append(el("p","Try a title, a scene role or an episode number."));

@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "title": "Active Inference Institute · 2026 ReviewStream",
+  "segments": [
+    {
+      "role": "Opening",
+      "label": "A year in recorded Active Inference",
+      "minutes": 4
+    },
+    {
+      "role": "Slides",
+      "label": "Theoretical Neurobiology · predictions and circuits",
+      "minutes": 10
+    },
+    {
+      "role": "Slides",
+      "label": "ModelStreams · from assumptions to executable models",
+      "minutes": 10
+    },
+    {
+      "role": "Slides",
+      "label": "Guest conversations · complexity, care and repair",
+      "minutes": 12
+    },
+    {
+      "role": "Slides",
+      "label": "Fundamentals · onboarding to chapter 7",
+      "minutes": 12
+    },
+    {
+      "role": "Slides",
+      "label": "Fundamentals · chapter 7 to robotics",
+      "minutes": 12
+    },
+    {
+      "role": "Holding",
+      "label": "Intermission",
+      "minutes": 5
+    },
+    {
+      "role": "Slides",
+      "label": "Building in the open · learning, archives and maps",
+      "minutes": 8
+    },
+    {
+      "role": "Slides",
+      "label": "Applied Active Inference Symposium · first set and Day 1",
+      "minutes": 12
+    },
+    {
+      "role": "Slides",
+      "label": "Applied Active Inference Symposium · second set and Day 2",
+      "minutes": 12
+    },
+    {
+      "role": "Discussion",
+      "label": "Four quarterly roundtables",
+      "minutes": 8
+    },
+    {
+      "role": "Discussion",
+      "label": "What should we watch together next?",
+      "minutes": 12
+    },
+    {
+      "role": "Closing",
+      "label": "Next steps and credits",
+      "minutes": 3
+    }
+  ]
+}

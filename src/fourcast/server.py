@@ -9,7 +9,7 @@ from pathlib import Path
 from .console import Refused
 from . import year
 from .solar_status import wind_status
-from .kits import EXAMPLES, MEDIA, solar_kit, catalog, library_zip
+from .kits import EXAMPLES, MEDIA, solar_kit, catalog, institute_kit, library_zip
 
 
 ASSETS = {
@@ -88,6 +88,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/review-2026":
             html = year.deck_html(year.edition())
             return self.reply(200, html.encode(), "text/html; charset=utf-8")
+        if self.path in ("/aii-2026/watch-list.html", "/aii-2026/host-guide.html", "/aii-2026/cue-slates.html"):
+            name = self.path.rsplit("/", 1)[1]
+            return self.reply(200, institute_kit()[name].encode(), "text/html; charset=utf-8")
         if self.path == "/catalog.json":
             return self.reply(200, catalog())
         if self.path == "/kits/library.zip":

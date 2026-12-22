@@ -705,6 +705,55 @@ def review_deck(page, search):
     print("PASS ReviewStream presenter, clean audience, evidence, log recovery and two-hour boundary")
 
 
+def institute_show(browser, url, screenshot=None):
+    """Open the kit through its normal desk workflow in simulation."""
+    from fourcast.kits import library_zip
+    page = browser.new_page(viewport={"width": 1360, "height": 960}, accept_downloads=True)
+    errors, commands, external = [], [], []
+    page.context.on("request", lambda request: (
+        commands.append(request.url) if request.url.endswith("/action") else
+        external.append(request.url) if not request.url.startswith(url.split("#")[0]) else None))
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(url)
+    page.locator("#bundles").click()
+    page.get_by_label("Search examples").fill("aii-2026")
+    expect(page.locator(".libraryRow")).to_have_count(1)
+    expect(page.locator(".libraryRow")).to_contain_text("166 public recordings")
+    with page.expect_download() as download:
+        page.locator(".libraryRow a[download]").click()
+    assert Path(download.value.path()).read_bytes() == library_zip("aii-2026")
+    with page.expect_popup() as pending:
+        page.get_by_role("link", name="Watch list ↗").click()
+    watch = pending.value
+    expect(watch.locator(".recording")).to_have_count(166)
+    assert watch.evaluate("!window.opener")
+    watch.set_viewport_size({"width":390, "height":820})
+    assert watch.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    watch.close()
+    with page.expect_popup() as pending:
+        page.get_by_role("link", name="Host guide ↗").click()
+    host = pending.value
+    link = host.get_by_role("link", name="Open slate 09")
+    link.click()
+    expect(host.locator("article:visible")).to_have_count(1)
+    expect(host.locator("article:visible h1")).to_contain_text("Day 1")
+    host.set_viewport_size({"width":1920,"height":1080})
+    if screenshot:
+        host.screenshot(path=screenshot)
+    host.close()
+    page.locator(".libraryRow button").click()
+    page.get_by_role("button", name="Load rundown").click()
+    expect(page.locator("#agenda .cueRow")).to_have_count(13)
+    expect(page.locator("#showTitle")).to_have_text("Active Inference Institute · 2026 ReviewStream")
+    assert not commands and not external and not errors, (commands, external, errors)
+    page.locator(".cueRow").nth(8).click()
+    page.locator("#cueSegment").click()
+    expect(page.locator("#preview .sceneName")).to_have_text("Slides")
+    assert len(commands) == 1
+    page.close()
+    print("PASS Institute watch list, cue slates, fork archive and simulated cue")
+
+
 def library_show(browser, url, screenshot):
     from fourcast.kits import library_zip
     page = browser.new_page(viewport={"width": 1360, "height": 960},accept_downloads=True)
@@ -900,6 +949,7 @@ def main():
     parser.add_argument("--solar-screenshot", type=Path, help="Save the SynthOBS rehearsal monitors")
     parser.add_argument("--library-screenshot", type=Path, help="Save the searchable episode catalog")
     parser.add_argument("--review-screenshot", type=Path, help="Save an unconfirmed Cut rehearsal")
+    parser.add_argument("--institute-screenshot", type=Path, help="Save a clean Institute cue slate")
     args = parser.parse_args()
     with (
         Server(Console(Rehearsal(), mode="rehearsal")) as server,
@@ -921,6 +971,7 @@ def main():
                     worker.start()
                     try:
                         solar_show(browser, show.launch_url(), args.solar_screenshot)
+                        institute_show(browser, show.launch_url(), args.institute_screenshot)
                         library_show(browser, show.launch_url(), args.library_screenshot)
                     finally:
                         show.shutdown()

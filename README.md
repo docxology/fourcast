@@ -31,7 +31,7 @@ Standard Python installations can also run `python -m pip install .` in a virtua
 
 A local bridge opens a tab in your default browser. Keep the terminal open. The default show uses generated artwork, simulated sound levels and in-memory outputs. It works without an OBS installation, a channel account or a streaming destination.
 
-1. Choose **Bundles** to search 18 shows by title, episode or scene role. Select a title to load it or **Fork ZIP** to edit a copy.
+1. Choose **Bundles** to search 19 shows by title, episode or scene role. Select a title to load it or **Fork ZIP** to edit a copy.
 2. Select a row in **Rundown** and press **Cue**. Check Preview, then try **Cut** or **Fade**.
 3. Start the local clock, mark a chapter and add a note. Export the log or chapter text.
 4. Press Control-C in the launcher terminal to close the bridge. Closing a browser tab alone leaves the bridge running.
@@ -75,6 +75,7 @@ In the dashboard, use the arrow keys in **Rundown** to browse pending cues. Ente
 | `fourcast --example lightning` | A five-minute talk with three cues |
 | `fourcast --example demo` | A ten-minute walkthrough with a question break |
 | `fourcast --example workshop` | A twenty-minute lesson with a timed exercise |
+| `fourcast --example aii-2026` | Two-hour [Institute video archive review](src/fourcast/institute-2026.md) with a public watch list and cue slates |
 | `fourcast --example review-2026` | A two-hour [annual broadcast with individual cards](docs/reviewstream.md) |
 | `fourcast --example daf-01` | The first of [nine DAF ReviewStream 2026 episodes](docs/reviewstream.md) |
 | `fourcast --example synthobs` | A solar-wind replay with an interruption drill |

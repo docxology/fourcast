@@ -7,11 +7,11 @@ from zipfile import ZipFile, ZipInfo
 
 from .briefing import brief_page, handoffs
 from .launch import load_plan
-from . import year
+from . import institute_review, year
 
 ROOT = Path(__file__).parent
 SERIES = tuple(f"daf-{n:02}" for n in range(1, 10))
-EXAMPLES = ("interview", "roundtable", "review", "synthobs", "lightning", "demo", "workshop", "synthobs-current", year.SHOW, *SERIES)
+EXAMPLES = ("interview", "roundtable", "review", "synthobs", "lightning", "demo", "workshop", "synthobs-current", year.SHOW, *SERIES, institute_review.SHOW)
 SOLAR = {
     "Solar title": "opening.jpg",
     "Solar wind": "wind.jpg",
@@ -58,7 +58,13 @@ def catalog():
     for name in EXAMPLES:
         plan = show_plan(name)
         del plan["segments"]
-        entries.append(dict(id=name, group="DAF ReviewStream 2026" if name in SERIES or name == year.SHOW else "Shows", **plan))
+        group = "Shows"
+        if name in SERIES or name == year.SHOW:
+            group = "DAF ReviewStream 2026"
+        elif name == institute_review.SHOW:
+            group = institute_review.GROUP
+            plan["recordings"] = len(institute_review.edition()["recordings"])
+        entries.append(dict(id=name, group=group, **plan))
     return entries
 
 
@@ -87,9 +93,20 @@ def run_sheet(name):
     if name == year.SHOW:
         lines += ["Open host.html for timed paper cues. Keep host notes off the captured display.",
                   "The separate audience view is available from Bundles or --export-review."]
+    if name == institute_review.SHOW:
+        lines += ["Open host-guide.html for representative recordings and prompts.",
+                  "Use the clean cue slates for OBS. Share watch-list.html with viewers."]
     if name in SERIES:
         lines += ["Match each catalog number to sources.json. Confirm versions and dates before presenting."]
     return "\n".join(lines) + "\n"
+
+
+@lru_cache(maxsize=1)
+def institute_kit():
+    """Serve identical public companion assets from the bundle and the desk."""
+    files = institute_review.kit_files(show_plan(institute_review.SHOW))
+    files["README.md"] = (ROOT / "institute-2026.md").read_bytes()
+    return files
 
 
 @lru_cache(maxsize=2)
@@ -115,6 +132,9 @@ def library_zip(name=None):
                 add(f"{key}/stream-title.txt", year.TITLE + "\n")
                 add(f"{key}/stream-description.txt", year.description(book))
                 add(f"{key}/sources.json", json.dumps(year.bibliography(book), ensure_ascii=False, indent=2))
+            if key == institute_review.SHOW:
+                for filename, content in institute_kit().items():
+                    add(f"{key}/{filename}", content)
             if key in SERIES:
                 add(f"{key}/sources.json", json.dumps(review_sources(key), ensure_ascii=False, indent=2))
             if key == "synthobs-current":

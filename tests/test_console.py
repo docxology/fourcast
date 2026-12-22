@@ -455,7 +455,12 @@ class LocalHTTPChecks(unittest.TestCase):
         from fourcast.kits import catalog, library_zip
         self.assertEqual(json.loads(self.request("/catalog.json",200,method="GET")), catalog())
         self.assertEqual(self.request("/fork/demo.zip",200,method="GET"),library_zip("demo"))
-        for path in ("/fork/unknown.zip","/fork/../demo.zip","/catalog.json?path=config"):
+        from fourcast.kits import institute_kit
+        for name in ("watch-list.html", "host-guide.html", "cue-slates.html"):
+            data = self.request("/aii-2026/" + name, 200, method="GET")
+            self.assertEqual(data, institute_kit()[name].encode())
+        for path in ("/fork/unknown.zip","/fork/../demo.zip","/catalog.json?path=config",
+                     "/aii-2026/recordings.json","/aii-2026/watch-list.html?atlas=other"):
             self.request(path,404,method="GET")
 
     def test_malformed_readback_after_action_is_unconfirmed(self):

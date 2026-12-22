@@ -11,6 +11,7 @@ Choose **Bundles** to load a built-in plan or inspect a local JSON file.
 | [Lightning talk](../src/fourcast/static/examples/lightning.json) | Five minutes. Opening, result and one takeaway. |
 | [Product demo](../src/fourcast/static/examples/demo.json) | Ten minutes. Demonstration, objection and next step. |
 | [Hands-on workshop](../src/fourcast/static/examples/workshop.json) | Twenty minutes including a five-minute independent exercise. |
+| [Institute video archive review](../src/fourcast/institute-2026.md) | `aii-2026` runs 120 minutes. Use **Watch list** for 166 public recording links and **Host guide** for discussion prompts and cue slates. |
 | [A year in 130 papers](reviewstream.md) | `review-2026` runs 120 minutes. Open the presenter from Bundles for a clean audience window and 141 timed works. |
 | [DAF ReviewStream episodes](reviewstream.md#nine-forkable-agendas) | `daf-01` through `daf-09` preserve nine 80-minute agendas from December 15. |
 | [Guest interview](../src/fourcast/static/examples/interview.json) | Opening, two speakers, a presentation and questions. |
