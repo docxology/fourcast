@@ -12,6 +12,8 @@
   }catch{}
   let observed=null, confirmed="", active=false, busy=false, reading=false, held=false;
   let serial=0, dragging=false;
+  // If the deck's clock interface is missing, treat it as running so the hold still fires.
+  const clockRunning=()=>!window.reviewClock||window.reviewClock.running();
   const controls="#pin,#returnPin,#prev,#next,#forward,#back,#finish,#play,#reveal,#ticks button,.jump,.mark";
   // No queue of delayed takes. Preserve keyboard focus while a step is in flight.
   document.addEventListener("click",e=>{
@@ -137,7 +139,7 @@
   });
   document.addEventListener("visibilitychange",()=>{
     if(document.hidden){
-      if(dragging||busy||(active&&$("follow").checked&&started!==null))hold("Automatic steps stopped in the background.");
+      if(dragging||busy||(active&&$("follow").checked&&clockRunning()))hold("Automatic steps stopped in the background.");
     }else if(active&&id(picture())!==confirmed)hold("Selection changed while hidden.");
     else observe();
   });

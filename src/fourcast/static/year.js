@@ -24,6 +24,8 @@ const link = (url, label) => {
 };
 let current = 0, offset = 0, started = null, screenWindow = null, screenDocument = null;
 const position = () => Math.min(book.seconds, offset + (started === null ? 0 : (performance.now()-started)/1000));
+// Explicit read-only interface for the opt-in /review-stage presenter (review.js).
+window.reviewClock = Object.freeze({running: () => started !== null});
 const at = seconds => cards.findIndex(c => seconds>=c.start && seconds<c.end);
 
 // A family of closed parametric curves. The chapter changes the winding count.
