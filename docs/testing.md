@@ -8,6 +8,8 @@ The Python suite checks all 20 examples. It checks 126 distinct citation keys ac
 
 Run [the installation check](../scripts/check_install.py) in the wheel environment. It uses an unrelated working directory, compares all 20 printed briefs with the ZIP and checks the packaged lookup at second zero. The Chrome test also pins a cue through a reload, navigates Q&A, returns to the paused countdown and tests an expired Preflight sample. These actions must emit zero requests to `/action`. Use `--mobile-screenshot mobile.png` for the narrow view and `--audio-screenshot sound.png` for the A/B comparison. The check exercises both holds, clear and close without an OBS write.
 
+The same browser check opens the opt-in `/review-stage` presenter against a bound offline test server with synthetic artwork. It links the deck, sends a cue, suppresses a click while a step is in flight, sends only when the scrubber is released, and holds the link after an external stamp change or a hidden tab. That exercises `review.js` and the deck's explicit clock interface.
+
 The separate [MCP smoke test](mcp.md) requires the installed wheel and optional SDK. It opens two stdio sessions and never reads a real OBS configuration.
 
 For a fresh bibliography, run `uv run --locked python scripts/check_review_year.py /path/to/works.json`. A matching edition has no added, missing, changed or duplicate entries. A file digest match also confirms identical source bytes.

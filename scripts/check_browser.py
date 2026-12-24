@@ -1,11 +1,15 @@
 """Optional end-to-end check of an installed FourCast package with Chromium."""
 
+from base64 import b64encode
+from io import BytesIO
 from pathlib import Path
 import argparse
 from hashlib import sha256
 import json
 import os
 import threading
+import time
+from tempfile import TemporaryDirectory
 
 from playwright.sync_api import sync_playwright, expect
 
@@ -912,6 +916,152 @@ def library_show(browser, url, screenshot):
     print("PASS refused and busy actions recover without an unresolved command")
 
 
+def _review_png(size, color):
+    from PIL import Image
+    buffer = BytesIO()
+    Image.new("RGB", size, color).save(buffer, "PNG")
+    return buffer.getvalue()
+
+
+def _review_stage(root):
+    """Bound offline test server with a synthetic ReviewStream art pack."""
+    from PIL import Image
+    from fourcast import year
+    from fourcast.rehearsal import source_item
+    from fourcast.review_obs import Review, artwork, manifest
+
+    book = year.edition()
+    folder = root / "cards"
+    folder.mkdir()
+    palette = [_review_png((1920, 1080), color) for color in ("black", "white", "blue")]
+    for (index, reveal), name in artwork(book):
+        (folder / name).write_bytes(palette[(index + reveal) % 3])
+    (root / "artwork.json").write_text(json.dumps(manifest(book, folder)))
+    binding = dict(scenes=[str(n) for n in range(31)], sha256=book["agenda_sha256"],
+                   profile="Rehearsal", collection="Practice show")
+    plan = dict(sha256=book["agenda_sha256"], binding=binding)
+    panel = Review(plan, root)
+
+    class ReviewRehearsal(Rehearsal):
+        def __init__(self):
+            super().__init__()
+            self.calls = []
+            self.program, self.preview = panel.scenes[:2]
+            self.layers, self.paths = {}, {}
+            for number, name in enumerate(panel.scenes, 1):
+                self.layers[name] = [source_item(name, 1, f"Review card {number:02}", "image_source")]
+                index = next(i for i, card in enumerate(panel.cards) if card["cue"] == number)
+                self.paths[name + "-1"] = str(panel.paths[index, False])
+
+        def call(self, request, **params):
+            if not request.startswith("Get"):
+                self.calls.append(request)
+            source = params.get("inputUuid")
+            if request == "GetOutputList":
+                return {"outputs": []}
+            if request == "GetInputSettings":
+                return dict(inputKind="image_source", inputSettings={"file": self.paths[source]})
+            if request == "SetInputSettings":
+                self.paths[source] = params["inputSettings"]["file"]
+                return {}
+            if request == "GetSourceScreenshot":
+                with Image.open(self.paths[params["sourceUuid"] + "-1"]) as image:
+                    color = image.getpixel((0, 0))
+                return {"imageData": "data:image/png;base64,"
+                        + b64encode(_review_png((640, 360), color)).decode()}
+            result = super().call(request, **params)
+            if request == "GetVersion":
+                result["availableRequests"].append("GetOutputList")
+            if request == "GetCurrentSceneTransition":
+                result["transitionKind"] = "fade_transition"
+            return result
+
+    link = ReviewRehearsal()
+    return Server(Console(link, mode="test", binding=binding), launch=plan, review=panel), panel, link
+
+
+def review_stage(browser):
+    """Drive the opt-in /review-stage presenter and its background holds."""
+    with TemporaryDirectory() as temp:
+        stage, panel, link = _review_stage(Path(temp))
+        worker = threading.Thread(target=stage.serve_forever, daemon=True)
+        worker.start()
+        try:
+            page = browser.new_page(viewport={"width": 1360, "height": 960})
+            page.set_default_timeout(8000)
+            errors, external, steps = [], [], []
+            page.on("pageerror", lambda exc: errors.append(str(exc)))
+            page.on("request", lambda request: external.append(request.url)
+                    if not request.url.startswith((stage.origin, "data:", "blob:")) else None)
+            page.on("request", lambda request: steps.append(request.url)
+                    if request.url.endswith("/review-step") else None)
+            page.goto(stage.origin + "/review-stage#" + panel.key)
+            locate = page.locator
+            expect(locate("#obsLink")).to_be_visible()
+            expect(locate("#obsState")).to_contain_text("Offline test")
+            # Link the current card, then advance the deck to a new cue.
+            locate("#obsFollow").click()
+            expect(locate("#obsLink")).to_have_attribute("data-state", "follow")
+            locate("#forward").click()
+            expect(locate("#heading")).to_have_text("Light for a lost ant")
+            expect(locate("#obsState")).to_contain_text("Following · Cue 03")
+            assert link.program == panel.scenes[2]
+            # An advance while a step is in flight must not be queued.
+            original = panel.present
+            panel.present = lambda desk, data: (time.sleep(.8), original(desk, data))[1]
+            try:
+                locate("#forward").click()
+                page.wait_for_function("document.body.classList.contains('sending')")
+                locate("#forward").click()
+                expect(locate("#stepIndex")).to_have_text("2 / 130")
+                expect(locate("#obsLink")).to_have_attribute("data-state", "follow")
+                expect(locate("#stepIndex")).to_have_text("2 / 130")
+            finally:
+                panel.present = original
+            # Dragging the scrubber stays local; only the released position sends.
+            before = len(steps)
+            page.evaluate("""() => {
+              const seek=document.getElementById("seek");
+              seek.value=1800;
+              seek.dispatchEvent(new Event("input",{bubbles:true}));
+            }""")
+            expect(locate("#elapsed")).to_have_text("00:30:00")
+            page.wait_for_timeout(300)
+            assert len(steps) == before, steps
+            target = next(card for card in panel.cards if card["start"] <= 1800 < card["end"])
+            page.evaluate("() => document.getElementById('seek')"
+                          ".dispatchEvent(new Event('change',{bubbles:true}))")
+            expect(locate("#obsState")).to_contain_text(f"Following · Cue {target['cue']:02}")
+            assert len(steps) == before + 1, steps
+            # A stamp change made outside this deck must pause the link.
+            panel.revision += 1
+            page.evaluate("() => document.dispatchEvent(new Event('visibilitychange'))")
+            expect(locate("#obsLink")).to_have_attribute("data-state", "hold")
+            expect(locate("#obsDetail")).to_contain_text("OBS changed outside this deck.")
+            # Reconnect, start the deck clock and hide the tab: the link must hold.
+            locate("#obsFollow").click()
+            expect(locate("#obsFollow")).to_be_enabled()
+            locate("#obsFollow").click()
+            expect(locate("#obsLink")).to_have_attribute("data-state", "follow")
+            locate("#play").click()
+            locate("#follow").check()
+            latest = len(steps)
+            page.evaluate("""() => {
+              Object.defineProperty(document,"hidden",{configurable:true,get:()=>true});
+              document.dispatchEvent(new Event("visibilitychange"));
+            }""")
+            expect(locate("#obsLink")).to_have_attribute("data-state", "hold")
+            expect(locate("#obsDetail")).to_contain_text("Automatic steps stopped in the background.")
+            page.wait_for_timeout(300)
+            assert len(steps) == latest, steps
+            assert not errors and not external, (errors, external)
+            page.close()
+            print("PASS /review-stage link, in-flight suppression, seek release and hidden-tab hold")
+        finally:
+            stage.shutdown()
+            worker.join(2)
+
+
 def review_capture(browser, destination):
     """Illustrate an unconfirmed action that never reached dispatch."""
     with Server(Console(Rehearsal(), mode="rehearsal")) as server:
@@ -986,6 +1136,7 @@ def main():
                         solar_show(browser, show.launch_url(), args.solar_screenshot)
                         institute_show(browser, show.launch_url(), args.institute_screenshot)
                         library_show(browser, show.launch_url(), args.library_screenshot)
+                        review_stage(browser)
                     finally:
                         show.shutdown()
                         worker.join(2)
