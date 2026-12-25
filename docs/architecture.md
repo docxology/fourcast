@@ -48,7 +48,7 @@ The tab store in `session.js` falls back to memory on storage failure. `panels.m
 | Post-show handoff | Extend manual timestamp corrections and constant offsets to multiple edit intervals. | The operator can correct offsets and exclude private notes before sharing. |
 | Collaboration | Design a limited, read-only companion view with separate authorization. | A viewer receives only approved fields and can never send operator commands. |
 
-These are design targets. Version 0.5 runs locally for one operator. It includes the bundled rehearsal, OBS controls, editable agenda, timer and exports described in the [operator guide](operations.md).
+These are design targets. The current release runs locally for one operator. It includes the bundled rehearsal, OBS controls, editable agenda, timer and exports described in the [operator guide](operations.md).
 
 ## Lesson playback
 

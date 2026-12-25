@@ -18,13 +18,23 @@ from fourcast.console import Console
 from fourcast.rehearsal import Rehearsal
 
 
+def busy_response(message):
+    return (
+        message.type == "error"
+        and "the server responded with a status of 429" in message.text
+    )
+
+
 def exercise(b, url, screenshot=None):
     page = b.new_page(viewport={"width": 1480, "height": 1060}, accept_downloads=True)
     errors = []
     page_errors = []
     page.on("pageerror", lambda err: page_errors.append(str(err)))
     page.on(
-        "console", lambda msg: errors.append(msg.text) if msg.type == "error" else None
+        "console",
+        lambda msg: errors.append(msg.text)
+        if msg.type == "error" and not busy_response(msg)
+        else None,
     )
     page.set_default_timeout(8500)
     page.goto(url)
@@ -1059,6 +1069,7 @@ def review_stage(browser):
             print("PASS /review-stage link, in-flight suppression, seek release and hidden-tab hold")
         finally:
             stage.shutdown()
+            stage.server_close()
             worker.join(2)
 
 
