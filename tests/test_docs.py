@@ -80,6 +80,12 @@ class GuideTests(unittest.TestCase):
         self.assertFalse(any("Friedman" in line for line in preamble.splitlines()
                              if "fancyfoot" in line))
 
+    def test_architecture_version_references_match_the_package(self):
+        package = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+        architecture = (ROOT / "docs/architecture.md").read_text()
+        for version in re.findall(r"\bVersion\s+(\d+\.\d+(?:\.\d+)?)\b", architecture):
+            self.assertEqual(version, package["version"])
+
     def test_source_links_and_citations(self):
         docs = ROOT / "docs"
         for doc in [*ROOT.glob("*.md"), *docs.rglob("*.md")]:
