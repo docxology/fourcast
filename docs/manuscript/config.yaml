@@ -61,3 +61,6 @@ bibliography:
   references_path: "docs/manuscript/references.bib"
   fail_on_missing: true
   fail_on_unused: true
+
+# Canonical ordered manuscript sections (docxology public-repository standard).
+files: ["00_abstract.md", "00_b_workflow.md", "00_c_interfaces.md", "00_d_recovery.md", "01_operator.md", "01_production.md", "01_reception.md", "01_resumption.md", "02_plan.md", "02_shows.md", "03_commands.md", "03_experiment.md", "03_recovery.md", "03_switching.md", "04_boundaries.md", "04_erasure.md", "04_inference.md", "04_meaning.md", "04_order.md", "04_preflight.md", "04_receiver.md", "05_exercise.md", "05_recovery.md", "05_resumption.md", "06_evaluation.md", "07_reproduction.md", "99_references.md", "sources.md"]

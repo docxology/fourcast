@@ -39,3 +39,11 @@ If you are sitting at OBS, start with [the short run sheet](run-sheet.md). Keep 
 | Control with `--outputs` | Yes | Yes | Yes, with confirmation |
 
 **Test operates real OBS.** Its interlock applies to requests through this bridge. Native OBS, hotkeys and other clients retain their own authority. Use a dedicated scene collection, leave external controls unattended only when safe and check output indicators in OBS itself.
+
+## Repository-standard documentation
+
+- [Documentation index](documentation-index.md) — complete index of documents under `docs/`.
+- [Repository standard](repository-standard.md) — the docxology public-repository standard followed here.
+- [Verification](verification.md) — exact reproducible verification commands and what they prove.
+- Guides: [getting started](guides/getting-started.md), [testing](guides/testing.md), [manuscript rendering](guides/manuscript-rendering.md), [versioning and releases](guides/versioning-and-releases.md).
+- [Manuscript](manuscript/README.md) · [API reference](api/README.md) · [Release notes v0.7.1](releases/v0.7.1.md)
