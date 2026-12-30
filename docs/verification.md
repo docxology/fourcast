@@ -26,15 +26,21 @@ uv sync --locked
 
 ## Public-repository standard checks
 
-These repository-local scripts check the metadata and documentation surfaces required by [repository-standard.md](repository-standard.md):
+Run `./run.sh` from the repository root with Bash, `dirname` and Python 3.11 or newer
+available as `python3`. The manuscript checks need PyYAML installed for that
+interpreter. The default `uv sync --locked` does not install PyYAML. To run the
+checks in a separate environment, use `uv run --no-project --with PyYAML ./run.sh`
+(uv may download PyYAML on the first run).
+
+The wrapper runs these four checks in order and stops at the first failure.
+It does not require a `python` alias.
 
 ```bash
-python scripts/check_versioning.py --root .
-python scripts/check_manuscript.py --root . --render
-python scripts/check_manuscript.py --root . --check-render
+python3 scripts/check_versioning.py --root .
+python3 scripts/check_manuscript.py --root . --render
+python3 scripts/check_manuscript.py --root . --check-render
+python3 scripts/build_api_docs.py --root . --check
 ```
-
-- API reference freshness: `python scripts/build_api_docs.py --root . --check`
 
 ## What each check proves
 

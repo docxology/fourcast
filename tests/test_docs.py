@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 import re
+import shutil
+import subprocess
 from tempfile import TemporaryDirectory
 import xml.etree.ElementTree as ET
 import unittest
@@ -13,6 +15,41 @@ from scripts.render_docs import ROOT, standalone, worked_examples
 
 
 class GuideTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("bash") and shutil.which("dirname"), "requires Bash and dirname")
+    def test_standard_checks_need_only_python3_on_path(self):
+        commands = [
+            ("scripts/check_versioning.py", "--root", "."),
+            ("scripts/check_manuscript.py", "--root", ".", "--render"),
+            ("scripts/check_manuscript.py", "--root", ".", "--check-render"),
+            ("scripts/build_api_docs.py", "--root", ".", "--check"),
+        ]
+        with TemporaryDirectory() as directory:
+            bin_dir = Path(directory)
+            for tool in ("bash", "dirname"):
+                (bin_dir / tool).symlink_to(shutil.which(tool))
+            # Preserve argument boundaries and the working directory without rendering anything.
+            python3 = bin_dir / "python3"
+            python3.write_text(
+                '#!/bin/sh\n'
+                'printf "%s\\n" "$PWD" "$#" "$@"\n'
+                'if [ "$*" = "$FAIL_AT" ]; then exit "$FAIL_CODE"; fi\n'
+            )
+            python3.chmod(0o700)
+            for step in range(len(commands) + 1):
+                with self.subTest(fail_at=step or None):
+                    failure = " ".join(commands[step - 1]) if step else ""
+                    status = 40 + step if step else 0
+                    result = subprocess.run(
+                        [ROOT / "run.sh"], cwd=bin_dir, capture_output=True, text=True,
+                        env={"PATH": directory, "FAIL_AT": failure, "FAIL_CODE": str(status)},
+                        timeout=10,
+                    )
+                    self.assertEqual(result.returncode, status, result.stderr)
+                    expected = []
+                    for command in commands[:step or None]:
+                        expected.extend([str(ROOT), str(len(command)), *command])
+                    self.assertEqual(result.stdout.splitlines(), expected)
+
     def test_review_schedule_and_crop_resolve_to_the_documented_examples(self):
         facts = worked_examples()
         self.assertEqual([x["end"] for x in facts["agenda"]], [5, 35, 40, 70, 78, 80])

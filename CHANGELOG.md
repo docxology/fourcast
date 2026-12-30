@@ -6,6 +6,10 @@ declared in `pyproject.toml`.
 
 ## [Unreleased]
 
+### Fixed
+
+- `run.sh` now checks API documentation with `python3`, so the full standard check works without a `python` alias.
+
 ## [0.7.1] - 2026-12-26
 
 ### Added
