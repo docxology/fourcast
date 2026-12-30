@@ -2,7 +2,9 @@
 
 *What a cut can tell us about a live stream* by Daniel Ari Friedman, Active Inference Institute. [ORCID](https://orcid.org/0000-0001-6232-9096)
 
-This is the **December 16, 2026 edition (0.7.0)**. It connects the original experiments to media studies, the holographic free energy principle and quantum cognitive semantics. Its new calculations use the existing rehearsal traces, published schedules and explicitly constructed examples. The operator and viewer studies remain proposals.
+This is the **2026.12.30 development draft**. It has no assigned DOI.
+The [December 16 edition configuration](editions/0.7.0.yaml) belongs to the
+[published paper](#published-edition), which retains version 0.7.0. It connects the original experiments to media studies, the holographic free energy principle and quantum cognitive semantics. Its new calculations use the existing rehearsal traces, published schedules and explicitly constructed examples. The operator and viewer studies remain proposals.
 
 Read the earlier paper, [Recovering from an uncertain cut in OBS Studio](https://doi.org/10.5281/zenodo.25259003) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [citation file](../../CITATION.cff) distinguishes the software from the preferred paper citation. [Paper metadata](zenodo.json) describes edition 0.7.0. The repository-level Zenodo metadata describes the MIT software.
 

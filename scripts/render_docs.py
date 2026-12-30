@@ -38,8 +38,10 @@ def add_author_details(body, author, publication):
         f'<p class="contact"><a href="mailto:{email}">{email}</a> · '
         f'<a href="https://orcid.org/{orcid}">ORCID {orcid}</a></p>'
     )
-    if publication and publication.get("release_status") == "draft":
-        original = html.escape(publication["version_doi"], quote=True)
+    if publication and publication.get("release_status") in ("draft", "unreleased"):
+        # Historical draft configurations kept the earlier DOI in version_doi.
+        key = "last_published_doi" if publication["release_status"] == "unreleased" else "version_doi"
+        original = html.escape(publication[key], quote=True)
         label = html.escape(publication.get("draft_label", "Expanded draft"))
         details += (
             f'<p class="edition"><strong>{label}</strong><br>'

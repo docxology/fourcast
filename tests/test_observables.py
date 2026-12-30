@@ -168,6 +168,18 @@ class ObservationTests(unittest.TestCase):
                     self.assertAlmostEqual(ab[1], ba[2])
                     self.assertAlmostEqual(ab[0], ba[0])
 
+    def test_unreleased_reader_labels_only_the_earlier_doi(self):
+        body = add_author_details(
+            "<header></header>",
+            dict(affiliation="", email="", orcid=""),
+            dict(release_status="unreleased", last_published_doi="10.123/archive",
+                 draft_label="Draft & review", version_doi="10.123/wrong"),
+        )
+        self.assertIn("Earlier edition", body)
+        self.assertIn("Draft &amp; review", body)
+        self.assertIn("https://doi.org/10.123/archive", body)
+        self.assertNotIn("10.123/wrong", body)
+
     def test_draft_labels_the_archived_doi(self):
         body = add_author_details("<header></header>", dict(affiliation="", email="", orcid=""),
                                   dict(release_status="draft", version_doi="10.123/example"))

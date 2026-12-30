@@ -2,8 +2,7 @@ cff-version: 1.2.0
 message: "Cite the paper for the experiments. Cite the repository revision for the software you ran."
 type: software
 title: FourCast
-version: "0.7.1"
-date-released: 2026-12-16
+version: "2026.12.30"
 license: MIT
 repository-code: "https://github.com/docxology/fourcast"
 authors:

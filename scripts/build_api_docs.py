@@ -222,15 +222,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     root = args.root.resolve()
     packages = args.package or _detected_packages(root)
-    version = args.version
-    if not version:
-        try:
-            data = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
-            version = (data.get("project") or {}).get("version")
-        except (OSError, tomllib.TOMLDecodeError):
-            version = None
-    # Present the repository name rather than a worktree directory name.
-    display_name = root.name.removeprefix("compliance-")
+    try:
+        data = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
+        project = data.get("project") or {}
+    except (OSError, tomllib.TOMLDecodeError):
+        project = {}
+    version = args.version or project.get("version")
+    display_name = project.get("name") or root.name.removeprefix("compliance-")
     content = generate(root, packages, args.source, version).replace(
         f"# API Reference — `{root.name}`", f"# API Reference — `{display_name}`", 1
     )

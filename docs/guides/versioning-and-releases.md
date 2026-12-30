@@ -1,6 +1,11 @@
 # Versioning and releases
 
-fourcast uses Semantic Versioning (or calendar versioning where declared). The current version is `0.7.1`.
+FourCast development uses calendar versions in year.month.day order.
+The current development version is 2026.12.30. Use a final sequence number
+for additional builds on the same day. Keep the preferred paper citation
+and the [published edition](../manuscript/README.md#published-edition)
+at the version deposited with Zenodo. A new development version creates
+no tag or deposit.
 
 The version must agree in `pyproject.toml` (or the package manifest), the package `__version__` when present, `CITATION.cff`, and the newest released `CHANGELOG.md` heading:
 
