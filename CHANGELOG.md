@@ -6,8 +6,16 @@ declared in `pyproject.toml`.
 
 ## [Unreleased]
 
+## [2026.12.30] (planned)
+
+### Changed
+
+- Use calendar versions for software and working copies of the manuscript.
+  The published paper stays at 0.7.0 with its original DOI and source revision.
+
 ### Fixed
 
+- Read the API reference title from package metadata so checks work in named worktrees.
 - `run.sh` now checks API documentation with `python3`, so the full standard check works without a `python` alias.
 
 ## [0.7.1] - 2026-12-26

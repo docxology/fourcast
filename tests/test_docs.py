@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import xml.etree.ElementTree as ET
 import unittest
@@ -15,6 +16,22 @@ from scripts.render_docs import ROOT, standalone, worked_examples
 
 
 class GuideTests(unittest.TestCase):
+    def test_api_title_is_independent_of_checkout_name(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp) / "topic-checkout"
+            root.mkdir()
+            shutil.copy2(ROOT / "pyproject.toml", root)
+            shutil.copytree(ROOT / "src", root / "src")
+            script = ROOT / "scripts" / "build_api_docs.py"
+            for options in ([], ["--version", "2026.12.30.1"]):
+                cmd = [sys.executable, str(script), "--root", str(root), *options]
+                subprocess.run([*cmd, "--write"], check=True, capture_output=True)
+                index = (root / "docs/api/index.md").read_text()
+                self.assertEqual(index.splitlines()[0], "# API Reference — `fourcast`")
+                if options:
+                    self.assertIn(options[-1], index)
+                subprocess.run([*cmd, "--check"], check=True, capture_output=True)
+
     @unittest.skipUnless(shutil.which("bash") and shutil.which("dirname"), "requires Bash and dirname")
     def test_standard_checks_need_only_python3_on_path(self):
         commands = [
@@ -96,9 +113,17 @@ class GuideTests(unittest.TestCase):
         self.assertIn(f'\nversion: "{software["version"]}"\n', software_cff)
         self.assertIn(f'\n  version: "{metadata["version"]}"\n', paper_cff)
         self.assertIn(metadata["title"], cff)
-        self.assertIn(f'version: "{metadata["version"]}"', config)
+        archived_config = (manual / "editions/0.7.0.yaml").read_text()
+        self.assertIn(f'version: "{metadata["version"]}"', archived_config)
+        self.assertIn(f'version: "{package["version"]}"', config)
+        self.assertIn('release_status: "unreleased"', config)
+        self.assertIn(f'last_published_doi: "{doi}"', config)
+        self.assertNotIn("version_doi:", config)
+        self.assertNotRegex(config, r"(?m)^\s*doi:")
+        self.assertIn(f'draft_label: "Development draft {package["version"]}"', config)
+        self.assertNotIn("version_record:", config)
         self.assertIn(f'doi: "{doi}"', cff.split("preferred-citation:")[1])
-        self.assertIn(f'version_doi: "{doi}"', config)
+        self.assertIn(f'version_doi: "{doi}"', archived_config)
         self.assertIn(doi, (ROOT / "README.md").read_text())
         record = json.loads((manual / "publication.json").read_text())
         self.assertEqual(record["doi"], doi)
@@ -107,7 +132,7 @@ class GuideTests(unittest.TestCase):
         self.assertEqual(record["version"], metadata["version"])
         self.assertEqual(record["url"], record["record"] + "/files/FourCast.pdf")
         self.assertIn(record["url"], (ROOT / "README.md").read_text())
-        self.assertIn(record["concept_doi"], config)
+        self.assertIn(record["concept_doi"], archived_config)
         self.assertRegex(record["sha256"], r"^[0-9a-f]{64}$")
         source = record["software"]
         self.assertIn(source["revision"], cff)
