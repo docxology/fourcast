@@ -18,6 +18,24 @@ from .server import Server
 from . import year
 
 
+def _write_brief(path: Path, html: str) -> None:
+    """Create a private brief and remove an incomplete output on write failure."""
+    created = None
+    try:
+        with open(path, "x", encoding="utf-8",
+                  opener=lambda name, flags: os.open(name, flags, 0o600)) as out:
+            created = os.fstat(out.fileno())
+            out.write(html)
+    except (OSError, UnicodeError):
+        if created is not None:
+            try:
+                if os.path.samestat(created, path.lstat()):
+                    path.unlink()
+            except OSError:
+                pass
+        raise
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("rehearsal", "monitor", "test", "control"), default="rehearsal")
@@ -112,10 +130,8 @@ def main():
             parser.error("Choose --example or --bundle and a new .html file for --export-brief.")
         report = handoffs(timeline(launch["bundle"]), launch["binding"])
         try:
-            with open(args.export_brief, "x", encoding="utf-8",
-                      opener=lambda path, flags: os.open(path, flags, 0o600)) as out:
-                out.write(brief_page(report))
-        except OSError:
+            _write_brief(args.export_brief, brief_page(report))
+        except (OSError, UnicodeError):
             parser.error("Choose a new, writable HTML file.")
         return
     if args.check:

@@ -6,9 +6,11 @@ from io import BytesIO, StringIO
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
-from unittest import TestCase
+from unittest import TestCase, skipUnless
 from zipfile import ZipFile
 
 from fourcast import __main__ as cli
@@ -108,6 +110,34 @@ class BriefTests(TestCase):
             self.assertEqual(output.read_text(), "keep")
             link.assert_not_called()
             web.assert_not_called()
+
+    @skipUnless(os.name == "posix", "POSIX file-size limits required")
+    def test_failed_brief_export_leaves_the_destination_available(self):
+        child = """
+import resource
+import signal
+import sys
+from fourcast.__main__ import main
+
+signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
+resource.setrlimit(resource.RLIMIT_FSIZE, (64, 64))
+sys.argv = ["fourcast", "--example", "demo", "--export-brief", sys.argv[1]]
+main()
+"""
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "brief.html"
+            result = subprocess.run(
+                [sys.executable, "-c", child, str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn("Choose a new, writable HTML file.", result.stderr)
+            self.assertFalse(path.exists())
+            with patch("sys.argv", ["fourcast", "--example", "demo", "--export-brief", str(path)]):
+                cli.main()
+            self.assertTrue(path.is_file())
 
     def test_invalid_scene_count_and_stale_digest(self):
         with self.assertRaises(ValueError):
